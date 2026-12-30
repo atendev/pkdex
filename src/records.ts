@@ -244,6 +244,182 @@ export interface SpecialEncounter {
   titan?: true;
 }
 
+export type RaidKind = 'tera' | 'tera-event' | 'tera-seven-star' | 'max-raid' | 'max-raid-event' | 'crystal-den' | 'dynamax-adventure';
+
+/**
+ * A row of `indexes/forme-raids/{formeId}.json`: one Pokémon a group battle can offer in one game. A row says nothing about when an event ran. Rows of kind `max-raid` and
+ * `dynamax-adventure` overlap the `max-raid` and `dynamax-adventure` rows of the encounters, so do not add them up.
+ */
+export interface Raid {
+  /**
+   * The game that offers the raid.
+   * @source pkhex
+   */
+  game: GameId;
+  /**
+   * The forme of the raid Pokémon.
+   * @source pkhex
+   */
+  forme: FormeId;
+  /**
+   * The appearance, where it is not the default one.
+   * @source pkhex
+   */
+  appearance?: string;
+  /**
+   * What sort of raid it is.
+   * @source pkhex
+   */
+  kind: RaidKind;
+  /**
+   * The map of a permanent Tera raid.
+   * @source pkhex
+   */
+  map?: 'paldea' | 'kitakami' | 'blueberry';
+  /**
+   * Every place of the den. Absent for Tera raids and event dens, which no source places, and for the few ordinary dens PKHeX gives no place.
+   * @source pkhex
+   */
+  locations?: string[];
+  /**
+   * The lowest star rank. Absent for event dens, Crystal dens and Dynamax Adventures.
+   * @source pkhex
+   */
+  minStars?: number;
+  /**
+   * The highest star rank, absent with `minStars`.
+   * @source pkhex
+   */
+  maxStars?: number;
+  /**
+   * The lowest level of the raid Pokémon.
+   * @source pkhex
+   */
+  minLevel: number;
+  /**
+   * The highest level of the raid Pokémon.
+   * @source pkhex
+   */
+  maxLevel: number;
+  /**
+   * The Tera type. Absent where it is random.
+   * @source pkhex
+   */
+  teraType?: string;
+  /**
+   * The gender. Absent where it is random.
+   * @source pkhex
+   */
+  gender?: 'M' | 'F' | 'N';
+  /**
+   * The fixed nature. Absent where it is random.
+   * @source pkhex
+   */
+  nature?: string;
+  /**
+   * The ability slot. Absent where the slot is not fixed.
+   * @source pkhex
+   */
+  abilitySlot?: '0' | '1' | 'H';
+  /**
+   * The moves. Absent where the Pokémon has the moves of its level.
+   * @source pkhex
+   */
+  moves?: string[];
+  /**
+   * The IVs the game fixes, or the count of perfect IVs.
+   * @source pkhex
+   */
+  ivs?: { perfect: number } | Partial<StatTable>;
+  /**
+   * Whether it is never or always shiny. Absent where the raid leaves it to chance, and for Dynamax Adventures and Crystal dens, whose sources fix none.
+   * @source pkhex
+   */
+  shiny?: 'never' | 'always';
+  /**
+   * The size, from 0 to 255. Absent where it is random.
+   * @source pkhex
+   */
+  scale?: { min: number; max: number };
+  /**
+   * The Dynamax Level. Absent for ordinary dens, where it varies.
+   * @source pkhex
+   */
+  dynamaxLevel?: number;
+  /**
+   * Set where the Pokémon can Gigantamax.
+   * @source pkhex
+   */
+  gigantamax?: true;
+  /**
+   * `weight` over `total` is the chance of the row within the pool the game draws from: the pool of its star rank and map, or for an event, of its event at that `stage` of the story. Only Tera raids have it.
+   * @source pkhex
+   */
+  weights?: { stage?: number; weight: number; total: number }[];
+}
+
+/**
+ * A row of `indexes/forme-event-outbreaks/{formeId}.json`: a mass outbreak that was sent out for a limited time. A row says nothing about when it ran. These are not the
+ * game's ordinary mass outbreaks.
+ */
+export interface EventOutbreak {
+  /**
+   * The game that had the outbreak.
+   * @source pkhex
+   */
+  game: GameId;
+  /**
+   * The forme of the outbreak Pokémon.
+   * @source pkhex
+   */
+  forme: FormeId;
+  /**
+   * The appearance, where it is not the default one.
+   * @source pkhex
+   */
+  appearance?: string;
+  /**
+   * The lowest level.
+   * @source pkhex
+   */
+  minLevel: number;
+  /**
+   * The highest level.
+   * @source pkhex
+   */
+  maxLevel: number;
+  /**
+   * Every place of the outbreak. Absent where none joins to a location.
+   * @source pkhex
+   */
+  locations?: string[];
+  /**
+   * The fixed gender. Absent where it is random.
+   * @source pkhex
+   */
+  gender?: 'M' | 'F' | 'N';
+  /**
+   * The ID of the ribbon or mark every Pokémon of the outbreak has.
+   * @source pkhex
+   */
+  ribbon?: string;
+  /**
+   * The weathers of the places, from `normal`, `overcast`, `raining`, `thunderstorm`, `mist`, `snowing`, `snowstorm` and `sandstorm`.
+   * @source pkhex
+   */
+  weather?: string[];
+  /**
+   * Set where every Pokémon of the outbreak is shiny.
+   * @source pkhex
+   */
+  shiny?: 'always';
+  /**
+   * The size, from 0 to 255. Absent where it is random.
+   * @source pkhex
+   */
+  scale?: { min: number; max: number };
+}
+
 export interface FormeEvent {
   /**
    * Generation of the distribution.

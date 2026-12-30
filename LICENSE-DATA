@@ -155,7 +155,9 @@ and presence flag of each row, and from one wild file
 slots. From the C# encounter lists, the gift card files
 and the event tables it takes the numbers of each one-time Pokémon and event gift, and
 its location name files were read once to write the table that joins location numbers to
-pkdex locations. These are facts
+pkdex locations. From the raid, den and outbreak files, and from the pool totals,
+den places, level caps, Crystal den list and ribbon list in its code, it takes the
+numbers of each raid and event outbreak. These are facts
 the games hold. No PKHeX code and no PKHeX file is copied or redistributed with
 pkdex, and no game text is taken. The licence of PKHeX is reproduced below as the project ships it
 (SHA-256 ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2, at

@@ -29,6 +29,7 @@ import { toId } from '../ids/toId.ts';
 import { pkhexLocationsByGame } from '../build/pkhexLocations';
 import { buildChampionsGifts } from '../build/championsGifts';
 import { buildEventGifts, eventFormeOf } from '../build/eventGifts';
+import { buildRaids, RAID_APPEARANCES } from '../build/raids';
 import { buildSpecialEncounters } from '../build/specialEncounters';
 import { mergeChampionsGifts } from '../history/serebiiGiftsSource';
 import { squash } from '../history/almarsSource';
@@ -186,7 +187,7 @@ async function giftEvents(
   bag: Pick<StepData, 'moveSnapshots' | 'abilitySnapshots' | 'speciesSnapshots' | 'rawPkhexEvent' | 'rawPkhexSpecial' | 'rawSerebiiGifts' | 'bulbapedia'>,
   formes: StepData['formes'],
 ): Promise<{ formes: StepData['formes']; findings: Finding[] }> {
-  const moveByNumber = new Map(Object.entries(bag.moveSnapshots).flatMap(([id, m]) => (m.num === undefined ? [] : [[m.num, id] as const])));
+  const moveByNumber = movesByNumber(bag.moveSnapshots);
   const events = buildEventGifts({
     data: bag.rawPkhexEvent,
     existing: new Map(Object.entries(formes).map(([id, forme]) => [id, forme.events ?? []])),
@@ -831,6 +832,28 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'raids',
+    inputs: ['rawPkhexRaids', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'rawLocations', 'games'],
+    outputs: ['formeRaids', 'formeEventOutbreaks', 'raidCounts', 'raidFindings'],
+    async run(bag) {
+      const formeOf = await loadPkhexFormeOf();
+      const built = buildRaids({
+        raids: bag.rawPkhexRaids.raids,
+        outbreaks: bag.rawPkhexRaids.outbreaks,
+        formeOf: (species, form) => {
+          const look = RAID_APPEARANCES.get(`${species}:${form}`);
+          if (look) return bag.formeSnapshots[look.forme]?.appearances?.some(a => a.id === look.appearance) ? look : undefined;
+          const forme = formeOf(species, form);
+          return forme !== undefined && bag.formeSnapshots[forme] ? { forme } : undefined;
+        },
+        moves: bag.moveSnapshots,
+        places: await loadPkhexLocations(bag.rawLocations),
+        games: Object.keys(bag.games),
+      });
+      return { formeRaids: built.raids, formeEventOutbreaks: built.outbreaks, raidCounts: built.counts, raidFindings: built.findings };
+    },
+  }),
+  step({
     name: 'xd-code-check',
     inputs: ['xdCode', 'formeSnapshots', 'speciesSnapshots', 'moveSnapshots', 'abilitySnapshots'],
     outputs: ['xdCodeFindings'],
@@ -1149,6 +1172,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formeWildZones: 'forme-wild-zones.json',
   formeWildPlaces: 'forme-wild-places.json',
   formeSpecialEncounters: 'forme-special-encounters.json',
+  formeRaids: 'forme-raids.json',
+  formeEventOutbreaks: 'forme-event-outbreaks.json',
   formeDrops: 'forme-drops.json',
   dropTiers: 'drop-tiers.json',
   moves: 'moves.json',

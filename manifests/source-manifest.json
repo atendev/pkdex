@@ -324,6 +324,34 @@
       "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f"
     }
   },
+  "pkhexRaids": {
+    "repo": "https://github.com/kwsch/PKHeX.git",
+    "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "fetched": "2026-12-30",
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "file": "LICENSE",
+      "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
+    },
+    "files": {
+      "PKHeX.Core/Legality/Encounters/Data/Gen8/Encounters8Nest.cs": "f93b089aad476eebc9b23a3ea99f33137d2f4f2ae13fcef7a4c62b2dc9419fdf",
+      "PKHeX.Core/Legality/Encounters/Templates/Gen8/EncounterStatic8N.cs": "e7d9b4b9713fa23a761a5e694808c9d4a132306feb07c1ee3999fc4da788b06b",
+      "PKHeX.Core/Legality/Encounters/Templates/Gen8/EncounterStatic8U.cs": "0c0d2ca8b095363fdffd0dc4e07cdeaedd204eac11a37d3c18e386f7f1bb0818",
+      "PKHeX.Core/Legality/Encounters/Templates/Gen9/EncounterTera9.cs": "53e464bc504fe10b5c9f515c85dfc195e78d4942cc429cdf0db516dd122519ae",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sh_dist.pkl": "ba650fb0ed703462039e14d8d4b7bbb2e09be346456b49ab34b15fed329e2d79",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sh_nest.pkl": "4fb1ddabb1503271f0527fafda0e28c2fd64299fc600ed4a57455675d5298ab7",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sw_dist.pkl": "fcb0e71aef2ce28d6a82f35904892b0235e8b141f79d2b14c33083f5fcfc8819",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sw_nest.pkl": "ba888a27695552715667a1a6cf6f25a45b22470e02f7bc124727f9c59c2bf0d3",
+      "PKHeX.Core/Resources/legality/wild/Gen8/encounter_swsh_underground.pkl": "65480087c7d2bb92b044954fc604e2be9c3aaf39854176a699a4c41012942302",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_dist_paldea.pkl": "eb7fa64f8e81c93d00ffc345b4d430d35417f22437a9c016f1f43d74e281b359",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_gem_blueberry.pkl": "de925a11509b6db1fd0f40d1102277a2a248ae7beecbd2df0a410edf50ae9b51",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_gem_kitakami.pkl": "14f376dddd53a02c41e782fb634bff44df50d88253f99924669cec3734e4bc18",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_gem_paldea.pkl": "b24c54559d8b5d676b8eb77dfbdc36ed82dfd1ad2d3e3125dafdcf048c804552",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_might_paldea.pkl": "beff61d1650c279c0ed1577b8dce26b3365ba52631624dc23124b7e4ef89a898",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_outbreak_paldea.pkl": "a6b6076fc2ef30bae438ddc0e7aaea1b7625fd0ee1e856b67fdfa676a399103f",
+      "PKHeX.Core/Ribbons/RibbonIndex.cs": "d1142a363077624ff2d94ed035c857b5416c882499b657546fff4c1f216f65bf"
+    }
+  },
   "pkhexEvent": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
@@ -1292,6 +1320,11 @@
       "tier": "game-data",
       "updates": "per-game-update",
       "basis": "PKHeX's static, gift and trade lists, which its legality check holds against the games, read as numbers."
+    },
+    "pkhexRaids": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The raid, den, Max Lair and outbreak files PKHeX ships, which are the games' own tables, read as numbers."
     },
     "pkhexEvent": {
       "tier": "game-data",

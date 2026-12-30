@@ -2,6 +2,7 @@ import { almarsAdapter } from '../history/almarsSource';
 import { bulbapediaAdapter } from '../history/bulbapediaSource';
 import { pkhexEventAdapter } from '../history/pkhexEventSource';
 import { pkhexAdapter } from '../history/pkhexSource';
+import { pkhexRaidsAdapter } from '../history/pkhexRaidsSource';
 import { pkhexSpecialAdapter } from '../history/pkhexSpecialSource';
 import { pkhexWildAdapter } from '../history/pkhexWildSource';
 import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
@@ -25,6 +26,7 @@ export const ADAPTERS = {
   pkhex: pkhexAdapter,
   pkhexWild: pkhexWildAdapter,
   pkhexSpecial: pkhexSpecialAdapter,
+  pkhexRaids: pkhexRaidsAdapter,
   pkhexEvent: pkhexEventAdapter,
   xdCode: xdCodeAdapter,
   pokeapiCsv: pokeapiCsvAdapter,

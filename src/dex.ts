@@ -8,7 +8,7 @@ import type {
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
-  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter,
+  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak,
 } from './records.js';
 
 export interface CallOptions {
@@ -132,6 +132,13 @@ export interface EncountersNamespace {
   forForme(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
   /** The formes' blocks merged per game. Each encounter names its forme. `undefined` for an unknown species. */
   forSpecies(speciesId: SpeciesId, options?: CallOptions): Promise<readonly DeepReadonly<EncounterBlock>[] | undefined>;
+  /**
+   * The raids that offer the forme: Scarlet and Violet's Tera raids, and Sword and Shield's Max Raid dens, event dens, Crystal dens and Dynamax Adventures. A view gives
+   * the rows of its games. `undefined` for an unknown forme.
+   */
+  raids(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<Raid>[] | undefined>;
+  /** The event mass outbreaks of the forme in Scarlet and Violet. A view gives the rows of its games. `undefined` for an unknown forme. */
+  outbreaks(formeId: FormeId, options?: CallOptions): Promise<readonly DeepReadonly<EventOutbreak>[] | undefined>;
   /**
    * The one-time Pokémon of a forme: gifts, Eggs, trades and fixed encounters. They overlap PokeAPI's encounter rows and some of `Forme.events`, so do not add them up.
    * On a view, only in the view's games. `[]` for a forme with none, `undefined` for an unknown forme.

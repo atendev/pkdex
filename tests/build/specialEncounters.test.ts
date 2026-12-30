@@ -8,7 +8,7 @@ const input = (extra: Partial<SpecialInput> = {}): SpecialInput => ({
   formeOf: species => (species === 1 ? 'bulbasaur' : 'ivysaur'),
   formes: { bulbasaur: { species: 'bulbasaur', abilities: { '0': 'overgrow' } }, ivysaur: { species: 'ivysaur', abilities: { '0': 'overgrow' } } },
   species: { bulbasaur: { num: 1, formes: ['bulbasaur'] }, ivysaur: { num: 2, formes: ['ivysaur'] } },
-  moves: { tackle: { num: 33 } },
+  moves: { tackle: { num: 33, type: 'normal' }, payback: { num: 371, type: 'dark' }, 'shadow-down': { num: 371, type: 'shadow' } },
   items: new Set(),
   itemName: () => undefined,
   places: { red: { 16: 'pallet-town' } },
@@ -31,6 +31,10 @@ describe('special encounters', () => {
 
   it('gives a roaming Pokemon no location, and its kind from PokeAPI anywhere', () => {
     expect(rowsOf({ rows: [row({ location: 16, roaming: true })], pokeapi: { bulbasaur: [gift('static', 'cerulean-city')] } })).toEqual([{ game: 'red', forme: 'bulbasaur', kind: 'static', level: 5 }]);
+  });
+
+  it('reads a move number as the main series move where a Shadow move shares it', () => {
+    expect(rowsOf({ rows: [row({ moves: [371] })] })![0]!.moves).toEqual(['payback']);
   });
 
   it('keeps a weather spawn with fixed moves, and gives a wandering one no location', () => {

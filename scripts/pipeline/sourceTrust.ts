@@ -32,6 +32,7 @@ export const SOURCE_TRUST = {
   pkhex: { tier: 'game-data', updates: 'per-game-update', basis: 'The personal tables PKHeX ships, which are the games\' own tables, read as numbers.' },
   pkhexWild: { tier: 'game-data', updates: 'per-game-update', basis: 'The wild encounter files PKHeX builds from the games\' own area tables, read as levels per species.' },
   pkhexSpecial: { tier: 'game-data', updates: 'per-game-update', basis: 'PKHeX\'s static, gift and trade lists, which its legality check holds against the games, read as numbers.' },
+  pkhexRaids: { tier: 'game-data', updates: 'per-game-update', basis: 'The raid, den, Max Lair and outbreak files PKHeX ships, which are the games\' own tables, read as numbers.' },
   pkhexEvent: { tier: 'game-data', updates: 'per-game-update', basis: 'The gift cards and event tables PKHeX ships, which are the files the games received, read as numbers.' },
   pokeapiCsv: { tier: 'curated-database', updates: 'frozen', basis: 'PokeAPI\'s Conquest tables, read from the repository\'s CSV files at a pinned commit.' },
   xdCode: { tier: 'game-data', updates: 'frozen', basis: 'JSON exports of Pokémon XD\'s move and species tables, read from the game\'s files by the project\'s own tool.' },

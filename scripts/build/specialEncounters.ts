@@ -4,6 +4,7 @@ import type { PkhexSpecialRow } from '../history/pkhexSpecial';
 import type { Finding } from '../pipeline/report';
 import { squash } from '../history/serebiiSource';
 import { toId } from '../ids/toId';
+import { movesByNumber } from './extraLearnsets';
 import type { PkhexLocations } from './pkhexLocations';
 
 export interface SpecialFormeFacts {
@@ -26,7 +27,7 @@ export interface SpecialInput {
   formeOf(species: number, form: number): string | undefined;
   formes: Readonly<Record<string, SpecialFormeFacts>>;
   species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
-  moves: Readonly<Record<string, { num?: number }>>;
+  moves: Readonly<Record<string, { num?: number; type: string }>>;
   /** Every item id. */
   items: ReadonlySet<string>;
   /** The item of an item number, as a squashed name. Only Generation 4 rows hold an item, whose numbers are the ones the later games use. */
@@ -94,7 +95,7 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
     return only([...regions].map(region => `${region}-${id}`).filter(l => locations.has(l)));
   };
 
-  const moveByNum = new Map(Object.entries(input.moves).flatMap(([id, m]) => (m.num === undefined ? [] : [[m.num, id] as const])));
+  const moveByNum = movesByNumber(input.moves);
   const moveId = (num: number, at: string): string => {
     const id = moveByNum.get(num);
     if (id === undefined) errors.push(`${at}: unknown move ${num}`);
