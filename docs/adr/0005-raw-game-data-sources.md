@@ -540,3 +540,7 @@ No new source. `name` and `pocket` history come from Bulbapedia's move, ability 
 ## Update 2026-12-30: stat and battle rules
 
 `stat-rules.json`, `battle-rules.json`, the Plus Move effects of 13 moves and Curse's cost are read by hand into `scripts/build/statRules.ts`, `scripts/build/battleRules.ts`, `scripts/history/zaPageFacts.ts` and `scripts/build/moves.ts`, from Bulbapedia's pages at the revisions those files list, from PKHeX's stat code and from pret (`pokered`, `pokecrystal`, `pokeemerald` and `pokeplatinum` at the pinned commits, `pokeheartgold` at `8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa`, read once and not fetched by the build). Numbers and join keys only.
+
+## Update 2026-12-30: cooking data
+
+[Ticket 027 of the decision map](../../.plan/maps/restore-omitted-data/tickets/027-cooking-data-shape.md) decides what ships. Numbers, names and the games' descriptions come from Bulbapedia's Sandwich, Sandwich recipe, Ingredient, Curry, Donut and butter pages. Serebii's `scarletviolet/sandwich.shtml` and `swordshield/currydex.shtml` are read to check descriptions, and `legendsz-a/anshasdonuts.shtml` for the donut power budgets. PKHeX's `DonutInfo.Berries` (`DonutPocket9a.cs` at `cd20cbe`) is read for numbers only, as a check.

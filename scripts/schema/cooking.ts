@@ -42,7 +42,7 @@ const curries = z.object({
   }).strict()),
   portions: z.object({ small: z.array(Id), large: z.array(Id) }).strict(),
   gifts: z.object({
-    items: z.array(z.object({ item: Id, weight: count }).strict()),
+    items: z.array(z.object({ item: Id, weight: count, locations: z.array(name).optional() }).strict()),
     friendshipChances: z.array(z.object({ minFriendship: count, percent: count }).strict()),
   }).strict(),
 }).strict();

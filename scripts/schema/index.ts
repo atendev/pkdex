@@ -1,5 +1,6 @@
 import { BattleRulesSchema } from './battleRules.ts';
 import { StatRulesSchema } from './statRules.ts';
+import { CookingSchema } from './cooking.ts';
 import { z } from 'zod';
 import { SpeciesFileSchema, SpeciesSchema, FormeSchema } from './species.ts';
 import { AbilitySchema, AnyMoveSchema, AnyTypeSchema, NatureSchema } from './moves.ts';
@@ -48,6 +49,7 @@ export const ENTITY_SCHEMAS = {
   learnMethod: LearnMethodSchema,
   statusCondition: StatusConditionSchema,
   contests: ContestsSchema,
+  cooking: CookingSchema,
   farmHarvest: FarmHarvestSchema,
   statRules: StatRulesSchema,
   battleRules: BattleRulesSchema,

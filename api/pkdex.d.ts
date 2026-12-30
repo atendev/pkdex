@@ -52,7 +52,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -443,6 +443,7 @@ export interface View {
     statusConditions: Dex['statusConditions'];
     effortLevels: Dex['effortLevels'];
     /** The rows that name the view's group. */
+    cooking: Dex['cooking'];
     statRules: Dex['statRules'];
     battleRules: Dex['battleRules'];
     learnsets: LearnsetsNamespace;
@@ -500,6 +501,13 @@ export interface Dex {
     /** `contests.json`: the contest systems with their games, types and effect tables. A view of a game with no contests gives `undefined`. */
     contests: {
         get(options?: CallOptions): Promise<DeepReadonly<Contests> | undefined>;
+    };
+    /**
+     * `cooking/{food}.json`: `sandwiches`, `curries` or `donuts`, each read on the first call for it. An unknown food gives `undefined`, and so does a view of a
+     * game that the file does not name.
+     */
+    cooking: {
+        get<F extends keyof Cooking>(food: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Cooking[F]>> | undefined>;
     };
     /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
     statRules: {
@@ -645,7 +653,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'statRules' | 'battleRules'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'statRules' | 'battleRules'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -6241,13 +6249,14 @@ export interface CurryCooking {
         large: FormeId[];
     };
     /**
-     * Items the player's own Pokémon may give after cooking, and the chance by friendship.
+     * Items the player's own Pokémon may give after cooking, and the chance by friendship. A row without `locations` holds in most places.
      * @source curated:scripts/build/cooking.ts
      */
     gifts: {
         items: {
             item: ItemId;
             weight: number;
+            locations?: string[];
         }[];
         friendshipChances: {
             minFriendship: number;
@@ -6434,7 +6443,7 @@ export declare function buildSprites(core: Core, items: Dex['items']): Dex['spri
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'statRules' | 'battleRules'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'statRules' | 'battleRules'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];

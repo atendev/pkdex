@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { extractCurries } from '../../scripts/history/bulbapediaCooking';
 import { extractDonutRules } from '../../scripts/history/cookingChecksSource';
 import { wikiRows } from '../../scripts/history/wikiTable';
 
@@ -24,5 +25,15 @@ describe('wikiRows', () => {
   test('repeats a cell that spans rows and skips header rows', () => {
     const table = '{| class="x"\n! No.\n! Kind\n|-\n| rowspan="2" | a\n| {{p|b}}\n|-\n| c\n|}';
     expect(wikiRows(table)).toEqual([['a', '{{p|b}}'], ['a', 'c']]);
+  });
+});
+
+describe('the Curry page', () => {
+  test('reads the Curry Dex and the portion lists, the Galarian forms marked', () => {
+    const wikitext = '===Curry types===\n{| class="x"\n! No.\n|-\n| 001\n| Curry\n| x\n| x\n| None\n| A simple curry.\n|}\n====Small Curry====\n{{Pokeli|222G|Corsola|msp=8c}}\n====Large Curry====\n{{Pokeli|143|Snorlax}}\n==Spin-offs==';
+    expect(extractCurries(wikitext, 'curry')).toEqual({
+      curries: [{ number: 1, name: 'Curry', text: 'A simple curry.' }],
+      portions: { small: [{ name: 'Corsola', galarian: true }], large: [{ name: 'Snorlax', galarian: false }] },
+    });
   });
 });

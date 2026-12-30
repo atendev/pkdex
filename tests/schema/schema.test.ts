@@ -45,6 +45,11 @@ const samples: Record<EntityName, unknown> = {
     contestEffects: { 1: { appeal: 4, jam: 0, text: 'A highly appealing move.', effect: 'No other effects.' } }, superContestEffects: {}, contestSpectacularEffects: {}, superContestShowEffects: {},
   },
   farmHarvest: { id: 'medicinal-leek', name: 'Medicinal leek', versionGroup: 'legends-arceus', cost: 100, pokemonToCatch: 1, crops: [{ items: ['medicinal-leek'], min: 1, max: 2 }] },
+  cooking: {
+    sandwiches: { versionGroups: ['scarlet-violet'], recipes: [], ingredients: [], powers: [], rules: { flavorBonus: 100, flavorBonuses: [], flavorTieOrder: [], typeTieOrder: [], typeSlots: [], levels: [], herbaMystica: { sparklingPower: 2, singleType: 2 }, durationMinutes: 30, maxIngredients: 10 } },
+    curries: { versionGroups: ['sword-shield'], curries: [], ingredients: [], experience: { ingredientRarityMultiplier: 6, max: 50 }, friendship: { berryRarityDivisor: 2 }, ratings: [], portions: { small: [], large: [] }, gifts: { items: [], friendshipChances: [] } },
+    donuts: { versionGroups: ['mega-dimension'], powers: [], effects: [], kinds: [], special: [], stars: [], butters: [], powerRules: { budgetByTotalFlavor: [], budgetBySingleFlavor: [], levelChances: [], rainbowBonus: { perFlavor: 1, maxBudget: 9 } } },
+  },
   statRules: { rules: [], items: [{ versionGroups: ['emerald'], item: 'pomeg-berry', stats: ['hp'], amount: -10, atCap: marker('no-source') }], modifiers: [], candyCosts: [] },
   battleRules: {
     damage: [], multipliers: [], stages: [], criticalHits: [], catch: [], balls: [], experience: [], friendship: [], cooldown: [],

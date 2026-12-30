@@ -59,6 +59,7 @@ const FILES: Record<string, unknown> = {
   'version-groups.json': Object.fromEntries(['red-blue', 'gold-silver', 'ruby-sapphire', 'scarlet-violet', 'legends-za', 'champions'].map(id => [id, { ...head(id), generation: 1, versions: [], pokedexes: [], pokedexCoverage: 'present' }])),
   'generations.json': { 1: { id: 1, name: 'Generation I', versionGroups: ['red-blue'] } },
   'learn-methods.json': Object.fromEntries(['level-up', 'machine', 'egg', 'light-ball-egg'].map(id => [id, { id, name: id }])),
+  'cooking/curries.json': { versionGroups: ['sword-shield'], curries: [{ number: 1, name: 'Curry' }] },
   'machines.json': { 'scarlet-violet': { thunderbolt: 'tm085' } },
   'species/index.json': SPECIES.map(([id, num, formes]) => speciesRow(id, num, formes, id === 'pichu' ? { tags: ['baby'] } : {})),
   'formes/index.json': SPECIES.flatMap(([, , formes, extra]) => formes.map(f => formeRow(f, SPECIES.find(s => s[2].includes(f))![0], extra[f] ?? {}))).map(r => {

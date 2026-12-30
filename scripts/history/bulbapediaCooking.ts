@@ -59,14 +59,25 @@ export function extractSandwichIngredients(wikitext: string, where: string): San
   });
 }
 
-/** The Curry Dex: kind, key ingredient and description of each of the 151 curries. */
-export function extractCurries(wikitext: string, where: string): CurryRow[] {
-  return tableOf(wikitext, 'Curry types', where).map(row => {
+export interface PortionRow { name: string; galarian: boolean }
+export interface CurryExtract { curries: CurryRow[]; portions: { small: PortionRow[]; large: PortionRow[] } }
+
+/** `{{Pokeli|222G|Corsola|...}}` rows under a curry size heading. */
+function portionRows(wikitext: string, heading: string, where: string): PortionRow[] {
+  const section = wikitext.split(`====${heading}====`)[1]?.split(/\n==/)[0] ?? fail(where, `no ${heading}`);
+  const rows = [...section.matchAll(/\{\{Pokeli\|(\d+)(G?)\|([^|}]+)/g)].map(m => ({ name: m[3]!, galarian: m[2] === 'G' }));
+  return rows.length > 0 ? rows : fail(where, `no Pokémon under ${heading}`);
+}
+
+/** The Curry Dex (kind, key ingredient and description of each of the 151 curries) and the Pokémon with a small or large portion. */
+export function extractCurries(wikitext: string, where: string): CurryExtract {
+  const curries = tableOf(wikitext, 'Curry types', where).map(row => {
     const number = Number(row[0]);
     const name = plainText(row[1]!, where);
     const ingredient = listed(row.at(-2)!).at(-1)!;
     return { number, name, ...(ingredient === 'None' ? {} : { keyIngredient: ingredient }), text: plainText(row.at(-1)!, `${where} ${name}`) };
   });
+  return { curries, portions: { small: portionRows(wikitext, 'Small Curry', where), large: portionRows(wikitext, 'Large Curry', where) } };
 }
 
 export function extractDonutPowers(wikitext: string, where: string): DonutPowerRow[] {
@@ -79,6 +90,6 @@ export function extractDonutPowers(wikitext: string, where: string): DonutPowerR
 export const COOKING_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   'sandwich-recipes': { title: 'Sandwich recipe', version: 1, gameText: true, extract: extractSandwichRecipes },
   'sandwich-ingredients': { title: 'Ingredient', version: 1, extract: extractSandwichIngredients },
-  'curry-dex': { title: 'Curry', version: 1, gameText: true, extract: extractCurries },
+  'curry-dex': { title: 'Curry', version: 2, gameText: true, extract: extractCurries },
   'donut-powers': { title: 'Donut', version: 1, gameText: true, extract: extractDonutPowers },
 };

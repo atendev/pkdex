@@ -545,6 +545,27 @@
     "retrieved": "2026-12-30",
     "sha256": "4d8c7522c5ba4a2017b6979097497f9dc9bc9fcde04b2d46bcf1d20537f7d658"
   },
+  "cookingChecks": {
+    "serebii": {
+      "site": "https://www.serebii.net",
+      "paths": [
+        "/scarletviolet/sandwich.shtml",
+        "/swordshield/currydex.shtml",
+        "/legendsz-a/anshasdonuts.shtml"
+      ]
+    },
+    "pkhex": {
+      "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+      "file": "PKHeX.Core/Saves/Substructures/Gen9/ZA/DonutPocket9a.cs"
+    },
+    "retrieved": "2026-12-30",
+    "sha256": {
+      "sandwichTexts": "9ad83df16618cfc8b496ec98d78c246f4574e18a59d61ef3148b1f77a1757a68",
+      "curryTexts": "ff220ffe49932ac3da6bc4c44b527059d09245738d67b89f35330f9e0dd6f39c",
+      "donutRules": "d8181a8bb5dac0ee32f9c063ea59d70440ed20de5e288e217424590277651934",
+      "donutBerries": "ca609d0f93db01830f00e5f89cfd33d49e9665b986cd4d53bd70eb340e547dd8"
+    }
+  },
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
@@ -1327,6 +1348,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "One site's page of Champions gift Pokémon, read for what Bulbapedia lacks."
+    },
+    "cookingChecks": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "Serebii's recipe, curry and donut pages and PKHeX's donut Berry table, read to check the cooking data and for the donut power budgets."
     },
     "bulbapedia": {
       "tier": "community-compiled",

@@ -5170,10 +5170,10 @@ export interface CurryCooking {
    */
   portions: { small: FormeId[]; large: FormeId[] };
   /**
-   * Items the player's own Pokémon may give after cooking, and the chance by friendship.
+   * Items the player's own Pokémon may give after cooking, and the chance by friendship. A row without `locations` holds in most places.
    * @source curated:scripts/build/cooking.ts
    */
-  gifts: { items: { item: ItemId; weight: number }[]; friendshipChances: { minFriendship: number; percent: number }[] };
+  gifts: { items: { item: ItemId; weight: number; locations?: string[] }[]; friendshipChances: { minFriendship: number; percent: number }[] };
 }
 
 /** A Flavor Power at one level. */

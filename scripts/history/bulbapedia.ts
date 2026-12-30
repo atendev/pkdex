@@ -1,5 +1,6 @@
 import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_PAGE_ID, ROSTER_RANCH_PAGE_ID, type ChampionsGift, type InGameTrade, type RosterRanchExtract } from './bulbapediaGiftsSource';
 import { entityPageId, type EntityExtract } from './bulbapediaNames';
+import type { CurryExtract, DonutPowerRow, SandwichIngredientRow, SandwichRecipeRow } from './bulbapediaCooking';
 import type { FarmHarvestRow } from './bulbapediaBerries';
 import { BERRY_PAGES_ID, SPECTACULAR_MOVES_ID, type BerryPageExtract, type SpectacularMoveExtract } from './bulbapediaBerryPages';
 import type { SpectacularCombo, SuperContestShowRow } from './bulbapediaContests';
@@ -119,6 +120,10 @@ export class Bulbapedia {
       const id = bdspPageId(title);
       return { id, zone: id.slice('bdsp-'.length), rows: this.page<BdspExtract>(id).rows };
     });
+  }
+
+  cooking(): { recipes: SandwichRecipeRow[]; ingredients: SandwichIngredientRow[]; curry: CurryExtract; donutPowers: DonutPowerRow[] } {
+    return { recipes: this.page('sandwich-recipes'), ingredients: this.page('sandwich-ingredients'), curry: this.page('curry-dex'), donutPowers: this.page('donut-powers') };
   }
 
   berryPages(): BerryPageExtract[] {
