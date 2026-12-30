@@ -3,6 +3,9 @@
  * kept as short keys for the condition table. A block that cannot be read is counted by reason, so nothing is dropped without being listed.
  */
 
+import trainerPages from '../../tables/trainer-pages.json';
+import type { BulbapediaPage } from './bulbapediaSource';
+
 /** One value of a cell and the tooltip note it holds under. */
 export interface Value {
   v: string;
@@ -95,7 +98,7 @@ function templates(wikitext: string): Template[] {
 
 /** Wiki markup down to the words a reader sees. */
 export function plainText(text: string): string {
-  let out = text.replace(/<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/'{2,}/g, '')
+  let out = text.replace(/&nbsp;/g, ' ').replace(/<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/'{2,}/g, '')
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');
   for (let previous = ''; previous !== out;) {
     previous = out;
@@ -220,6 +223,25 @@ function head(args: ReadonlyMap<string, string>, suffix: '' | '2'): TrainerRow {
     mons: [],
   };
 }
+
+export interface TitledTrainerPage extends TrainerPage {
+  title: string;
+}
+
+/** The pages of `tables/trainer-pages.json`, in entries small enough that a changed page list does not read them all again. */
+const PAGES_PER_ENTRY = 150;
+export const TRAINER_PAGE_IDS: readonly string[] = Array.from({ length: Math.ceil(trainerPages.titles.length / PAGES_PER_ENTRY) }, (_, i) => `trainers-${i + 1}`);
+
+export const TRAINER_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(TRAINER_PAGE_IDS.map((id, i) => [id, {
+  title: `Trainer pages ${i + 1}`,
+  titles: trainerPages.titles.slice(i * PAGES_PER_ENTRY, (i + 1) * PAGES_PER_ENTRY),
+  version: 1,
+  extract: () => [],
+  extractMembers: (pages: readonly { title: string; wikitext: string }[]): TitledTrainerPage[] => pages.flatMap(page => {
+    const read = extractTrainers(page.wikitext);
+    return read.blocks.length > 0 || Object.keys(read.skipped).length > 0 ? [{ title: page.title, ...read }] : [];
+  }),
+}]));
 
 export function extractTrainers(wikitext: string): TrainerPage {
   const headings = [...wikitext.matchAll(/^(={2,6})\s*(.*?)\s*\1\s*$/gm)].map(m => ({ at: m.index, level: m[1]!.length, text: key(m[2]!) }));

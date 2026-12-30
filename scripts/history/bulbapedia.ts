@@ -2,6 +2,7 @@ import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_
 import { entityPageId, type EntityExtract } from './bulbapediaNames';
 import type { CurryExtract, DonutPowerRow, SandwichIngredientRow, SandwichRecipeRow, PokeblockNpcRow } from './bulbapediaCooking';
 import type { FarmHarvestRow } from './bulbapediaBerries';
+import { TRAINER_PAGE_IDS, type TitledTrainerPage } from './bulbapediaTrainers';
 import { BERRY_PAGES_ID, SPECTACULAR_MOVES_ID, type BerryPageExtract, type SpectacularMoveExtract } from './bulbapediaBerryPages';
 import type { SpectacularCombo, SuperContestShowRow } from './bulbapediaContests';
 import { ARCEUS_MOVE_PAGES, type ArceusMovePageRow } from './arceusNumbers';
@@ -146,6 +147,10 @@ export class Bulbapedia {
   /** The curry rarity of each Berry, by its name without "Berry". */
   curryRarities(): Record<string, number> {
     return this.page('berry-curry');
+  }
+
+  trainerPages(): TitledTrainerPage[] {
+    return TRAINER_PAGE_IDS.flatMap(id => this.page<TitledTrainerPage[]>(id));
   }
 
   farmHarvests(): FarmHarvestRow[] {

@@ -1,0 +1,4 @@
+{
+  "comment": "For each trainer battle ID without its number, what told each battle apart when it got one, in number order. An entry is never removed, so a number is never used again.",
+  "ids": {}
+}

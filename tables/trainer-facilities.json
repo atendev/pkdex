@@ -1,0 +1,22 @@
+{
+  "comment": "Bulbapedia pages, and places a team block names, that are a fixed facility or tournament, to the facility slug.",
+  "pages": {
+    "Battle Arcade": "battle-arcade",
+    "Battle Arena": "battle-arena",
+    "Battle Buffet": "battle-buffet",
+    "Battle Café": "battle-cafe",
+    "Battle Castle": "battle-castle",
+    "Battle Chateau": "battle-chateau",
+    "Battle Dome": "battle-dome",
+    "Battle Maison": "battle-maison",
+    "Battle Palace": "battle-palace",
+    "Battle Pike": "battle-pike",
+    "Battle Pyramid": "battle-pyramid",
+    "Battle Royal Dome": "battle-royal-dome",
+    "Battle Subway": "battle-subway",
+    "Battle Tree": "battle-tree",
+    "Mauville Food Court": "mauville-food-court",
+    "Pokémon World Tournament": "pokemon-world-tournament",
+    "Trainer Tower": "trainer-tower"
+  }
+}

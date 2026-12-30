@@ -1,5 +1,6 @@
 /** Turns the blocks read from Bulbapedia into trainer battles, and joins the two kinds of table where both hold a battle. */
 
+import type { BulbapediaForms } from '../history/spawnRows';
 import type { TrainerBlock, TrainerMonRow, TrainerPage, TrainerRow, Value } from '../history/bulbapediaTrainers';
 import { readCaption, readGames, readNote, type NoteReading, type NoteTable } from '../history/trainerConditions';
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerTeam, TrainerTeamCondition } from '../../src/records';
@@ -69,12 +70,15 @@ function member(row: TrainerMonRow, when: TrainerTeamCondition | undefined, scop
   const level = number(pick(row.level, when, scope));
   const gender = pick(row.gender, when, scope);
   const item = pick(row.item, when, scope);
+  // A cell may say that there is no item, or that the ability is not known.
+  const held = item && !/^(no|none)$/i.test(item) ? item : undefined;
+  const ability = row.ability && row.ability !== 'Unknown' ? row.ability : undefined;
   return {
     forme: need(context.forme(row.dex, row.form), `Pokémon ${row.dex}${row.form ? ` ${row.form}` : ''}`) as TrainerPokemon['forme'],
     ...(level !== undefined && { level }),
     ...((gender === 'M' || gender === 'F') && { gender }),
-    ...(row.ability && { ability: need(context.ability(row.ability), `ability ${row.ability}`) as TrainerPokemon['ability'] }),
-    ...(item && { heldItem: need(context.item(item), `item ${item}`) as TrainerPokemon['heldItem'] }),
+    ...(ability && { ability: need(context.ability(ability), `ability ${ability}`) as TrainerPokemon['ability'] }),
+    ...(held && { heldItem: need(context.item(held), `item ${held}`) as TrainerPokemon['heldItem'] }),
     ...(row.moves && { moves: row.moves.map(m => need(context.move(m), `move ${m}`)) as TrainerPokemon['moves'] }),
     ...(row.tera && { teraType: need(context.type(row.tera), `Tera Type ${row.tera}`) as TrainerPokemon['teraType'] }),
     ...(row.shadow && { shadow: true as const }),
@@ -199,25 +203,33 @@ function fill(into: object, from: object, field: string, differ: Set<string>): v
  * One record per battle. Where two tables state a different value the team block wins, and the conflict, `{place}|{names}|{field}`, has to be in `recorded`.
  */
 export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict: string) => boolean): UnnumberedBattle[] {
-  const merged = new Map<string, UnnumberedBattle>();
+  const merged = new Map<string, { kind: TrainerBlock['kind']; battle: UnnumberedBattle }[]>();
   const unrecorded = new Set<string>();
   // Team blocks first, so their values are the ones kept.
-  for (const { battle } of gather(found).toSorted((a, b) => Number(a.kind === 'row') - Number(b.kind === 'row'))) {
+  for (const { kind, battle } of gather(found).toSorted((a, b) => Number(a.kind === 'row') - Number(b.kind === 'row'))) {
     const same = sameBattle(battle);
-    const kept = merged.get(same);
-    if (!kept) {
-      merged.set(same, structuredClone(battle));
+    const alike = merged.get(same) ?? [];
+    merged.set(same, alike);
+    const tried = alike.map(other => {
+      const into = structuredClone(other.battle);
+      const differ = new Set<string>();
+      fill(into, battle, '', differ);
+      return { other, into, differ };
+    });
+    // Two tables of one kind that differ are two trainers who look alike, such as two grunts of a floor.
+    const match = tried.find(t => t.differ.size === 0) ?? tried.find(t => t.other.kind !== kind);
+    if (!match) {
+      alike.push({ kind, battle: structuredClone(battle) });
       continue;
     }
-    const differ = new Set<string>();
-    fill(kept, battle, '', differ);
-    for (const field of differ) {
-      const conflict = `${kept.location ?? kept.facility ?? 'no-place'}|${kept.trainers.map(t => t.name ?? t.class).join('+')}|${field}`;
+    match.other.battle = match.into;
+    for (const field of match.differ) {
+      const conflict = `${match.into.location ?? match.into.facility ?? 'no-place'}|${match.into.trainers.map(t => t.name ?? t.class).join('+')}|${field}`;
       if (!recorded(conflict)) unrecorded.add(conflict);
     }
   }
   if (unrecorded.size > 0) throw new Error(`Trainers: ${unrecorded.size} unrecorded trainer conflicts, such as ${[...unrecorded].slice(0, 10).join(', ')}`);
-  return [...merged.values()];
+  return [...merged.values()].flatMap(alike => alike.map(one => one.battle));
 }
 
 export interface TrainersInput {
@@ -277,5 +289,65 @@ export function buildTrainers({ pages, context, ids, recorded, versionGroup }: T
     classes,
     ids: table,
     leftovers: [...left.values()],
+  };
+}
+
+/** `tables/trainer-facilities.json`: a page or a block's place that is a facility, to its slug. */
+export type TrainerFacilities = Readonly<Record<string, string>>;
+
+export interface TrainerLookups {
+  notes: NoteTable;
+  facilities: TrainerFacilities;
+  forms: BulbapediaForms;
+  species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
+  items: ReadonlySet<string>;
+  moves: ReadonlySet<string>;
+  abilities: ReadonlySet<string>;
+  types: ReadonlySet<string>;
+  locations: Readonly<Record<string, { name: string }>>;
+  /** `data/aliases.json`: an older name's id to the current one. */
+  aliases: Readonly<Partial<Record<'items' | 'moves' | 'abilities', Readonly<Record<string, string>>>>>;
+}
+
+/** The one-letter and two-letter number suffixes of the location tables. */
+const REGION_LETTERS: Readonly<Record<string, string>> = { A: 'alola', G: 'galar', H: 'hisui', P: 'paldea', F: 'f' };
+
+/** Suffixes that name the base forme. */
+const BASE_SUFFIXES: readonly string[] = ['Full', 'Shield', 'Plant', 'West', 'East', 'Red', 'Baile', 'Single Strike', 'M'];
+
+/** Letters and digits only, so that a cell such as `???` is the empty name. */
+const bare = (name: string) => name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+export function trainerContext({ notes, facilities, forms, species, items, moves, abilities, types, locations, aliases }: TrainerLookups): TrainerContext {
+  const byNumber = new Map(Object.values(species).map(s => [String(s.num), s] as const));
+  const byPlace = new Map(Object.keys(locations).map(id => [bare(id), id] as const));
+  const byName = new Map(Object.entries(locations).map(([id, l]) => [bare(l.name), id] as const));
+  // A table writes a name as its game did, so spaces, hyphens and case do not count. An older name is read through the alias list.
+  const known = (ids: ReadonlySet<string>, older: Readonly<Record<string, string>> = {}) => {
+    const by = new Map([...Object.entries(older).map(([from, to]) => [bare(from), to] as const), ...[...ids].map(id => [bare(id), id] as const)]);
+    return (name: string) => by.get(bare(name));
+  };
+  return {
+    notes,
+    forme(dex, form) {
+      const suffix = form?.replace(/^-/, '');
+      const cell = suffix ? `${dex}-${suffix}` : dex;
+      const found = byNumber.get(dex);
+      if (/^\d+$/.test(cell)) return found?.formes[0];
+      // The sexes of a species whose female is no forme of its own share the base one.
+      if (suffix === 'Male') return found?.formes[0];
+      if (suffix === 'Female') return found?.formes.find(f => f.endsWith('-f')) ?? found?.formes[0];
+      if (forms[cell]) return forms[cell].forme;
+      if (!found || !suffix) return undefined;
+      const word = REGION_LETTERS[suffix] ?? suffix.toLowerCase().replace(/ /g, '-');
+      const named = found.formes.find(f => f === `${found.formes[0]}-${word}`);
+      return named ?? (BASE_SUFFIXES.includes(suffix) ? found.formes[0] : undefined);
+    },
+    item: known(items, aliases.items),
+    move: known(moves, aliases.moves),
+    ability: known(abilities, aliases.abilities),
+    type: known(types),
+    location: name => byPlace.get(bare(name)) ?? byName.get(bare(name)),
+    facility: page => facilities[page],
   };
 }

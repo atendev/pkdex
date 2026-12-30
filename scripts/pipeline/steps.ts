@@ -19,6 +19,9 @@ import { buildStatusConditions } from '@build/statusConditions';
 import { addReversions, addStatusCures } from '@build/statusMoves';
 import { buildContests } from '@build/contests';
 import { buildCooking, checkPkhexDonutBerries } from '@build/cooking';
+import { buildAliases } from './aliases';
+import { buildTrainers, trainerContext, type TrainerFacilities } from '@build/trainerBattles';
+import type { TrainerIds } from '@build/trainers';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
@@ -1172,6 +1175,41 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'trainers',
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'locations', 'versionGroups', 'bulbapedia'],
+    outputs: ['trainers', 'trainerFindings'],
+    async run(bag) {
+      const conflicts = await loadExceptions('history-conflicts');
+      const groupOf = new Map(Object.entries(bag.versionGroups).flatMap(([id, g]) => g.versions.map(game => [game as string, id] as const)));
+      const built = buildTrainers({
+        pages: bag.bulbapedia.trainerPages(),
+        context: trainerContext({
+          notes: await loadJson('tables/trainer-conditions.json'),
+          facilities: (await loadJson('tables/trainer-facilities.json')).pages as TrainerFacilities,
+          forms: await loadJson('tables/bulbapedia-forms.json'),
+          species: bag.speciesSnapshots,
+          items: new Set(Object.keys(bag.itemSnapshots)),
+          moves: new Set(Object.keys(bag.moveSnapshots)),
+          abilities: new Set(Object.keys(bag.abilitySnapshots)),
+          types: new Set(Object.keys(bag.typeSnapshots)),
+          locations: bag.locations,
+          aliases: buildAliases({ moves: bag.moveSnapshots, abilities: bag.abilitySnapshots, items: bag.itemSnapshots }, {}),
+        }),
+        ids: (await loadJson('tables/trainer-ids.json')).ids as TrainerIds,
+        recorded: key => conflicts.allows(`trainers|${key}`),
+        versionGroup(game) {
+          const group = groupOf.get(game);
+          if (!group) throw new Error(`trainers: ${game} is in no version group`);
+          return group;
+        },
+      });
+      return {
+        trainers: built.files,
+        trainerFindings: built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),
+      };
+    },
+  }),
+  step({
     name: 'items-history',
     inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
     outputs: ['items'],
@@ -1243,6 +1281,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   contests: 'contests.json',
   farmHarvests: 'farm-harvests.json',
   cooking: 'cooking/',
+  trainers: 'trainers/',
   statRules: 'stat-rules.json',
   battleRules: 'battle-rules.json',
   conquestSpecies: 'conquest-species.json',
