@@ -1,9 +1,9 @@
 /** Turns the blocks read from Bulbapedia into trainer battles, and joins the two kinds of table where both hold a battle. */
 
-import type { TrainerBlock, TrainerMonRow, TrainerRow, Value } from '../history/bulbapediaTrainers';
-import { readGames, readNote, type NoteReading, type NoteTable } from '../history/trainerConditions';
+import type { TrainerBlock, TrainerMonRow, TrainerPage, TrainerRow, Value } from '../history/bulbapediaTrainers';
+import { readCaption, readGames, readNote, type NoteReading, type NoteTable } from '../history/trainerConditions';
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerTeam, TrainerTeamCondition } from '../../src/records';
-import type { UnnumberedBattle } from './trainers';
+import { numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
 
 /** The joins from a page's words to pkdex ids. Each gives nothing for a name it does not know. */
 export interface TrainerContext {
@@ -95,9 +95,9 @@ function conditions(row: TrainerRow, context: TrainerContext): TrainerTeamCondit
   return [...found.values()];
 }
 
-function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCondition; unused?: true }): Trainer {
+function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCondition; unused?: true }, captioned: TrainerTeamCondition | undefined): Trainer {
   const { context } = scope;
-  const named: TrainerTeamCondition[] = [];
+  const named: TrainerTeamCondition[] = captioned ? [captioned] : [];
   let battleType: TrainerTeam['battleType'];
   for (const note of row.notes ?? []) {
     const reading = read(note, context);
@@ -126,13 +126,15 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
 const slugOf = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export function blockToBattle(block: TrainerBlock, page: string, context: TrainerContext): BlockResult {
-  const games = readGames(block);
+  const caption = block.caption === undefined ? {} : readCaption(block.caption);
+  if (!caption) return { reason: `caption that cannot be expressed: ${block.caption}` };
+  const games = caption.games ?? readGames(block);
   if (!games) return { reason: 'no game stated' };
   if (games.length === 0) return { reason: 'game that pkdex does not hold' };
   const scope: Scope = { context, games, dropped: [] };
   const facts: { condition?: TrainerCondition; unused?: true } = {};
   try {
-    const trainers = block.trainers.map(row => trainer(row, scope, facts));
+    const trainers = block.trainers.map(row => trainer(row, scope, facts, caption.when));
     const location = context.location(block.location ?? page);
     const facility = context.facility(block.location ?? page);
     return {
@@ -155,6 +157,27 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
 export interface FoundBattle {
   kind: TrainerBlock['kind'];
   battle: UnnumberedBattle;
+  /** For a captioned block: the headings it stands under. Blocks of one group, place and people are one battle with a team each. */
+  group?: string;
+}
+
+const people = ({ games, location, facility, trainers }: UnnumberedBattle) => [games, location ?? facility, trainers.map(t => [t.class, t.name])];
+
+/** Joins the captioned blocks of one battle, each of which holds one team. */
+function gather(found: readonly FoundBattle[]): FoundBattle[] {
+  const groups = new Map<string, FoundBattle>();
+  return found.flatMap(one => {
+    if (one.group === undefined) return [one];
+    const same = JSON.stringify([one.kind, one.group, people(one.battle)]);
+    const kept = groups.get(same);
+    if (!kept) {
+      const copy = { ...one, battle: structuredClone(one.battle) };
+      groups.set(same, copy);
+      return [copy];
+    }
+    kept.battle.trainers.forEach((t, i) => t.teams.push(...one.battle.trainers[i]!.teams));
+    return [];
+  });
 }
 
 /** What two tables of one battle cannot differ in: where, who, under which conditions, and with which Pokémon. */
@@ -175,11 +198,11 @@ function fill(into: object, from: object, field: string, differ: Set<string>): v
 /**
  * One record per battle. Where two tables state a different value the team block wins, and the conflict, `{place}|{names}|{field}`, has to be in `recorded`.
  */
-export function mergeBattles(found: readonly FoundBattle[], recorded: readonly string[]): UnnumberedBattle[] {
+export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict: string) => boolean): UnnumberedBattle[] {
   const merged = new Map<string, UnnumberedBattle>();
   const unrecorded = new Set<string>();
   // Team blocks first, so their values are the ones kept.
-  for (const { battle } of found.toSorted((a, b) => Number(a.kind === 'row') - Number(b.kind === 'row'))) {
+  for (const { battle } of gather(found).toSorted((a, b) => Number(a.kind === 'row') - Number(b.kind === 'row'))) {
     const same = sameBattle(battle);
     const kept = merged.get(same);
     if (!kept) {
@@ -190,9 +213,69 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: readonly s
     fill(kept, battle, '', differ);
     for (const field of differ) {
       const conflict = `${kept.location ?? kept.facility ?? 'no-place'}|${kept.trainers.map(t => t.name ?? t.class).join('+')}|${field}`;
-      if (!recorded.includes(conflict)) unrecorded.add(conflict);
+      if (!recorded(conflict)) unrecorded.add(conflict);
     }
   }
   if (unrecorded.size > 0) throw new Error(`Trainers: ${unrecorded.size} unrecorded trainer conflicts, such as ${[...unrecorded].slice(0, 10).join(', ')}`);
   return [...merged.values()];
+}
+
+export interface TrainersInput {
+  pages: readonly (TrainerPage & { title: string })[];
+  context: TrainerContext;
+  ids: TrainerIds;
+  recorded(conflict: string): boolean;
+  /** The version group of each game. */
+  versionGroup(game: string): string;
+}
+
+/** A table or team block that is no battle, or a condition that cost a value, with how often its page has it. */
+export interface TrainerLeftover {
+  page: string;
+  reason: string;
+  count: number;
+}
+
+export interface Trainers {
+  files: [path: string, value: unknown][];
+  /** The label of each class slug. */
+  classes: Record<string, string>;
+  ids: TrainerIds;
+  leftovers: TrainerLeftover[];
+}
+
+export function buildTrainers({ pages, context, ids, recorded, versionGroup }: TrainersInput): Trainers {
+  const found: FoundBattle[] = [];
+  const classes: Record<string, string> = {};
+  const left = new Map<string, TrainerLeftover>();
+  const list = (page: string, reason: string, count = 1) => {
+    const key = `${page}\n${reason}`;
+    const entry = left.get(key) ?? { page, reason, count: 0 };
+    entry.count += count;
+    left.set(key, entry);
+  };
+  for (const { title, blocks, skipped } of pages) {
+    for (const [reason, count] of Object.entries(skipped)) list(title, reason, count);
+    for (const block of blocks) {
+      const result = blockToBattle(block, title, context);
+      if ('reason' in result) {
+        list(title, result.reason);
+        continue;
+      }
+      for (const note of result.dropped) list(title, `value dropped: ${note}`);
+      for (const { class: label } of block.trainers) if (label) classes[slugOf(label)] ??= label;
+      found.push({ kind: block.kind, battle: result.battle, ...(block.caption !== undefined && { group: JSON.stringify([title, block.headings]) }) });
+    }
+  }
+  const { battles, table } = numberBattles(mergeBattles(found, recorded), ids);
+  const groups = Map.groupBy(battles.flatMap(battle => [...new Set(battle.games.map(versionGroup))].map(group => ({ group, battle }))), one => one.group);
+  return {
+    files: [
+      ...[...groups.keys()].sort().flatMap(group => trainerFiles(group, groups.get(group)!.map(one => one.battle))),
+      ['trainers/classes.json', Object.fromEntries(Object.entries(classes).sort(([a], [b]) => (a < b ? -1 : 1)))],
+    ],
+    classes,
+    ids: table,
+    leftovers: [...left.values()],
+  };
 }

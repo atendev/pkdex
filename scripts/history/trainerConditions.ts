@@ -164,3 +164,18 @@ export function readGames({ game, headings }: { game?: string; headings: readonl
   if (game in CODES) return [...CODES[game]!];
   return titles(game);
 }
+
+const STARTERS = ['bulbasaur', 'charmander', 'squirtle', 'chikorita', 'cyndaquil', 'totodile', 'treecko', 'torchic', 'mudkip', 'turtwig', 'chimchar', 'piplup', 'snivy', 'tepig', 'oshawott',
+  'chespin', 'fennekin', 'froakie', 'rowlet', 'litten', 'popplio', 'grookey', 'scorbunny', 'sobble', 'sprigatito', 'fuecoco', 'quaxly'];
+
+/** A caption of a team block: the player's choice the team depends on, or the games it holds in. Nothing for a caption no rule reads. */
+export function readCaption(caption: string): { when?: TrainerTeamCondition; games?: string[] } | undefined {
+  const word = caption.toLowerCase();
+  if (STARTERS.includes(word)) return { when: { starter: word as NonNullable<TrainerTeamCondition['starter']> } };
+  if (['vaporeon', 'jolteon', 'flareon'].includes(word)) return { when: { rivalEevee: word as NonNullable<TrainerTeamCondition['rivalEevee']> } };
+  if (word === 'dark' || word === 'water') return { when: { tower: word === 'dark' ? 'darkness' : 'waters' } };
+  // A setting of the page's own layout, not a caption.
+  if (word === 'evolved=no') return {};
+  const games = caption in CODES ? CODES[caption] : titles(caption);
+  return games?.length ? { games: [...games] } : undefined;
+}

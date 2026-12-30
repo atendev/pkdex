@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { readGames, readNote } from '../../scripts/history/trainerConditions';
+import { readCaption, readGames, readNote } from '../../scripts/history/trainerConditions';
 
 const table = { 'Before Darkest Day': { before: 'darkest-day' } };
 const read = (note: string) => readNote(note, { notes: table, ignored: ['Jacinthe'], unstated: ['Autumn only'] });
@@ -53,6 +53,17 @@ describe('trainer condition notes', () => {
   test('knows nothing about a note that is not listed', () => {
     expect(read('After a new thing')).toBeUndefined();
     expect(read('Only on a full moon')).toBeUndefined();
+  });
+});
+
+describe('trainer block captions', () => {
+  test('reads the choice a team depends on, and the games', () => {
+    expect(readCaption('Tepig')).toEqual({ when: { starter: 'tepig' } });
+    expect(readCaption('Jolteon')).toEqual({ when: { rivalEevee: 'jolteon' } });
+    expect(readCaption('dark')).toEqual({ when: { tower: 'darkness' } });
+    expect(readCaption('Pokémon Sword')).toEqual({ games: ['sword'] });
+    expect(readCaption('evolved=no')).toEqual({});
+    expect(readCaption('If Verde appears here:')).toBeUndefined();
   });
 });
 
