@@ -484,6 +484,10 @@ Implements [ADR 0008](./0008-game-text-ships-for-moves-abilities-items.md). The 
 
 `@pkmn` is not a raw game data source, and this adds no new source. The simulator fields of moves, types, species and items are read from the pinned `@pkmn` packages: `@pkmn/dex` and `@pkmn/mods` for the entries, and `@pkmn/sim` for the length of a weather or field effect and for a type's immunities. Which fields ship is decided in [ticket 010 of the decision map](../../.plan/maps/restore-omitted-data/tickets/010-simulator-fields.md).
 
+## Update 2026-12-29: move battle values
+
+No new source. Bulbapedia's page of single moves gives the values the move tables of Legends: Z-A, Legends: Arceus and Japanese Generation 1 lack. The few values from single pages are constants with the revision they were read at (`scripts/history/pageFacts.ts`, `zaPageFacts.ts`). PokeAPI's `abilitychange` rows for Emerald and Platinum give older `effect` texts. Which values ship is decided in [ticket 013 of the decision map](../../.plan/maps/restore-omitted-data/tickets/013-battle-values-rules.md).
+
 ## Added items
 
 `tables/added-items.json` holds item names and Canari Plush effect numbers read from Bulbapedia, and Canari Bread's healing from za-textport's `WorkRecvPower`. PKHeX's Legends: Arceus numbers and za-textport's item numbers are the join keys.

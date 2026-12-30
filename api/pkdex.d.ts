@@ -1474,6 +1474,11 @@ export interface MoveVariant {
      */
     power?: number;
     /**
+     * How many times the variant hits, where the Legends: Z-A move list states a count. Left out where it states none.
+     * @source bulbapedia
+     */
+    multihit?: number;
+    /**
      * The variant's cooldown, in the unit of `Move.cooldown`.
      * @source za-textport
      */
@@ -1779,7 +1784,8 @@ export interface StandardMove extends Keyed {
      */
     flavorText?: DescriptionText[];
     /**
-     * Stat stage changes from boosts, self boosts and secondary effects.
+     * Stat stage changes from boosts, self boosts and secondary effects. In Legends: Arceus, `forme` names the only forme of the user a change holds for, and `when` says the change
+     * holds only while the user's offensive (`higher-offense`, which a tie counts as) or defensive (`higher-defense`) stats are the higher.
      * @source pkmn
      * @history
      * @mechanic none
@@ -1788,8 +1794,17 @@ export interface StandardMove extends Keyed {
         stat: Stat | 'accuracy' | 'evasion';
         stages: number;
         target: 'user' | 'target';
-        chance?: number;
+        chance?: number | Missing;
+        forme?: string;
+        when?: 'higher-offense' | 'higher-defense';
     }[];
+    /**
+     * The pairs of stats the user swaps (Power Shift in Legends: Arceus).
+     * @source bulbapedia
+     * @history
+     * @mechanic none
+     */
+    swapsStats?: [Stat, Stat][];
     /**
      * Status conditions the move causes.
      * @source pkmn
@@ -1799,8 +1814,9 @@ export interface StandardMove extends Keyed {
     ailments?: {
         status?: string;
         volatile?: string;
+        oneOf?: string[];
         target: 'user' | 'target';
-        chance?: number;
+        chance?: number | Missing;
         turns?: number;
     }[];
     /**
@@ -2205,8 +2221,8 @@ export interface Ability extends Keyed {
      */
     availability: Availability;
     /**
-     * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it.
-     * @source pkmn
+     * Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. Before Emerald and before Platinum the history holds PokeAPI's change row, where it has one.
+     * @source pkmn > pokeapi
      * @history
      * @mechanic none
      */

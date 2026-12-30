@@ -225,9 +225,9 @@
     "kind": "move",
     "id": "spikes",
     "vg": "legends-arceus",
-    "path": "critRatio.missing",
-    "expected": "no-source",
-    "cite": "Serebii lists Spikes as a physical move in Legends: Arceus, both on its attacks page and on the move's own page, and pkdex ships status (ADR 0005, 2026-12-10, ticket 114). The page's crit rate is not read for a move whose category differs, so the value stays unsourced."
+    "path": "category",
+    "expected": "physical",
+    "cite": "Bulbapedia, Spikes (move), revision 4681955: a damaging move in Legends: Arceus. Serebii's attacks page and the move's own page agree on the category (ticket 013 of restore-omitted-data)."
   },
   {
     "kind": "move",

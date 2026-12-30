@@ -831,7 +831,7 @@
         "optional": true
       },
       "method": {
-        "type": "'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu'",
+        "type": "'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu' | 'dream-world' | 'pokewalker' | 'alpha'",
         "optional": false
       },
       "move": {
@@ -979,7 +979,7 @@
         "optional": true
       },
       "ailments": {
-        "type": "{ status?: string; volatile?: string; target: 'user' | 'target'; chance?: number; turns?: number }[]",
+        "type": "{ status?: string; volatile?: string; oneOf?: string[]; target: 'user' | 'target'; chance?: number | Missing; turns?: number }[]",
         "optional": true
       },
       "alwaysCrits": {
@@ -1183,7 +1183,7 @@
         "optional": true
       },
       "statChanges": {
-        "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe') | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number }[]",
+        "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe') | 'accuracy' | 'evasion'; stages: number; target: 'user' | 'target'; chance?: number | Missing; forme?: string; when?: 'higher-offense' | 'higher-defense' }[]",
         "optional": true
       },
       "stealsBoosts": {
@@ -1192,6 +1192,10 @@
       },
       "styles": {
         "type": "MoveStyles",
+        "optional": true
+      },
+      "swapsStats": {
+        "type": "[('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'), ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe')][]",
         "optional": true
       },
       "switchesTarget": {
@@ -1307,6 +1311,10 @@
       "executionFrames": {
         "type": "number",
         "optional": false
+      },
+      "multihit": {
+        "type": "number",
+        "optional": true
       },
       "power": {
         "type": "number",
@@ -1669,7 +1677,7 @@
         "optional": false
       },
       "hiddenAbility": {
-        "type": "boolean",
+        "type": "true",
         "optional": true
       },
       "ivs": {

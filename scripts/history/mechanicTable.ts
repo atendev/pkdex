@@ -25,7 +25,7 @@ export const MECHANIC_TABLE: Readonly<Record<string, string>> = {
   'PokemonType.immuneTo': 'none',
   'Item.fling': 'presence:move field',
   'Item.naturalGift': 'presence:move field',
-  ...Object.fromEntries(['power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'hpCut', 'styles', 'flags', 'effect', 'shortEffect', 'statChanges', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
+  ...Object.fromEntries(['power', 'accuracy', 'pp', 'priority', 'target', 'critRatio', 'cooldown', 'duration', 'windUpFrames', 'executionFrames', 'range', 'plusMove', 'rogueMega', 'hpCut', 'styles', 'flags', 'effect', 'shortEffect', 'statChanges', 'swapsStats', 'ailments', 'drain', 'recoil', 'heal', 'multihit', 'ohko',
     'alwaysCrits', 'breaksProtect', 'stalling', 'callsMove', 'thawsTarget', 'switchesTarget', 'switchesUser', 'crashDamage', 'ignoresDefenseStages', 'ignoresEvasionStages', 'ignoresAbility', 'typeImmunity',
     'accuracyPerHit', 'noPpBoosts', 'ignoresRedirection', 'usableAsleep', 'boostedBySheerForce', 'stealsBoosts', 'smartTarget', 'defensiveStat', 'offensiveStat', 'offensiveStatOwner', 'fixedDamage', 'weather', 'fieldEffect', 'effectTurns'].map(f => [`Move.${f}`, 'none'])),
   ...Object.fromEntries(['effect', 'shortEffect', 'flags'].map(f => [`Ability.${f}`, 'none'])),

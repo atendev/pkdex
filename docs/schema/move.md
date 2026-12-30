@@ -39,8 +39,9 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `effect` | `string` | no | `pkmn` | - | Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
-| `statChanges` | `{ stat: Stat \| 'accuracy' \| 'evasion'; stages: number; target: 'user' \| 'target'; chance?: number }[]` | no | `pkmn` | - | Stat stage changes from boosts, self boosts and secondary effects. |
-| `ailments` | `{ status?: string; volatile?: string; target: 'user' \| 'target'; chance?: number; turns?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
+| `statChanges` | `{ stat: Stat \| 'accuracy' \| 'evasion'; stages: number; target: 'user' \| 'target'; chance?: number \| Missing; forme?: string; when?: 'higher-offense' \| 'higher-defense' }[]` | no | `pkmn` | - | Stat stage changes from boosts, self boosts and secondary effects. In Legends: Arceus, `forme` names the only forme of the user a change holds for, and `when` says the change holds only while the user's offensive (`higher-offense`, which a tie counts as) or defensive (`higher-defense`) stats are the higher. |
+| `swapsStats` | `[Stat, Stat][]` | no | `bulbapedia` | - | The pairs of stats the user swaps (Power Shift in Legends: Arceus). |
+| `ailments` | `{ status?: string; volatile?: string; oneOf?: string[]; target: 'user' \| 'target'; chance?: number \| Missing; turns?: number }[]` | no | `pkmn` | - | Status conditions the move causes. |
 | `drain` | `Fraction` | no | `pkmn` | - | Fraction of damage dealt that the user recovers. |
 | `recoil` | `Fraction` | no | `pkmn` | - | Fraction of damage dealt that the user takes. |
 | `heal` | `Fraction` | no | `pkmn` | - | Fraction of maximum HP the move heals. |
@@ -100,6 +101,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `power` | `number` | no | `bulbapedia` | - | The variant's power, left out where the variant has none. |
+| `multihit` | `number` | no | `bulbapedia` | - | How many times the variant hits, where the Legends: Z-A move list states a count. Left out where it states none. |
 | `cooldown` | `number` | yes | `za-textport` | - | The variant's cooldown, in the unit of `Move.cooldown`. |
 | `duration` | `number` | yes | `za-textport` | - | The variant's duration, read like `Move.duration`. |
 | `windUpFrames` | `number` | yes | `za-textport` | - | The variant's wind-up, in frames. |
@@ -169,6 +171,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `effect` | `move.effect` | none |
 | `shortEffect` | `move.shortEffect` | none |
 | `statChanges` | `move.statChanges` | none |
+| `swapsStats` | `move.swapsStats` | none |
 | `ailments` | `move.ailments` | none |
 | `drain` | `move.drain` | none |
 | `recoil` | `move.recoil` | none |

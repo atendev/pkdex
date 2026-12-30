@@ -1,8 +1,4 @@
 {
   "entries": [
-    {"key": "move:self-destruct:hpCut:legends-za", "value": [{"target": "user", "fraction": [1, 1], "of": "current"}], "source": "Confirmed by the maintainer", "added": "2026-12-25"},
-    {"key": "move:self-destruct:hpCut:mega-dimension", "value": [{"target": "user", "fraction": [1, 1], "of": "current"}], "source": "Confirmed by the maintainer", "added": "2026-12-25"},
-    {"key": "move:explosion:hpCut:legends-za", "value": [{"target": "user", "fraction": [1, 1], "of": "current"}], "source": "Confirmed by the maintainer", "added": "2026-12-25"},
-    {"key": "move:explosion:hpCut:mega-dimension", "value": [{"target": "user", "fraction": [1, 1], "of": "current"}], "source": "Confirmed by the maintainer", "added": "2026-12-25"}
   ]
 }

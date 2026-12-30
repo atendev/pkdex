@@ -8,7 +8,7 @@ import {
 } from './graphql';
 import type {
   RawEvolutionChain, RawEvolutionRow, RawGameVersion, RawItemSupplement, RawLearnsetSupplement, RawLocation,
-  RawAbilityPast, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
+  RawAbilityPast, RawAbilityChange, RawEfficacy, RawMachine, RawMoveChange, RawMoveValues, RawNamedRow, RawItemPrice, RawNature, RawNatureTraits, RawSpeciesTraits, RawItemFling, RawPokemonTraits, RawStatPast, RawTypePast, RawPokedex, RawPokemonForm, RawPokemonSupplement, RawFormSprite, RawItemSprite, RawSprite, RawType, RawShadowMove, RawFlavorText, RawEntityFlavorText,
 } from './rawTypes';
 
 export type SourceGroup = 'pokeapi' | AdapterGroup;
@@ -352,6 +352,12 @@ const ABILITY_PAST_SELECTION = `
   ability { name }
 `;
 
+const ABILITY_CHANGE_SELECTION = `
+  versiongroup { name }
+  ability { name }
+  abilitychangeeffecttexts(where: { language: { name: { _eq: "en" } } }) { effect }
+`;
+
 const EFFICACY_SELECTION = `
   damage_factor
   damage: type { name }
@@ -390,6 +396,7 @@ export interface SourceRows {
   statPast: RawStatPast;
   typePast: RawTypePast;
   abilityPast: RawAbilityPast;
+  abilityChanges: RawAbilityChange;
   efficacy: RawEfficacy;
   efficacyPast: RawEfficacy & { generation_id: number };
   shadowMoves: RawShadowMove;
@@ -429,6 +436,7 @@ export const PAGED_QUERIES: Record<PagedSourceId, PagedQuery> = {
   statPast: { id: 'statPast', table: 'pokemonstatpast', selection: STAT_PAST_SELECTION, pageSize: 2_000 },
   typePast: { id: 'typePast', table: 'pokemontypepast', selection: TYPE_PAST_SELECTION, pageSize: 1_000 },
   abilityPast: { id: 'abilityPast', table: 'pokemonabilitypast', selection: ABILITY_PAST_SELECTION, pageSize: 2_000 },
+  abilityChanges: { id: 'abilityChanges', table: 'abilitychange', selection: ABILITY_CHANGE_SELECTION, pageSize: 200, where: '{ versiongroup: { name: { _in: ["emerald", "platinum"] } } }' },
   efficacy: { id: 'efficacy', table: 'typeefficacy', selection: EFFICACY_SELECTION, pageSize: 1_000 },
   efficacyPast: { id: 'efficacyPast', table: 'typeefficacypast', selection: EFFICACY_PAST_SELECTION, pageSize: 500 },
   shadowMoves: { id: 'shadowMoves', table: 'move', selection: SHADOW_MOVE_SELECTION, pageSize: 100, where: '{ id: { _gt: 10000 } }' },

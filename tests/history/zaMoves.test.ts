@@ -13,7 +13,7 @@ const FILLER = Array.from({ length: 200 }, (_, i) => row(100 + i, `Move ${i}`, '
 describe('extractZaMoves', () => {
   test('reads the base rows: power (with hit counts and dashes)', () => {
     const rows = extractZaMoves(table([row(4, 'Comet Punch', '30 <sub>×5</sub>', '6'), row(14, 'Swords Dance', '—', '15'), ...FILLER]), 'p');
-    expect(rows.slice(0, 2)).toEqual([{ num: 4, variant: 'base', power: 30 }, { num: 14, variant: 'base', power: null }]);
+    expect(rows.slice(0, 2)).toEqual([{ num: 4, variant: 'base', power: 30, hits: 5 }, { num: 14, variant: 'base', power: null }]);
     expect(proseProblems(rows)).toEqual([]);
   });
 

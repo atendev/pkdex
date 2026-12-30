@@ -334,6 +334,12 @@ export interface RawAbilityPast {
   ability: Named | null;
 }
 
+export interface RawAbilityChange {
+  versiongroup: Named;
+  ability: Named;
+  abilitychangeeffecttexts: { effect: string }[];
+}
+
 export interface RawEfficacy {
   damage_factor: number;
   damage: Named;

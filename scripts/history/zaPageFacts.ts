@@ -1,0 +1,27 @@
+/**
+ * The Legends: Z-A values single Bulbapedia move pages state (ticket 013 of restore-omitted-data). They are few and fixed, so they are written here with the revision each was read at
+ * and not read by the build. Numbers and join keys only (ADR 0005).
+ */
+export const ZA_PAGE_FACTS: Readonly<Record<string, Readonly<Partial<Record<'ohko' | 'hpCut' | 'ailments', unknown>>>>> = {
+  // Fissure, revision 4680656.
+  fissure: { ohko: false },
+  // Sheer Cold, revision 4681385: no one-hit KO, and it always freezes.
+  'sheer-cold': { ohko: false, ailments: [{ status: 'freeze', target: 'target' }] },
+  // Substitute, revision 4681208.
+  substitute: { hpCut: [{ target: 'user', fraction: [1, 8], of: 'max' }] },
+  // Self-Destruct, revision 4692572, and Explosion, revision 4681312: the user faints.
+  'self-destruct': { hpCut: [{ target: 'user', fraction: [1, 1], of: 'current' }] },
+  explosion: { hpCut: [{ target: 'user', fraction: [1, 1], of: 'current' }] },
+};
+
+/**
+ * The five moves whose move box states another duration, in seconds, than the za-textport dump. `page` ships only where the dump's 0 means no value; elsewhere the dump wins.
+ * Every one is a recorded conflict.
+ */
+export const ZA_DURATIONS: Readonly<Record<string, { page: number; wins: 'page' | 'dump' }>> = {
+  'meteor-beam': { page: 15, wins: 'page' },
+  'plasma-fists': { page: 15, wins: 'page' },
+  'rage-fist': { page: 8, wins: 'page' },
+  'power-up-punch': { page: 20, wins: 'dump' },
+  'spicy-extract': { page: 15, wins: 'dump' },
+};

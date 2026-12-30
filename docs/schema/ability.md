@@ -18,7 +18,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `introducedIn` | `Generation` | yes | `pkmn` | - | Generation the ability was introduced in. |
 | `num` | `number` | yes | `pokeapi` > `pkmn` | - | The ability's number: PokeAPI's ID, or `@pkmn`'s number where PokeAPI has no row for the ability. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
-| `effect` | `string` | no | `pkmn` | - | Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
+| `effect` | `string` | no | `pkmn` > `pokeapi` | - | Long effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. Before Emerald and before Platinum the history holds PokeAPI's change row, where it has one. |
 | `shortEffect` | `string` | no | `pkmn` | - | Short effect text: an upstream summary, not the game's description (that is `flavorText`). A text redaction may remove it. |
 | `flavorText` | `DescriptionText[]` | no | `pokeapi` | - | The games' own description, per version group, from PokeAPI, and from Bulbapedia's copy of the game text where PokeAPI has none. Absent when no source has one. A view keeps the entry of its group, and a DLC view with none reads its base game's. A text redaction may remove it. |
 | `flags` | `string[]` | yes | `pkmn` | - | Raw |

@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [003-descriptions, 009-simulator-values]
-assets: []
+assets: [../assets/013-move-battle-values-report.md]
 claimed_by: wayfinder-master-1798449430
 claimed_at: 2026-12-29T10:55:33Z
 ---
@@ -23,5 +23,9 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] Each row of the move table ships or is listed in `docs/limitations.md`.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Each row of the move table ships or is listed in `docs/limitations.md`.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Every row of the move table ships or is listed in `docs/limitations.md`. Legends: Z-A statuses and stat changes come from each move's page, and old `effect` text exists only for abilities. Details and what was not checked: [decision report](../assets/013-move-battle-values-report.md).

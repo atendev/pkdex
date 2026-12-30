@@ -266,14 +266,14 @@ describe('curated renames', () => {
       chance: count(o => o.styles?.chance), drain: count(o => o.styles?.drain), recoil: count(o => o.styles?.recoil), heal: count(o => o.styles?.heal),
       hpCut: overlays.filter(o => Array.isArray(o.hpCut)).length, styleHpCut: count(o => o.styles?.hpCut), turns: count(o => o.styles?.turns),
       styleCrit: count(o => o.styles?.critRatio?.strong === 3),
-    }).toEqual({ styleCrit: 15, chance: 46, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 75 });
+    }).toEqual({ styleCrit: 15, chance: 50, drain: 3, recoil: 7, heal: 4, hpCut: 4, styleHpCut: 3, turns: 94 });
 
     const limitations = await readFile(new URL('../../docs/limitations.md', import.meta.url), 'utf-8');
     const bullet = limitations.split('\n').find(line => line.startsWith('- No `styles.turns`:'))!;
     expect(overlays.find(o => o.name === 'Iron Tail')!.overlay.styles.chance).toEqual({ strong: 40 });
     expect(limitations).toContain('Iron Tail has no Agile chance');
     const listed = overlays.filter(({ name }) => bullet.includes(name));
-    expect(listed.filter(({ overlay }) => overlay.styles?.turns === undefined)).toHaveLength(20);
+    expect(listed.filter(({ overlay }) => overlay.styles?.turns === undefined)).toHaveLength(1);
   }, 180_000);
 
   test('the drop materials carry their Legends: Arceus price, and no price elsewhere', async () => {

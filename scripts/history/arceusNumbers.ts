@@ -26,6 +26,8 @@ export interface ArceusMovePageRow {
   /** The revision of the move's page. */
   revision: number;
   ailments: Ailment[];
+  /** The states the block names that are no status condition: obscured, primed, fixated and splinters. */
+  volatiles: { volatile: string; target: Target }[];
   stats: StatChange[];
   chance?: ByStyle;
   /** Magma Storm names its 100% chance after the status, which makes the burn certain. */
@@ -76,8 +78,12 @@ export function statChangesIn(line: string): StatChange[] {
 
 export const statusesIn = (line: string): string[] => STATUS_WORDS.filter(([word]) => word.test(line)).map(([, status]) => status);
 
+const VOLATILE_LINES: ReadonlyArray<readonly [RegExp, string, Target]> = [
+  [/splinters/, 'splinters', 'target'], [/^obscures the user/, 'obscured', 'user'], [/becomes primed/, 'primed', 'user'], [/becomes fixated/, 'fixated', 'user'],
+];
+
 /** Lines of a block's `effect` that state no field of this reading. */
-const NO_FIELD_LINE = /action speed|critical|crit ratio|never misses|power is doubled|the greater the power|at least 1 hp|obscure|primed|fixated|splinters|^cures|swaps the user's|higher of the user's|^\(ties/;
+const NO_FIELD_LINE = /action speed|critical|crit ratio|never misses|power is doubled|the greater the power|at least 1 hp|^cures|swaps the user's|higher of the user's|^\(ties/;
 
 const PARAMS = new Set(['chance', 'burn', 'heal', 'recoil', '[[recoil]]', 'turns', 'crit. stage']);
 
@@ -112,7 +118,7 @@ function blockFields(block: string): Map<string, string> {
 export function readMovePage(wikitext: string, key: string, revision: number): ArceusMovePageRow {
   const fields = blockFields(legendsBlock(wikitext, key));
   const fail = (why: string): never => { throw new Error(`Bulbapedia ${key}: ${why}`); };
-  const row: ArceusMovePageRow = { key, revision, ailments: [], stats: [] };
+  const row: ArceusMovePageRow = { key, revision, ailments: [], volatiles: [], stats: [] };
   let share: ByStyle | undefined;
   for (const name of ['param', 'param2', 'param3', 'param4']) {
     const param = fields.get(name)?.toLowerCase();
@@ -140,7 +146,9 @@ export function readMovePage(wikitext: string, key: string, revision: number): A
   let shareRead = false;
   for (const line of lines) {
     const stats = statChangesIn(line);
-    if (/percentage of/.test(line)) {
+    const state = VOLATILE_LINES.find(([pattern]) => pattern.test(line));
+    if (state) row.volatiles.push({ volatile: state[1], target: state[2] });
+    else if (/percentage of/.test(line)) {
       if (!share) fail(`a share with no value: ${JSON.stringify(line)}`);
       const field = /(total|maximum|max) hp/.test(line) ? (/damages the user/.test(line) ? 'hpCost' : 'heal')
         : /^(heals|restores)/.test(line) ? 'drain' : 'recoil';
@@ -256,6 +264,7 @@ export interface ShippedEffects {
   recoil?: unknown;
   heal?: unknown;
   hpCut?: unknown;
+  swapsStats?: unknown;
 }
 
 const STYLES = [['agile', 1], ['strong', 2]] as const;
@@ -283,7 +292,7 @@ export function styleValues(page: ArceusMovePageRow, veto: SerebiiEffectRow | un
   const critRatio = byStyle('critRatio', ratios, shipped.critRatio !== undefined, n => veto?.strongCrit !== undefined && veto.strongCrit !== CRIT_PERCENT[n], n => n);
   if (critRatio) values.critRatio = critRatio;
   const rows = [...(shipped.statChanges ?? []), ...(shipped.ailments ?? [])];
-  const chance = byStyle('chance', page.chance, rows.some(r => r.chance !== undefined), n => veto?.strongChance !== undefined && veto.strongChance !== n, n => n);
+  const chance = byStyle('chance', page.chance, rows.some(r => typeof r.chance === 'number'), n => veto?.strongChance !== undefined && veto.strongChance !== n, n => n);
   if (chance) values.chance = chance;
   const vetoedShare = (n: number): boolean => !!veto?.strongShares?.length && !veto.strongShares.includes(n);
   for (const [field, percent] of [['drain', page.drain], ['recoil', page.recoil], ['heal', page.heal], ['hpCut', page.hpCost]] as const) {
@@ -294,7 +303,7 @@ export function styleValues(page: ArceusMovePageRow, veto: SerebiiEffectRow | un
   if (page.turns) {
     const [standard, agile, strong] = page.turns;
     const said = veto?.turns ?? {};
-    if (rows.length === 0) omitted.push('turns (no stat change or status ships)');
+    if (rows.length === 0 && shipped.swapsStats === undefined) omitted.push('turns (no stat change or status ships)');
     else if (agile === null || strong === null) omitted.push('turns (the page lacks a style)');
     else if ((['standard', 'agile', 'strong'] as const).some(style => said[style] !== undefined && said[style] !== { standard, agile, strong }[style])) omitted.push('turns (Serebii says otherwise)');
     else values.turns = { standard, agile, strong };

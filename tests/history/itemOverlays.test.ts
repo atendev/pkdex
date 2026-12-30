@@ -122,6 +122,14 @@ describe('ability history', () => {
     expect(history).not.toHaveProperty('red-blue');
   });
 
+  test("PokeAPI's change row is the effect before the game it names", () => {
+    const changes = [{ versiongroup: { name: 'emerald' }, ability: { name: 'stench' }, abilitychangeeffecttexts: [{ effect: 'before Emerald' }] }];
+    const record = { ...stench, sourceIds: { showdown: 'stench', pokeapi: 'stench' } };
+    const history = buildAbilityHistory({ stench: record }, groups, {}, redactionsOf(), changes)['stench']!.history!;
+    expect(history['ruby-sapphire']!.effect).toBe('before Emerald');
+    expect(history['diamond-pearl']!.effect).not.toBe('before Emerald');
+  });
+
   test('a redacted field leaves every overlay', () => {
     const history = build(redactionsOf('ability:stench:shortEffect'), { ...stench, shortEffect: undefined }).history!;
     expect(Object.values(history).filter(o => 'shortEffect' in o)).toEqual([]);

@@ -56,7 +56,7 @@ describe('buildMoveHistory', () => {
     const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power: 40, accuracy: 100 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined } as never;
     const run = (hpCost?: [number]) => build({
       moves: { pound: move('pound', { num: 1, hpCut: cut(25) }) }, groups: ['legends-arceus'], resolved: { pound: { 'legends-arceus': values } }, serebii,
-      bulbapedia: bulbapediaOf({ 'legends-arceus-move-pages': [{ key: 'pound', revision: 1, ailments: [], stats: [], hpCost }] }),
+      bulbapedia: bulbapediaOf({ 'legends-arceus-move-pages': [{ key: 'pound', revision: 1, ailments: [], volatiles: [], stats: [], hpCost }] }),
     });
     expect(historyOf(run(), 'pound')!['legends-arceus']!.hpCut).toEqual(marker('no-source'));
     expect(historyOf(run([25]), 'pound')!['legends-arceus']!.hpCut).toBeUndefined();
@@ -67,7 +67,7 @@ describe('buildMoveHistory', () => {
     const serebii = { data: { arceus: { effects: [] } }, arceus: () => ({ power: 65, accuracy: 90 }), arceusCrit: () => undefined, styleRow: () => undefined, effectRow: () => undefined } as never;
     const run = (page: Record<string, unknown>) => build({
       moves: { 'stone-axe': move('stone-axe', { num: 830 }) }, groups: ['legends-arceus'], effects: () => undefined, serebii, pkhex: { arceusPp: () => 15 } as never,
-      bulbapedia: bulbapediaOf({ 'legends-arceus-move-pages': [{ key: 'stoneaxe', revision: 1, ailments: [], stats: [], ...page }] }),
+      bulbapedia: bulbapediaOf({ 'legends-arceus-move-pages': [{ key: 'stoneaxe', revision: 1, ailments: [], volatiles: [], stats: [], ...page }] }),
     });
     expect(historyOf(run({ critStage: [1, 1, 2] }), 'stone-axe')!['legends-arceus']).toMatchObject({ power: 65, accuracy: 90, pp: 15, critRatio: 2 });
     expect(historyOf(run({}), 'stone-axe')!['legends-arceus']!.critRatio).toEqual(marker('no-source'));
@@ -77,7 +77,7 @@ describe('buildMoveHistory', () => {
     const run = (redacted: MoveBuild['redacted']) => build({
       moves: { shelter: move('shelter', { num: 842, effect: 'Scarlet and Violet text.', shortEffect: 'Scarlet and Violet text.' }) },
       groups: ['legends-arceus'], effects: () => undefined, redacted,
-      bulbapedia: bulbapediaOf({ 'legends-arceus-move-pages': [{ key: 'shelter', revision: 1, ailments: [], stats: [] }] }),
+      bulbapedia: bulbapediaOf({ 'legends-arceus-move-pages': [{ key: 'shelter', revision: 1, ailments: [], volatiles: [], stats: [] }] }),
     });
     expect(historyOf(run(() => false), 'shelter')!['legends-arceus']).toMatchObject({ effect: marker('no-source'), shortEffect: marker('no-source') });
     const overlay = historyOf(run((_, field) => field === 'effect'), 'shelter')!['legends-arceus']!;
@@ -93,7 +93,7 @@ describe('buildMoveHistory', () => {
     const out = build({
       moves: { 'stone-axe': move('stone-axe', { num: 830 }) }, groups: ['legends-arceus'], effects: () => undefined, serebii,
       bulbapedia: bulbapediaOf({
-        'legends-arceus-move-pages': [{ key: 'stoneaxe', revision: 1, ailments: [], stats: [] }],
+        'legends-arceus-move-pages': [{ key: 'stoneaxe', revision: 1, ailments: [], volatiles: [], stats: [] }],
         'legends-arceus-moves': [{ key: 'stoneaxe', power: [65, 50, 80], accuracy: [90, 100] }],
         'action-speed': [{ key: 'stoneaxe', user: [0, -5, 5], target: [0, 0] }],
       }),

@@ -264,14 +264,13 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "burn",
+            "target": "target",
+            "chance": 10
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -335,14 +334,13 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "burn",
+            "target": "target",
+            "chance": 10
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -624,10 +622,13 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "statChanges": [
+          {
+            "stat": "atk",
+            "stages": 1,
+            "target": "user"
+          }
+        ],
         "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -693,10 +694,13 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "statChanges": [
+          {
+            "stat": "atk",
+            "stages": 1,
+            "target": "user"
+          }
+        ],
         "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -941,14 +945,6 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1009,14 +1005,6 @@
           "note": "No source supplies this value."
         },
         "shortEffect": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -1216,14 +1204,18 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "paralysis",
+            "target": "target",
+            "chance": 10
+          },
+          {
+            "volatile": "flinch",
+            "target": "target",
+            "chance": 10
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -1275,14 +1267,18 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "paralysis",
+            "target": "target",
+            "chance": 10
+          },
+          {
+            "volatile": "flinch",
+            "target": "target",
+            "chance": 10
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2244,22 +2240,17 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "freeze",
+            "target": "target"
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "ohko": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ohko": false,
         "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2304,22 +2295,17 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ailments": [
+          {
+            "status": "freeze",
+            "target": "target"
+          }
+        ],
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "ohko": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
+        "ohko": false,
         "hpCut": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2527,14 +2513,6 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -2595,14 +2573,6 @@
           "note": "No source supplies this value."
         },
         "shortEffect": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
@@ -3309,14 +3279,6 @@
           "missing": "no-source",
           "note": "No source supplies this value."
         },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
         "multihit": {
           "missing": "no-source",
           "note": "No source supplies this value."
@@ -3365,14 +3327,6 @@
           "note": "No source supplies this value."
         },
         "shortEffect": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "statChanges": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
-        },
-        "ailments": {
           "missing": "no-source",
           "note": "No source supplies this value."
         },
