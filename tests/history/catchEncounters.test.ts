@@ -64,6 +64,15 @@ describe('buildCatchEncounters', () => {
     ]);
   });
 
+  test('a day rate and a night rate are compared time by time', () => {
+    const day = '{{catch/entry7|261|Name|yes|yes|Grass|2-3|40%|-|type1=Dark}}';
+    const i = input([day], [['poochyena', 'walk']]);
+    const sun = { ...i, pages: [{ title: 'Hoenn Route 103', rows: page([day]).map(r => ({ ...r, template: 'entryoras' as const })) }] };
+    expect(buildCatchEncounters(sun).findings.filter(f => f.check === 'catch:difference').map(f => f.message.split(': ')[1])).toEqual([
+      'poochyena has rate day 40, night 0 on the page and 40 in PokeAPI',
+    ]);
+  });
+
   test('two tables of one spot that add up past 100 are left out', () => {
     const table = [entry('261', 'Grass', '2-3', '60%'), '{{catch/div|land|Second field}}', entry('263', 'Grass', '2-3', '60%')];
     expect(rowsOf(input(table))).toEqual([]);

@@ -61,11 +61,31 @@ interface Compared {
   page: { id: string; row: CatchRow }[];
 }
 
-/** The different totals one species has over the times or conditions of a spot, lowest first. A row with no condition counts under each. */
-function totals(rows: readonly { conditions: readonly string[]; rate: number }[]): string {
-  const sum = (key: string) => rows.filter(r => r.conditions.length === 0 || r.conditions.join() === key).reduce((n, r) => n + r.rate, 0);
-  const keys = new Set(rows.filter(r => r.conditions.length > 0).map(r => r.conditions.join()));
-  return [...new Set((keys.size > 0 ? [...keys] : ['']).map(sum))].filter(n => n > 0).sort((a, b) => a - b).join('/');
+/** A rate at the times it holds, none for always, under the other conditions it needs. */
+interface TimedRate { times: readonly string[]; variant: string; rate: number }
+
+const TIMES = ['time-morning', 'time-day', 'time-night'];
+
+/** A species' total rate in a spot at each time of day, with every total where other conditions change it. */
+function ratesByTime(rows: readonly TimedRate[], times: readonly string[]): string {
+  const variants = [...new Set(rows.map(r => r.variant).filter(v => v !== ''))];
+  const values = times.map(time => {
+    const at = rows.filter(r => r.times.length === 0 || r.times.includes(time));
+    const sums = (variants.length > 0 ? variants : ['']).map(v => at.filter(r => r.variant === '' || r.variant === v).reduce((n, r) => n + r.rate, 0));
+    return [...new Set(sums)].sort((a, b) => a - b).join('/');
+  });
+  return new Set(values).size === 1 ? values[0]! : times.map((time, i) => `${time.slice('time-'.length)} ${values[i]}`).join(', ');
+}
+
+/** Two cells are day and night, three are morning, day and night. */
+function pageRates({ rates }: CatchRow): TimedRate[] {
+  const times = rates.length === 2 ? [['time-morning', 'time-day'], ['time-night']] : rates.length === 3 ? TIMES.map(t => [t]) : [[]];
+  return rates.map((rate, i) => ({ times: times[i]!, variant: '', rate }));
+}
+
+function apiRate(e: PokeapiRow): TimedRate {
+  const conditions = e.encounterconditionvaluemaps.map(c => c.encounterconditionvalue.name).sort(byString);
+  return { times: conditions.filter(c => TIMES.includes(c)), variant: conditions.filter(c => !TIMES.includes(c)).join(), rate: e.encounterslot.rarity };
 }
 
 const levels = (rows: readonly { min: number; max: number }[]) => `${Math.min(...rows.map(r => r.min))}-${Math.max(...rows.map(r => r.max))}`;
@@ -86,9 +106,11 @@ function differencesOf({ pokeapi, page }: Compared, speciesIds: readonly string[
     const [pageLevels, apiLevels] = [levels(rows.map(r => ({ min: r.minLevel, max: r.maxLevel }))), levels(api.map(e => ({ min: e.min_level, max: e.max_level })))];
     if (pageLevels !== apiLevels) found.push(`${id} is levels ${pageLevels} on the page and ${apiLevels} in PokeAPI`);
     if (!onePart || rows.some(r => r.rates.length === 0)) return found;
-    const pageRates = totals(rows.flatMap(r => (r.rates.length === 1 ? [{ conditions: [], rate: r.rates[0]! }] : r.rates.map((rate, i) => ({ conditions: [String(i)], rate })))));
-    const apiRates = totals(api.map(e => ({ conditions: e.encounterconditionvaluemaps.map(c => c.encounterconditionvalue.name).sort(byString), rate: e.encounterslot.rarity })));
-    if (pageRates !== apiRates) found.push(`${id} has rate ${pageRates} on the page and ${apiRates} in PokeAPI`);
+    const apiRows = api.map(apiRate);
+    const morning = rows.some(r => r.rates.length === 3) || apiRows.some(r => r.times.includes('time-morning'));
+    const times = morning ? TIMES : TIMES.slice(1);
+    const [pageRate, apiRateText] = [ratesByTime(rows.flatMap(pageRates), times), ratesByTime(apiRows, times)];
+    if (pageRate !== apiRateText) found.push(`${id} has rate ${pageRate} on the page and ${apiRateText} in PokeAPI`);
     return found;
   });
 }
