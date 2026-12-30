@@ -1,8 +1,8 @@
-import { Id } from '../schema/primitives.ts';
-import { CapAbilitySchema, CapEvolutionChainSchema, CapFormeSchema, CapItemSchema, CapMoveSchema, CapSpeciesSchema, SpecialSchema } from '../schema/apart.ts';
 import type { ZodType } from 'zod';
 import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, FormeEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
+import { CapAbilitySchema, CapEvolutionChainSchema, CapFormeSchema, CapItemSchema, CapMoveSchema, CapSpeciesSchema, SpecialSchema } from '../schema/apart.ts';
+import { Id } from '../schema/primitives.ts';
 import type { Finding } from '../pipeline/report';
 
 /** How to parse one output: `record` parses each value, `whole` parses the output as one value. */
@@ -19,7 +19,6 @@ const CapSchema = z.object({
   learnsets: z.record(Id, ENTITY_SCHEMAS.learnset),
   evolutionChains: z.record(Id, CapEvolutionChainSchema),
 }).strict();
-
 
 /** Output name to schema. Outputs without a runtime schema yet (the legacy `pokemon` output and the pokedex indexes) are not listed. */
 export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
