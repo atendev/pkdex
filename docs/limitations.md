@@ -332,7 +332,7 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 - Stages and critical hits: none for Colosseum, XD, Legends: Z-A or Champions, no Let's Go stages and no critical hit chance in Legends: Arceus.
 - Experience: no formula for Colosseum, XD, Let's Go, Legends or Champions.
 - Catching: no ball values for Colosseum, XD, Let's Go beyond its formula, Legends: Z-A or Champions.
-- Friendship: the amounts of Legends: Arceus, the level-up gain at high friendship in Legends: Z-A, Champions beyond level-up, and the gains from Pokémon Refresh's Colorful Shake, Sword and Shield camping and curry, and Scarlet and Violet picnics.
+- Friendship: the amounts of Legends: Arceus, the level-up gain at high friendship in Legends: Z-A, Champions beyond level-up, and the gains from Pokémon Refresh's Colorful Shake, Sword and Shield camping and curry, and Scarlet and Violet picnics, and from the Juice Shoppe's Colorful Shake in X and Y. The Generation 2 shake probability table is not transcribed.
 - Sources that differ: pret decides where it has the game. Generation 2 sandstorm damage is 1/8 of maximum HP (pokecrystal), where Bulbapedia says 1/16. For Let's Go, PKHeX's rounding of stats and CP ships.
 
 ## Effort level rules
