@@ -61,7 +61,7 @@ import { buildWildPlaces } from '../history/wildPlaces';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
-import { materialPrices } from '../history/bulbapediaPrices';
+import { hyperBerryPrices, materialPrices } from '../history/bulbapediaPrices';
 import { buildShadowPokemon } from '../build/shadowPokemon';
 import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { PKMN_MODS } from '../history/mods';
@@ -830,7 +830,7 @@ export const STEPS: readonly Step[] = [
         unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
         devices,
         targets,
-        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: materialPrices(bag.bulbapedia) },
+        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: { ...materialPrices(bag.bulbapedia), ...hyperBerryPrices(bag.bulbapedia.berryPages()) } },
       });
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),

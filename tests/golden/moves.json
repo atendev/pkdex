@@ -72,7 +72,29 @@
           "scarlet-violet"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "tough",
+        "effect": 1,
+        "combosInto": [
+          "bind",
+          "guillotine"
+        ]
+      },
+      "superContest": {
+        "type": "tough",
+        "effect": 5
+      },
+      "contestSpectacular": {
+        "type": "tough",
+        "effect": 33
+      },
+      "superContestShow": {
+        "effect": 11,
+        "hype": 2
+      }
+    }
   },
   "flamethrower": {
     "id": "flamethrower",
@@ -422,7 +444,25 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "beauty",
+        "effect": 1
+      },
+      "superContest": {
+        "type": "beauty",
+        "effect": 17
+      },
+      "contestSpectacular": {
+        "type": "beauty",
+        "effect": 33
+      },
+      "superContestShow": {
+        "effect": 16,
+        "hype": 2
+      }
+    }
   },
   "swords-dance": {
     "id": "swords-dance",
@@ -793,7 +833,33 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "beauty",
+        "effect": 32,
+        "combosInto": [
+          "crabhammer",
+          "crush-claw",
+          "cut",
+          "false-swipe",
+          "fury-cutter",
+          "slash"
+        ]
+      },
+      "superContest": {
+        "type": "beauty",
+        "effect": 11
+      },
+      "contestSpectacular": {
+        "type": "beauty",
+        "effect": 2
+      },
+      "superContestShow": {
+        "effect": 2,
+        "hype": 3
+      }
+    }
   },
   "moonblast": {
     "id": "moonblast",
@@ -1067,7 +1133,17 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contestSpectacular": {
+        "type": "beauty",
+        "effect": 10
+      },
+      "superContestShow": {
+        "effect": 16,
+        "hype": 2
+      }
+    }
   },
   "thunder-fang": {
     "id": "thunder-fang",
@@ -1343,7 +1419,21 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "superContest": {
+        "type": "smart",
+        "effect": 5
+      },
+      "contestSpectacular": {
+        "type": "cool",
+        "effect": 33
+      },
+      "superContestShow": {
+        "effect": 13,
+        "hype": 2
+      }
+    }
   },
   "hidden-power": {
     "id": "hidden-power",
@@ -1567,7 +1657,24 @@
           "legends-arceus"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "smart",
+        "effect": 17
+      },
+      "superContest": {
+        "type": "smart",
+        "effect": 23
+      },
+      "contestSpectacular": {
+        "type": "smart",
+        "effect": 23
+      },
+      "superContestShow": {
+        "effect": 17
+      }
+    }
   },
   "breakneck-blitz": {
     "id": "breakneck-blitz",
@@ -2118,7 +2225,25 @@
           "scarlet-violet"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "cool",
+        "effect": 1
+      },
+      "superContest": {
+        "type": "cool",
+        "effect": 5
+      },
+      "contestSpectacular": {
+        "type": "tough",
+        "effect": 33
+      },
+      "superContestShow": {
+        "effect": 1,
+        "hype": 1
+      }
+    }
   },
   "sheer-cold": {
     "id": "sheer-cold",
@@ -2381,7 +2506,25 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "beauty",
+        "effect": 14
+      },
+      "superContest": {
+        "type": "beauty",
+        "effect": 9
+      },
+      "contestSpectacular": {
+        "type": "beauty",
+        "effect": 19
+      },
+      "superContestShow": {
+        "effect": 1,
+        "hype": 3
+      }
+    }
   },
   "take-down": {
     "id": "take-down",
@@ -2651,7 +2794,25 @@
           "legends-za"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "tough",
+        "effect": 3
+      },
+      "superContest": {
+        "type": "tough",
+        "effect": 5
+      },
+      "contestSpectacular": {
+        "type": "tough",
+        "effect": 35
+      },
+      "superContestShow": {
+        "effect": 11,
+        "hype": 3
+      }
+    }
   },
   "recover": {
     "id": "recover",
@@ -3037,7 +3198,25 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "smart",
+        "effect": 23
+      },
+      "superContest": {
+        "type": "smart",
+        "effect": 8
+      },
+      "contestSpectacular": {
+        "type": "smart",
+        "effect": 16
+      },
+      "superContestShow": {
+        "effect": 6,
+        "hype": 2
+      }
+    }
   },
   "double-slap": {
     "id": "double-slap",
@@ -3161,7 +3340,21 @@
           "lets-go-pikachu-lets-go-eevee"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "tough",
+        "effect": 10
+      },
+      "superContest": {
+        "type": "tough",
+        "effect": 7
+      },
+      "contestSpectacular": {
+        "type": "cute",
+        "effect": 1
+      }
+    }
   },
   "draining-kiss": {
     "id": "draining-kiss",
@@ -3389,7 +3582,17 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contestSpectacular": {
+        "type": "cute",
+        "effect": 4
+      },
+      "superContestShow": {
+        "effect": 15,
+        "hype": 1
+      }
+    }
   },
   "beat-up": {
     "id": "beat-up",
@@ -3533,7 +3736,25 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "contests": {
+      "contest": {
+        "type": "smart",
+        "effect": 14
+      },
+      "superContest": {
+        "type": "smart",
+        "effect": 7
+      },
+      "contestSpectacular": {
+        "type": "smart",
+        "effect": 8
+      },
+      "superContestShow": {
+        "effect": 9,
+        "hype": 3
+      }
+    }
   },
   "nihil-light": {
     "id": "nihil-light",

@@ -14,9 +14,9 @@ const GrowthRow = z.object({
   yield: orMissing(Range).optional(),
   yieldByPhase: z.array(Count).length(3).optional(),
   soilDrying: z.object({ percent: Count, everyHours: Count }).strict().optional(),
-  perWatering: Count.optional(),
-  perWeeding: Count.optional(),
-  perPest: Count.optional(),
+  perWatering: z.number().nonnegative().optional(),
+  perWeeding: z.number().nonnegative().optional(),
+  perPest: z.number().nonnegative().optional(),
   pest: Id.optional(),
   mutatesFrom: z.array(Id).length(2).optional(),
 }).strict();

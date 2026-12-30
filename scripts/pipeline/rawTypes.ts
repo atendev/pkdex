@@ -371,8 +371,9 @@ export interface RawBerry {
 export interface RawBerryRow {
   item: { id: number; name: string };
   growth_time: number;
-  size: number;
-  berryfirmness: { name: string };
+  /** Null on Kee, Maranga and the two rows with no English name. */
+  size: number | null;
+  berryfirmness: { name: string } | null;
 }
 
 export interface RawContestType {

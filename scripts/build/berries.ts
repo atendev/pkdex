@@ -222,7 +222,8 @@ export function buildBerries({ items, rows, pages, curry, corrections }: Berries
     const fact = facts.get(id);
     const page = byItem[id];
     out[id] = {
-      ...(fact ? { size: fact.size, firmness: fact.berryfirmness.name } : {}),
+      ...(fact?.size == null ? {} : { size: fact.size }),
+      ...(fact?.berryfirmness ? { firmness: fact.berryfirmness.name } : {}),
       ...(page ? buildBerry({ id, page, curryRarity: curried.get(id), mutatesFrom: parents[id], correction: corrected.get(id) }) : {}),
       ...(id === 'enigma-berry' ? { eReader: eReader(byTitle) } : {}),
     };

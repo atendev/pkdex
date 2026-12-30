@@ -10,7 +10,7 @@
     "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-24",
+    "fetched": "2026-12-30",
     "meta": {
       "hash": "8ad646541e6b13fd4a51734ea7444bfd4da224be",
       "deployDate": "1797135913"
@@ -20,9 +20,33 @@
         "rows": 375,
         "contentHash": "5277361d9fd20e56507e3bac8158dae4712aeec0c16e6c24d2bab1ec3f689ea2"
       },
+      "abilityChanges": {
+        "rows": 20,
+        "contentHash": "7413f9edd0a4b193ed26d99610b82f3d7d4161b3a579a7f3de545ddf07690234"
+      },
+      "abilityFlavorText": {
+        "rows": 2881,
+        "contentHash": "222a8d7ec4b1759a6401a1985bc8cdd57ad5c409fb73ac8bbbe9b0eae67ebe07"
+      },
       "abilityPast": {
         "rows": 569,
         "contentHash": "5fc81f58fd8d9198750c4fe5d00fd66509f51fc2786552734a5c22458a3f4739"
+      },
+      "berries": {
+        "rows": 68,
+        "contentHash": "268f9d5331e7bb4003277cb9ad25ebd4b46f4551c668f3f2bbb7d995da18af0a"
+      },
+      "contestCombos": {
+        "rows": 235,
+        "contentHash": "7bf0383a8a48f22a5715fa030f27afdbd37c6313c47707ed0bf472172fb86be1"
+      },
+      "contestEffects": {
+        "rows": 33,
+        "contentHash": "79ca3d2573afae9245f581f5837f49edd047fad29a747c285c659df17a7bedd5"
+      },
+      "contestTypes": {
+        "rows": 5,
+        "contentHash": "52532bc72ee4c34ff71f7c3aee80da835a805cf6ce8df504f870253c01849958"
       },
       "efficacy": {
         "rows": 324,
@@ -36,6 +60,10 @@
         "rows": 540,
         "contentHash": "23c9963e92707fa855732c43e17993a189cf9b9a1e6a5ba04ce560322b65bd38"
       },
+      "flavorText": {
+        "rows": 16802,
+        "contentHash": "0a9adcebd847acfcb89820054bd6161a22547266a20d35a5d64c267f95b48fe3"
+      },
       "formSprites": {
         "rows": 1579,
         "contentHash": "c8c20ce22c1df4089d8aaaadc0bb74f6d1d00bae0e87921f922755031c7943a5"
@@ -43,6 +71,14 @@
       "games": {
         "rows": 53,
         "contentHash": "fb4fd4ce0f8e8bbea43f7db48b2fdaf2d2f751b2ab3b61cab2005e137423c0ab"
+      },
+      "itemFlavorText": {
+        "rows": 16655,
+        "contentHash": "fc0d5ef7b9399253370da4a5f81080f260a4c78a1170aa6972f86fd83305954a"
+      },
+      "itemFling": {
+        "rows": 672,
+        "contentHash": "bbea4236430e96bb2ddebe8de2f7eea9521566a0fc5b4715008efe801b1632e9"
       },
       "itemPrices": {
         "rows": 291,
@@ -72,6 +108,14 @@
         "rows": 204,
         "contentHash": "136c3aee1ebe6b390ba8ed49abeaef524cd804451358ff2e7520acdb440744c9"
       },
+      "moveContests": {
+        "rows": 467,
+        "contentHash": "8d55e6f188769fb3a78cdd4c7904b68f74731389fbeac2a00161dd90137bc40a"
+      },
+      "moveFlavorText": {
+        "rows": 10486,
+        "contentHash": "17642e873ed7d2c7be6b0ae42cbb0a03930762aa00541e2ee1d9513c91444144"
+      },
       "moveValues": {
         "rows": 938,
         "contentHash": "ab03d8b5d3a7f53d4914594d5dbb893af719c07a76fab003ea427ffd5def1ca9"
@@ -79,6 +123,10 @@
       "moves": {
         "rows": 938,
         "contentHash": "66c92db397193b6346f723614683d03f051c14960e5a4b9f2b43dcd5ef0af087"
+      },
+      "natureTraits": {
+        "rows": 25,
+        "contentHash": "54a02f470ca1cfc9e918c7bc3d4e85cbcbf1e95288a41b756dd8ada94f26200c"
       },
       "natures": {
         "rows": 25,
@@ -108,6 +156,10 @@
         "rows": 1351,
         "contentHash": "fac816f8703252bf6bb69afdd6669565c02a845f7e5108f80fcd3e46056819f5"
       },
+      "speciesTraits": {
+        "rows": 1025,
+        "contentHash": "8e2486b47772f0f2fb35a426ea644aa5048c7d988650fd2d4892289fe8487f8b"
+      },
       "sprites": {
         "rows": 1351,
         "contentHash": "405003f3cc548c00190dd631b35f2daef998fed1fbf9b200dd18a1d4b5f360f8"
@@ -115,6 +167,14 @@
       "statPast": {
         "rows": 235,
         "contentHash": "66693716cf9b23456e4a239c05a73086e7ec73c55e1a242817e8bcf2782bf894"
+      },
+      "superContestCombos": {
+        "rows": 6,
+        "contentHash": "755088f5b6d3abd496e09a504e1f05124aafd00cfb64246107816c33f72f6dfa"
+      },
+      "superContestEffects": {
+        "rows": 22,
+        "contentHash": "ef52009df998c8daf594338eaa6b8d89db56b9cff2eec98cd0c814ce3a2d6def"
       },
       "typePast": {
         "rows": 36,
@@ -127,14 +187,14 @@
     }
   },
   "sprites": {
-    "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
-    "files": 107982
+    "commit": "97d1af6e69e0ca7b988526c1722d4e7f63ab5790",
+    "files": 6616
   },
   "showdown": {
     "repo": "https://github.com/smogon/pokemon-showdown.git",
     "commit": "3d2b7c4d040a68d4c7790ba594699fa02ccbf070",
     "dir": "data/mods/gen9legends",
-    "fetched": "2026-12-24",
+    "fetched": "2026-12-10",
     "files": {
       "formats-data.ts": "08683141799b98865b5e86c594461110ebf4ee73831b31c43b40c8ec8cf431fb",
       "learnsets.ts": "6e38b656dd26e718761a0c5bd3ca37a7bc59d5cced026d7aaddd90786e2922a2",
@@ -145,7 +205,7 @@
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-24",
+    "fetched": "2026-12-30",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -162,7 +222,7 @@
   "pkhex": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-24",
+    "fetched": "2026-12-30",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -174,7 +234,6 @@
       "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XD.cs": "a1f3b83cddc1db09440f617a81f0e1651b291da23a484b7f7547ef9ee650d99b",
       "PKHeX.Core/Moves/MoveInfo8a.cs": "bd4023d0688c6fb9cc1eea1a0256b9adbabbec79e7f7905406c6c7f54311c345",
       "PKHeX.Core/PKM/Interfaces/IGanbaru.cs": "28927c2d63dd38b2c0401b364b61719f2aa0baf256ddcadae2c8981aa183a275",
-      "PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl": "efb98c2d1634aad5cc478c097daa890fad6bb2a6fa53218bdcb2639886f0c30a",
       "PKHeX.Core/Resources/byte/personal/personal_ao": "dad0848c30cf8134535de0abf499ae962e888ea8e57e3a07e45d3e1e6b338eab",
       "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f",
       "PKHeX.Core/Resources/byte/personal/personal_bdsp": "4e5cbcb1fbe7ffe559ead6555dc02878e0d9b8700ce185998b381cfbb4db7ec3",
@@ -197,13 +256,14 @@
       "PKHeX.Core/Resources/byte/personal/personal_uu": "78a0d3ba8de87a9d36900d88b6f56a62bc48c86d1d555573fbc25160af7484a8",
       "PKHeX.Core/Resources/byte/personal/personal_xy": "70625acc9ad216a7b7bd22c2deb94ace95e9e98637b728e122dd6df24a9abeef",
       "PKHeX.Core/Resources/byte/personal/personal_y": "e5d61e253ddf07fbe098f1ef9a3bec2f3501574bee3d9772565a620215ffc594",
-      "PKHeX.Core/Resources/byte/personal/personal_za": "a76968217e23c8bfcb97e8c817568d537904d4c32561f47db52b50b4f4bf5bff"
+      "PKHeX.Core/Resources/byte/personal/personal_za": "a76968217e23c8bfcb97e8c817568d537904d4c32561f47db52b50b4f4bf5bff",
+      "PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl": "efb98c2d1634aad5cc478c097daa890fad6bb2a6fa53218bdcb2639886f0c30a"
     }
   },
   "pkhexWild": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-24",
+    "fetched": "2026-12-25",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -237,7 +297,7 @@
     }
   },
   "pret": {
-    "fetched": "2026-12-24",
+    "fetched": "2026-12-10",
     "license": {
       "spdx": "none",
       "note": "No licence file in any of the five repositories at the pins. Only numeric facts are read."
@@ -277,7 +337,7 @@
   },
   "almars": {
     "site": "https://almarsguides.com",
-    "retrieved": "2026-12-24",
+    "retrieved": "2026-12-10",
     "terms": {
       "checked": "2026-12-10",
       "url": "https://almarsguides.com/register/terms/",
@@ -329,7 +389,7 @@
   },
   "serebii": {
     "site": "https://www.serebii.net",
-    "retrieved": "2026-12-24",
+    "retrieved": "2026-12-25",
     "terms": {
       "checked": "2026-12-12",
       "url": "https://www.serebii.net/robots.txt",
@@ -360,7 +420,7 @@
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
-    "retrieved": "2026-12-24",
+    "retrieved": "2026-12-30",
     "license": {
       "spdx": "CC-BY-NC-SA-2.5",
       "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
@@ -375,6 +435,11 @@
         "title": "Action speed",
         "revision": 4614232,
         "sha256": "2e386accf7542e831b8bb6bdddc8528cdb62ff4738ccfc8aab70a99dd51ccd2f"
+      },
+      "arceus-farm": {
+        "title": "Jubilife Village",
+        "revision": 4673670,
+        "sha256": "3917e579f70d0bc0a3ba1a06ff5cca13e3ef5f3c0d6410152153f2a047d2dd11"
       },
       "bdsp-acuity-lakefront": {
         "title": "Acuity Lakefront",
@@ -816,6 +881,31 @@
         "revision": 4668214,
         "sha256": "66e0ae1fb14399fe54eccd8de664f7166ae3a32ce9e00b01e02e48bc4a689f90"
       },
+      "berry-curry": {
+        "title": "Berry",
+        "revision": 4685159,
+        "sha256": "01b768ff1d3d854cbb34216614b201b875093f88d6fc99ac28bd5143aeaf7d46"
+      },
+      "berry-pages": {
+        "title": "Berry pages",
+        "revision": 4696000,
+        "sha256": "8a3b4d41a41a1c02c34485f8c98ae0e662b8b40da58e15511592aa71fde2e564"
+      },
+      "description-ability": {
+        "title": "description-ability",
+        "revision": 4696047,
+        "sha256": "126870c66bc5c68dc62e2b59de0f0687416691c32d1929dd95a34805bb57a2ee"
+      },
+      "description-item": {
+        "title": "description-item",
+        "revision": 4696000,
+        "sha256": "157650c199d7003bd72cf07d7dc0dfa0861d9af18d8f5fbf2fc5908b35815ff2"
+      },
+      "description-move": {
+        "title": "description-move",
+        "revision": 4695943,
+        "sha256": "66ffe1875e42a394fe033f1d453bbdb708476c1cecc0b4ce98751f74c866af4b"
+      },
       "effortLevel": {
         "title": "Effort level",
         "revision": 4642510,
@@ -834,17 +924,22 @@
       "legends-arceus-move-pages": {
         "title": "List of moves in Pokémon Legends: Arceus",
         "revision": 4682828,
-        "sha256": "fe1608a5e2d80a3c2f73c67d5b616074a0c5efd734f7e88204a183e06ad4bfde"
+        "sha256": "e0b9122e44301011d82c48bfe47ea678ab167c31a9dc325533dd7d990e67dbc4"
       },
       "legends-arceus-moves": {
         "title": "List of moves in Pokémon Legends: Arceus",
         "revision": 4682828,
         "sha256": "646ac4b47d4343682c17db4ee0304dad2c0fbdd83a5c5c7fc94e31a50d5a9758"
       },
+      "legends-za-move-pages": {
+        "title": "List of moves in Pokémon Legends: Z-A",
+        "revision": 4682830,
+        "sha256": "b8ac7b9962007495bcfaa9d239abc5083c05280cb3a76f744374600820b3ee6a"
+      },
       "legends-za-moves": {
         "title": "List of moves in Pokémon Legends: Z-A",
         "revision": 4682830,
-        "sha256": "ee99d43519f64feac8c56a3b527adbe64cd77a65ef2c0a128ecddd8ad17c8bb6"
+        "sha256": "582d7eb05a73c144650c7dac8c9fc877414ebe8b147e402674a98c123281b472"
       },
       "price-apricorn": {
         "title": "Apricorn (item)",
@@ -991,10 +1086,25 @@
         "revision": 4629696,
         "sha256": "1acc5f63007e4a306df71121dd315c222ca12e7b69da5aa7257f3d9c9e0f4555"
       },
+      "spectacular-combos": {
+        "title": "Contest combination",
+        "revision": 4625352,
+        "sha256": "444bc3d4619f18f03607a91b31bb962f64714b29170f5aeb1c9a4423d3661c00"
+      },
+      "spectacular-moves": {
+        "title": "List of moves",
+        "revision": 4681901,
+        "sha256": "632f03686661ce3f015140cffd6d486b13e8c49daa2a942fab3fef3540e01133"
+      },
       "statusCondition": {
         "title": "Status condition",
         "revision": 4680223,
         "sha256": "95cfd89b8cdcf3d3771befe2330545e160ea63e2f8fb7fe91a3834fd8790788d"
+      },
+      "super-contest-show": {
+        "title": "Super Contest Show",
+        "revision": 4608559,
+        "sha256": "950ee2c83b70730ef23a514c9e80fd72cfcdfbf6445df4e14af4186bc4c911a7"
       }
     }
   },

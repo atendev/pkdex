@@ -199,7 +199,98 @@
           "champions"
         ]
       }
-    ]
+    ],
+    "berry": {
+      "growth": [
+        {
+          "versionGroups": [
+            "x-y"
+          ],
+          "hours": 48,
+          "yield": {
+            "min": 3,
+            "max": 20
+          },
+          "perWatering": 1,
+          "perWeeding": 0.5,
+          "perPest": 2,
+          "pest": "spewpa"
+        },
+        {
+          "versionGroups": [
+            "omega-ruby-alpha-sapphire"
+          ],
+          "hours": 32,
+          "yield": {
+            "min": 2,
+            "max": 10
+          }
+        },
+        {
+          "versionGroups": [
+            "sun-moon",
+            "ultra-sun-ultra-moon"
+          ],
+          "hours": 48,
+          "yieldByPhase": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "versionGroups": [
+            "brilliant-diamond-shining-pearl"
+          ],
+          "hours": 48,
+          "yield": {
+            "min": 2,
+            "max": 10
+          }
+        }
+      ],
+      "taste": [
+        {
+          "versionGroups": [
+            "brilliant-diamond-shining-pearl"
+          ],
+          "flavors": {
+            "missing": "no-source",
+            "note": "No source supplies this value."
+          },
+          "smoothness": {
+            "missing": "no-source",
+            "note": "No source supplies this value."
+          }
+        },
+        {
+          "versionGroups": [
+            "sword-shield"
+          ],
+          "flavors": {
+            "sweet": 25,
+            "bitter": 10
+          }
+        }
+      ],
+      "curry": {
+        "versionGroups": [
+          "sword-shield"
+        ],
+        "rarity": 5
+      },
+      "donut": {
+        "versionGroups": [
+          "mega-dimension"
+        ],
+        "flavors": {
+          "sweet": 25,
+          "bitter": 10
+        },
+        "levelBoost": 3,
+        "calories": 70
+      }
+    }
   },
   "leek": {
     "id": "leek",
@@ -529,6 +620,36 @@
         "versionGroups": [
           "x-y"
         ]
+      },
+      {
+        "text": "An item to be held by a Pokémon. Attack and Sp. Atk sharply increase if the holder is hit with a move it's weak to.",
+        "versionGroups": [
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon",
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "An item to be held by a Pokémon. If the holder is hit with a move it's weak to, this policy sharply boosts its Attack and Sp. Atk stats.",
+        "versionGroups": [
+          "scarlet-violet"
+        ]
+      },
+      {
+        "text": "An item to be held by a Pokémon. This policy boosts the holder's Attack and Sp. Atk stats for a while if the holder is hit with a move it's weak to.",
+        "versionGroups": [
+          "legends-za"
+        ]
+      },
+      {
+        "text": "Boosts the holder's Attack and Sp. Atk stats by 2 stages when the holder is hit with a supereffective move. Disappears for the duration of the battle after a single use.",
+        "versionGroups": [
+          "champions"
+        ]
       }
     ]
   },
@@ -595,13 +716,63 @@
       {
         "text": "Cures poisoned Pokémon.",
         "versionGroups": [
-          "gold-silver"
+          "gold-silver",
+          "crystal"
         ]
       },
       {
         "text": "Heals a poisoned POKéMON.",
         "versionGroups": [
           "ruby-sapphire"
+        ]
+      },
+      {
+        "text": "Heals a poisoned Pokémon.",
+        "versionGroups": [
+          "colosseum",
+          "emerald",
+          "xd"
+        ]
+      },
+      {
+        "text": "A spray-type medicine. It heals one Pokémon from a poisoning.",
+        "versionGroups": [
+          "firered-leafgreen"
+        ]
+      },
+      {
+        "text": "A spray-type medicine. It lifts the effect of poison from one Pokémon.",
+        "versionGroups": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver",
+          "black-white",
+          "black-2-white-2"
+        ]
+      },
+      {
+        "text": "A spray-type medicine for poisoning. It can be used once to lift the effects of being poisoned from a Pokémon.",
+        "versionGroups": [
+          "x-y",
+          "omega-ruby-alpha-sapphire",
+          "sun-moon",
+          "ultra-sun-ultra-moon"
+        ]
+      },
+      {
+        "text": "A spray-type medicine for treating poisoning. It can be used to lift the effects of being poisoned from a single Pokémon.",
+        "versionGroups": [
+          "lets-go-pikachu-lets-go-eevee",
+          "sword-shield",
+          "brilliant-diamond-shining-pearl",
+          "legends-arceus"
+        ]
+      },
+      {
+        "text": "A spray-type medicine for treating poisoning. It can be used to lift the effects of being poisoned from a Pokémon.",
+        "versionGroups": [
+          "scarlet-violet",
+          "legends-za"
         ]
       }
     ]
