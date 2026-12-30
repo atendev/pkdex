@@ -34,6 +34,9 @@ export function typeOfPath(path: string): string | null {
   return parts[0]!;
 }
 
+/** A numbered part of the Draft Factory matchups. Its number is no ID, and how many there are can change between releases. */
+const isDraftPart = (path: string) => /\/draft-factory\/\d+\.json$/.test(path);
+
 /**
  * Sorted ID list per type. Per-ID directories give their file stems (minus `index`). A root single file, or an `index.json` whose directory holds no per-ID files, gives the keys of its object or the `id` of each row.
  */
@@ -50,7 +53,7 @@ export function collectIds(paths: readonly string[], readJson: (path: string) =>
   };
   for (const path of paths) {
     const type = typeOfPath(path);
-    if (!type) continue;
+    if (!type || isDraftPart(path)) continue;
     const parts = path.split('/');
     if (type === 'conquest' && parts.length === 2) {
       // Conquest's single files hold records by key; the moves file holds them under `moves`.
@@ -118,6 +121,7 @@ export function diffFiles(base: Record<string, string>, next: Record<string, str
   const removed = Object.keys(base).filter(p => !(p in next) && !skip(p)).sort(byKey);
   const changed = Object.keys(next).filter(p => p in base && base[p] !== next[p] && !skip(p)).sort(byKey);
   const removedPaths = removed.filter(p => {
+    if (isDraftPart(p)) return false;
     if (pathPattern(p) === p) return true;
     const stem = p.split('/').pop()!.replace(/\.json$/, '');
     return !coveredIds.has(stem);

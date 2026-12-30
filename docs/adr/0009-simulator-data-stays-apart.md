@@ -26,4 +26,4 @@ Competitive data is read from Showdown's repository at each weekly release, beca
 
 ## Update 2026-12-27: random-battle data
 
-Random-battle sets, factory sets and draft matchups are competitive data too. They go in `data/competitive/random-battles/`, and the CAP ones in `data/cap/random-battles/`. Decided in [ticket 024](../../.plan/maps/restore-omitted-data/tickets/024-random-battle-shape.md), not built yet.
+Random-battle sets, factory sets and draft matchups are competitive data too. They go in `data/competitive/random-battles/`, and the CAP ones in `data/cap/random-battles/`. Decided in [ticket 024](../../.plan/maps/restore-omitted-data/tickets/024-random-battle-shape.md).

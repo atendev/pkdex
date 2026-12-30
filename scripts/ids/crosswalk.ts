@@ -6,7 +6,9 @@ import { ID_PATTERN } from './toId.ts';
 export const CLOSED_RESOURCES = ['pokemon', 'pokemon-species', 'pokemon-form', 'move', 'ability', 'type', 'nature', 'egg-group', 'pokedex'] as const;
 /** CAP and special names, renamed where an ordinary record takes the ID. Their rows are @pkmn names, not PokeAPI ones. */
 export const APART_RESOURCES = ['cap-species', 'cap-move', 'cap-ability', 'cap-item', 'special'] as const;
-export const RESOURCES = [...CLOSED_RESOURCES, 'item', ...APART_RESOURCES] as const;
+/** A Showdown name in one random-battle file, which its entry names in `file`. */
+const RANDOM_BATTLE_RESOURCE = 'showdown-random-battle';
+export const RESOURCES = [...CLOSED_RESOURCES, 'item', ...APART_RESOURCES, RANDOM_BATTLE_RESOURCE] as const;
 export type Resource = (typeof RESOURCES)[number];
 
 const id = z.string().regex(ID_PATTERN);
@@ -17,7 +19,7 @@ const pair = z.object({ forme: id, appearance: id }).strict();
 const reason = z.string().min(1);
 
 export const CrosswalkEntrySchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('map'), resource, row: rowRef, id }).strict(),
+  z.object({ kind: z.literal('map'), resource, row: rowRef, id, file: z.string().min(1).optional() }).strict(),
   z.object({ kind: z.literal('appearance'), resource, row: rowRef, forme: id, appearance: id }).strict(),
   z.object({ kind: z.literal('merge'), resource, rows: z.array(rowRef).min(2), primary: rowRef, target: z.union([id, pair]) }).strict(),
   z.object({ kind: z.literal('split'), resource, row: rowRef, ids: z.array(id).min(2), spriteOwner: id.optional() }).strict(),
@@ -63,6 +65,9 @@ export function buildCrosswalk(json: unknown): Crosswalk {
   const { entries } = CrosswalkFileSchema.parse(json);
   const byRow = new Map<Resource, Map<RowRef, CrosswalkEntry>>();
   for (const entry of entries) {
+    if ((entry.resource === RANDOM_BATTLE_RESOURCE) !== (entry.kind === 'map' && entry.file !== undefined)) {
+      throw new Error(`crosswalk: a ${RANDOM_BATTLE_RESOURCE} entry is a map with a file, and no other entry has one`);
+    }
     if (entry.kind === 'merge' && !entry.rows.includes(entry.primary)) {
       throw new Error(`crosswalk merge for ${JSON.stringify(entry.target)}: primary ${entry.primary} is not one of its rows`);
     }

@@ -7,6 +7,7 @@ import { dateOf, sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapt
 import type { SourceCache } from '../pipeline/cache';
 import { compareCodeUnits, sha256 } from '../pipeline/hash';
 import { SHOWDOWN_REPO_URL } from './showdownSource';
+import type { RandomBattleKind, RandomBattleRuleset } from '../../src/records.ts';
 
 const execFileAsync = promisify(execFile);
 
@@ -21,10 +22,37 @@ export const IGNORED_TIER_MODS: readonly string[] = ['gen8legends', 'gen9legends
 /** The generations whose ability ratings differ through these mods. */
 const ABILITY_MODS: readonly string[] = ['gen3', 'gen4', 'gen5', 'gen6', 'gen7', 'gen8'];
 
+/** The random-battle files that are read, each named by its path under `data/random-battles/` without `.json`. */
+export const RANDOM_BATTLE_SOURCES: readonly { file: string; ruleset: RandomBattleRuleset; kind: RandomBattleKind; cap?: true }[] = [
+  { file: 'gen1/data', ruleset: '1', kind: 'singles' },
+  ...(['2', '3', '4', '5', '6', '7', '8', '9'] as const).map(ruleset => ({ file: `gen${ruleset}/sets`, ruleset, kind: 'singles' as const })),
+  { file: 'gen7letsgo/data', ruleset: 'gen7letsgo', kind: 'singles' },
+  { file: 'gen8bdsp/data', ruleset: 'gen8bdsp', kind: 'singles' },
+  { file: 'champions/sets', ruleset: 'champions', kind: 'singles' },
+  { file: 'gen9/doubles-sets', ruleset: '9', kind: 'doubles' },
+  { file: 'champions/doubles-sets', ruleset: 'champions', kind: 'doubles' },
+  { file: 'gen9baby/sets', ruleset: '9', kind: 'little-cup' },
+  { file: 'gen9ffa/sets', ruleset: '9', kind: 'free-for-all' },
+  { file: 'champions/rrr-sets', ruleset: 'champions', kind: 'roster-ranch-rumble' },
+  ...(['6', '7', '8', '9'] as const).map(ruleset => ({ file: `gen${ruleset}/factory-sets`, ruleset, kind: 'battle-factory' as const })),
+  ...(['7', '8', '9'] as const).map(ruleset => ({ file: `gen${ruleset}/bss-factory-sets`, ruleset, kind: 'bss-factory' as const })),
+  { file: 'gen9/1v1-factory-sets', ruleset: '9', kind: '1v1-factory' },
+  { file: 'gen9/draft-factory-matchups', ruleset: '9', kind: 'draft-factory' },
+  { file: 'gen9cap/sets', ruleset: '9', kind: 'singles', cap: true },
+  { file: 'gen8/cap-1v1-sets', ruleset: '8', kind: '1v1-factory', cap: true },
+];
+/** Sets of invented game modes, left out on purpose. */
+export const SKIPPED_RANDOM_BATTLE_FILES: readonly string[] = ['chatbats/random-sets', 'gen9halloween/random-sets', 'gen9mnmlimitedsupply/random-sets', 'gen9touhoumons/random-sets'];
+export const randomBattlePath = (file: string) => `data/random-battles/${file}.json`;
+
 export interface ShowdownCompetitive {
   commit: string;
-  /** Date of the last commit that changed a file in `files`, `YYYY-MM-DD`. */
+  /** Date of the last commit that changed a tier, format or rating file, `YYYY-MM-DD`. */
   asOf: string;
+  /** Date of the last commit that changed each random-battle file in `files`, by repository path. */
+  randomBattleDates: Record<string, string>;
+  /** Every `.json` file under `data/random-battles/`, read or not, named as in `RANDOM_BATTLE_SOURCES`. */
+  randomBattleFiles: string[];
   /** Source text by repository path, in code unit order. */
   files: Record<string, string>;
   /** Every mod that has a `formats-data.ts`, read or not. */
@@ -53,18 +81,26 @@ export async function cloneShowdownCompetitive(ref = 'HEAD'): Promise<ShowdownCo
     const commit = (await git('rev-parse', 'FETCH_HEAD')).trim();
     const modPaths = (await git('ls-tree', '-r', '--name-only', commit, '--', 'data/mods/')).split('\n').filter(Boolean);
     const paths = competitivePaths(modPaths);
-    let changed: string[];
-    // A shallow boundary commit appears to add every file, so deepen until the last change is a real one.
-    for (;;) {
-      changed = (await git('log', '-1', '--format=%H %cI', commit, '--', ...paths)).trim().split(' ');
-      const boundary = await readFile(join(dir, 'shallow'), 'utf8').catch(() => '');
-      if (!boundary.includes(changed[0]!)) break;
-      await git('fetch', '--quiet', '--deepen', '1000', '--filter=blob:none', 'origin', ref);
-    }
+    const randomBattleFiles = (await git('ls-tree', '-r', '--name-only', commit, '--', 'data/random-battles/')).split('\n')
+      .flatMap(path => /^data\/random-battles\/(.+)\.json$/.exec(path)?.[1] ?? []).sort(compareCodeUnits);
+    const present = new Set(randomBattleFiles.map(randomBattlePath));
+    const setPaths = RANDOM_BATTLE_SOURCES.map(s => randomBattlePath(s.file)).filter(path => present.has(path)).sort(compareCodeUnits);
+    const lastChange = async (...of: string[]) => {
+      // A shallow boundary commit appears to add every file, so deepen until the last change is a real one.
+      for (;;) {
+        const [hash, date] = (await git('log', '-1', '--format=%H %cI', commit, '--', ...of)).trim().split(' ');
+        const boundary = await readFile(join(dir, 'shallow'), 'utf8').catch(() => '');
+        if (!boundary.includes(hash!)) return dateOf(new Date(date!).toISOString());
+        await git('fetch', '--quiet', '--deepen', '1000', '--filter=blob:none', 'origin', ref);
+      }
+    };
+    const asOf = await lastChange(...paths);
+    const randomBattleDates: Record<string, string> = {};
+    for (const path of setPaths) randomBattleDates[path] = await lastChange(path);
     const files: Record<string, string> = {};
-    for (const path of paths) files[path] = await git('show', `${commit}:${path}`);
+    for (const path of [...paths, ...setPaths].sort(compareCodeUnits)) files[path] = await git('show', `${commit}:${path}`);
     const tierMods = modPaths.flatMap(path => /^data\/mods\/([^/]+)\/formats-data\.ts$/.exec(path)?.[1] ?? []).sort(compareCodeUnits);
-    return { commit, asOf: dateOf(new Date(changed[1]!).toISOString()), files, tierMods };
+    return { commit, asOf, randomBattleDates, randomBattleFiles, files, tierMods };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

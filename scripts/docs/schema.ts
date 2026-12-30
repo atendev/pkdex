@@ -73,6 +73,24 @@ export const PAGES: readonly SchemaPage[] = [
   { file: 'formats', title: 'Formats', root: 'FormatsFile', about: '`competitive/formats.json`, read through `dex.competitive.formats()`. It cannot tell whether a team is legal.' },
   { file: 'ability-ratings', title: 'Ability ratings', root: 'AbilityRatingsFile', about: '`competitive/ability-ratings.json`, read through `dex.competitive.abilityRatings()`.' },
   { file: 'cap-tiers', title: 'CAP tiers', root: 'CapTiersFile', about: '`cap/tiers.json`, read through `dex.cap.tiers()`.' },
+  { file: 'random-battle-pools', title: 'Random-battle pools', root: 'RandomBattlePoolFile', about: 'The pools Showdown\'s random formats build sets from, `competitive/random-battles/{ruleset}/{kind}.json`, read through `dex.competitive.randomBattles(ruleset, kind)`. CAP\'s are under `cap/random-battles/`, read through `dex.cap.randomBattles`.', intro: () => [
+    'A move is a move ID, or `{move: "hidden-power", type}` for a Hidden Power of one type. The same holds in [factory sets](./random-battle-factory.md).', '',
+    '| `kind` | Rulesets | Formats that use the file |', '|---|---|---|',
+    '| `singles` | `1` to `9`, `gen7letsgo`, `gen8bdsp`, `champions` | Random Battle of the ruleset, and its Multi, Blitz and Monotype variants; `9` in CAP has CAP\'s sets |',
+    '| `doubles` | `9`, `champions` | Random Doubles Battle |',
+    '| `little-cup` | `9` | Baby Random Battle |',
+    '| `free-for-all` | `9` | Free-For-All Random Battle |',
+    '| `roster-ranch-rumble` | `champions` | Roster Ranch Rumble |', '',
+  ] },
+  { file: 'random-battle-factory', title: 'Random-battle factory sets', root: 'RandomBattleFactoryFile', about: 'Ready-made sets of Showdown\'s factory formats, in the same folders as the [pools](./random-battle-pools.md).', intro: () => [
+    '| `kind` | Rulesets | Formats that use the file |', '|---|---|---|',
+    '| `battle-factory` | `6`, `7`, `8`, `9` | Battle Factory |',
+    '| `bss-factory` | `7`, `8`, `9` | BSS Factory |',
+    '| `1v1-factory` | `9`; CAP `8` | 1v1 Factory, CAP 1v1 |', '',
+  ] },
+  { file: 'random-battle-matchups', title: 'Draft Factory matchups', root: 'RandomBattleDraftFile', about: 'The team pairs of Draft Factory, `dex.competitive.randomBattles(\'9\', \'draft-factory\')`.', intro: () => [
+    'On disk the matchups are `competitive/random-battles/9/draft-factory/index.json` and numbered parts `1.json`, `2.json` and so on, each with the same header and at most 250 matchups. The index has `parts`, a list of `{first, count}`: the position of each part\'s first matchup and how many it holds. Read the parts through the index, as their number can change between releases.', '',
+  ] },
   { file: 'meta', title: 'Meta', root: 'Meta', about: 'The `meta.json` record at the root of the data tree.' },
 ];
 

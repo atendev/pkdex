@@ -3,6 +3,7 @@ import { checkItemHolders, checkVersionGroupIndexes } from '../checks/indexes';
 import { collectIds } from '../release/diff';
 import type { CapBuild } from '../build/cap';
 import type { Competitive } from '../build/competitive';
+import { splitDraftFile } from '../build/randomBattles';
 import { checkApart } from '../checks/apart';
 import type { SpecialEntry } from '../schema/apart';
 import { flattenRenames, type RenameEntry } from './renames';
@@ -254,6 +255,12 @@ export function buildLayout(input: LayoutInput): LayoutResult {
     put('competitive/ability-ratings.json', competitive.abilityRatings);
     put('cap/tiers.json', competitive.capTiers);
     counts.competitiveFormats = Object.keys(competitive.formats.formats).length;
+  }
+  for (const [folder, sets] of [['competitive/random-battles', competitive.randomBattles], ['cap/random-battles', competitive.capRandomBattles]] as const) {
+    for (const [name, file] of Object.entries(sets ?? {})) {
+      if (file.kind === 'draft-factory') for (const [path, value] of splitDraftFile(`${folder}/${name}`, file)) put(path, value);
+      else put(`${folder}/${name}.json`, file);
+    }
   }
   for (const id of sortedKeys(special)) put(`special/${id}.json`, special[id]);
   writeEntities('special', special, sortedKeys(special).map(id => ({ ...head(special[id] as Rec), ...pick(special[id] as Rec, ['num', 'kind', 'types', 'versionGroups', 'formeOf']) })));

@@ -23,5 +23,9 @@ Implements: [How random-battle sets ship](../../restore-omitted-data/tickets/024
 
 ## Done when
 
-- [ ] All files build from the same commit as the tiers, about 580 KiB compressed.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] All files build from the same commit as the tiers, about 580 KiB compressed.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+Random-battle sets ship as 28 files (31 on disk, with the Draft Factory parts) in `data/competitive/random-battles/` and `data/cap/random-battles/`, read with `dex.competitive.randomBattles` and `dex.cap.randomBattles`, from the same Showdown commit as the tiers. No full data build from fresh sources has run. Details: [decision report](../assets/012-random-battles-report.md).

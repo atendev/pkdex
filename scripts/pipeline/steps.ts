@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildCap } from '../build/cap';
 import { buildCompetitive } from '../build/competitive';
+import { buildRandomBattles } from '../build/randomBattles';
 import { buildSpecial } from '../build/special';
 import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
@@ -273,11 +274,18 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'competitive',
-    inputs: ['rawShowdownCompetitive', 'formes', 'abilities', 'cap', 'special'],
+    inputs: ['rawShowdownCompetitive', 'formes', 'moves', 'abilities', 'items', 'natures', 'types', 'cap', 'special'],
     outputs: ['competitive', 'competitiveMatched', 'competitiveUnmatched', 'competitiveFindings'],
-    run(bag) {
+    async run(bag) {
       const built = buildCompetitive({ source: bag.rawShowdownCompetitive, formes: bag.formes, abilities: bag.abilities, cap: bag.cap, special: bag.special });
-      return { competitive: built.competitive, competitiveMatched: built.matched, competitiveUnmatched: built.unmatched, competitiveFindings: built.findings };
+      const sets = buildRandomBattles({
+        source: bag.rawShowdownCompetitive, crosswalk: await loadRepoCrosswalk(), cap: bag.cap,
+        records: { formes: bag.formes, moves: bag.moves, abilities: bag.abilities, items: bag.items, natures: bag.natures, types: bag.types },
+      });
+      return {
+        competitive: { ...built.competitive, randomBattles: sets.randomBattles, capRandomBattles: sets.capRandomBattles },
+        competitiveMatched: built.matched, competitiveUnmatched: built.unmatched, competitiveFindings: [...built.findings, ...sets.findings],
+      };
     },
   }),
   step({
