@@ -2,6 +2,8 @@
 type: task
 blocked_by: [002-loading-and-limits, 004-species-item-fields]
 assets: []
+claimed_by: wayfinder-master-1798449430
+claimed_at: 2026-12-30T08:56:15Z
 ---
 
 # Ship Pokémon Conquest data
