@@ -13,6 +13,7 @@ import { buildEffortLevels } from '@build/effortLevels';
 import { buildStatusConditions } from '@build/statusConditions';
 import { buildContests } from '@build/contests';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
+import { checkPretBerries, checkPretContests } from '../history/pretContests';
 import yieldCorrections from '../../tables/berry-yield-corrections.json';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
@@ -935,7 +936,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'contests',
-    inputs: ['moveSnapshots', 'bulbapedia', 'rawMoveContests', 'rawContestTypes', 'rawContestEffects', 'rawSuperContestEffects', 'rawContestCombos', 'rawSuperContestCombos'],
+    inputs: ['moveSnapshots', 'bulbapedia', 'rawMoveContests', 'rawContestTypes', 'rawContestEffects', 'rawSuperContestEffects', 'rawContestCombos', 'rawSuperContestCombos', 'rawPret'],
     outputs: ['moveContests', 'contests'],
     run(bag) {
       const built = buildContests({
@@ -943,17 +944,20 @@ export const STEPS: readonly Step[] = [
         combos: bag.rawContestCombos, superCombos: bag.rawSuperContestCombos, spectacularMove: id => bag.bulbapedia.spectacularMove(id),
         spectacularCombos: bag.bulbapedia.spectacularCombos(), show: bag.bulbapedia.superContestShow(),
       });
+      checkPretContests(bag.rawPret, Object.values(bag.moveSnapshots), built.moves);
       return { moveContests: built.moves, contests: built.file };
     },
   }),
   step({
     name: 'berries',
-    inputs: ['itemSnapshots', 'bulbapedia', 'rawBerries'],
+    inputs: ['itemSnapshots', 'bulbapedia', 'rawBerries', 'rawPret'],
     outputs: ['berries', 'farmHarvests'],
     run(bag) {
       const items = Object.values(bag.itemSnapshots);
+      const berries = buildBerries({ items, rows: bag.rawBerries, pages: bag.bulbapedia.berryPages(), curry: bag.bulbapedia.curryRarities(), corrections: yieldCorrections });
+      checkPretBerries(bag.rawPret, berries);
       return {
-        berries: buildBerries({ items, rows: bag.rawBerries, pages: bag.bulbapedia.berryPages(), curry: bag.bulbapedia.curryRarities(), corrections: yieldCorrections }),
+        berries,
         farmHarvests: buildFarmHarvests(bag.bulbapedia.farmHarvests(), items),
       };
     },

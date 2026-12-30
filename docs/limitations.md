@@ -97,7 +97,7 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 |---|---|---|---|
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 26 | A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite. | `apricorn`, `ball-of-mud`, `black-tumblestone`, `bugwort`, `caster-fern`, and 21 more |
-| item | 177 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 172 more |
+| item | 210 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 205 more |
 | item | 15 | No PokeAPI sprite exists for this item, or the item has no PokeAPI row. | `berry`, `berserk-gene`, `bitter-berry`, `burnt-berry`, `gold-berry`, and 10 more |
 <!-- generated:end sprite-gaps -->
 

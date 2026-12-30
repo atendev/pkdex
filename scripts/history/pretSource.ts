@@ -6,11 +6,12 @@ import { promisify } from 'node:util';
 import { dateOf, sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
+import { decodeEmeraldBerries, decodeEmeraldContests, decodePlatinum, type PretContestData } from './pretContests';
 
 const execFileAsync = promisify(execFile);
 
-/** The five pret disassemblies read. pokeyellow, pokeruby, pokesapphire and the other pret projects are not. */
-export const PRET_REPOS = ['pokered', 'pokegold', 'pokecrystal', 'pokeemerald', 'pokefirered'] as const;
+/** The six pret disassemblies read. pokeyellow, pokeruby, pokesapphire and the other pret projects are not. */
+export const PRET_REPOS = ['pokered', 'pokegold', 'pokecrystal', 'pokeemerald', 'pokefirered', 'pokeplatinum'] as const;
 export type PretRepo = (typeof PRET_REPOS)[number];
 
 export interface PretPin {
@@ -28,6 +29,7 @@ export const PRET_PINS: Readonly<Record<PretRepo, PretPin>> = {
   pokecrystal: { url: 'https://github.com/pret/pokecrystal.git', commit: '96e5274b540c3b7f82be6622c18b6c419ea81f72', readmeSha256: '94ef6e9d391b4d65c2f3f1d8c39aee7350a9b17ea062a824c01d8b19ceba6298', note: "Document Buena's midnight radio sign-off glitch (#1275), 2026-11-26" },
   pokeemerald: { url: 'https://github.com/pret/pokeemerald.git', commit: '6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516', readmeSha256: '5ed60cb1aaa9ec6f7c01bea7f166a8208d287799d566dec550d2ed5d067426dd', note: 'GFLib improvements (#2390), 2026-12-07' },
   pokefirered: { url: 'https://github.com/pret/pokefirered.git', commit: 'ce6406d8c2eaf46d543c8a2606de0c3cb1951982', readmeSha256: 'ab59004406fa7c682aed5f7d034e527ac9b9c8cf4a0257920b1340bc25e99f3d', note: 'Fix Various Doubles-related AI Bugs (#772), 2026-10-20' },
+  pokeplatinum: { url: 'https://github.com/pret/pokeplatinum.git', commit: 'e57ce1b02786345c7f8f21adde44befb5820a96d', readmeSha256: 'bc566a8fe093c14d9a5b0fffa7f5c22a7917250926e8c51425297c09b5e57001', note: 'Fix SDAT naix values (#1362), 2026-12-29' },
 };
 
 export const PRET_README = 'README.md';
@@ -57,7 +59,7 @@ export interface PretTable {
 }
 
 /** The compact extract that the cache holds and the build reads. Numbers only. */
-export interface PretData {
+export interface PretData extends PretContestData {
   repos: Record<PretRepo, { url: string; commit: string; readmeSha256: string; /** SHA-256 over the names and hashes of the files read, sorted. */ filesSha256: string }>;
   tables: Record<PretTableName, PretTable>;
   /** The engine's constant for a new Pokémon's friendship in Generation 2. Every species holds it: the base data has no friendship byte. */
@@ -367,7 +369,11 @@ export function extractPret(files: Readonly<Record<PretRepo, Readonly<Record<str
     crystal: decodeWildItemRule(readers.pokecrystal.text('engine/battle/core.asm'), 'pokecrystal engine/battle/core.asm'),
   };
   const baseHappiness = { gold: happiness('pokegold'), crystal: happiness('pokecrystal') };
+  const platinum = decodePlatinum(Object.keys(files.pokeplatinum).filter(p => p.startsWith('res/')).map(p => [p, readers.pokeplatinum.text(p)] as const), readers.pokeplatinum.text('generated/moves.txt'));
+  const moveNumbers = cDefines(readers.pokeemerald.text('include/constants/moves.h'));
   return {
+    berries: { e: decodeEmeraldBerries(readers.pokeemerald.text('src/berry.c')), pt: platinum.berries },
+    contests: { e: decodeEmeraldContests(readers.pokeemerald.text('src/data/contest_moves.h'), moveNumbers), pt: platinum.contests },
     repos: Object.fromEntries(PRET_REPOS.map(repo => [repo, { url: PRET_PINS[repo].url, commit: pins[repo].commit, readmeSha256: readme[repo], filesSha256: readers[repo].digest() }])) as PretData['repos'],
     tables,
     baseHappiness,
@@ -380,8 +386,9 @@ export const PRET_PATHS: Readonly<Record<PretRepo, readonly string[]>> = {
   pokered: ['/README.md', '/constants/pokedex_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/'],
   pokegold: ['/README.md', '/constants/pokemon_constants.asm', '/constants/item_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/engine/battle/core.asm'],
   pokecrystal: ['/README.md', '/constants/pokemon_constants.asm', '/constants/item_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/engine/battle/core.asm'],
-  pokeemerald: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h'],
+  pokeemerald: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h', '/include/constants/moves.h', '/src/berry.c', '/src/data/contest_moves.h'],
   pokefirered: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h'],
+  pokeplatinum: ['/README.md', '/res/items/data/*_berry.json', '/res/moves/*/data.json', '/generated/moves.txt'],
 };
 
 async function walk(dir: string, base = ''): Promise<string[]> {
@@ -441,12 +448,12 @@ export const pretAdapter = sourceAdapter({
     for (const name of PRET_TABLES) if (value.tables?.[name]?.rows.length !== PRET_COUNTS[name] + 1) throw new Error(`pret cache holds a ${name} table of another length`);
   },
   /**
-   * Five pret disassemblies read at pinned commits. None has a licence file, so the evidence is the hash of each README (which names no terms)
+   * Six pret disassemblies read at pinned commits. None has a licence file, so the evidence is the hash of each README (which names no terms)
    * and of the files read: only numbers are kept.
    */
   record: ({ value, fetchedAt }: Fetched<PretData>) => ({
     fetched: dateOf(fetchedAt),
-    license: { spdx: 'none', note: 'No licence file in any of the five repositories at the pins. Only numeric facts are read.' },
+    license: { spdx: 'none', note: 'No licence file in any of the six repositories at the pins. Only numeric facts are read.' },
     repos: sortKeys(Object.fromEntries(Object.entries(value.repos).map(([name, r]) => [name, { repo: r.url, commit: r.commit, readmeSha256: r.readmeSha256, filesSha256: r.filesSha256 }]))),
   }),
 });

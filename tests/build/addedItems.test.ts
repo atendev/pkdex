@@ -11,7 +11,7 @@ const byId = new Map(entries.map(e => [e.id, e]));
 test('every added item has a unique id, a category and the generation of its game', () => {
   expect(byId.size).toBe(entries.length);
   expect(entries.filter(e => e.introducedIn === 8)).toHaveLength(135);
-  expect(entries.filter(e => e.introducedIn === 9)).toHaveLength(42);
+  expect(entries.filter(e => e.introducedIn === 9)).toHaveLength(75);
 });
 
 test('every Arceus item number but the unreleased Strange Ball has an item', () => {

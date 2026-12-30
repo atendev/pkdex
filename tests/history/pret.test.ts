@@ -133,7 +133,7 @@ describe('the wild held item rule', () => {
 });
 
 describe('the committed extract', () => {
-  test('is the five pinned commits with their README hashes, and holds numbers only', () => {
+  test('is the six pinned commits with their README hashes, and holds numbers only', () => {
     for (const repo of PRET_REPOS) {
       expect(fixture.repos[repo]).toMatchObject({ url: PRET_PINS[repo].url, commit: PRET_PINS[repo].commit, readmeSha256: PRET_PINS[repo].readmeSha256 });
       expect(fixture.repos[repo].filesSha256).toMatch(/^[0-9a-f]{64}$/);
@@ -151,7 +151,7 @@ describe('the committed extract', () => {
   });
 
   test('extractPret fails when a repository is missing a file', () => {
-    expect(() => extractPret({ pokered: {}, pokegold: {}, pokecrystal: {}, pokeemerald: {}, pokefirered: {} })).toThrow('README.md');
+    expect(() => extractPret({ pokered: {}, pokegold: {}, pokecrystal: {}, pokeemerald: {}, pokefirered: {}, pokeplatinum: {} })).toThrow('README.md');
   });
 });
 
