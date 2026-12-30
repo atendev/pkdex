@@ -45,6 +45,11 @@ describe('Bulbapedia trainer pages', () => {
   });
 });
 
+test('reads the Eevee of a caption, not the setting after it', () => {
+  const [block] = extractTrainers('{{Party|name=Blue|caption={{BlueEevee|Vaporeon|evolved=no}}}}{{Pokémon|ndex=0133}}{{Party/end}}').blocks;
+  expect(block!.caption).toBe('Vaporeon');
+});
+
 test("leaves a link's qualifier out of a name and class", () => {
   const [block] = extractTrainers('{{Trainerentry|x.png|Team Rocket (Trainer class)|[[Silver (game)]]|{{PDollar}}100|1|023|Ekans|M|5|None}}').blocks;
   expect(block!.trainers[0]).toMatchObject({ class: 'Team Rocket', name: 'Silver' });

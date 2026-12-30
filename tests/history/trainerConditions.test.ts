@@ -62,7 +62,6 @@ describe('trainer block captions', () => {
     expect(readCaption('Jolteon')).toEqual({ when: { rivalEevee: 'jolteon' } });
     expect(readCaption('dark')).toEqual({ when: { tower: 'darkness' } });
     expect(readCaption('Pokémon Sword')).toEqual({ games: ['sword'] });
-    expect(readCaption('evolved=no')).toEqual({});
     expect(readCaption('If Verde appears here:')).toBeUndefined();
   });
 });
@@ -91,6 +90,8 @@ describe('the games of a trainer block', () => {
     expect(readGames({ game: '6', headings: ['Trainers'] }, 'kalos')).toEqual(['x', 'y']);
     expect(readGames({ game: '4', headings: [] }, 'kanto')).toEqual(['heartgold', 'soulsilver']);
     expect(readGames({ game: '6', headings: [] })).toBeUndefined();
+    expect(readGames({ game: '3', headings: ['Generation III'] }, 'kanto')).toEqual(['firered', 'leafgreen']);
+    expect(readGames({ headings: ['Generation IV'] }, 'sinnoh')).toEqual(['diamond', 'pearl', 'platinum']);
   });
 
   test('gives no game for a title pkdex does not hold, and nothing for a block that names none', () => {

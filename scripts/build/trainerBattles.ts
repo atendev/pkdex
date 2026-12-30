@@ -15,7 +15,8 @@ export interface TrainerContext {
   ability(name: string): string | undefined;
   type(name: string): string | undefined;
   location(name: string): string | undefined;
-  region(location: string): string | undefined;
+  /** The region of a location, else the one a place's name says, as in `Victory Road (Kanto)`. */
+  region(location: string | undefined, name: string): string | undefined;
   facility(page: string): string | undefined;
   /** The games of a page whose own marks are wider than the place exists in. */
   games(page: string): string[] | undefined;
@@ -147,7 +148,7 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
   const caption = block.caption === undefined ? {} : readCaption(block.caption);
   if (!caption) return { reason: `caption that cannot be expressed: ${block.caption}` };
   const location = context.place(page) ?? context.location(block.location ?? page);
-  const games = context.games(page) ?? caption.games ?? readGames(block, location && context.region(location));
+  const games = context.games(page) ?? caption.games ?? readGames(block, context.region(location, block.location ?? page));
   if (!games) return { reason: 'no game stated' };
   if (games.length === 0) return { reason: 'game that pkdex does not hold' };
   const scope: Scope = { context, games, dropped: [] };
@@ -174,6 +175,8 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
 
 export interface FoundBattle {
   kind: TrainerBlock['kind'];
+  /** The title of the page that has the table. */
+  page: string;
   battle: UnnumberedBattle;
   /** For a captioned block: the headings it stands under. Blocks of one group, place and people are one battle with a team each. */
   group?: string;
@@ -198,7 +201,18 @@ function gather(found: readonly FoundBattle[]): FoundBattle[] {
   });
 }
 
-type Found = Pick<FoundBattle, 'kind' | 'battle'>;
+type Found = Pick<FoundBattle, 'kind' | 'page' | 'battle'>;
+
+/** Which table's values are kept: the page of the person fought, then any team block, then a location table. */
+const rank = ({ kind, page, battle }: Found) => (kind === 'row' ? 2 : battle.trainers.some(t => t.name && page.startsWith(t.name)) ? 0 : 1);
+
+/**
+ * Two pages that each have a table of one person are one battle written twice. A grunt, or two tables of one page, may be two trainers who look alike.
+ */
+function writtenTwice(a: Found, b: Found): boolean {
+  const lines = ({ battle }: Found) => JSON.stringify(battle.trainers.map(t => t.teams.map(lineUp)));
+  return a.page !== b.page && b.battle.trainers.every(t => t.name && !/grunt/i.test(t.name)) && lines(a) === lines(b);
+}
 
 /** Who fights where and in which games, without the names, which two tables may write at different lengths. */
 const meeting = ({ games, location, facility, trainers }: UnnumberedBattle) => [games, location ?? facility, trainers.map(t => t.class)];
@@ -223,12 +237,16 @@ const renamed = (battle: UnnumberedBattle, other: UnnumberedBattle): UnnumberedB
 /** One team's Pokémon and levels, which a table without a condition shares with the team it repeats. */
 const lineUp = (team: TrainerTeam) => JSON.stringify(team.members.map(m => [m.forme, m.level]));
 
+/** The order of a moveset says nothing. */
+const sameMoves = (a: unknown, b: unknown) => Array.isArray(a) && Array.isArray(b) && JSON.stringify(a.toSorted()) === JSON.stringify(b.toSorted());
+
 /** Fills `into` with what `from` states. A value both state and do not agree on is named in `differ`, and `into` keeps its own. */
 function fill(into: object, from: object, field: string, differ: Set<string>): void {
   const target = into as Record<string, unknown>;
   for (const [name, value] of Object.entries(from)) {
     const kept = target[name];
     if (kept === undefined) target[name] = value;
+    else if (name === 'moves' && sameMoves(kept, value)) continue;
     else if (typeof value === 'object' && value !== null) fill(kept as object, value, /^\d+$/.test(name) ? field : name, differ);
     else if (kept !== value) differ.add(/^\d+$/.test(name) ? field : name === 'amount' || name === 'currency' ? field : name);
   }
@@ -274,7 +292,7 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
     }
   };
   // Team blocks first, so their values are the ones kept.
-  for (const { kind, battle } of gather(found).toSorted((a, b) => Number(a.kind === 'row') - Number(b.kind === 'row'))) {
+  for (const { kind, page, battle } of gather(found).toSorted((a, b) => rank(a) - rank(b))) {
     const same = sameBattle(battle);
     const alike = byShape.get(same) ?? [];
     byShape.set(same, alike);
@@ -283,9 +301,10 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
       .map(other => ({ other, ...filled(other.battle, renamed(battle, other.battle)) }));
     // Two tables of one kind that differ are two trainers who look alike, such as two grunts of a floor.
     // A name written at two lengths is one person.
-    const match = tried.find(t => t.differ.size === 0) ?? tried.find(t => t.other.kind !== kind || t.other.battle.trainers.some((one, i) => one.name !== battle.trainers[i]!.name));
+    const match = tried.find(t => t.differ.size === 0)
+      ?? tried.find(t => t.other.kind !== kind || t.other.battle.trainers.some((one, i) => one.name !== battle.trainers[i]!.name) || writtenTwice(t.other, { kind, page, battle }));
     if (!match) {
-      alike.push({ kind, battle: structuredClone(battle) });
+      alike.push({ kind, page, battle: structuredClone(battle) });
       continue;
     }
     match.other.battle = match.into;
@@ -352,10 +371,13 @@ export function buildTrainers({ pages, context, ids, recorded, versionGroup }: T
       }
       for (const note of result.dropped) list(title, `value dropped: ${note}`);
       for (const { class: label } of block.trainers) if (label) classes[idOf(label)] ??= label;
-      found.push({ kind: block.kind, battle: result.battle, ...(block.caption !== undefined && { group: JSON.stringify([title, block.headings]) }) });
+      found.push({ kind: block.kind, page: title, battle: result.battle, ...(block.caption !== undefined && { group: JSON.stringify([title, block.headings]) }) });
     }
   }
-  const { battles, table } = numberBattles(mergeBattles(found, recorded), ids);
+  const merged = mergeBattles(found, recorded);
+  const untold = merged.find(b => b.trainers.some(t => t.teams.filter(team => !team.when).length > 1));
+  if (untold) throw new Error(`Trainers: teams that no condition tells apart, ${untold.location ?? untold.facility} ${untold.trainers.map(t => t.name ?? t.class).join('+')}`);
+  const { battles, table } = numberBattles(merged, ids);
   const groups = Map.groupBy(battles.flatMap(battle => [...new Set(battle.games.map(versionGroup))].map(group => ({ group, battle }))), one => one.group);
   return {
     files: [
@@ -432,9 +454,10 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
       // A gym stands in its town, and a page tells two places of one name apart by the region after it.
       const [, town] = / Gym$/.test(name) ? [name, name.replace(/ Gym$/, '')] : [];
       const [, place, region] = /^(.+) \((\w+)\)$/.exec(name) ?? [];
-      return find(name) ?? (town ? find(`${town} City`) ?? find(`${town} Town`) : undefined) ?? (place ? find(`${region} ${place}`) : undefined);
+      // A table leaves out that a route is over water.
+      return find(name) ?? find(name.replace(/ Route (?=\d+$)/, ' Sea Route ')) ?? (town ? find(`${town} City`) ?? find(`${town} Town`) : undefined) ?? (place ? find(`${region} ${place}`) : undefined);
     },
-    region: location => locations[location]?.region,
+    region: (location, name) => (location && locations[location]?.region) || /\b(Kanto|Johto|Hoenn|Orre|Sinnoh|Unova|Kalos|Alola|Galar|Hisui|Paldea)\b/.exec(name)?.[1]!.toLowerCase(),
     facility: page => facilities[page],
     games: page => pageGames[page]?.slice(),
     place: page => pagePlaces[page],

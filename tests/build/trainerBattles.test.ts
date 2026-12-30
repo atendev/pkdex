@@ -41,7 +41,7 @@ describe('a trainer block as a battle', () => {
     const captioned = (caption: string) => {
       const result = at({ ...zeke, kind: 'party', caption, trainers: [{ class: 'Rival', name: 'Hugh', prize: [], mons: [{ dex: '624' }] }] });
       if (!('battle' in result)) throw new Error(result.reason);
-      return { kind: 'party' as const, battle: result.battle, group: 'Aspertia City' };
+      return { kind: 'party' as const, page: 'Hugh', battle: result.battle, group: 'Aspertia City' };
     };
     const [battle, ...rest] = mergeBattles([captioned('Tepig'), captioned('Snivy')], () => false);
     expect(rest).toEqual([]);
@@ -64,7 +64,7 @@ describe('the same battle twice', () => {
   const built = (block: TrainerBlock, kind: 'row' | 'party') => {
     const result = at(block);
     if (!('battle' in result)) throw new Error(result.reason);
-    return { kind, battle: result.battle };
+    return { kind, page: kind, battle: result.battle };
   };
   const other: TrainerBlock = { ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [{ v: '1,400' }], mons: [{ dex: '624', level: [{ v: '43', note: difficulty(39, 47) }] }] }] };
 
@@ -109,7 +109,7 @@ describe('teams under conditions', () => {
     const found = (caption?: string) => {
       const result = at({ ...zeke, kind: 'party', ...(caption && { caption }), trainers: [{ class: 'Rival', name: 'Hugh', prize: [], mons: [{ dex: '624' }] }] });
       if (!('battle' in result)) throw new Error(result.reason);
-      return { kind: 'party' as const, battle: result.battle, ...(caption && { group: 'Aspertia City' }) };
+      return { kind: 'party' as const, page: 'Hugh', battle: result.battle, ...(caption && { group: 'Aspertia City' }) };
     };
     expect(mergeBattles([found(), found('Tepig')], () => false)).toHaveLength(1);
   });
@@ -118,10 +118,28 @@ describe('teams under conditions', () => {
     const named = (name: string) => {
       const result = at({ ...zeke, trainers: [{ ...zeke.trainers[0]!, name }] });
       if (!('battle' in result)) throw new Error(result.reason);
-      return { kind: 'row' as const, battle: result.battle };
+      return { kind: 'row' as const, page: 'Unova Route 9', battle: result.battle };
     };
     expect(mergeBattles([named('Steven'), named('Steven Stone')], () => false)).toHaveLength(1);
     expect(mergeBattles([named('Steven'), named('Zeke')], () => false)).toHaveLength(2);
+  });
+});
+
+describe('one person on two pages', () => {
+  const found = (page: string, prize: string, moves: string[]) => {
+    const result = at({ ...zeke, kind: 'party', trainers: [{ class: 'Leader', name: 'Cheren', prize: [{ v: prize }], mons: [{ dex: '624', level: [{ v: '13' }], moves }] }] });
+    if (!('battle' in result)) throw new Error(result.reason);
+    return { kind: 'party' as const, page, battle: result.battle };
+  };
+
+  test('is one battle, with the values of the page named for the person', () => {
+    const [battle, ...rest] = mergeBattles([found('Unova Route 9', '100', ['Bite']), found('Cheren', '200', ['Bite'])], () => true);
+    expect(rest).toEqual([]);
+    expect(battle!.trainers[0]!.teams[0]!.prize).toEqual({ amount: 200, currency: 'pokedollar' });
+  });
+
+  test('takes a moveset in another order as the same', () => {
+    expect(mergeBattles([found('Cheren', '100', ['Bite', 'Leer']), found('Cheren', '100', ['Leer', 'Bite'])], () => false)).toHaveLength(1);
   });
 });
 

@@ -167,19 +167,24 @@ const REGION_GAMES: Readonly<Record<string, readonly string[]>> = {
   paldea: ['scarlet', 'violet'],
 };
 
+/** A generation as a whole says nothing about where: the games of it that have the region, or every game where one region is in all of them. */
+function narrowed(generation: readonly string[], region: string | undefined): string[] | undefined {
+  if (region === undefined) return Object.values(REGION_GAMES).some(there => generation.every(id => there.includes(id))) ? [...generation] : undefined;
+  const there = generation.filter(id => REGION_GAMES[region]?.includes(id));
+  return there.length ? there : undefined;
+}
+
 /**
  * The games a block holds in: its `game` code, else the innermost heading that names games. A generation number is narrowed by the heading, else by the region of the
  * block's location, and gives nothing where neither does.
  */
 export function readGames({ game, headings }: { game?: string; headings: readonly string[] }, region?: string): string[] | undefined {
   const named = headings.map(titles).findLast(ids => ids !== undefined);
-  if (game === undefined) return named;
+  if (game === undefined) return named && (GENERATIONS.some(g => g.join() === named.join()) ? narrowed(named, region) : named);
   if (/^[1-9]$/.test(game)) {
     const generation = GENERATIONS[Number(game) - 1]!;
     const both = named?.filter(id => generation.includes(id));
-    if (both?.length) return both;
-    const there = generation.filter(id => region !== undefined && REGION_GAMES[region]?.includes(id));
-    return there.length ? there : undefined;
+    return both?.length && both.length < generation.length ? both : narrowed(generation, region);
   }
   if (game in CODES) return [...CODES[game]!];
   return titles(game);
@@ -194,8 +199,6 @@ export function readCaption(caption: string): { when?: TrainerTeamCondition; gam
   if (STARTERS.includes(word)) return { when: { starter: word as NonNullable<TrainerTeamCondition['starter']> } };
   if (['vaporeon', 'jolteon', 'flareon'].includes(word)) return { when: { rivalEevee: word as NonNullable<TrainerTeamCondition['rivalEevee']> } };
   if (word === 'dark' || word === 'water') return { when: { tower: word === 'dark' ? 'darkness' : 'waters' } };
-  // A setting of the page's own layout, not a caption.
-  if (word === 'evolved=no') return {};
   const games = caption in CODES ? CODES[caption] : titles(caption);
   return games?.length ? { games: [...games] } : undefined;
 }

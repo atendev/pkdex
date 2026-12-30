@@ -109,7 +109,8 @@ export function plainText(text: string): string {
       if (key === 'tt' || key.startsWith('color') || key === 'dl') return rest[1] ?? rest[0] ?? '';
       if (key === 'game2') return rest.join(' ');
       if (key === 'game' || key === 'g' || key === 'gen') return rest[0] ?? '';
-      return rest.at(-1) ?? name!;
+      // A setting of a template, such as `evolved=no`, is not what it shows.
+      return rest.findLast(a => !/^\w+=/.test(a)) ?? name!;
     });
   }
   return out.replace(/\s+/g, ' ').trim();
