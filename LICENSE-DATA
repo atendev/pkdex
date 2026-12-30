@@ -1323,7 +1323,7 @@ numbers and game descriptions of the added items of tables/added-items.json; and
 older names of moves, abilities and items and the bag pocket of each generation,
 from the pages listed in tables/entity-pages.json; and the Champions first lineup, tutorial
 teams and gift Pokémon, and the Pokémon asked for and place of in-game trades, from the
-Roster Ranch, Champions distribution and In-game trade pages. Also read for the cooking files under cooking/: the Sandwich, Sandwich recipe, Ingredient, Curry, Donut, butter, Poffin, Pokéblock, Poké Puff, Apriblender, Poké Bean, Pokémon Refresh and Poké Pelago pages, with the donut power budgets and curry base experience from Serebii (www.serebii.net) and numbers from pret's code. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
+Roster Ranch, Champions distribution and In-game trade pages. Also read for the cooking files under cooking/: the Sandwich, Sandwich recipe, Ingredient, Curry, Donut, butter, Poffin, Pokéblock, Poké Puff, Apriblender, Poké Bean, Pokémon Refresh and Poké Pelago pages, with the donut power budgets and curry base experience from Serebii (www.serebii.net) and numbers from pret's code; and for the trainer battles under trainers/, the class and character names, teams and prizes of the trainer tables and team blocks of the pages listed in tables/trainer-pages.json. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
 fact about a game.
 
 Where PokeAPI has no description of a move, ability or item, pkdex also takes the

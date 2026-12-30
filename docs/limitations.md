@@ -669,3 +669,14 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - MissingNo.'s `bird` type has no type record.
 - Neither `dex.cap` nor `dex.special` exists on `dex.at(...)`.
 - No reuse terms for CAP names and designs were found beyond Pokémon Showdown's MIT licence.
+
+## Trainer battles
+
+`dex.trainers` holds what Bulbapedia's location tables and team blocks state.
+
+- Location tables give no moves, abilities, IVs, AI flags or used items, so most ordinary trainers have none. `area`, `role`, `dynamax`, `gigantamax` and `alpha` are not filled yet.
+- A battle type is stated only where a page notes it.
+- A table or block that names no game, names a Pokémon, move or item pkdex cannot join, or depends on a condition pkdex cannot express is left out. A value noted with such a condition is dropped. The build report lists each one by page.
+- Where two tables of one battle disagree, the team block ships, else the first table (`tables/trainer-conflicts.json`).
+- Stadium, Stadium 2 and Battle Revolution teams, random facility pools and trainer dialogue do not ship.
+

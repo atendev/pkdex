@@ -7609,7 +7609,7 @@ export interface Trainer {
 export interface TrainerBattle {
     /**
      * `{place}-{class}-{name}`, with a number for identical ones. A checked-in table fixes the numbers, so a rebuild never renumbers.
-     * @source derived (the place, else the facility, else `no-place`; then the class and name of each person; then the number from `tables/trainer-ids.json`)
+     * @source derived
      */
     id: string;
     /**
@@ -7657,7 +7657,7 @@ export interface TrainerBattle {
 export interface TrainerBattleIndexRow {
     /**
      * The battle's ID.
-     * @source derived (the ID of the record in the part)
+     * @source derived
      */
     id: string;
     /**
@@ -7685,7 +7685,7 @@ export interface TrainerBattleIndexRow {
     facility?: string;
     /**
      * The number of the part file that holds the record.
-     * @source derived (parts fill in ID order up to 800,000 bytes)
+     * @source derived
      */
     part: number;
 }

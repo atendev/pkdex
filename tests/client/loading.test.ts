@@ -19,7 +19,7 @@ test('species.get, formes.list and dex.at read only what they always read', asyn
   await dex.moves.get('surf');
   await dex.abilities.get('static');
   await dex.moves.list();
-  expect(every.filter(path => path.startsWith('conquest/') || path.startsWith('cooking/'))).toEqual([]);
+  expect(every.filter(path => path.startsWith('conquest/') || path.startsWith('cooking/') || path.startsWith('trainers/'))).toEqual([]);
   expect(every.filter(path => path.startsWith('competitive/') || path === 'cap/tiers.json' || path.startsWith('cap/random-battles/'))).toEqual([]);
 });
 
@@ -47,6 +47,21 @@ test('dex.cooking reads one food on its first call, and a view of another game h
   expect(reads.filter(path => path.startsWith('cooking/'))).toEqual(['cooking/curries.json']);
   expect(await (await dex.at('scarlet-violet')).cooking.get('curries')).toBeUndefined();
   expect(await dex.cooking.get('nothing' as never)).toBeUndefined();
+});
+
+test('dex.trainers reads the files of one version group, and a view gives no other group', async () => {
+  const row = { id: 'unova-route-9-biker-zeke', games: ['black-2'], trainers: [{ class: 'biker', name: 'Zeke' }], location: 'unova-route-9', part: 1 };
+  const battle = { id: row.id, games: row.games, location: row.location, trainers: [{ class: 'biker', name: 'Zeke', teams: [{ members: [{ forme: 'pawniard' }] }] }] };
+  const fixture = fixtureReader({ edit: files => {
+    files['trainers/black-2-white-2/index.json'] = [row];
+    files['trainers/black-2-white-2/1.json'] = [battle];
+  } });
+  const dex = createDex({ dataSource: fixture });
+  expect(await dex.trainers.list('black-2-white-2')).toEqual([row] as never);
+  expect(await dex.trainers.get('black-2-white-2', row.id)).toEqual(battle as never);
+  expect(await dex.trainers.list('x-y')).toEqual([]);
+  expect(await dex.trainers.classes()).toEqual({});
+  expect(await (await dex.at('scarlet-violet')).trainers.list('black-2-white-2')).toEqual([]);
 });
 
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {

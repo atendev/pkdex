@@ -560,3 +560,8 @@ What ships is decided in [ticket 012 of the decision map](../../.plan/maps/resto
 [Ticket 027 of the decision map](../../.plan/maps/restore-omitted-data/tickets/027-cooking-data-shape.md) decides what ships. Numbers, names and the games' descriptions come from Bulbapedia's Sandwich, Sandwich recipe, Ingredient, Curry, Donut and butter pages. Serebii's `scarletviolet/sandwich.shtml` and `swordshield/currydex.shtml` are read to check descriptions, and `legendsz-a/anshasdonuts.shtml` for the donut power budgets. PKHeX's `DonutInfo.Berries` (`DonutPocket9a.cs` at `cd20cbe`) is read for numbers only, as a check.
 
 Numbers for Poffins, Pokéblocks, Poké Puffs, Aprijuice and Poké Beans come from Bulbapedia's Poffin, Pokéblock, Poké Puff, Apriblender, Poké Bean, Pokémon Refresh and Poké Pelago pages. Serebii's Curry Dex page also gives the curry base experience. pret's number ships for the gold Pokéblock (`pokeemerald` `berry_blender.c` at `d2e25d2`, `pokeruby` at `5784633`), Platinum's Poffin smoothness floor and foul rule (`pokeplatinum` at `458f659`), the price of its shop Poffins (`veilstone_store_b1f/scripts.s`) and the Aprijuice stand (`pokeheartgold` `asm/unk_02031B0C.s` at `8b64f1e`). These are read once and not fetched by the build.
+
+## Update 2026-12-30: trainer battles
+
+[Ticket 019 of the decision map](../../.plan/maps/restore-omitted-data/tickets/019-trainer-records.md) decides what ships. The trainer tables and team blocks of the Bulbapedia pages listed in `tables/trainer-pages.json` give class and character names, numbers and join keys, through the MediaWiki API. No page text is kept.
+
