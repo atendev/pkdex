@@ -109,8 +109,8 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
 
   let weather = 0;
   for (const source of input.rows) {
-    // A weather spawn comes back, except the ones whose IVs the game fixes: the Galarian birds, the Swords of Justice, Keldeo, Spiritomb, Rotom and one Glalie.
-    const respawns = source.weather && !source.ivs;
+    // A weather spawn comes back, except the ones the game fixes IVs or moves for.
+    const respawns = source.weather && !source.ivs && !source.moves;
     if (respawns) weather++;
     if (respawns || source.promotion) continue;
     const at = `${source.array} species ${source.species} form ${source.form}`;
@@ -118,8 +118,10 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
     const forme = source.randomForm ? speciesByDex.get(source.species)?.formes[0] : look?.forme ?? input.formeOf(source.species, source.form);
     if (forme === undefined || !formes[forme]) { errors.push(`${at}: no such forme`); continue; }
 
+    // A one-time Pokémon that can cross into other areas, as the Galarian birds do, wanders like a roaming one.
+    const wanders = source.roaming || (source.weather && source.crossover);
     for (const game of source.games) {
-      const number = source.roaming ? undefined : source.egg ? source.eggLocation ?? source.location : source.location;
+      const number = wanders ? undefined : source.egg ? source.eggLocation ?? source.location : source.location;
       let location: string | undefined;
       if (number !== undefined) {
         location = places[game]?.[number];
@@ -153,7 +155,7 @@ export function buildSpecialEncounters(input: SpecialInput): SpecialBuild {
           asksFor = offered === ANY_POKEMON ? undefined : offered;
         }
         location ??= only(matching.map(e => e.location)) ?? only(trades.map(t => placeNamed(t.location, game)));
-      } else if (number === undefined && !source.roaming) {
+      } else if (number === undefined && !wanders) {
         location = only(matching.map(e => e.location));
       }
 

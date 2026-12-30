@@ -47,6 +47,8 @@ export interface PkhexSpecialRow {
   promotion?: true;
   /** A Sword and Shield row that names the weathers it is met in: a respawning Wild Area spawn, or a one-time legendary. */
   weather?: true;
+  /** It is also met in areas next to `location`, which lets a one-time Pokémon wander out of it. */
+  crossover?: true;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`PKHeX special ${where}: ${why}`); };
@@ -242,7 +244,7 @@ const RANDOM_FORM = 30;
 /** `IndividualValueSet`'s constructor order: Speed comes fourth. -1 leaves a stat random. */
 const IV_ORDER: readonly SpecialStat[] = ['hp', 'atk', 'def', 'spe', 'spa', 'spd'];
 /** The properties whose values are read. Every other property a class allows is parsed and dropped. */
-const READ = new Set(['Species', 'Form', 'Level', 'LevelMax', 'Location', 'MetLocation', 'EggLocation', 'Gender', 'Nature', 'Ability', 'IVs', 'FlawlessIVCount', 'Moves', 'FixedBall', 'HeldItem', 'TeraType', 'Shiny', 'IsTitan', 'IsEgg', 'IsAlpha', 'Weather', 'IsRoaming']);
+const READ = new Set(['Species', 'Form', 'Level', 'LevelMax', 'Location', 'MetLocation', 'EggLocation', 'Gender', 'Nature', 'Ability', 'IVs', 'FlawlessIVCount', 'Moves', 'FixedBall', 'HeldItem', 'TeraType', 'Shiny', 'IsTitan', 'IsEgg', 'IsAlpha', 'Weather', 'IsRoaming', 'Crossover']);
 
 interface Class {
   /** Constructor parameters in order. `_` is parsed and dropped. A trailing `?` marks an optional one. */
@@ -530,6 +532,7 @@ function decodeEntry(value: Value, ctx: Context): PkhexSpecialRow {
   const promotion = get('promotion');
   if (promotion && member(promotion, 'GlobalLinkPromotion', 'promotion') !== 'NotPromotion') row.promotion = true;
   if (get('weather')) row.weather = true;
+  if (get('crossover')) row.crossover = true;
   const roaming = get('isRoaming');
   // `EncounterStatic2` sets no flag: its `IsRoaming` computes it as Raikou, Entei or Suicune anywhere but location 23, the Tin Tower.
   if ((roaming && flag(roaming, 'IsRoaming')) || (cls === CLASSES.EncounterStatic2 && ROAMING_GEN2.has(species) && row.location !== TIN_TOWER)) row.roaming = true;

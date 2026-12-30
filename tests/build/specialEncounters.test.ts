@@ -33,6 +33,11 @@ describe('special encounters', () => {
     expect(rowsOf({ rows: [row({ location: 16, roaming: true })], pokeapi: { bulbasaur: [gift('static', 'cerulean-city')] } })).toEqual([{ game: 'red', forme: 'bulbasaur', kind: 'static', level: 5 }]);
   });
 
+  it('keeps a weather spawn with fixed moves, and gives a wandering one no location', () => {
+    expect(rowsOf({ rows: [row({ location: 16, weather: true, moves: [33] })] })![0]!.location).toBe('pallet-town');
+    expect(rowsOf({ rows: [row({ location: 16, weather: true, crossover: true, ivs: { perfect: 3 } })] })![0]!.location).toBeUndefined();
+  });
+
   it('takes a kind only from PokeAPI for the forme and game', () => {
     expect(rowsOf({ rows: [row({ location: 16 })] })).toEqual([{ game: 'red', forme: 'bulbasaur', level: 5, location: 'pallet-town' }]);
     expect(rowsOf({ rows: [row({ location: 16 })], pokeapi: { bulbasaur: [gift('static')] } })![0]!.kind).toBe('static');
