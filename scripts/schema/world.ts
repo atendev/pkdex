@@ -97,6 +97,52 @@ export const SpecialEncounterSchema = z.object({
   titan: z.literal(true).optional(),
 }).strict();
 
+export const RAID_KINDS = ['tera', 'tera-event', 'tera-seven-star', 'max-raid', 'max-raid-event', 'crystal-den', 'dynamax-adventure'] as const;
+export const RAID_MAPS = ['paldea', 'kitakami', 'blueberry'] as const;
+const Level = z.number().int().min(1).max(100);
+const Stars = z.number().int().min(1).max(7);
+const Scale = z.object({ min: z.number().int().min(0).max(255), max: z.number().int().min(0).max(255) }).strict();
+
+/** One row of `indexes/forme-raids/{formeId}.json`: one Pokémon a group battle can offer in one game. */
+export const RaidSchema = z.object({
+  game: Id,
+  forme: Id,
+  appearance: Id.optional(),
+  kind: z.enum(RAID_KINDS),
+  map: z.enum(RAID_MAPS).optional(),
+  locations: z.array(Id).min(1).optional(),
+  minStars: Stars.optional(),
+  maxStars: Stars.optional(),
+  minLevel: Level,
+  maxLevel: Level,
+  teraType: Id.optional(),
+  gender: Gender.optional(),
+  nature: Id.optional(),
+  abilitySlot: z.enum(['0', '1', 'H']).optional(),
+  moves: z.array(Id).min(1).max(4).optional(),
+  ivs: z.union([z.object({ perfect: z.number().int().min(1).max(6) }).strict(), Stats.partial()]).optional(),
+  shiny: z.enum(['never', 'always']).optional(),
+  scale: Scale.optional(),
+  dynamaxLevel: z.number().int().min(1).max(10).optional(),
+  gigantamax: z.literal(true).optional(),
+  weights: z.array(z.object({ stage: z.number().int().min(0).max(3).optional(), weight: z.number().int().min(0), total: z.number().int().min(1) }).strict()).min(1).optional(),
+}).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+
+/** One row of `indexes/forme-event-outbreaks/{formeId}.json`: a mass outbreak that was sent out for a limited time. */
+export const EventOutbreakSchema = z.object({
+  game: Id,
+  forme: Id,
+  appearance: Id.optional(),
+  minLevel: Level,
+  maxLevel: Level,
+  locations: z.array(Id).min(1).optional(),
+  gender: Gender.optional(),
+  ribbon: Id.optional(),
+  weather: z.array(Id).min(1).optional(),
+  shiny: z.literal('always').optional(),
+  scale: Scale.optional(),
+}).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+
 /**
  * One row of `indexes/forme-drops/{formeId}.json`: the item a Pokémon of the forme drops in Legends: Arceus, with the chance in percent, and whether the row is the drop of an
  * Alpha Pokémon. It is not a held item: Legends: Arceus has none.
@@ -228,6 +274,8 @@ export type Drop = z.infer<typeof DropSchema>;
 export type DropTier = z.infer<typeof DropTierSchema>;
 export type WildPlace = z.infer<typeof WildPlaceSchema>;
 export type SpecialEncounter = z.infer<typeof SpecialEncounterSchema>;
+export type Raid = z.infer<typeof RaidSchema>;
+export type EventOutbreak = z.infer<typeof EventOutbreakSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;
 export type PresenceCoverage = z.infer<typeof PresenceCoverageSchema>;

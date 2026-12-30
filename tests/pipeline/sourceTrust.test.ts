@@ -51,7 +51,7 @@ describe('source trust tiers', () => {
   });
 
   test('raw game tables are game-data and the repository\'s own tables are derived', () => {
-    for (const key of ['zaTextport', 'pkhex', 'pkhexWild', 'pkhexSpecial', 'pkhexEvent', 'xdCode', 'pret']) expect(SOURCE_TRUST[key as keyof typeof SOURCE_TRUST].tier).toBe('game-data');
+    for (const key of ['zaTextport', 'pkhex', 'pkhexWild', 'pkhexSpecial', 'pkhexRaids', 'pkhexEvent', 'xdCode', 'pret']) expect(SOURCE_TRUST[key as keyof typeof SOURCE_TRUST].tier).toBe('game-data');
     for (const key of ['pkmn', 'pokeapi', 'sprites', 'showdown', 'champions']) expect(SOURCE_TRUST[key as keyof typeof SOURCE_TRUST].tier).toBe('curated-database');
     expect(SOURCE_TRUST.pkdex.tier).toBe('derived');
   });

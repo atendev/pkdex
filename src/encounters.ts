@@ -2,7 +2,7 @@ import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 import { speciesFile } from './entities.js';
 import { deepFreeze } from './loader.js';
-import type { EncounterBlock, FormeEncounter, Game, SpecialEncounter, WildLevel, WildPlace, WildZone } from './records.js';
+import type { EncounterBlock, EventOutbreak, FormeEncounter, Game, Raid, SpecialEncounter, WildLevel, WildPlace, WildZone } from './records.js';
 
 const hasPlaces = (g: Game): boolean => g.encounterCoverage.wildPlaces === true;
 const hasWildLevels = (g: Game): boolean =>
@@ -40,13 +40,23 @@ export function buildEncounters(core: Core, games: Dex['games'], scope?: readonl
       return block;
     });
 
+  /** An index of rows that each name their `game`, so a view keeps the rows of its games. */
+  const gameRows = async <T extends { game: string }>(index: string, formeId: string, signal?: AbortSignal): Promise<readonly T[] | undefined> => {
+    const current = await core.resolveId('formes', 'formes', formeId, signal);
+    if (current === undefined) return undefined;
+    const rows = (await core.loader.maybe<T[]>(`indexes/${index}/${current}.json`, signal)) ?? [];
+    return deepFreeze(scope === undefined ? rows : rows.filter(r => scope.includes(r.game)));
+  };
+
   return {
+    async raids(formeId, options) {
+      return (await gameRows<Raid>('forme-raids', formeId, options?.signal)) as never;
+    },
+    async outbreaks(formeId, options) {
+      return (await gameRows<EventOutbreak>('forme-event-outbreaks', formeId, options?.signal)) as never;
+    },
     async special(formeId, options) {
-      const signal = options?.signal;
-      const current = await core.resolveId('formes', 'formes', formeId, signal);
-      if (current === undefined) return undefined;
-      const rows = (await core.loader.maybe<SpecialEncounter[]>(`indexes/forme-special-encounters/${current}.json`, signal)) ?? [];
-      return deepFreeze(scope === undefined ? rows : rows.filter(r => scope.includes(r.game))) as never;
+      return (await gameRows<SpecialEncounter>('forme-special-encounters', formeId, options?.signal)) as never;
     },
     async forForme(formeId, options) {
       const signal = options?.signal;

@@ -1,5 +1,5 @@
 import type { ZodType } from 'zod';
-import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, FormeEncounterSchema, SpecialEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
+import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, EventOutbreakSchema, FormeEncounterSchema, RaidSchema, SpecialEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
 import {
   ConquestAbilitySchema, ConquestEpisodeSchema, ConquestKingdomSchema, ConquestMovesSchema, ConquestSkillSchema, ConquestSpeciesSchema, ConquestWarriorSchema,
@@ -55,6 +55,8 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   formeWildPlaces: { schema: z.array(WildPlaceSchema), mode: 'record' },
   formeDrops: { schema: z.array(DropSchema), mode: 'record' },
   formeSpecialEncounters: { schema: z.array(SpecialEncounterSchema), mode: 'record' },
+  formeRaids: { schema: z.array(RaidSchema), mode: 'record' },
+  formeEventOutbreaks: { schema: z.array(EventOutbreakSchema), mode: 'record' },
   dropTiers: { schema: z.array(DropTierSchema), mode: 'whole' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
   cap: { schema: CapSchema, mode: 'whole' },

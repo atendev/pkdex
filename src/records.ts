@@ -244,6 +244,72 @@ export interface SpecialEncounter {
   titan?: true;
 }
 
+export type RaidKind = 'tera' | 'tera-event' | 'tera-seven-star' | 'max-raid' | 'max-raid-event' | 'crystal-den' | 'dynamax-adventure';
+
+/**
+ * A row of `indexes/forme-raids/{formeId}.json`: one Pokémon a group battle can offer in one game. A row says nothing about when an event ran. Rows of kind `max-raid` and
+ * `dynamax-adventure` overlap the `max-raid` and `dynamax-adventure` rows of the encounters, so do not add them up.
+ */
+export interface Raid {
+  game: GameId;
+  forme: FormeId;
+  appearance?: string;
+  kind: RaidKind;
+  /** The map of a permanent Tera raid. */
+  map?: 'paldea' | 'kitakami' | 'blueberry';
+  /** Every place of the den. Absent for Tera raids and event dens, which no source places. */
+  locations?: string[];
+  /** The star rank. Absent for event dens, Crystal dens and Dynamax Adventures. */
+  minStars?: number;
+  maxStars?: number;
+  minLevel: number;
+  maxLevel: number;
+  /** Absent where the Tera type is random. */
+  teraType?: string;
+  /** Absent where it is random. */
+  gender?: 'M' | 'F' | 'N';
+  nature?: string;
+  /** Absent where the slot is not fixed. */
+  abilitySlot?: '0' | '1' | 'H';
+  /** Absent where the Pokémon has the moves of its level. */
+  moves?: string[];
+  /** The IVs the game fixes, or the count of perfect IVs. */
+  ivs?: { perfect: number } | Partial<StatTable>;
+  /** Absent where the raid leaves shininess to chance, and for Dynamax Adventures and Crystal dens, whose sources fix none. */
+  shiny?: 'never' | 'always';
+  /** The size, from 0 to 255. Absent where it is random. */
+  scale?: { min: number; max: number };
+  /** Absent for ordinary dens, whose Dynamax Level varies. */
+  dynamaxLevel?: number;
+  gigantamax?: true;
+  /**
+   * `weight` over `total` is the chance of the row within the pool the game draws from: the pool of its star rank and map, or for an event, of its event at that `stage`
+   * of the story. Only Tera raids have it.
+   */
+  weights?: { stage?: number; weight: number; total: number }[];
+}
+
+/**
+ * A row of `indexes/forme-event-outbreaks/{formeId}.json`: a mass outbreak that was sent out for a limited time. A row says nothing about when it ran. These are not the
+ * game's ordinary mass outbreaks.
+ */
+export interface EventOutbreak {
+  game: GameId;
+  forme: FormeId;
+  appearance?: string;
+  minLevel: number;
+  maxLevel: number;
+  locations?: string[];
+  gender?: 'M' | 'F' | 'N';
+  /** The ID of the ribbon or mark every Pokémon of the outbreak has. */
+  ribbon?: string;
+  /** The weathers of the places, from `normal`, `overcast`, `raining`, `thunderstorm`, `mist`, `snowing`, `snowstorm` and `sandstorm`. */
+  weather?: string[];
+  shiny?: 'always';
+  /** The size, from 0 to 255. Absent where it is random. */
+  scale?: { min: number; max: number };
+}
+
 export interface FormeEvent {
   /**
    * Generation of the distribution.
