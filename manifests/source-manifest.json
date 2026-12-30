@@ -1266,7 +1266,7 @@
     "showdownCompetitive": {
       "tier": "curated-database",
       "updates": "continuous",
-      "basis": "Showdown's tiers, formats and ability ratings, its contributors' own judgement, read from its repository at each release."
+      "basis": "Showdown's tiers, formats, ability ratings and random-battle sets, its contributors' own judgement, read from its repository at each release."
     },
     "champions": {
       "tier": "curated-database",

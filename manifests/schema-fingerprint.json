@@ -107,6 +107,16 @@
         "optional": false
       }
     },
+    "ActiveAbility": {
+      "ability": {
+        "type": "AbilityId<string>",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "Appearance": {
       "eventOnly": {
         "type": "true",
@@ -130,6 +140,116 @@
       },
       "sourceIds": {
         "type": "SourceIds",
+        "optional": false
+      }
+    },
+    "BallRule": {
+      "ball": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "range": {
+        "type": "[number, number | null]",
+        "optional": true
+      },
+      "value": {
+        "type": "(number | Fraction) | Missing",
+        "optional": true
+      },
+      "values": {
+        "type": "(number | Fraction)[]",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "when": {
+        "type": "string[]",
+        "optional": true
+      }
+    },
+    "BattleFactor": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "range": {
+        "type": "[number, number | null]",
+        "optional": true
+      },
+      "value": {
+        "type": "(number | Fraction) | Missing",
+        "optional": true
+      },
+      "values": {
+        "type": "(number | Fraction)[]",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "when": {
+        "type": "string[]",
+        "optional": true
+      }
+    },
+    "BattleRules": {
+      "activeAbilities": {
+        "type": "ActiveAbility[]",
+        "optional": false
+      },
+      "balls": {
+        "type": "BallRule[]",
+        "optional": false
+      },
+      "catch": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "cooldown": {
+        "type": "CooldownRule[]",
+        "optional": false
+      },
+      "criticalHits": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "damage": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "experience": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "frameRate": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "friendship": {
+        "type": "FriendshipRule[]",
+        "optional": false
+      },
+      "hyperMode": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "multipliers": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "plusMove": {
+        "type": "BattleFactor[]",
+        "optional": false
+      },
+      "stages": {
+        "type": "BattleFactor[]",
         "optional": false
       }
     },
@@ -245,6 +365,28 @@
       "strong": {
         "type": "T",
         "optional": true
+      }
+    },
+    "CandyCost": {
+      "cost": {
+        "type": "number",
+        "optional": false
+      },
+      "from": {
+        "type": "number",
+        "optional": false
+      },
+      "size": {
+        "type": "'regular' | 'l' | 'xl' | 'species'",
+        "optional": false
+      },
+      "to": {
+        "type": "number",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
       }
     },
     "CapTiersFile": {
@@ -671,6 +813,36 @@
         "optional": false
       }
     },
+    "CooldownRule": {
+      "evidence": {
+        "type": "'community'",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "range": {
+        "type": "[number, number | null]",
+        "optional": true
+      },
+      "value": {
+        "type": "(number | Fraction) | Missing",
+        "optional": true
+      },
+      "values": {
+        "type": "(number | Fraction)[]",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "when": {
+        "type": "string[]",
+        "optional": true
+      }
+    },
     "DescriptionText": {
       "text": {
         "type": "string",
@@ -678,6 +850,58 @@
       },
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "DraftMatchup": {
+      "teams": {
+        "type": "[DraftMember[], DraftMember[]]",
+        "optional": false
+      }
+    },
+    "DraftMember": {
+      "ability": {
+        "type": "AbilityId<string>",
+        "optional": false
+      },
+      "appearance": {
+        "type": "AppearanceId<string>",
+        "optional": true
+      },
+      "evs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "heldItem": {
+        "type": "ItemId<string> | null",
+        "optional": false
+      },
+      "ivs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": false
+      },
+      "nature": {
+        "type": "NatureId<string>",
+        "optional": true
+      },
+      "shiny": {
+        "type": "boolean",
+        "optional": true
+      },
+      "teraCaptain": {
+        "type": "true",
+        "optional": true
+      },
+      "teraType": {
+        "type": "TypeId<string>",
         "optional": false
       }
     },
@@ -903,6 +1127,108 @@
       "recordedIn": {
         "type": "VersionGroupId<string>[]",
         "optional": false
+      }
+    },
+    "FactoryForme": {
+      "megaOnly": {
+        "type": "true",
+        "optional": true
+      },
+      "sets": {
+        "type": "FactorySet[]",
+        "optional": false
+      },
+      "sharedLimit": {
+        "type": "true",
+        "optional": true
+      },
+      "weight": {
+        "type": "number",
+        "optional": true
+      },
+      "zMoveOnly": {
+        "type": "true",
+        "optional": true
+      }
+    },
+    "FactoryPool": {
+      "formes": {
+        "type": "Record<FormeId<string>, FactoryForme>",
+        "optional": false
+      },
+      "monotype": {
+        "type": "true",
+        "optional": true
+      },
+      "tier": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "FactorySet": {
+      "abilities": {
+        "type": "AbilityId<string>[]",
+        "optional": false
+      },
+      "appearance": {
+        "type": "AppearanceId<string>",
+        "optional": true
+      },
+      "evs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": false
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "friendship": {
+        "type": "number",
+        "optional": true
+      },
+      "gender": {
+        "type": "'M' | 'F'",
+        "optional": true
+      },
+      "gigantamax": {
+        "type": "boolean",
+        "optional": true
+      },
+      "heldItems": {
+        "type": "(ItemId<string> | null)[]",
+        "optional": false
+      },
+      "ivs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": true
+      },
+      "moveSlots": {
+        "type": "(MoveId | { move: MoveId; type: TypeId; })[][]",
+        "optional": false
+      },
+      "natures": {
+        "type": "NatureId<string>[]",
+        "optional": false
+      },
+      "shiny": {
+        "type": "boolean",
+        "optional": true
+      },
+      "teraTypes": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      },
+      "wantsTera": {
+        "type": "boolean",
+        "optional": true
+      },
+      "weight": {
+        "type": "number",
+        "optional": true
       }
     },
     "FarmHarvest": {
@@ -1232,6 +1558,10 @@
         "type": "true",
         "optional": true
       },
+      "endDate": {
+        "type": "string",
+        "optional": true
+      },
       "gender": {
         "type": "'M' | 'F'",
         "optional": true
@@ -1268,6 +1598,14 @@
         "type": "'always' | 'possible'",
         "optional": true
       },
+      "startDate": {
+        "type": "string",
+        "optional": true
+      },
+      "statPoints": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
       "versionGroup": {
         "type": "VersionGroupId<string>",
         "optional": true
@@ -1297,6 +1635,24 @@
       "teraType": {
         "type": "TypeId<string>",
         "optional": true
+      }
+    },
+    "FriendshipRule": {
+      "action": {
+        "type": "string",
+        "optional": false
+      },
+      "bands": {
+        "type": "number[]",
+        "optional": true
+      },
+      "changes": {
+        "type": "(number | Missing)[] | Missing",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
       }
     },
     "Game": {
@@ -1351,6 +1707,10 @@
       "target": {
         "type": "'user' | 'all'",
         "optional": false
+      },
+      "userType": {
+        "type": "TypeId<string>",
+        "optional": true
       }
     },
     "Item": {
@@ -1998,9 +2358,21 @@
       }
     },
     "MoveVariant": {
+      "chance": {
+        "type": "number",
+        "optional": true
+      },
       "cooldown": {
         "type": "number",
         "optional": false
+      },
+      "critRatio": {
+        "type": "number",
+        "optional": true
+      },
+      "drain": {
+        "type": "[ number, number ]",
+        "optional": true
       },
       "duration": {
         "type": "number",
@@ -2009,6 +2381,10 @@
       "executionFrames": {
         "type": "number",
         "optional": false
+      },
+      "heal": {
+        "type": "[ number, number ]",
+        "optional": true
       },
       "multihit": {
         "type": "number",
@@ -2159,6 +2535,174 @@
         "optional": false
       }
     },
+    "RandomBattleDraftFile": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "kind": {
+        "type": "'draft-factory'",
+        "optional": false
+      },
+      "matchups": {
+        "type": "DraftMatchup[]",
+        "optional": false
+      },
+      "ruleset": {
+        "type": "'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen7letsgo' | 'gen8bdsp' | 'champions'",
+        "optional": false
+      },
+      "unmatched": {
+        "type": "RandomBattleUnmatched[]",
+        "optional": true
+      }
+    },
+    "RandomBattleDraftIndex": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "kind": {
+        "type": "'draft-factory'",
+        "optional": false
+      },
+      "parts": {
+        "type": "{ first: number; count: number }[]",
+        "optional": false
+      },
+      "ruleset": {
+        "type": "'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen7letsgo' | 'gen8bdsp' | 'champions'",
+        "optional": false
+      },
+      "unmatched": {
+        "type": "RandomBattleUnmatched[]",
+        "optional": true
+      }
+    },
+    "RandomBattleFactoryFile": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "kind": {
+        "type": "'battle-factory' | 'bss-factory' | '1v1-factory'",
+        "optional": false
+      },
+      "pools": {
+        "type": "FactoryPool[]",
+        "optional": false
+      },
+      "ruleset": {
+        "type": "'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen7letsgo' | 'gen8bdsp' | 'champions'",
+        "optional": false
+      },
+      "unmatched": {
+        "type": "RandomBattleUnmatched[]",
+        "optional": true
+      }
+    },
+    "RandomBattleHeader": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "ruleset": {
+        "type": "'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen7letsgo' | 'gen8bdsp' | 'champions'",
+        "optional": false
+      },
+      "unmatched": {
+        "type": "RandomBattleUnmatched[]",
+        "optional": true
+      }
+    },
+    "RandomBattlePoolFile": {
+      "asOf": {
+        "type": "string",
+        "optional": false
+      },
+      "formes": {
+        "type": "Record<FormeId<string>, RandomBattlePoolForme>",
+        "optional": false
+      },
+      "kind": {
+        "type": "'singles' | 'doubles' | 'little-cup' | 'free-for-all' | 'roster-ranch-rumble'",
+        "optional": false
+      },
+      "ruleset": {
+        "type": "'1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen7letsgo' | 'gen8bdsp' | 'champions'",
+        "optional": false
+      },
+      "unmatched": {
+        "type": "RandomBattleUnmatched[]",
+        "optional": true
+      }
+    },
+    "RandomBattlePoolForme": {
+      "level": {
+        "type": "number",
+        "optional": true
+      },
+      "sets": {
+        "type": "RandomBattleSet[]",
+        "optional": false
+      }
+    },
+    "RandomBattleSet": {
+      "abilities": {
+        "type": "AbilityId<string>[]",
+        "optional": true
+      },
+      "comboMoves": {
+        "type": "(MoveId | { move: MoveId; type: TypeId; })[]",
+        "optional": true
+      },
+      "essentialMoves": {
+        "type": "(MoveId | { move: MoveId; type: TypeId; })[]",
+        "optional": true
+      },
+      "exclusiveMoves": {
+        "type": "(MoveId | { move: MoveId; type: TypeId; })[]",
+        "optional": true
+      },
+      "flagshipMove": {
+        "type": "MoveId | { move: MoveId; type: TypeId; }",
+        "optional": true
+      },
+      "movePool": {
+        "type": "(MoveId | { move: MoveId; type: TypeId; })[]",
+        "optional": true
+      },
+      "preferredTypes": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      },
+      "role": {
+        "type": "string",
+        "optional": true
+      },
+      "secondaryMove": {
+        "type": "MoveId | { move: MoveId; type: TypeId; }",
+        "optional": true
+      },
+      "teraTypes": {
+        "type": "TypeId<string>[]",
+        "optional": true
+      }
+    },
+    "RandomBattleUnmatched": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": true
+      },
+      "kind": {
+        "type": "'forme' | 'move' | 'ability' | 'item' | 'nature' | 'type'",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      }
+    },
     "ShadowMove": {
       "accuracy": {
         "type": "number | 'always'",
@@ -2297,6 +2841,16 @@
         "optional": true
       }
     },
+    "ShadowPlace": {
+      "location": {
+        "type": "LocationId<string>",
+        "optional": false
+      },
+      "rematch": {
+        "type": "true",
+        "optional": true
+      }
+    },
     "ShadowPokemon": {
       "catchRate": {
         "type": "number",
@@ -2321,6 +2875,10 @@
       "moves": {
         "type": "MoveId<string>[]",
         "optional": false
+      },
+      "places": {
+        "type": "ShadowPlace[]",
+        "optional": true
       },
       "purificationMoves": {
         "type": "MoveId<string>[]",
@@ -2421,6 +2979,80 @@
       "updates": {
         "type": "'continuous' | 'per-game-update' | 'frozen' | 'manual'",
         "optional": false
+      }
+    },
+    "SpecialEncounter": {
+      "abilitySlot": {
+        "type": "'0' | '1' | 'H'",
+        "optional": true
+      },
+      "appearance": {
+        "type": "AppearanceId<string>",
+        "optional": true
+      },
+      "asksFor": {
+        "type": "FormeId<string>",
+        "optional": true
+      },
+      "ball": {
+        "type": "ItemId<string>",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "game": {
+        "type": "GameId<string>",
+        "optional": false
+      },
+      "gender": {
+        "type": "'M' | 'F'",
+        "optional": true
+      },
+      "heldItem": {
+        "type": "ItemId<string>",
+        "optional": true
+      },
+      "ivs": {
+        "type": "Partial<(Record<Stat, number>)> | { perfect: number }",
+        "optional": true
+      },
+      "kind": {
+        "type": "'gift' | 'egg' | 'trade' | 'static'",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": true
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": true
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "nature": {
+        "type": "NatureId<string>",
+        "optional": true
+      },
+      "shinyLocked": {
+        "type": "true",
+        "optional": true
+      },
+      "statPoints": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "teraType": {
+        "type": "TypeId<string>",
+        "optional": true
+      },
+      "titan": {
+        "type": "true",
+        "optional": true
       }
     },
     "SpecialEntry": {
@@ -2580,6 +3212,96 @@
       },
       "tags": {
         "type": "('legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter')[]",
+        "optional": true
+      }
+    },
+    "StatRule": {
+      "combatPower": {
+        "type": "{ max: number; levelMultiplier: number; levelDivisor: number; awakeningLevelMultiplier: number; awakeningLevelDivisor: number; awakeningBonus: number }",
+        "optional": true
+      },
+      "constants": {
+        "type": "Record<string, number>",
+        "optional": false
+      },
+      "formula": {
+        "type": "'generation-1' | 'standard' | 'lets-go' | 'legends-arceus' | 'champions'",
+        "optional": false
+      },
+      "friendshipBonus": {
+        "type": "{ maxFriendship: number; steps: number; percentPerStep: number }",
+        "optional": true
+      },
+      "hyperTraining": {
+        "type": "{ minLevel: number; countsAsIv?: number; minEffortLevel?: number } | Missing",
+        "optional": true
+      },
+      "individualValues": {
+        "type": "{ kind: 'iv' | 'dv'; min: number; max: number }",
+        "optional": true
+      },
+      "level": {
+        "type": "{ max: number; fixed?: number }",
+        "optional": false
+      },
+      "natureMultipliers": {
+        "type": "{ raised: number; neutral: number; lowered: number }",
+        "optional": true
+      },
+      "oneHpBaseStat": {
+        "type": "number",
+        "optional": true
+      },
+      "training": {
+        "type": "StatTraining",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "StatRules": {
+      "candyCosts": {
+        "type": "CandyCost[]",
+        "optional": false
+      },
+      "items": {
+        "type": "TrainingItem[]",
+        "optional": false
+      },
+      "modifiers": {
+        "type": "TrainingModifier[]",
+        "optional": false
+      },
+      "rules": {
+        "type": "StatRule[]",
+        "optional": false
+      }
+    },
+    "StatTraining": {
+      "effortValueConversion": {
+        "type": "{ firstPoint: number; nextPoint: number }",
+        "optional": true
+      },
+      "kind": {
+        "type": "'stat-experience' | 'effort-values' | 'awakening-values' | 'effort-levels' | 'stat-points'",
+        "optional": false
+      },
+      "perStatMax": {
+        "type": "number | Missing",
+        "optional": true
+      },
+      "pointsPerStat": {
+        "type": "number",
+        "optional": true
+      },
+      "totalMax": {
+        "type": "number | Missing",
+        "optional": true
+      },
+      "yieldFrom": {
+        "type": "'base-stats' | 'effort-yield'",
         "optional": true
       }
     },
@@ -2813,6 +3535,62 @@
       "singles": {
         "type": "'AG' | 'Uber' | '(Uber)' | '(AG)' | 'OU' | '(OU)' | 'UUBL' | 'UU' | 'RUBL' | 'RU' | 'NUBL' | 'NU' | 'PUBL' | 'PU' | 'ZUBL' | 'ZU' | 'NFE' | 'LC' | 'DUber' | '(DUber)' | 'DOU' | '(DOU)' | 'DBL' | 'DUU' | '(DUU)' | 'Unreleased' | 'CAP' | 'CAP NFE' | 'CAP LC'",
         "optional": true
+      }
+    },
+    "TrainingItem": {
+      "amount": {
+        "type": "number",
+        "optional": false
+      },
+      "atCap": {
+        "type": "'refuses' | 'clamps' | Missing",
+        "optional": false
+      },
+      "dropsTo": {
+        "type": "{ above: number; to: number }",
+        "optional": true
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "stats": {
+        "type": "('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe')[]",
+        "optional": true
+      },
+      "upTo": {
+        "type": "number",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "TrainingModifier": {
+      "add": {
+        "type": "{ stat: ('hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe'); amount: number }",
+        "optional": true
+      },
+      "multiply": {
+        "type": "number",
+        "optional": true
+      },
+      "source": {
+        "type": "string",
+        "optional": false
+      },
+      "speed": {
+        "type": "number",
+        "optional": true
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
       }
     },
     "VersionGroup": {
