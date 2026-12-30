@@ -105,6 +105,11 @@ describe('teams under conditions', () => {
     expect(teams.map(t => t.when)).toEqual([{ rematch: 2 }]);
   });
 
+  test('keeps a team whose level is noted where only its prize is not', () => {
+    const teams = rows({ prize: [{ v: '240', note: 'Second rematch' }], mons: [{ dex: '624', level: [{ v: '32', note: 'Second rematch' }, { v: '34', note: 'Third rematch' }] }] });
+    expect(teams.map(t => [t.when, t.prize?.amount])).toEqual([[{ rematch: 2 }, 240], [{ rematch: 3 }, undefined]]);
+  });
+
   test('reads a sex written as a word or a sign', () => {
     const teams = rows({ prize: [], mons: [{ dex: '624', gender: [{ v: 'female' }] }, { dex: '624', gender: [{ v: '♂' }] }, { dex: '624', gender: [{ v: 'both' }] }] });
     expect(teams[0]!.members.map(m => m.gender)).toEqual(['F', 'M', undefined]);
@@ -174,6 +179,15 @@ describe('one person on two pages', () => {
     const [battle, ...rest] = mergeBattles([placed, elsewhere], key => key === 'unova-route-9|Cheren|moves');
     expect(rest).toEqual([]);
     expect(battle!.trainers[0]!.teams[0]!.members[0]!.moves as string[] | undefined).toEqual(['bite']);
+  });
+
+  test('keeps the values of the page named for the person where its table has no place', () => {
+    const located = found('Unova Route 9', '100', ['Bite']);
+    const own = found('Cheren', '200', ['Bite']);
+    delete own.battle.location;
+    const [battle, ...rest] = mergeBattles([located, own], () => true);
+    expect(rest).toEqual([]);
+    expect([battle!.location as string | undefined, battle!.trainers[0]!.teams[0]!.prize?.amount]).toEqual(['unova-route-9', 200]);
   });
 
   test('takes a moveset in another order as the same', () => {

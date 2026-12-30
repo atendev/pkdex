@@ -131,8 +131,10 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
   // A condition of the caption or name holds for the whole row. Each noted value makes a team under it, and the values without a note make the last one.
   const all: (TrainerTeamCondition | undefined)[] = named.length > 0 ? named.flatMap(n => [...valued.map(v => ({ ...n, ...v })), n]) : [...valued, undefined];
   const distinct = [...new Map(all.map(when => [when && holds(when), when])).values()];
-  // Where every level, or every prize, is noted for some condition, there is no team without one.
-  const stated = distinct.filter(when => [row.prize, ...row.mons.map(m => m.level)].every(cell => !cell?.some(v => v.note && read(v.note, context).kind === 'when') || pick(cell, when, scope) !== undefined));
+  // Where every level is noted for some condition, there is no team without one. The same holds for the prize of the team that adds no noted condition; a team
+  // under a noted condition ships without a prize where none is noted for it.
+  const plain = (when: TrainerTeamCondition | undefined) => !when || named.some(n => holds(n) === holds(when));
+  const stated = distinct.filter(when => [...(plain(when) ? [row.prize] : []), ...row.mons.map(m => m.level)].every(cell => !cell?.some(v => v.note && read(v.note, context).kind === 'when') || pick(cell, when, scope) !== undefined));
   const whens = stated.length > 0 ? stated : distinct;
   const teams = whens.map((when): TrainerTeam => {
     const prize = pick(row.prize, when, scope);
@@ -368,7 +370,10 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
     if (folded.has(part) || part.battle.location || part.battle.facility || !part.battle.trainers.every(t => t.name && !/grunt/i.test(t.name))) continue;
     const [other, ...more] = (placed.get(unplaced(part.battle)) ?? []).filter(one => sameNames(one.battle, part.battle));
     if (!other || more.length > 0) continue;
-    const { into, differ } = filled(other.battle, arranged(renamed(part.battle, other.battle), other.battle));
+    // The better table keeps its values, and takes the place from the one that states it.
+    const { location, facility } = other.battle;
+    const [first, second] = rank(part) < rank(other) ? [{ ...part.battle, ...(location && { location }), ...(facility && { facility }) }, other.battle] : [other.battle, part.battle];
+    const { into, differ } = filled(first, arranged(renamed(second, first), first));
     other.battle = into;
     keep(into, differ);
     folded.add(part);
