@@ -28,26 +28,20 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Handoff
 
-Branch `wayfinder/restore-omitted-data-build-022b` (the commit holding this note), pushed.
+Branch `wayfinder/restore-omitted-data-build-022c`, pushed. The audit stopped at its cap of five rounds; a new attempt gets five more.
 
-**Done:** the whole ticket is built and wired (`dex.trainers`, step, schema, fixtures, docs, tables). Before the audit fixes: `bun test tests` 2101 pass, `tsc` and `docs:check` passed. Deslop skipped. No full real build.
+**Done:** ticket built. All findings of rounds 1 to 5 fixed. `bun test tests` 2117 pass with one stale api report, regenerated and passing; `docs:check` and `tsc` pass. No full real build.
 
-**Left:** fix the council's round 1 problems, re-run tests, regenerate `tables/trainer-ids.json` (from empty) and `trainer-conflicts.json`, then council round 2.
+**Left:** a new council on the whole diff (no seat re-checked the two round 5 fixes: noted team without a prize; a trainer's own page wins when it has no place), then the resolution.
 
-**Council round 1:** claude (opus) DISAPPROVE 3. Gemini and GPT skipped (quota; recheck). 1 round of 5 used. All open, none rebutted:
-1. blocking: a bare generation `game` code gives every game of the generation. Narrow by the location's `region` (location records have it), else list.
-2. blocking: ` (game)` link text ships in names and ids.
-3. blocking: same battle twice when names differ ("Steven" / "Steven Stone").
-4. blocking: rows without `when` duplicate captioned starter teams (`nuvema-town-pkmn-trainer-cheren`).
-5. blocking: a name or caption condition discards difficulty and rematch values, unlisted (`trainer()` in `trainerBattles.ts`).
-6. blocking: caption plus name note makes two teams, not one with both keys.
-7. minor: duplicate or broken slugs in `trainer-conditions.json` (lake of rage, mahogany town, `snagging-all-shadow-pok-mon`).
-8. minor: `base ?? fallback` puts a condition-only value on the unconditional team.
+**Last verdicts:** claude (opus) DISAPPROVE 7, gemini DISAPPROVE 7, each with one blocking problem, both fixed. GPT skipped (Copilot credits).
 
-**Offline data check:** scripts `code/build.ts` in the scratch folder below run `buildTrainers` over `wiki/pages.json` with the built data of worktree `t3-cbdc7af8-8664f9794606f20a/data`; `code/ids.json` and `code/conflicts.json` become the two tables (`OUT=<scratch>/code bun <scratch>/code/build.ts`). Scratch: `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-ce15db25-c34d755c491e3848/390d5c3c-5679-4618-82bf-dde817557ff7/scratchpad/`.
+**Declined:** Driftveil Charles -2/-4 and Elite Four Caitlin -5/-6 stay separate records: other game codes, or a different level.
 
-**Facts:** `build:fixtures` leaves `data/`; delete it and `git checkout src/generated` before `bun test`. Full tests can take 10 minutes under load.
+**Offline check:** `OUT=<dir> bun <scratch>/code/build.ts`, then `code/tables.py <scratch>` rewrites the two tables; scratch: `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-d01479a8-1b92e145fe4dab49/15591b26-0b1a-4641-a9cf-5abc701de105/scratchpad/`.
 
-**Read first:** this ticket, `scripts/build/trainerBattles.ts`, `scripts/history/trainerConditions.ts`, decision tickets 019 and 039.
+**Facts:** `build:fixtures` leaves `data/`; delete it and `git checkout src/generated`. Never run `api-report` after `build:fixtures`: it writes the fixture vocabulary.
+
+**Read first:** this ticket, `scripts/build/trainerBattles.ts`, decision tickets 019 and 039, `assets/022-trainers-bulbapedia-report.md`.
 
 Decisions, user answers: none.
