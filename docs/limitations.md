@@ -553,12 +553,21 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - `snowball-hisui` is the thrown Snowball of Legends: Arceus. The held item `snowball` still carries PokeAPI's text for that game.
 - Colorful Screw prices of the plushes are not on the item. They are shop rows, not yet shipped.
 
+## Tiers, formats and ability ratings
+
+- They are Showdown's opinions and rules, not game data, and are as old as the installed release. `asOf` is the date of the last change to a file they were read from.
+- Rules that Showdown writes as code do not ship, and `hasCodeRules` marks a format whose lists are therefore incomplete. This data cannot tell whether a team is legal.
+- A missing `doubles` or `nationalDex` means the row for that ruleset states none. Showdown's code then uses the singles tier. Files `1` and `2` hold neither.
+- A tier of `Illegal` is left out. A forme missing from a tier file has no usable tier listed by Showdown.
+- Names in a file's `unmatched` have a tier on Showdown that the pinned `@pkmn` packages do not know yet.
+- The tiers of invented game modes (`gen9halloween`, `gen9touhoumons`) do not ship. Their formats are in `formats.json`.
+- Random-battle sets do not ship.
+
 ## CAP and special entries
 
 - CAP is fan-made. Its records come from the pinned `@pkmn` packages and have only the fields those give: no catch rate, growth rate, base experience, EV yield, category or shape. CAP moves and abilities have no `introducedIn`.
 - A CAP learnset is filed under the last games of each generation (`heartgold-soulsilver` for 4, `scarlet-violet` for 9), because Showdown records only the generation.
 - A CAP evolution has no friendship threshold, and its `recordedIn` is empty.
-- `dex.cap.tiers` is not available yet.
 - MissingNo.'s `bird` type has no type record.
 - Neither `dex.cap` nor `dex.special` exists on `dex.at(...)`.
 - No reuse terms for CAP names and designs were found beyond Pokémon Showdown's MIT licence.

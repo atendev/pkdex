@@ -512,3 +512,7 @@ The PokeAPI GraphQL API has no Pokémon Conquest tables, so the build reads the 
 ## Update 2026-12-30: CAP and special entries
 
 This adds no new source. `data/cap/` and `data/special/` are read from the pinned `@pkmn/dex` and `@pkmn/sim` packages. `versionGroups` of special entries comes from `tables/special-version-groups.json`.
+
+## Update 2026-12-30: Showdown's own files for tiers, formats and ratings
+
+`smogon/pokemon-showdown` (MIT) is read directly for tiers, formats, format rules and ability ratings, which change too often to wait for an `@pkmn` release. This is simulator opinion, not raw game data: it is kept apart from game records ([ADR 0009](./0009-simulator-data-stays-apart.md)). Its TypeScript files are parsed and never run. Each build reads one commit, which the source manifest records. Which values ship is decided in [ticket 010 of the decision map](../../.plan/maps/restore-omitted-data/tickets/010-simulator-fields.md).
