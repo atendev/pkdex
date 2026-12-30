@@ -6353,6 +6353,11 @@ export interface TrainerBattle {
    */
   multi?: true;
   /**
+   * Set for a trainer the game holds but nobody can fight. Never `false`.
+   * @source bulbapedia
+   */
+  unused?: true;
+  /**
    * When the battle exists at all.
    * @source curated:tables/trainer-conditions.json
    */
