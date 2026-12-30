@@ -146,7 +146,7 @@ const SPECIAL: [string, number[], string, string][] = [
   ['Delta Old-Fashioned Donut', [120, 40, 340, 40, 390], 'Arboliva Oil', 'Hyperspace Sky Pillar'],
   ['Plasma-Glazed Donut', [40, 200, 400, 280, 40], 'Popping Candy', 'Hyperspace Rogue Mega Arena'],
 ];
-const STARS = [120, 240, 350, 700, 960].map((flavorScore, i) => ({ stars: i + 1, flavorScore, multiplier: (11 + i) / 10 }));
+export const STARS = [120, 240, 350, 700, 960].map((flavorScore, i) => ({ stars: i + 1, flavorScore, multiplier: (11 + i) / 10 }));
 const BUTTERS = ['Lumiosian', 'Nice', 'Great', 'Amazing', 'Supreme', 'Hyperspace'].map((name, i) => ({ item: `${name} Butter`, maxBerries: i + 3 }));
 
 export interface CookingInput {

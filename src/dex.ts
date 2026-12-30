@@ -361,8 +361,8 @@ export interface View {
   learnMethods: Dex['learnMethods'];
   statusConditions: Dex['statusConditions'];
   effortLevels: Dex['effortLevels'];
-  /** The rows that name the view's group. */
   cooking: Dex['cooking'];
+  /** The rows that name the view's group. */
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
   learnsets: LearnsetsNamespace;

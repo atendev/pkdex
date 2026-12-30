@@ -442,8 +442,8 @@ export interface View {
     learnMethods: Dex['learnMethods'];
     statusConditions: Dex['statusConditions'];
     effortLevels: Dex['effortLevels'];
-    /** The rows that name the view's group. */
     cooking: Dex['cooking'];
+    /** The rows that name the view's group. */
     statRules: Dex['statRules'];
     battleRules: Dex['battleRules'];
     learnsets: LearnsetsNamespace;
@@ -5939,7 +5939,7 @@ export interface BattleRules {
      */
     hyperMode: BattleFactor[];
 }
-/** A flavor of food. `dry` is the wiki's Salty in Scarlet and Violet's sandwiches and `spicy` its Hot. */
+/** A flavor of food. `salty` is a flavor of Scarlet and Violet's sandwiches only, and `spicy` is what their pages call Hot. */
 export type CookingFlavor = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty';
 /** A Meal Power a sandwich gives. */
 export interface MealPower {
@@ -6554,7 +6554,7 @@ export interface PoffinSmoothness {
         versionGroups: VersionGroupId[];
     };
     /**
-     * Taken off when players stir together.
+     * Taken off when players stir together. It grows with the sparkles and the number of players, up to `max`.
      * @source curated:scripts/build/contestFoods.ts
      */
     stirringBonus: {

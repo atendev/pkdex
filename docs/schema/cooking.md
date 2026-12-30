@@ -226,7 +226,7 @@ Where pret's code and Bulbapedia differ, pret's number ships: a gold Pokéblock 
 |---|---|---|---|---|---|
 | `sheenCap` | `number` | yes | [`curated:scripts/build/contestFoods.ts`](../../scripts/build/contestFoods.ts) | - | The sheen at which a Pokémon eats no more. |
 | `floor` | `{ min: number; versionGroups: VersionGroupId[] }` | yes | [`curated:scripts/build/contestFoods.ts`](../../scripts/build/contestFoods.ts) | - | The lowest smoothness, in the games named. |
-| `stirringBonus` | `{ min: number; max: number; versionGroups: VersionGroupId[] }` | yes | [`curated:scripts/build/contestFoods.ts`](../../scripts/build/contestFoods.ts) | - | Taken off when players stir together. |
+| `stirringBonus` | `{ min: number; max: number; versionGroups: VersionGroupId[] }` | yes | [`curated:scripts/build/contestFoods.ts`](../../scripts/build/contestFoods.ts) | - | Taken off when players stir together. It grows with the sparkles and the number of players, up to `max`. |
 | `amitySquareBonus` | `{ max: number; versionGroups: VersionGroupId[] }` | yes | [`curated:scripts/build/contestFoods.ts`](../../scripts/build/contestFoods.ts) | - | Taken off for cooking in Amity Square. |
 
 ## PokeblockBlending

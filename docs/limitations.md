@@ -480,6 +480,7 @@ What stays a `no-source` marker, and why:
 - Aprijuice taste messages do not ship, because no second source has them.
 - The exact odds of Pokéblocks + are not known, only their order.
 - Poffin smoothness bonuses by friendship in the remakes are not known. The smoothness floor and the Foul Poffin rule for four negative flavors ship for Platinum only, because Diamond, Pearl and the remakes were not checked.
+- How Poffin stirring sparkles and the number of players turn into a smoothness bonus is not shipped, only its range.
 - Ten cells of the table of Pokéblocks made with NPCs are not given by the shipped rules, mostly for e-Reader Berries. They ship as `npcResults`.
 - The curry gift chance of other Trainers' Pokémon follows sociability, with no numbers.
 - Bulbapedia marks the Egg Power details as incomplete.

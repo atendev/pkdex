@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { checkPkhexDonutBerries } from '../../scripts/build/cooking';
+import { checkPkhexDonutBerries, STARS } from '../../scripts/build/cooking';
 
 const page = (title: string, flavors: number[]) => ({ title, donut: { flavors, levelBoost: 1, calories: 60 } });
 const row = (item: number, sweet: number, spicy: number) => ({ item, sweet, spicy, sour: 0, bitter: 0, fresh: 0, levelBoost: 1, calories: 60 });
@@ -21,4 +21,8 @@ describe('the PKHeX donut Berry check', () => {
     const [cheri] = checkPkhexDonutBerries(pages, [row(149, 0, 15)], items, key => key === 'item:cheri-berry:donut:mega-dimension');
     expect(cheri!.donut.flavors).toEqual([0, 15, 0, 0, 0]);
   });
+});
+
+test('the third donut star is 350 total flavor, not the 360 of PKHeX', () => {
+  expect(STARS[2]).toEqual({ stars: 3, flavorScore: 350, multiplier: 1.3 });
 });

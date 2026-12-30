@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { ENTITY_SCHEMAS, EvolutionChainSchema, FormeSchema, SpeciesSchema, toJsonSchemas, type EntityName } from '../../scripts/schema/index.ts';
+import { POFFINS, pokeblocks } from '../../scripts/build/contestFoods.ts';
+import { petFoods } from '../../scripts/build/petFoods.ts';
 import { marker } from '../../scripts/history/markers.ts';
 
 const stats = { hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45 };
@@ -49,6 +51,9 @@ const samples: Record<EntityName, unknown> = {
     sandwiches: { versionGroups: ['scarlet-violet'], recipes: [], ingredients: [], powers: [], rules: { flavorBonus: 100, flavorBonuses: [], flavorTieOrder: [], typeTieOrder: [], typeSlots: [], levels: [], herbaMystica: { sparklingPower: 2, singleType: 2 }, durationMinutes: 30, maxIngredients: 10 } },
     curries: { versionGroups: ['sword-shield'], curries: [], ingredients: [], experience: { ingredientRarityMultiplier: 6, max: 50 }, friendship: { berryRarityDivisor: 2 }, ratings: [], portions: { small: [], large: [] }, gifts: { items: [], friendshipChances: [] } },
     donuts: { versionGroups: ['mega-dimension'], powers: [], effects: [], kinds: [], special: [], stars: [], butters: [], powerRules: { budgetByTotalFlavor: [], budgetBySingleFlavor: [], levelChances: [], rainbowBonus: { perFlavor: 1, maxBudget: 9 } } },
+    poffins: POFFINS,
+    pokeblocks: pokeblocks(() => 'cheri-berry', [], {}),
+    ...petFoods(() => 'red-apricorn', () => 'metapod'),
   },
   statRules: { rules: [], items: [{ versionGroups: ['emerald'], item: 'pomeg-berry', stats: ['hp'], amount: -10, atCap: marker('no-source') }], modifiers: [], candyCosts: [] },
   battleRules: {
