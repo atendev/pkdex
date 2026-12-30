@@ -26,7 +26,7 @@ export const SOURCE_TRUST = {
   pokeapi: { tier: 'curated-database', updates: 'continuous', basis: 'A community database that contributors fill from the games and correct by review.' },
   sprites: { tier: 'curated-database', updates: 'continuous', basis: 'The PokeAPI sprite repository, read only for which image files exist.' },
   showdown: { tier: 'curated-database', updates: 'per-game-update', basis: 'Showdown\'s mod for Legends: Z-A, written by its contributors from the game and checked in play.' },
-  showdownCompetitive: { tier: 'curated-database', updates: 'continuous', basis: 'Showdown\'s tiers, formats and ability ratings, its contributors\' own judgement, read from its repository at each release.' },
+  showdownCompetitive: { tier: 'curated-database', updates: 'continuous', basis: 'Showdown\'s tiers, formats, ability ratings and random-battle sets, its contributors\' own judgement, read from its repository at each release.' },
   champions: { tier: 'curated-database', updates: 'per-game-update', basis: 'Showdown\'s Champions mod in a pinned @pkmn/mods release, maintained by the same contributors as the other mods.' },
   zaTextport: { tier: 'game-data', updates: 'per-game-update', basis: 'A dump of the Legends: Z-A game files into JSON, with no value edited.' },
   pkhex: { tier: 'game-data', updates: 'per-game-update', basis: 'The personal tables PKHeX ships, which are the games\' own tables, read as numbers.' },

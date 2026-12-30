@@ -2036,6 +2036,13 @@
       "resource": "pokedex",
       "row": "conquest-gallery",
       "reason": "The Conquest gallery has no version group or region, and Conquest content is dropped (spec 11.1)."
+    },
+    {
+      "kind": "map",
+      "resource": "showdown-random-battle",
+      "file": "champions/rrr-sets",
+      "row": "taurospaldea",
+      "id": "tauros-paldea-combat"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { buildAt } from './view.js';
 import { CAP_CALLS, checkKeys, strictOptions } from './options.js';
-import { buildCompetitive } from './competitive.js';
+import { buildCompetitive, buildRandomBattles } from './competitive.js';
 import { buildConquest } from './conquest.js';
 import { createCore, isId } from './core.js';
 import { badArgument } from './errors.js';
@@ -72,7 +72,7 @@ export function createClient(defaultReader: () => DataReader, options?: DexOptio
       special: lookup(core, SPECS.special, (id, signal) => core.loader.need(`special/${id}.json`, signal)),
     } as unknown as Record<string, object>, hint),
     conquest: buildConquest(core),
-    cap: { ...strictOptions(cap as unknown as Record<string, object>, hint, CAP_CALLS), tiers: capTiers },
+    cap: { ...strictOptions(cap as unknown as Record<string, object>, hint, CAP_CALLS), tiers: capTiers, randomBattles: buildRandomBattles(capCore, 'cap.randomBattles', 'random-battles') },
     competitive: buildCompetitive(core),
     at: buildAt(core, entities, resolveMethod),
     async meta(callOptions?: CallOptions) {

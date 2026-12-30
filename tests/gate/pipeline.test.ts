@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createClient } from '../../src/client.ts';
@@ -15,6 +15,7 @@ import { validate } from '../../scripts/checks/gate';
 import { checkOutput } from '../../scripts/checks/output';
 import { OUTPUT_SCHEMAS } from '../../scripts/checks/schema';
 import { loadCrosswalk } from '../../scripts/ids/crosswalk.ts';
+import { MAX_FILE_BYTES } from '../../scripts/pipeline/layout';
 import { runBuild, type BuildEnv } from '../../scripts/pipeline/build';
 import { parseArgs } from '../../scripts/pipeline/cli';
 import { readBuildManifest } from '../../scripts/pipeline/manifest';
@@ -264,6 +265,22 @@ describe('curated renames', () => {
     expect((await client.cap.tiers())!.rulesets['9']!.syclant).toEqual({ singles: 'CAP' });
     const build = JSON.parse(await readFile(join(manifests, 'build-manifest.json'), 'utf-8')) as { competitiveMatched: string[] };
     expect(build.competitiveMatched).toContain('charizardmegay');
+  }, 180_000);
+
+  test('the client reads the random-battle sets the build writes', async () => {
+    const { out } = await pipelineBuild(await tempDir());
+    const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
+    const draft = (await client.competitive.randomBattles('9', 'draft-factory'))!;
+    expect(draft.matchups).toHaveLength(663);
+    expect((await client.competitive.randomBattles('champions', 'roster-ranch-rumble'))!.formes['tauros-paldea-combat']).toBeDefined();
+    expect((await client.competitive.randomBattles('9', 'battle-factory'))!.pools[0]!.tier).toBe('Uber');
+    expect((await client.cap.randomBattles('8', '1v1-factory'))!.pools[0]!.formes.arghonaut).toBeDefined();
+    expect(await client.competitive.randomBattles('1', 'doubles')).toBeUndefined();
+    expect(await client.competitive.randomBattles('1', 'draft-factory')).toBeUndefined();
+    const folders = ['competitive/random-battles', 'cap/random-battles'];
+    const written = (await Promise.all(folders.map(folder => filesUnder(join(out, folder))))).flatMap((files, i) => files.map(file => join(out, folders[i]!, file)));
+    expect(written).toHaveLength(31);
+    for (const file of written) expect((await stat(file)).size).toBeLessThan(MAX_FILE_BYTES);
   }, 180_000);
 
   test('the Legends: Arceus style values and HP costs hold their counts, and limitations names what is left out', async () => {

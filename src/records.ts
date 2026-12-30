@@ -3884,3 +3884,383 @@ export interface CapTiersFile {
    */
   abilityRatings: Record<string, Record<AbilityId, number>>;
 }
+
+/** The rulesets that have random-battle sets, named as the tier files name them. */
+export type RandomBattleRuleset = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen7letsgo' | 'gen8bdsp' | 'champions';
+
+/** Kinds whose file is a pool per forme, from which Showdown's generator builds a set. */
+export type RandomBattlePoolKind = 'singles' | 'doubles' | 'little-cup' | 'free-for-all' | 'roster-ranch-rumble';
+/** Kinds whose file holds ready-made sets. */
+export type RandomBattleFactoryKind = 'battle-factory' | 'bss-factory' | '1v1-factory';
+export type RandomBattleKind = RandomBattlePoolKind | RandomBattleFactoryKind | 'draft-factory';
+
+/** A move in a random-battle set: a move ID, or Hidden Power with the type the set names, as pkdex has one Hidden Power record. */
+export type RandomBattleMove = MoveId | {
+  /**
+   * Always `hidden-power`.
+   * @source derived
+   */
+  move: MoveId;
+  /**
+   * The type of the Hidden Power.
+   * @source showdown
+   */
+  type: TypeId;
+};
+
+/** A name Showdown uses that the pinned `@pkmn` packages do not know yet. The set that holds it is left out. */
+export interface RandomBattleUnmatched {
+  /**
+   * The name, in Showdown's ID form.
+   * @source showdown
+   */
+  name: string;
+  /**
+   * What the name is of.
+   * @source derived
+   */
+  kind: 'forme' | 'move' | 'ability' | 'item' | 'nature' | 'type';
+  /**
+   * The forme whose set was left out. Absent for a matchup, and where the forme is the unknown name.
+   * @source derived
+   */
+  forme?: FormeId;
+}
+
+/** What every random-battle file starts with. */
+export interface RandomBattleHeader {
+  /**
+   * The date of the last Showdown change to the file the sets are read from, `YYYY-MM-DD`.
+   * @source showdown
+   */
+  asOf: string;
+  /**
+   * The ruleset of the file.
+   * @source derived
+   */
+  ruleset: RandomBattleRuleset;
+  /**
+   * The names whose sets were left out.
+   * @source derived
+   */
+  unmatched?: RandomBattleUnmatched[];
+}
+
+/** One role of a forme in a pool: what Showdown's generator picks from. Items, EVs and team rules are decided in its code, and do not ship. */
+export interface RandomBattleSet {
+  /**
+   * Showdown's label, such as `Bulky Attacker`. A forme can have two sets with the same role.
+   * @source showdown
+   */
+  role?: string;
+  /**
+   * The moves the generator picks from. Generation 1 repeats a move to make it likelier.
+   * @source showdown
+   */
+  movePool?: RandomBattleMove[];
+  /**
+   * The abilities it picks from.
+   * @source showdown
+   */
+  abilities?: AbilityId[];
+  /**
+   * The Tera types it picks from.
+   * @source showdown
+   */
+  teraTypes?: TypeId[];
+  /**
+   * The types it prefers attacks of.
+   * @source showdown
+   */
+  preferredTypes?: TypeId[];
+  /**
+   * Generation 1 only: a set holds at most one of these.
+   * @source showdown
+   */
+  exclusiveMoves?: RandomBattleMove[];
+  /**
+   * Generation 1 only: taken before the pool.
+   * @source showdown
+   */
+  essentialMoves?: RandomBattleMove[];
+  /**
+   * Generation 1 only: taken all together or not at all.
+   * @source showdown
+   */
+  comboMoves?: RandomBattleMove[];
+  /**
+   * Roster Ranch Rumble only: a move the forme always has.
+   * @source showdown
+   */
+  flagshipMove?: RandomBattleMove;
+  /**
+   * Roster Ranch Rumble only: a second move the forme always has.
+   * @source showdown
+   */
+  secondaryMove?: RandomBattleMove;
+}
+
+export interface RandomBattlePoolForme {
+  /**
+   * The level, where the source writes one.
+   * @source showdown
+   */
+  level?: number;
+  /**
+   * The sets of the forme.
+   * @source showdown
+   */
+  sets: RandomBattleSet[];
+}
+
+export interface RandomBattlePoolFile extends RandomBattleHeader {
+  /**
+   * The kind of battle.
+   * @source derived
+   */
+  kind: RandomBattlePoolKind;
+  /**
+   * Pools by forme ID.
+   * @source showdown
+   */
+  formes: Record<FormeId, RandomBattlePoolForme>;
+}
+
+/** A ready-made set. Each list of alternatives is one the generator picks one from. */
+export interface FactorySet {
+  /**
+   * The forme of the set. It can differ from the key it is listed under.
+   * @source showdown
+   */
+  forme: FormeId;
+  /**
+   * The appearance of the forme.
+   * @source showdown
+   */
+  appearance?: AppearanceId;
+  /**
+   * Alternative held items. `null` means it holds nothing.
+   * @source showdown
+   */
+  heldItems: (ItemId | null)[];
+  /**
+   * Alternative abilities.
+   * @source showdown
+   */
+  abilities: AbilityId[];
+  /**
+   * Alternative natures.
+   * @source showdown
+   */
+  natures: NatureId[];
+  /**
+   * Move slots, each a list of alternatives.
+   * @source showdown
+   */
+  moveSlots: RandomBattleMove[][];
+  /**
+   * EVs. A stat left out is 0.
+   * @source showdown
+   */
+  evs: Partial<StatTable>;
+  /**
+   * IVs. A stat left out is 31.
+   * @source showdown
+   */
+  ivs?: Partial<StatTable>;
+  /**
+   * Alternative Tera types.
+   * @source showdown
+   */
+  teraTypes?: TypeId[];
+  /**
+   * The set is built around Terastallizing.
+   * @source showdown
+   */
+  wantsTera?: boolean;
+  /**
+   * How likely the set is, relative to the forme's others.
+   * @source showdown
+   */
+  weight?: number;
+  /**
+   * The gender, where the set fixes one.
+   * @source showdown
+   */
+  gender?: Gender;
+  /**
+   * The set is Shiny.
+   * @source showdown
+   */
+  shiny?: boolean;
+  /**
+   * Friendship, where the set fixes it.
+   * @source showdown
+   */
+  friendship?: number;
+  /**
+   * The Pokémon can Gigantamax.
+   * @source showdown
+   */
+  gigantamax?: boolean;
+  /**
+   * The level, where the source writes one.
+   * @source showdown
+   */
+  level?: number;
+}
+
+export interface FactoryForme {
+  /**
+   * How likely the forme is, relative to the others.
+   * @source showdown
+   */
+  weight?: number;
+  /**
+   * Meant to be a team's Mega Evolution. The generator skips it once the team has its limit of Megas. It does not describe each set.
+   * @source showdown
+   */
+  megaOnly?: true;
+  /**
+   * Meant to be a team's Z-Move user. The generator never reads it.
+   * @source showdown
+   */
+  zMoveOnly?: true;
+  /**
+   * The intended limit of one such Pokémon per team. Showdown's current generator always skips these formes.
+   * @source showdown
+   */
+  sharedLimit?: true;
+  /**
+   * The sets of the forme.
+   * @source showdown
+   */
+  sets: FactorySet[];
+}
+
+export interface FactoryPool {
+  /**
+   * Showdown's tier string, such as `Uber`. Only Battle Factory has tiers.
+   * @source showdown
+   */
+  tier?: string;
+  /**
+   * The pool of the single-type teams.
+   * @source derived
+   */
+  monotype?: true;
+  /**
+   * Sets by forme ID.
+   * @source showdown
+   */
+  formes: Record<FormeId, FactoryForme>;
+}
+
+export interface RandomBattleFactoryFile extends RandomBattleHeader {
+  /**
+   * The kind of battle.
+   * @source derived
+   */
+  kind: RandomBattleFactoryKind;
+  /**
+   * One pool per tier for Battle Factory, and one pool otherwise.
+   * @source showdown
+   */
+  pools: FactoryPool[];
+}
+
+/** A Pokémon of a Draft Factory matchup. */
+export interface DraftMember {
+  /**
+   * The forme. A forme that exists only in battle is given as the one brought to it.
+   * @source showdown
+   */
+  forme: FormeId;
+  /**
+   * The appearance of the forme.
+   * @source showdown
+   */
+  appearance?: AppearanceId;
+  /**
+   * `null` means it holds nothing.
+   * @source showdown
+   */
+  heldItem: ItemId | null;
+  /**
+   * The ability.
+   * @source showdown
+   */
+  ability: AbilityId;
+  /**
+   * The moves.
+   * @source showdown
+   */
+  moves: MoveId[];
+  /**
+   * Absent where none is given, which plays as neutral.
+   * @source showdown
+   */
+  nature?: NatureId;
+  /**
+   * EVs. A stat left out is 0.
+   * @source showdown
+   */
+  evs?: Partial<StatTable>;
+  /**
+   * IVs. A stat left out is 31.
+   * @source showdown
+   */
+  ivs?: Partial<StatTable>;
+  /**
+   * The member is Shiny.
+   * @source showdown
+   */
+  shiny?: boolean;
+  /**
+   * The Tera type.
+   * @source showdown
+   */
+  teraType: TypeId;
+  /**
+   * The team may Terastallize this member.
+   * @source showdown
+   */
+  teraCaptain?: true;
+}
+
+export interface DraftMatchup {
+  /**
+   * The two teams that play each other.
+   * @source showdown
+   */
+  teams: [DraftMember[], DraftMember[]];
+}
+
+/** The Draft Factory matchups, as `randomBattles` returns them. On disk they are an index and numbered parts. */
+export interface RandomBattleDraftFile extends RandomBattleHeader {
+  /**
+   * The kind of battle.
+   * @source derived
+   */
+  kind: 'draft-factory';
+  /**
+   * In Showdown's order. A matchup has no ID, and positions can change between releases.
+   * @source showdown
+   */
+  matchups: DraftMatchup[];
+}
+
+/** `competitive/random-battles/9/draft-factory/index.json`. */
+export interface RandomBattleDraftIndex extends RandomBattleHeader {
+  /**
+   * @source derived
+   */
+  kind: 'draft-factory';
+  /**
+   * The numbered parts `1.json`, `2.json` and so on, in order: the position of each one's first matchup and how many it holds.
+   * @source derived
+   */
+  parts: { first: number; count: number }[];
+}
+
+export type RandomBattleFile = RandomBattlePoolFile | RandomBattleFactoryFile | RandomBattleDraftFile;

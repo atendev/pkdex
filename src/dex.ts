@@ -7,6 +7,7 @@ import type {
   MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
+  RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
   CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry,
 } from './records.js';
 
@@ -176,7 +177,16 @@ export type CapAbilityRow = Omit<AbilityRow, 'introducedIn'>;
 export interface CapItemRow extends Head { introducedIn: Generation }
 
 /** Showdown's tiers, formats and ability ratings. They are dated opinion, apart from every record, and on the dex only. */
+/** The sets Showdown's random formats use. A ruleset and kind with no file gives `undefined`. */
+export interface RandomBattles {
+  (ruleset: RandomBattleRuleset, kind: RandomBattlePoolKind, options?: CallOptions): Promise<DeepReadonly<RandomBattlePoolFile> | undefined>;
+  (ruleset: RandomBattleRuleset, kind: RandomBattleFactoryKind, options?: CallOptions): Promise<DeepReadonly<RandomBattleFactoryFile> | undefined>;
+  (ruleset: RandomBattleRuleset, kind: 'draft-factory', options?: CallOptions): Promise<DeepReadonly<RandomBattleDraftFile> | undefined>;
+  (ruleset: RandomBattleRuleset, kind: RandomBattleKind, options?: CallOptions): Promise<DeepReadonly<RandomBattleFile> | undefined>;
+}
+
 export interface CompetitiveNamespace {
+  randomBattles: RandomBattles;
   tiers(ruleset: CompetitiveRuleset, options?: CallOptions): Promise<DeepReadonly<TierFile> | undefined>;
   formats(options?: CallOptions): Promise<DeepReadonly<FormatsFile>>;
   abilityRatings(options?: CallOptions): Promise<DeepReadonly<AbilityRatingsFile>>;
@@ -192,6 +202,7 @@ export interface CapNamespace {
   learnsets: CapLearnsetsNamespace;
   evolution: CapEvolutionNamespace;
   tiers(options?: CallOptions): Promise<DeepReadonly<CapTiersFile>>;
+  randomBattles: RandomBattles;
 }
 
 export interface SpecialRow extends Head { num: number; kind: 'pokestar' | 'glitch'; types: TypeId[]; versionGroups: VersionGroupId[]; formeOf?: string }

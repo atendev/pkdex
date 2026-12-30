@@ -1,5 +1,5 @@
 import { Dex, toID } from '@pkmn/dex';
-import type { CompetitiveRuleset, CompetitiveTier } from '../../src/records.ts';
+import type { CompetitiveRuleset, CompetitiveTier, RandomBattleFile } from '../../src/records.ts';
 import { parseShowdownTable, readShowdownEntries, readShowdownObject } from '../history/showdownData';
 import { COMPETITIVE_MODS, GAME_MODS, GENERATION_MODS, IGNORED_TIER_MODS, type ShowdownCompetitive } from '../history/showdownCompetitiveSource';
 import type { Finding } from '../pipeline/report';
@@ -10,6 +10,9 @@ export interface Competitive {
   formats: FormatsFile;
   abilityRatings: AbilityRatingsFile;
   capTiers: CapTiersFile;
+  /** By `{ruleset}/{kind}`, from `buildRandomBattles`. */
+  randomBattles: Record<string, RandomBattleFile>;
+  capRandomBattles: Record<string, RandomBattleFile>;
 }
 
 /** A record that Showdown names, ordinary or CAP. */
@@ -76,7 +79,7 @@ export function lostMatches(previous: readonly string[], unmatched: readonly str
     .map(name => ({ severity: 'error', check: 'competitive-lost-match', message: `Showdown's "${name}" matched a forme in the last release and matches none now` }));
 }
 
-export function buildCompetitive(input: CompetitiveInput): { competitive: Competitive; matched: string[]; unmatched: string[]; findings: Finding[] } {
+export function buildCompetitive(input: CompetitiveInput): { competitive: Omit<Competitive, 'randomBattles' | 'capRandomBattles'>; matched: string[]; unmatched: string[]; findings: Finding[] } {
   const { files, asOf } = input.source;
   const findings: Finding[] = [];
   const error = (check: string, message: string) => findings.push({ severity: 'error', check, message });

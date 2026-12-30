@@ -588,7 +588,17 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - A tier of `Illegal` is left out. A forme missing from a tier file has no usable tier listed by Showdown.
 - Names in a file's `unmatched` have a tier on Showdown that the pinned `@pkmn` packages do not know yet.
 - The tiers of invented game modes (`gen9halloween`, `gen9touhoumons`) do not ship. Their formats are in `formats.json`.
-- Random-battle sets do not ship.
+
+## Random-battle sets
+
+- The files do not reproduce Showdown's teams. Items, EVs, IVs and natures of standard sets, team-building rules and most levels are decided in its code.
+- A repeated move in Generation 1 makes it likelier. No odds are given.
+- No sets exist for Legends: Arceus or Legends: Z-A, and the sets of invented modes are left out.
+- Draft Factory members have a Hidden Power type in Showdown's file on some entries. None has the move and the generator ignores it, so it does not ship.
+- A set that names something the pinned `@pkmn` packages do not know is left out whole, and the file's `unmatched` lists the name.
+- `taurospaldea` in the Roster Ranch Rumble file is Paldean Tauros Combat Breed, by a checked-in mapping.
+- A matchup has no ID, and its position can change between releases.
+- Neither `dex.competitive` nor `dex.cap` exists on `dex.at(...)`.
 
 ## CAP and special entries
 

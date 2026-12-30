@@ -41,7 +41,7 @@ describe('competitive files', () => {
   test('build with no error and match their schema', () => {
     expect(built.findings.map(f => [f.severity, f.check])).toEqual([['warn', 'competitive-unmatched-unknown']]);
     expect(built.unmatched).toEqual(['amoongus']);
-    CompetitiveSchema.parse(built.competitive);
+    CompetitiveSchema.omit({ randomBattles: true, capRandomBattles: true }).parse(built.competitive);
     expect(Object.keys(tiers)).toHaveLength(23);
   });
 

@@ -10,8 +10,8 @@ LICENSE-DATA:
   (move, ability and item text, battle data, effect lengths, type immunities,
   labels, events and encounters). Copyright (c) 2011-2026 Guangcong Luo and other
   contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
-- Tiers, formats, format rules and ability ratings, in data/competitive/ and
-  data/cap/tiers.json, read from the files of smogon/pokemon-showdown at one
+- Tiers, formats, format rules, ability ratings and random-battle sets, in
+  data/competitive/, data/cap/tiers.json and data/cap/random-battles/, read from the files of smogon/pokemon-showdown at one
   commit, which is recorded in the source manifest. The files are parsed, never
   run. Copyright (c) 2011-2026 Guangcong Luo and other contributors. MIT.
 - The Create-A-Pokémon (CAP) Project of Smogon, whose fan-made species,

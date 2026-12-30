@@ -517,6 +517,8 @@ This adds no new source. `data/cap/` and `data/special/` are read from the pinne
 
 `smogon/pokemon-showdown` (MIT) is read directly for tiers, formats, format rules and ability ratings, which change too often to wait for an `@pkmn` release. This is simulator opinion, not raw game data: it is kept apart from game records ([ADR 0009](./0009-simulator-data-stays-apart.md)). Its TypeScript files are parsed and never run. Each build reads one commit, which the source manifest records. Which values ship is decided in [ticket 010 of the decision map](../../.plan/maps/restore-omitted-data/tickets/010-simulator-fields.md).
 
+The same commit's `data/random-battles/` JSON files are read for the random-battle sets, in the shapes of [ticket 024 of the decision map](../../.plan/maps/restore-omitted-data/tickets/024-random-battle-shape.md). The one hand mapping of a name is in `crosswalk/crosswalk.json`.
+
 ## Update 2026-12-30: status condition rules
 
 `status-conditions.json`, `Move.cures` and `Forme.revertsOn` are read by hand into `scripts/build/statusRules.ts` and `scripts/build/statusMoves.ts`, from Bulbapedia's pages at the revisions those files list and from pret's `pokered` and `pokecrystal` at the pinned commits. Numbers and join keys only. This replaces the build's reading of the Status condition page.
