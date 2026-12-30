@@ -8,6 +8,7 @@ const context: TrainerContext = {
   forme: dex => (dex === '624' ? 'pawniard' : undefined),
   item: slug, move: slug, ability: slug, type: slug,
   location: name => (name === 'Unova Route 9' ? 'unova-route-9' : undefined),
+  region: () => 'unova',
   facility: () => undefined,
   games: () => undefined,
   place: () => undefined,
@@ -76,6 +77,51 @@ describe('the same battle twice', () => {
     expect(() => mergeBattles(both, () => false)).toThrow('unrecorded trainer conflict');
     const [merged] = mergeBattles(both, key => key === 'unova-route-9|Zeke|prize');
     expect(merged!.trainers[0]!.teams.at(-1)!.prize).toEqual({ amount: 1400, currency: 'pokedollar' });
+  });
+});
+
+describe('teams under conditions', () => {
+  const rows = (row: Partial<TrainerBlock['trainers'][number]>, caption?: string) => {
+    const result = at({ ...zeke, ...(caption && { kind: 'party', caption }), trainers: [{ ...zeke.trainers[0]!, ...row }] });
+    if (!('battle' in result)) throw new Error(result.reason);
+    return result.battle.trainers[0]!.teams;
+  };
+
+  test('puts a caption and a note on the name in one condition, and keeps the difficulty values under it', () => {
+    expect(rows({ notes: ['First rematch'] }, 'Tepig').map(t => t.when)).toEqual([
+      { starter: 'tepig' as never, rematch: 1, difficulty: 'easy' },
+      { starter: 'tepig' as never, rematch: 1, difficulty: 'challenge' },
+      { starter: 'tepig' as never, rematch: 1 },
+    ]);
+  });
+
+  test('gives no team without a condition where every level is noted for one', () => {
+    const teams = rows({ prize: [], mons: [{ dex: '624', level: [{ v: '36', note: 'Second rematch' }, { v: '38', note: 'Third rematch' }], item: [{ v: 'Sitrus Berry', note: 'Third rematch' }] }] });
+    expect(teams.map(t => [t.when, t.members[0]!.level, t.members[0]!.heldItem as string | undefined])).toEqual([[{ rematch: 2 }, 36, undefined], [{ rematch: 3 }, 38, 'sitrus-berry']]);
+  });
+
+  test('keeps a value noted for a condition off the team without one', () => {
+    const teams = rows({ prize: [], mons: [{ dex: '624', level: [{ v: '43' }], item: [{ v: 'Sitrus Berry', note: 'Second rematch' }] }] });
+    expect(teams.map(t => t.members[0]!.heldItem as string | undefined)).toEqual(['sitrus-berry', undefined]);
+  });
+
+  test('folds a plain table into the captioned team it repeats', () => {
+    const found = (caption?: string) => {
+      const result = at({ ...zeke, kind: 'party', ...(caption && { caption }), trainers: [{ class: 'Rival', name: 'Hugh', prize: [], mons: [{ dex: '624' }] }] });
+      if (!('battle' in result)) throw new Error(result.reason);
+      return { kind: 'party' as const, battle: result.battle, ...(caption && { group: 'Aspertia City' }) };
+    };
+    expect(mergeBattles([found(), found('Tepig')], () => false)).toHaveLength(1);
+  });
+
+  test('takes a name written short and in full as one person', () => {
+    const named = (name: string) => {
+      const result = at({ ...zeke, trainers: [{ ...zeke.trainers[0]!, name }] });
+      if (!('battle' in result)) throw new Error(result.reason);
+      return { kind: 'row' as const, battle: result.battle };
+    };
+    expect(mergeBattles([named('Steven'), named('Steven Stone')], () => false)).toHaveLength(1);
+    expect(mergeBattles([named('Steven'), named('Zeke')], () => false)).toHaveLength(2);
   });
 });
 

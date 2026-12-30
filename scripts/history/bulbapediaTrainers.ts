@@ -163,11 +163,14 @@ function mon(dex: string, gender: string, level: string, item: string): TrainerM
   return out;
 }
 
+/** A link's target tells pages of one name apart, as in `Silver (game)`; the words after the name are no part of it. */
+const unqualified = (text: string): string => text.replace(/ \([^)]*\)?$/, '');
+
 /** The name cell: the name, and the tooltips on it. */
 function named(text: string): { name: string; notes?: string[] } {
   const values = cell(text);
   const notes = values.flatMap(v => v.note ?? []);
-  const name = values.map(v => v.v).filter(Boolean).join('/');
+  const name = values.map(v => unqualified(v.v)).filter(Boolean).join('/');
   return notes.length > 0 ? { name, notes } : { name };
 }
 
@@ -186,7 +189,7 @@ function entry({ positional }: Template): TrainerRow | string {
     if (!DEX.test(dex)) return 'row with an unreadable Pokémon number';
     mons.push(mon(dex, gender, level, item));
   }
-  return { class: key(cls!), ...named(nameCell!), prize: cell(prize!), mons };
+  return { class: unqualified(key(cls!)), ...named(nameCell!), prize: cell(prize!), mons };
 }
 
 /** One `Trainerentry/master` line: a single Pokémon with its moves. */
@@ -194,7 +197,7 @@ function masterEntry({ positional }: Template): TrainerRow | string {
   const [, cls, nameCell, dex = '', , gender = '', level = '', ...moves] = positional;
   if (!DEX.test(dex)) return 'master row with an unreadable Pokémon number';
   const known = moves.filter((_, i) => i % 2 === 1).map(key).filter(Boolean);
-  return { class: key(cls!), ...named(nameCell!), prize: [], mons: [{ ...mon(dex, gender, level, ''), moves: known }] };
+  return { class: unqualified(key(cls!)), ...named(nameCell!), prize: [], mons: [{ ...mon(dex, gender, level, ''), moves: known }] };
 }
 
 function partyMon({ named: args }: Template): TrainerMonRow | string {
@@ -217,7 +220,7 @@ function partyMon({ named: args }: Template): TrainerMonRow | string {
 /** The trainer of a `Party` head. `suffix` is `2` for the second person of a `Party/2`. */
 function head(args: ReadonlyMap<string, string>, suffix: '' | '2'): TrainerRow {
   return {
-    class: key(args.get(`class${suffix}`) ?? ''),
+    class: unqualified(key(args.get(`class${suffix}`) ?? '')),
     ...named(args.get(`name${suffix}`) ?? ''),
     prize: suffix === '' ? cell(args.get('prize') ?? '') : [],
     mons: [],

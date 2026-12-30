@@ -85,7 +85,12 @@ describe('the games of a trainer block', () => {
 
   test('narrows a generation number by the heading', () => {
     expect(games('6', 'Pokémon X and Y')).toEqual(['x', 'y']);
-    expect(games('6')).toEqual(['x', 'y', 'omega-ruby', 'alpha-sapphire']);
+  });
+
+  test('narrows a bare generation number by the region of the location, and gives nothing without one', () => {
+    expect(readGames({ game: '6', headings: ['Trainers'] }, 'kalos')).toEqual(['x', 'y']);
+    expect(readGames({ game: '4', headings: [] }, 'kanto')).toEqual(['heartgold', 'soulsilver']);
+    expect(readGames({ game: '6', headings: [] })).toBeUndefined();
   });
 
   test('gives no game for a title pkdex does not hold, and nothing for a block that names none', () => {

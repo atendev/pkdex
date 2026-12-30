@@ -152,14 +152,34 @@ function titles(heading: string): string[] | undefined {
   return out.every(ids => ids !== undefined) ? out.flat() as string[] : undefined;
 }
 
-/** The games a block holds in: its `game` code, else the innermost heading that names games. A generation number is narrowed by the heading. */
-export function readGames({ game, headings }: { game?: string; headings: readonly string[] }): string[] | undefined {
+/** The games whose map has each region, which narrows a `game` code that is only a generation. */
+const REGION_GAMES: Readonly<Record<string, readonly string[]>> = {
+  kanto: ['red', 'blue', 'yellow', 'gold', 'silver', 'crystal', 'firered', 'leafgreen', 'heartgold', 'soulsilver', 'lets-go-pikachu', 'lets-go-eevee'],
+  johto: ['gold', 'silver', 'crystal', 'heartgold', 'soulsilver'],
+  hoenn: ['ruby', 'sapphire', 'emerald', 'omega-ruby', 'alpha-sapphire'],
+  orre: ['colosseum', 'xd'],
+  sinnoh: ['diamond', 'pearl', 'platinum', 'brilliant-diamond', 'shining-pearl'],
+  unova: ['black', 'white', 'black-2', 'white-2'],
+  kalos: ['x', 'y', 'legends-za'],
+  alola: ['sun', 'moon', 'ultra-sun', 'ultra-moon'],
+  galar: ['sword', 'shield'],
+  hisui: ['legends-arceus'],
+  paldea: ['scarlet', 'violet'],
+};
+
+/**
+ * The games a block holds in: its `game` code, else the innermost heading that names games. A generation number is narrowed by the heading, else by the region of the
+ * block's location, and gives nothing where neither does.
+ */
+export function readGames({ game, headings }: { game?: string; headings: readonly string[] }, region?: string): string[] | undefined {
   const named = headings.map(titles).findLast(ids => ids !== undefined);
   if (game === undefined) return named;
   if (/^[1-9]$/.test(game)) {
     const generation = GENERATIONS[Number(game) - 1]!;
     const both = named?.filter(id => generation.includes(id));
-    return both?.length ? both : [...generation];
+    if (both?.length) return both;
+    const there = generation.filter(id => region !== undefined && REGION_GAMES[region]?.includes(id));
+    return there.length ? there : undefined;
   }
   if (game in CODES) return [...CODES[game]!];
   return titles(game);

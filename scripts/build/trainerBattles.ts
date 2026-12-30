@@ -15,6 +15,7 @@ export interface TrainerContext {
   ability(name: string): string | undefined;
   type(name: string): string | undefined;
   location(name: string): string | undefined;
+  region(location: string): string | undefined;
   facility(page: string): string | undefined;
   /** The games of a page whose own marks are wider than the place exists in. */
   games(page: string): string[] | undefined;
@@ -33,7 +34,14 @@ const need = <T>(value: T | undefined, what: string): T => {
   return value;
 };
 
-const holds = (when: TrainerTeamCondition) => JSON.stringify(when);
+const holds = (when: TrainerTeamCondition) => JSON.stringify(Object.entries(when).sort(([a], [b]) => (a < b ? -1 : 1)));
+
+/** Whether every key of `part` holds in `when`. */
+const within = (part: TrainerTeamCondition, when: TrainerTeamCondition) => Object.entries(part).every(([name, value]) => when[name as keyof TrainerTeamCondition] === value);
+
+/** Each condition of one list with each of the other. */
+const both = (a: readonly TrainerTeamCondition[], b: readonly TrainerTeamCondition[]): TrainerTeamCondition[] =>
+  a.length === 0 ? [...b] : a.flatMap(x => b.map(y => ({ ...x, ...y })));
 
 function read(note: string, context: TrainerContext): NoteReading {
   const reading = readNote(note, context.notes);
@@ -47,15 +55,15 @@ interface Scope {
   dropped: string[];
 }
 
-/** The value of a cell under one condition: the one noted for it, else the one that holds without a condition. */
+/** The value of a cell under one condition: the one noted for it, else the one that holds without a condition. A value noted for another condition is never used. */
 function pick(values: readonly Value[] | undefined, when: TrainerTeamCondition | undefined, { context, games, dropped }: Scope): string | undefined {
   let base: string | undefined;
-  let fallback: string | undefined;
+  let partly: string | undefined;
   for (const { v, note } of values ?? []) {
     const reading: NoteReading = note ? read(note, context) : { kind: 'base' };
     if (reading.kind === 'when') {
       if (when && reading.when.some(w => holds(w) === holds(when))) return v;
-      fallback ??= v;
+      if (when && reading.when.some(w => within(w, when))) partly ??= v;
     } else if (reading.kind === 'values') {
       const stated = when?.difficulty && reading.values[when.difficulty];
       if (stated !== undefined) return String(stated);
@@ -64,7 +72,7 @@ function pick(values: readonly Value[] | undefined, when: TrainerTeamCondition |
     else if (reading.kind === 'games' && !games.every(id => reading.games.includes(id))) dropped.push(note!);
     else base ??= v;
   }
-  return base ?? fallback;
+  return partly ?? base;
 }
 
 const number = (text: string | undefined) => (text !== undefined && /^[\d,]+$/.test(text) ? Number(text.replaceAll(',', '')) : undefined);
@@ -105,19 +113,23 @@ function conditions(row: TrainerRow, context: TrainerContext): TrainerTeamCondit
 
 function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCondition; unused?: true }, captioned: TrainerTeamCondition | undefined): Trainer {
   const { context } = scope;
-  const named: TrainerTeamCondition[] = captioned ? [captioned] : [];
+  let named: TrainerTeamCondition[] = captioned ? [captioned] : [];
   let battleType: TrainerTeam['battleType'];
   for (const note of row.notes ?? []) {
     const reading = read(note, context);
     if (reading.kind === 'unstated') throw new Leftover(`condition that cannot be expressed: ${note}`);
-    if (reading.kind === 'when') named.push(...reading.when);
+    if (reading.kind === 'when') named = both(named, reading.when);
     if (reading.kind === 'condition') battle.condition = { ...battle.condition, ...reading.condition };
     if (reading.kind === 'battleType') battleType = reading.battleType;
     if (reading.kind === 'unused') battle.unused = true;
   }
   const valued = conditions(row, context);
-  // A condition on the name holds for the whole row; otherwise each noted value makes a team, and the values without a note make the last one.
-  const whens: (TrainerTeamCondition | undefined)[] = named.length > 0 ? named : [...valued, undefined];
+  // A condition of the caption or name holds for the whole row. Each noted value makes a team under it, and the values without a note make the last one.
+  const all: (TrainerTeamCondition | undefined)[] = named.length > 0 ? named.flatMap(n => [...valued.map(v => ({ ...n, ...v })), n]) : [...valued, undefined];
+  const distinct = [...new Map(all.map(when => [when && holds(when), when])).values()];
+  // Where every level is noted for some condition, there is no team without it.
+  const levelled = distinct.filter(when => row.mons.every(m => !m.level?.some(v => v.note && read(v.note, context).kind === 'when') || pick(m.level, when, scope) !== undefined));
+  const whens = levelled.length > 0 ? levelled : distinct;
   const teams = whens.map((when): TrainerTeam => {
     const prize = pick(row.prize, when, scope);
     const amount = prize === 'None' ? 0 : number(prize);
@@ -131,18 +143,17 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
   return { ...(row.class && { class: idOf(row.class) }), ...(row.name && { name: row.name }), teams };
 }
 
-
 export function blockToBattle(block: TrainerBlock, page: string, context: TrainerContext): BlockResult {
   const caption = block.caption === undefined ? {} : readCaption(block.caption);
   if (!caption) return { reason: `caption that cannot be expressed: ${block.caption}` };
-  const games = context.games(page) ?? caption.games ?? readGames(block);
+  const location = context.place(page) ?? context.location(block.location ?? page);
+  const games = context.games(page) ?? caption.games ?? readGames(block, location && context.region(location));
   if (!games) return { reason: 'no game stated' };
   if (games.length === 0) return { reason: 'game that pkdex does not hold' };
   const scope: Scope = { context, games, dropped: [] };
   const facts: { condition?: TrainerCondition; unused?: true } = {};
   try {
     const trainers = block.trainers.map(row => trainer(row, scope, facts, caption.when));
-    const location = context.place(page) ?? context.location(block.location ?? page);
     const facility = context.facility(block.location ?? page) ?? context.facility(page);
     return {
       battle: {
@@ -187,9 +198,30 @@ function gather(found: readonly FoundBattle[]): FoundBattle[] {
   });
 }
 
-/** What two tables of one battle cannot differ in: where, who, under which conditions, and with which Pokémon. */
-const sameBattle = ({ games, location, facility, trainers }: UnnumberedBattle) =>
-  JSON.stringify([games, location ?? facility, trainers.map(t => [t.class, t.name, t.teams.map(team => [team.when, team.members.map(m => m.forme)])])]);
+type Found = Pick<FoundBattle, 'kind' | 'battle'>;
+
+/** Who fights where and in which games, without the names, which two tables may write at different lengths. */
+const meeting = ({ games, location, facility, trainers }: UnnumberedBattle) => [games, location ?? facility, trainers.map(t => t.class)];
+
+/** What two tables of one battle cannot differ in: also under which conditions, and with which Pokémon. */
+const sameBattle = (battle: UnnumberedBattle) =>
+  JSON.stringify([meeting(battle), battle.trainers.map(t => t.teams.map(team => [team.when, team.members.map(m => m.forme)]))]);
+
+/** Whether every word of one name is in the other, as `Steven` is in `Steven Stone`. */
+function alikeNames(a: string | undefined, b: string | undefined): boolean {
+  if (a === undefined || b === undefined) return a === b;
+  const [short, long] = [a.split(' '), b.split(' ')].sort((x, y) => x.length - y.length);
+  return short!.every(word => long!.includes(word));
+}
+
+const sameNames = (a: UnnumberedBattle, b: UnnumberedBattle) => a.trainers.every((t, i) => alikeNames(t.name, b.trainers[i]!.name));
+
+/** `battle` under the names of `other`. */
+const renamed = (battle: UnnumberedBattle, other: UnnumberedBattle): UnnumberedBattle =>
+  ({ ...battle, trainers: battle.trainers.map((t, i) => ({ ...t, ...(other.trainers[i]!.name && { name: other.trainers[i]!.name }) })) });
+
+/** One team's Pokémon and levels, which a table without a condition shares with the team it repeats. */
+const lineUp = (team: TrainerTeam) => JSON.stringify(team.members.map(m => [m.forme, m.level]));
 
 /** Fills `into` with what `from` states. A value both state and do not agree on is named in `differ`, and `into` keeps its own. */
 function fill(into: object, from: object, field: string, differ: Set<string>): void {
@@ -202,37 +234,78 @@ function fill(into: object, from: object, field: string, differ: Set<string>): v
   }
 }
 
+/** `into` with the values of `from`, and the fields the two state differently. */
+function filled(into: UnnumberedBattle, from: UnnumberedBattle): { into: UnnumberedBattle; differ: Set<string> } {
+  const copy = structuredClone(into);
+  const differ = new Set<string>();
+  fill(copy, structuredClone(from), '', differ);
+  return { into: copy, differ };
+}
+
+/**
+ * A table without a condition may repeat teams that another table gives under one, such as a starter's. Gives that battle with the plain table's values in it.
+ */
+function repeatedTeams(into: UnnumberedBattle, plain: UnnumberedBattle): { into: UnnumberedBattle; differ: Set<string> } | undefined {
+  if (plain.trainers.some(t => t.teams.some(team => team.when)) || !into.trainers.some(t => t.teams.some(team => team.when))) return undefined;
+  const copy = structuredClone(into);
+  const differ = new Set<string>();
+  const { trainers, ...facts } = plain;
+  fill(copy, structuredClone(facts), '', differ);
+  for (const [i, { teams }] of trainers.entries()) {
+    for (const team of teams) {
+      const kept = copy.trainers[i]!.teams.find(other => lineUp(other) === lineUp(team));
+      if (!kept) return undefined;
+      fill(kept, structuredClone(team), '', differ);
+    }
+  }
+  return { into: copy, differ };
+}
+
 /**
  * One record per battle. Where two tables state a different value the team block wins, and the conflict, `{place}|{names}|{field}`, has to be in `recorded`.
  */
 export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict: string) => boolean): UnnumberedBattle[] {
-  const merged = new Map<string, { kind: TrainerBlock['kind']; battle: UnnumberedBattle }[]>();
+  const byShape = new Map<string, Found[]>();
   const unrecorded = new Set<string>();
+  const keep = (into: UnnumberedBattle, differ: ReadonlySet<string>) => {
+    for (const field of differ) {
+      const conflict = `${into.location ?? into.facility ?? 'no-place'}|${into.trainers.map(t => t.name ?? t.class).join('+')}|${field}`;
+      if (!recorded(conflict)) unrecorded.add(conflict);
+    }
+  };
   // Team blocks first, so their values are the ones kept.
   for (const { kind, battle } of gather(found).toSorted((a, b) => Number(a.kind === 'row') - Number(b.kind === 'row'))) {
     const same = sameBattle(battle);
-    const alike = merged.get(same) ?? [];
-    merged.set(same, alike);
-    const tried = alike.map(other => {
-      const into = structuredClone(other.battle);
-      const differ = new Set<string>();
-      fill(into, battle, '', differ);
-      return { other, into, differ };
-    });
+    const alike = byShape.get(same) ?? [];
+    byShape.set(same, alike);
+    const tried = alike
+      .filter(other => sameNames(other.battle, battle))
+      .map(other => ({ other, ...filled(other.battle, renamed(battle, other.battle)) }));
     // Two tables of one kind that differ are two trainers who look alike, such as two grunts of a floor.
-    const match = tried.find(t => t.differ.size === 0) ?? tried.find(t => t.other.kind !== kind);
+    // A name written at two lengths is one person.
+    const match = tried.find(t => t.differ.size === 0) ?? tried.find(t => t.other.kind !== kind || t.other.battle.trainers.some((one, i) => one.name !== battle.trainers[i]!.name));
     if (!match) {
       alike.push({ kind, battle: structuredClone(battle) });
       continue;
     }
     match.other.battle = match.into;
-    for (const field of match.differ) {
-      const conflict = `${match.into.location ?? match.into.facility ?? 'no-place'}|${match.into.trainers.map(t => t.name ?? t.class).join('+')}|${field}`;
-      if (!recorded(conflict)) unrecorded.add(conflict);
+    keep(match.into, match.differ);
+  }
+  const merged = [...byShape.values()].flat();
+  const byMeeting = Map.groupBy(merged, one => JSON.stringify(meeting(one.battle)));
+  const folded = new Set<Found>();
+  for (const plain of merged) {
+    for (const other of byMeeting.get(JSON.stringify(meeting(plain.battle)))!) {
+      const repeat = sameNames(other.battle, plain.battle) ? repeatedTeams(other.battle, renamed(plain.battle, other.battle)) : undefined;
+      if (!repeat) continue;
+      other.battle = repeat.into;
+      keep(repeat.into, repeat.differ);
+      folded.add(plain);
+      break;
     }
   }
   if (unrecorded.size > 0) throw new Error(`Trainers: ${unrecorded.size} unrecorded trainer conflicts, such as ${[...unrecorded].slice(0, 10).join(', ')}`);
-  return [...merged.values()].flatMap(alike => alike.map(one => one.battle));
+  return merged.filter(one => !folded.has(one)).map(one => one.battle);
 }
 
 export interface TrainersInput {
@@ -309,7 +382,7 @@ export interface TrainerLookups {
   moves: ReadonlySet<string>;
   abilities: ReadonlySet<string>;
   types: ReadonlySet<string>;
-  locations: Readonly<Record<string, { name: string }>>;
+  locations: Readonly<Record<string, { name: string; region?: string }>>;
   /** `data/aliases.json`: an older name's id to the current one. */
   aliases: Readonly<Partial<Record<'items' | 'moves' | 'abilities', Readonly<Record<string, string>>>>>;
 }
@@ -361,6 +434,7 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
       const [, place, region] = /^(.+) \((\w+)\)$/.exec(name) ?? [];
       return find(name) ?? (town ? find(`${town} City`) ?? find(`${town} Town`) : undefined) ?? (place ? find(`${region} ${place}`) : undefined);
     },
+    region: location => locations[location]?.region,
     facility: page => facilities[page],
     games: page => pageGames[page]?.slice(),
     place: page => pagePlaces[page],

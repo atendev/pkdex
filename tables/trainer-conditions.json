@@ -1,6 +1,18 @@
 {
  "comment": "Notes of Bulbapedia's trainer tables: the condition a story point states, the notes that state nothing the record holds, and the conditions no key expresses, whose value is dropped and listed.",
  "notes": {
+  "Litten If the player chose Litten": {
+   "starter": "litten"
+  },
+  "Popplio If the player chose Popplio": {
+   "starter": "popplio"
+  },
+  "Rowlet If the player chose Rowlet": {
+   "starter": "rowlet"
+  },
+  "Second reamtch": {
+   "rematch": 2
+  },
   "After Darkest Day": {
    "after": "darkest-day"
   },
@@ -146,16 +158,16 @@
    "after": "reaching-the-lake-of-rage"
   },
   "After reaching the Lake of Rage and defe": {
-   "after": "reaching-lake-of-rage"
+   "after": "reaching-the-lake-of-rage"
   },
   "After receiving Duking's email": {
-   "after": "receiving-duking-s-email"
+   "after": "receiving-dukings-email"
   },
   "After receiving Mayor's Note": {
-   "after": "receiving-mayor-s-note"
+   "after": "receiving-mayors-note"
   },
   "After receiving Secc's third email": {
-   "after": "receiving-secc-s-third-email"
+   "after": "receiving-seccs-third-email"
   },
   "After returning the Machine Part": {
    "after": "returning-the-machine-part"
@@ -182,7 +194,7 @@
    "after": "snagging-shadow-slugma"
   },
   "After snagging all Shadow Pokémon": {
-   "after": "snagging-all-shadow-pok-mon"
+   "after": "snagging-all-shadow-pokemon"
   },
   "After talking to Perr": {
    "after": "talking-to-perr"
@@ -197,7 +209,7 @@
    "after": "the-mahogany-town-incident"
   },
   "After the Mahogany Town incident and def": {
-   "after": "mahogany-town-incident"
+   "after": "the-mahogany-town-incident"
   },
   "After the Robo Groudon battle": {
    "after": "the-robo-groudon-battle"
@@ -293,7 +305,6 @@
   "Infinite Z-A Royale, after completing Me",
   "Japanese and Korean versions",
   "League Club Room",
-  "Litten If the player chose Litten",
   "Mix Tournament",
   "On first visit only",
   "Once Cave Poké Spot is marked on map",
@@ -304,12 +315,9 @@
   "Only before defeating the Team Rocket Ad",
   "Only before obtaining the Magma Emblem",
   "Optional rematch",
-  "Popplio If the player chose Popplio",
   "Provided the player's team had no Legend",
   "Provided the player's team has no Legend",
   "Rotation BattleB/Triple BattleW",
-  "Rowlet If the player chose Rowlet",
-  "Second reamtch",
   "Shadow Entei in his party",
   "Shadow Entei previously Snagged",
   "Side Mission 118 / Reward match 6",

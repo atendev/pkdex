@@ -44,3 +44,8 @@ describe('Bulbapedia trainer pages', () => {
     expect(cell('512<br><small>After the fight</small>')).toEqual([{ v: '512', note: 'After the fight' }]);
   });
 });
+
+test("leaves a link's qualifier out of a name and class", () => {
+  const [block] = extractTrainers('{{Trainerentry|x.png|Team Rocket (Trainer class)|[[Silver (game)]]|{{PDollar}}100|1|023|Ekans|M|5|None}}').blocks;
+  expect(block!.trainers[0]).toMatchObject({ class: 'Team Rocket', name: 'Silver' });
+});
