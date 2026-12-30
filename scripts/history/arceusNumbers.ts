@@ -292,7 +292,7 @@ export function styleValues(page: ArceusMovePageRow, veto: SerebiiEffectRow | un
   const critRatio = byStyle('critRatio', ratios, shipped.critRatio !== undefined, n => veto?.strongCrit !== undefined && veto.strongCrit !== CRIT_PERCENT[n], n => n);
   if (critRatio) values.critRatio = critRatio;
   const rows = [...(shipped.statChanges ?? []), ...(shipped.ailments ?? [])];
-  const chance = byStyle('chance', page.chance, rows.some(r => r.chance !== undefined), n => veto?.strongChance !== undefined && veto.strongChance !== n, n => n);
+  const chance = byStyle('chance', page.chance, rows.some(r => typeof r.chance === 'number'), n => veto?.strongChance !== undefined && veto.strongChance !== n, n => n);
   if (chance) values.chance = chance;
   const vetoedShare = (n: number): boolean => !!veto?.strongShares?.length && !veto.strongShares.includes(n);
   for (const [field, percent] of [['drain', page.drain], ['recoil', page.recoil], ['heal', page.heal], ['hpCut', page.hpCost]] as const) {

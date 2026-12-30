@@ -2243,8 +2243,7 @@
         "ailments": [
           {
             "status": "freeze",
-            "target": "target",
-            "chance": 100
+            "target": "target"
           }
         ],
         "multihit": {
@@ -2299,8 +2298,7 @@
         "ailments": [
           {
             "status": "freeze",
-            "target": "target",
-            "chance": 100
+            "target": "target"
           }
         ],
         "multihit": {

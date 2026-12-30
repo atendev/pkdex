@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { describe, expect, test } from 'bun:test';
 import { settleMoves, type MoveSettled } from '../../scripts/history/settleMoves';
 import type { ZaTextport } from '../../scripts/history/zaTextport';
@@ -34,7 +36,7 @@ describe('Legends: Z-A page facts', () => {
   test('Sheer Cold does not knock out and always freezes; Explosion costs all HP', () => {
     const { values } = settle({ 'sheer-cold': 1, explosion: 2 });
     expect(values['sheer-cold']!['legends-za']!.ohko).toEqual({ value: false, source: 'bulbapedia' });
-    expect(values['sheer-cold']!['legends-za']!.ailments!.value).toEqual([{ status: 'freeze', target: 'target', chance: 100 }]);
+    expect(values['sheer-cold']!['legends-za']!.ailments!.value).toEqual([{ status: 'freeze', target: 'target' }]);
     expect(values.explosion!['legends-za']!.hpCut!.value).toEqual([{ target: 'user', fraction: [1, 1], of: 'current' }]);
   });
 });
@@ -75,6 +77,12 @@ describe('Legends: Z-A effects', () => {
     expect(triAttack.ailments).toEqual([{ oneOf: ['burn', 'freeze', 'paralysis'], target: 'target', chance: 20 }]);
   });
 
+  test("reads the descriptions of Flash Cannon and Sleep Powder, and a stat list with a serial comma", () => {
+    expect(readZaDescription("This may also lower the targets' Sp. Def stats.", 'flashcannon', 10).stats).toEqual([{ stat: 'spd', stages: -1, target: 'target', chance: 10 }]);
+    expect(readZaDescription('The user scatters a cloud of soporific powder that leaves targets drowsy.', 'sleeppowder', undefined).ailments).toEqual([{ status: 'drowsy', target: 'target' }]);
+    expect(readZaDescription("The user boosts its Attack, Defense, and movement speed stats.", 'x', undefined).stats.map(s => s.stat)).toEqual(['atk', 'def', 'spe']);
+  });
+
   test('reads a stat list and who it lands on', () => {
     const row = readZaDescription("This lowers the user's Defense and Sp. Def stats for a short time.", 'closecombat', undefined);
     expect(row.stats).toEqual([{ stat: 'def', stages: -1, target: 'user' }, { stat: 'spd', stages: -1, target: 'user' }]);
@@ -83,5 +91,20 @@ describe('Legends: Z-A effects', () => {
   test('a damaging move that names no effect has none, and a status move stays no-source', () => {
     expect(effects('The user tackles.', 'tackle', 'physical').ailments).toEqual({ value: undefined, source: 'bulbapedia' });
     expect(effects('The user splashes.', 'splash', 'status').ailments!.value).toMatchObject({ missing: 'no-source' });
+  });
+});
+
+describe('Legends: Z-A hit counts in the committed move list', () => {
+  const rows = JSON.parse(gunzipSync(readFileSync('tests/fixtures/pipeline/bulbapedia.json.gz')).toString()).extracts['legends-za-moves'] as { num: number; variant: string; hits?: number }[];
+  const counts = (variant: string) => new Map(rows.filter(r => r.variant === variant && r.hits !== undefined).map(r => [r.num, r.hits]));
+
+  test('17 base moves and their 16 Plus Moves, four of them at 6 hits, and Rogue Water Pulse at 6', () => {
+    const base = counts('base');
+    const plus = counts('plus');
+    expect(base.size).toBe(17);
+    expect(plus.size).toBe(16);
+    expect([...plus].filter(([num, hits]) => hits !== base.get(num))).toEqual([[42, 6], [331, 6], [350, 6], [799, 6]]);
+    expect([...base.keys()].filter(num => !plus.has(num))).toEqual([594]);
+    expect([...counts('rogue')]).toEqual([[352, 6]]);
   });
 });

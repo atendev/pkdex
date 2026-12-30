@@ -15,7 +15,11 @@ export interface ZaStatChange { stat: string; stages: 1 | -1; target: Target; ch
 export interface ZaEffectRow { key: string; ailments: ZaAilment[]; stats: ZaStatChange[] }
 
 /** Effects a description names that no code here holds, so the field stays `no-source` and is not read as none. */
-export const ZA_UNCODED: Readonly<Record<string, 'ailments' | 'statChanges'>> = { saltcure: 'ailments', stoneaxe: 'ailments', spectralthief: 'statChanges' };
+export const ZA_UNCODED: Readonly<Record<string, 'ailments' | 'statChanges'>> = {
+  saltcure: 'ailments', stoneaxe: 'ailments', spectralthief: 'statChanges',
+  // Continual damage from a vortex or an infestation.
+  firespin: 'ailments', whirlpool: 'ailments', sandtomb: 'ailments', magmastorm: 'ailments', infestation: 'ailments',
+};
 
 /** Moves whose sentence names an effect that lands only on a condition or on later attackers, which no field holds. */
 const CONDITIONAL: ReadonlySet<string> = new Set(['toxicspikes', 'stickyweb', 'kingsshield', 'mist', 'octolock']);
@@ -24,7 +28,7 @@ const STATS: Readonly<Record<string, string>> = { attack: 'atk', defense: 'def',
 const ALL_STATS = ['atk', 'def', 'spa', 'spd', 'spe'];
 const STAT_NAME = '(?:sp\\. atk|sp\\. def|attack|defense|movement speed)';
 const STAT_CHANGE = new RegExp(
-  `\\b(boosts?|boosting|raises?|increases?|increasing|increase|lowers?|lowering)\\s+(?:(its|the user's|their|targets'|all the user's|all its)\\s+)?(?:(stats)|(${STAT_NAME}(?:(?:,| and)\\s+${STAT_NAME})*))`, 'g',
+  `\\b(boosts?|boosting|raises?|increases?|increasing|increase|lowers?|lowering)\\s+(?:(its|the user's|their|targets'|all the user's|all its|the targets')\\s+)?(?:(stats)|(${STAT_NAME}(?:(?:,? and|,)\\s+${STAT_NAME})*))`, 'g',
 );
 const SLOWER = /makes? (?:targets|them) (?:also )?move more slowly/;
 
@@ -34,7 +38,7 @@ const WORDS: Readonly<Record<string, Pick<ZaAilment, 'status' | 'volatile'>>> = 
 };
 const ONE_OF = /leave targets (burned), (frozen), or (paralyzed)/;
 const ON_TARGET: ReadonlyArray<readonly [RegExp, string]> = [
-  [/(?:leaves?|leaving) (?:targets|them|those hit) (?:with a )?(burn|burned|frozen|paralyzed|badly poisoned|poisoned|confused)\b/, ''],
+  [/(?:leaves?|leaving) (?:targets|them|those hit) (?:with a )?(burn|burned|frozen|paralyzed|badly poisoned|poisoned|confused|drowsy)\b/, ''],
   [/makes? (?:targets|them) (flinch|drowsy)\b/, ''],
   [/inflict a (burn) on targets/, ''],
   [/badly poisons targets/, 'badly poisoned'],
@@ -65,9 +69,9 @@ export function readZaDescription(description: string, key: string, box: number 
       if (own) row.ailments.push({ ...WORDS[own[1]!]!, target: 'user', ...chance });
     }
     for (const [, verb, whose = 'its', all, named] of sentence.matchAll(STAT_CHANGE)) {
-      const stats = all || whose.startsWith('all') ? ALL_STATS : named!.split(/,| and /).map(name => STATS[name.trim()]!);
+      const stats = all || whose.startsWith('all') ? ALL_STATS : named!.split(/,? and |,/).map(name => STATS[name.trim()]!);
       const stages = verb!.startsWith('lower') ? -1 : 1;
-      const target: Target = whose === 'their' || whose === "targets'" ? 'target' : 'user';
+      const target: Target = whose === 'their' || whose.endsWith("targets'") ? 'target' : 'user';
       row.stats.push(...stats.map(stat => ({ stat, stages, target, ...chance } as const)));
     }
     if (SLOWER.test(sentence)) row.stats.push({ stat: 'spe', stages: -1, target: 'target', ...chance });

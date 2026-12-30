@@ -6,7 +6,7 @@ export const ZA_PAGE_FACTS: Readonly<Record<string, Readonly<Partial<Record<'ohk
   // Fissure, revision 4680656.
   fissure: { ohko: false },
   // Sheer Cold, revision 4681385: no one-hit KO, and it always freezes.
-  'sheer-cold': { ohko: false, ailments: [{ status: 'freeze', target: 'target', chance: 100 }] },
+  'sheer-cold': { ohko: false, ailments: [{ status: 'freeze', target: 'target' }] },
   // Substitute, revision 4681208.
   substitute: { hpCut: [{ target: 'user', fraction: [1, 8], of: 'max' }] },
   // Self-Destruct, revision 4692572, and Explosion, revision 4681312: the user faints.

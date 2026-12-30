@@ -69,7 +69,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   },
   [ZA_MOVE_PAGES]: {
     title: 'List of moves in Pokémon Legends: Z-A',
-    version: 1,
+    version: 2,
     extract: () => [],
     members: (wikitext, where) => zaMoveNames(wikitext, where).map(name => `${name} (move)`),
     extractMembers: pages => extractZaMovePages(pages),

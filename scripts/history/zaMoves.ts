@@ -66,7 +66,7 @@ const PLUS_PAGE_NUM = 12;
 const PLUS_PAGE_DEN = 10;
 
 /** The variants whose page power differs from the dump's for no stated reason: ticket 013 ships the dump's own row. */
-const DUMP_WINS: ReadonlySet<string> = new Set(['plus:253', ...[40, 84, 86, 202, 341, 670, 710].map(num => `rogue:${num}`)]);
+const DUMP_WINS: ReadonlySet<string> = new Set([40, 84, 86, 202, 341, 670, 710].map(num => `rogue:${num}`));
 
 const pageAgrees = (variant: 'plus' | 'rogue', pagePower: number | null, dumpPower: number | null): boolean => {
   if (pagePower === null || dumpPower === null) return pagePower === dumpPower;
