@@ -117,6 +117,8 @@ export interface PlaceSpawnInput extends Shared {
   serebii: Serebii;
   /** The place rows of Serebii's area pages, which keep their values. */
   places: Readonly<Record<string, readonly WildPlace[]>>;
+  /** Place rows other sources' readers built: Brilliant Diamond and Shining Pearl's Solaceon Ruins. */
+  extraPlaces: readonly WildPlace[];
   /** Every PokeAPI location as a pkdex id, with the ids of its areas. */
   locations: ReadonlyMap<string, readonly string[]>;
   /** `tables/pkhex-locations.json`, the Scarlet and Violet numbers. */
@@ -149,7 +151,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     if (UNPLACED_PAGES.has(page)) r.leave(`${page}: PokeAPI has no location for it`, rows.length);
     else r.error(`the page ${page} joins to no location`);
   };
-  const added: WildPlace[] = [];
+  const added: WildPlace[] = [...input.extraPlaces];
   const paldeaSupport = supportOf(wild, 'sv', pkhex, species);
   const gamesOf = (folder: PlaceFolder, dex: number, only?: string) => {
     const { games } = PLACE_GAMES[folder];

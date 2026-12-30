@@ -57,6 +57,10 @@ LICENSE-DATA:
   species and forme), read from the personal table and the Pokéwalker file of
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
   Only numbers are taken. No PKHeX code or file is redistributed.
+- Encounter rows that fill PokeAPI's holes (numbers and method names) from
+  Bulbapedia's location pages for X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon,
+  Ultra Sun and Ultra Moon, checked against the species and levels by location
+  in PKHeX's Generation 6 and 7 wild files.
 - Wild encounter numbers (the species, form and lowest and highest level of each
   forme in the wild files of Legends: Arceus, Brilliant Diamond, Shining Pearl,
   Scarlet and Violet, Legends: Z-A and Mega Dimension), read from the wild files

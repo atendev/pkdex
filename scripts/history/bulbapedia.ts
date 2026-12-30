@@ -6,6 +6,7 @@ import { BERRY_PAGES_ID, SPECTACULAR_MOVES_ID, type BerryPageExtract, type Spect
 import type { SpectacularCombo, SuperContestShowRow } from './bulbapediaContests';
 import { ARCEUS_MOVE_PAGES, type ArceusMovePageRow } from './arceusNumbers';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
+import { CATCH_TITLES, catchPageId, type CatchExtract, type CatchRow } from './catchExtract';
 import { BDSP_CAVE_TITLES, bdspPageId, type BdspExtract, type BdspRow } from './bdspExtract';
 import type { EffortLevelExtract, EffortValuesExtract, GritExtract } from './bulbapediaEffort';
 import { PRICE_PAGE_PREFIX, type MaterialPrice } from './bulbapediaPrices';
@@ -113,6 +114,11 @@ export class Bulbapedia {
   bdspPages(): BdspPage[] {
     return Object.keys(this.data.extracts).filter(id => id.startsWith('bdsp-')).sort()
       .map(id => ({ id, kind: BDSP_KINDS.get(id) ?? 'area', rows: this.page<BdspExtract>(id).rows }));
+  }
+
+  /** The Generation 6 and 7 wild pages. */
+  catchPages(): { title: string; rows: readonly CatchRow[] }[] {
+    return CATCH_TITLES.map(title => ({ title, rows: this.page<CatchExtract>(catchPageId(title)).rows }));
   }
 
   spawnPages(id: string): readonly SpawnPage[] {

@@ -2773,6 +2773,16 @@ export interface WildPlace {
    * @source bulbapedia
    */
   weights?: Partial<Record<WildTime, number>>;
+  /**
+   * The chance the page gives for the row, in percent, within its spot.
+   * @source bulbapedia
+   */
+  rate?: number;
+  /**
+   * The room or part of the location the row is in, where it joins to no area.
+   * @source bulbapedia
+   */
+  spot?: string;
 }
 
 /** A row of `indexes/forme-encounters/{formeId}.json`. */

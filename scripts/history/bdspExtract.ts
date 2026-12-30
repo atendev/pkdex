@@ -150,7 +150,7 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
 }
 
 /** The pages whose `{{catch/div}}` labels the build reads (tickets 145, 146 and 147), at version 2: their labels are not in a version 1 extract. Other labels can be long enough to read as prose. */
-const DIVISION_PAGES: ReadonlySet<string> = new Set(['Great Marsh', 'Honey Tree', 'Maniac Tunnel', 'Oreburgh Mine', 'Snowpoint Temple']);
+const DIVISION_PAGES: ReadonlySet<string> = new Set(['Great Marsh', 'Honey Tree', 'Maniac Tunnel', 'Oreburgh Mine', 'Snowpoint Temple', 'Solaceon Ruins']);
 
 /** The pages of the build, by id. */
 export const BDSP_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(

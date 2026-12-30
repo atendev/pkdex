@@ -180,7 +180,7 @@ const smallMap: WildFormeMap = {
 };
 const table = (rows: PkhexWildTable['rows']): PkhexWildTable => ({ areas: 1, slots: rows.length, rows });
 const data = (over: Partial<Record<PkhexWildGame, PkhexWildTable>> = {}): PkhexWildData => ({
-  repo: 'x', commit: PKHEX_COMMIT, files: {}, underground: { bd: [], sp: [] }, fixed: [],
+  repo: 'x', commit: PKHEX_COMMIT, files: {}, underground: { bd: [], sp: [] }, fixed: [], slots: { x: [], y: [], or: [], as: [], sn: [], mn: [], us: [], um: [] },
   games: Object.fromEntries(PKHEX_WILD_GAMES.map(game => [game, over[game] ?? table([[25, 0, 5, 9]])])) as Record<PkhexWildGame, PkhexWildTable>,
 });
 const roster = (...ids: string[]) => ({ formes: { present: ids } });

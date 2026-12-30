@@ -65,7 +65,7 @@ describe('extractBdsp', () => {
 
   test('only the pages whose catch/div labels the build reads are at version 2', () => {
     expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version === 2).map(([id]) => id).sort()).toEqual(
-      ['bdsp-great-marsh', 'bdsp-honey-tree', 'bdsp-maniac-tunnel', 'bdsp-oreburgh-mine', 'bdsp-snowpoint-temple'],
+      ['bdsp-great-marsh', 'bdsp-honey-tree', 'bdsp-maniac-tunnel', 'bdsp-oreburgh-mine', 'bdsp-snowpoint-temple', 'bdsp-solaceon-ruins'],
     );
   });
 

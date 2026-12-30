@@ -28,6 +28,7 @@ import type { buildVersionGroups } from '@build/versionGroups';
 import type { buildAbilityHistory } from '../history/abilityOverlays';
 import type { Almars } from '../history/almars';
 import type { checkAlmars } from '../history/almars';
+import type { buildCatchEncounters } from '../history/catchEncounters';
 import type { buildBdspEncounters } from '../history/bdspEncounters';
 import type { resolveHistory, HistoryValues, SnapshotValues } from '../history/compare';
 import type { Comparison } from '../history/conflicts';
@@ -138,7 +139,10 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   presenceCoverageFindings: Finding[];
   evolutions: ReturnType<typeof buildEvolutions>['chains'];
   evolutionNotes: ReturnType<typeof buildEvolutions>['notes'];
+  catchEncounters: ReturnType<typeof buildCatchEncounters>['extra'];
+  catchEncounterFindings: Finding[];
   bdspEncounters: ReturnType<typeof buildBdspEncounters>['extra'];
+  bdspPlaces: ReturnType<typeof buildBdspEncounters>['places'];
   bdspEncounterCounts: ReturnType<typeof buildBdspEncounters>['counts'];
   bdspEncounterFindings: Finding[];
   games: Encounters['games'];
