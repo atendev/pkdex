@@ -53,6 +53,46 @@ const PAGE_LOCATIONS: Readonly<Record<string, string>> = { 'Victory Road (Hoenn)
 
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+type PokeapiRow = RawLocation['locationareas'][number]['encounters'][number];
+
+/** One spot both sources have. */
+interface Compared {
+  pokeapi: PokeapiRow[];
+  page: { id: string; row: CatchRow }[];
+}
+
+/** The different totals one species has over the times or conditions of a spot, lowest first. A row with no condition counts under each. */
+function totals(rows: readonly { conditions: readonly string[]; rate: number }[]): string {
+  const sum = (key: string) => rows.filter(r => r.conditions.length === 0 || r.conditions.join() === key).reduce((n, r) => n + r.rate, 0);
+  const keys = new Set(rows.filter(r => r.conditions.length > 0).map(r => r.conditions.join()));
+  return [...new Set((keys.size > 0 ? [...keys] : ['']).map(sum))].filter(n => n > 0).sort((a, b) => a - b).join('/');
+}
+
+const levels = (rows: readonly { min: number; max: number }[]) => `${Math.min(...rows.map(r => r.min))}-${Math.max(...rows.map(r => r.max))}`;
+
+/** What the page and PokeAPI say otherwise about one spot, by species. */
+function differencesOf({ pokeapi, page }: Compared, speciesIds: readonly string[]): string[] {
+  // PokeAPI names a forme after its species, and the longest id wins: `porygon-z` is no forme of `porygon`.
+  const idOf = (name: string) => speciesIds.filter(id => name === id || name.startsWith(`${id}-`)).sort((a, b) => b.length - a.length)[0] ?? name;
+  const theirs = Map.groupBy(pokeapi, e => idOf(e.pokemon.name));
+  const ours = Map.groupBy(page, p => p.id);
+  const onePart = new Set(page.map(p => p.row.partKey)).size === 1;
+  return [...new Set([...theirs.keys(), ...ours.keys()])].sort(byString).flatMap(id => {
+    const api = theirs.get(id);
+    const rows = ours.get(id)?.map(p => p.row);
+    if (!rows) return [`PokeAPI lists ${id}, which the page does not`];
+    if (!api) return [`the page lists ${id}, which PokeAPI does not`];
+    const found: string[] = [];
+    const [pageLevels, apiLevels] = [levels(rows.map(r => ({ min: r.minLevel, max: r.maxLevel }))), levels(api.map(e => ({ min: e.min_level, max: e.max_level })))];
+    if (pageLevels !== apiLevels) found.push(`${id} is levels ${pageLevels} on the page and ${apiLevels} in PokeAPI`);
+    if (!onePart || rows.some(r => r.rates.length === 0)) return found;
+    const pageRates = totals(rows.flatMap(r => (r.rates.length === 1 ? [{ conditions: [], rate: r.rates[0]! }] : r.rates.map((rate, i) => ({ conditions: [String(i)], rate })))));
+    const apiRates = totals(api.map(e => ({ conditions: e.encounterconditionvaluemaps.map(c => c.encounterconditionvalue.name).sort(byString), rate: e.encounterslot.rarity })));
+    if (pageRates !== apiRates) found.push(`${id} has rate ${pageRates} on the page and ${apiRates} in PokeAPI`);
+    return found;
+  });
+}
+
 /** The area of a location a row is in: the one a heading above it names, else the location's main or only area. */
 function areaOf(location: RawLocation, row: CatchRow): string | undefined {
   const names = location.locationareas.map(a => a.name);
@@ -72,14 +112,16 @@ function areaOf(location: RawLocation, row: CatchRow): string | undefined {
 
 /**
  * Fills PokeAPI's encounter holes from Bulbapedia's wild tables. A hole is an area, game and kind of spot PokeAPI has no row for; where it has one, its rows stay and every
- * species or level range the page gives otherwise is reported. A row ships when its rate is a number, its forme is on the game's roster and PKHeX's file for the game holds
+ * species, level range or rate that differs between the two is reported. A row ships when its rate is a number, its forme is on the game's roster and PKHeX's file for the game holds
  * the species at that location with the row's levels inside its range. A spot whose rates add up to more than 100 is several tables the labels do not tell apart, and is left out.
+ * Rates of a covered spot are not compared where the page splits it into several tables.
  */
 export function buildCatchEncounters({ pages, rawLocations, wild, locationNumbers, species, rosters, forms }: CatchEncounterInput): CatchEncounterResult {
   const findings: Finding[] = [];
   const left = new Map<string, number>();
   const leave = (why: string) => left.set(why, (left.get(why) ?? 0) + 1);
   const byNum = new Map(Object.values(species).map(s => [s.num, s] as const));
+  const speciesIds = new Map(Object.entries(species).map(([id, s]) => [s.num, id] as const));
   const locations = new Map<string, RawLocation>();
   for (const l of rawLocations) {
     for (const key of [l.locationnames[0]?.name, l.name]) if (key) locations.set(squash(key), l);
@@ -98,23 +140,21 @@ export function buildCatchEncounters({ pages, rawLocations, wild, locationNumber
     files.set(game, held);
   }
 
-  interface Pokeapi { methods: Set<string>; mons: Map<string, Set<string>> }
-  const pokeapi = new Map<string, Pokeapi>();
+  const pokeapi = new Map<string, Map<string, PokeapiRow[]>>();
   for (const l of rawLocations) {
     for (const area of l.locationareas) {
       for (const e of area.encounters) {
         const at = `${area.name}/${e.version.name}`;
-        const found = pokeapi.get(at) ?? pokeapi.set(at, { methods: new Set(), mons: new Map() }).get(at)!;
+        const methods = pokeapi.get(at) ?? pokeapi.set(at, new Map()).get(at)!;
         const method = e.encounterslot.encountermethod.name;
-        found.methods.add(method);
-        (found.mons.get(method) ?? found.mons.set(method, new Set()).get(method)!).add(e.pokemon.name);
+        (methods.get(method) ?? methods.set(method, []).get(method)!).push(e);
       }
     }
   }
 
   interface Found { num: number; row: ExtraEncounter & { area: string }; part: number }
   const spots = new Map<string, Found[]>();
-  const differences = new Map<string, Set<string>>();
+  const compared = new Map<string, Compared>();
   for (const page of pages) {
     const location = locations.get(squash(PAGE_LOCATIONS[page.title] ?? page.title));
     for (const row of page.rows) {
@@ -138,14 +178,12 @@ export function buildCatchEncounters({ pages, rawLocations, wild, locationNumber
       CATCH_GAMES[row.template].forEach((version, side) => {
         if (!row.games[side]) return;
         const held = pokeapi.get(`${area}/${version}`);
-        const covered = ('covers' in spot && spot.covers ? spot.covers : [spot.method]).filter(m => held?.methods.has(m));
+        const covered = ('covers' in spot && spot.covers ? spot.covers : [spot.method]).flatMap(m => held?.get(m) ?? []);
         if (covered.length > 0) {
-          const names = covered.flatMap(m => [...held!.mons.get(m)!]);
-          const id = Object.keys(species).find(k => species[k] === mon);
-          if (id !== undefined && !names.some(n => n === id || n.startsWith(`${id}-`))) {
-            const key = `${version} ${area} ${spot.method}`;
-            (differences.get(key) ?? differences.set(key, new Set()).get(key)!).add(forme ?? row.dex);
-          }
+          const key = `${version} ${area} ${spot.method}`;
+          const found = compared.get(key) ?? compared.set(key, { pokeapi: covered, page: [] }).get(key)!;
+          const id = speciesIds.get(num);
+          if (id !== undefined) found.page.push({ id, row });
           leave('PokeAPI has rows for the spot, which stay');
           return;
         }
@@ -181,8 +219,8 @@ export function buildCatchEncounters({ pages, rawLocations, wild, locationNumber
   }
 
   for (const [why, n] of [...left].sort(([a], [b]) => byString(a, b))) findings.push({ severity: 'report', check: 'catch:left-out', message: `${n} rows left out: ${why}` });
-  for (const [key, mons] of [...differences].sort(([a], [b]) => byString(a, b))) {
-    findings.push({ severity: 'report', check: 'catch:difference', message: `${key}: Bulbapedia also lists ${[...mons].sort(byString).join(', ')}, which PokeAPI does not` });
+  for (const [key, spot] of [...compared].sort(([a], [b]) => byString(a, b))) {
+    for (const difference of differencesOf(spot, Object.keys(species))) findings.push({ severity: 'report', check: 'catch:difference', message: `${key}: ${difference}` });
   }
   findings.push({ severity: 'report', check: 'catch:rows', message: `${Object.values(counts).reduce((a, b) => a + b, 0)} rows fill holes (${Object.entries(counts).map(([g, n]) => `${g} ${n}`).join(', ')})` });
   return { extra, counts, findings };

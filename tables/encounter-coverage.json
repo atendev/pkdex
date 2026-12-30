@@ -52,25 +52,25 @@
     {
       "version": "sun",
       "status": "present",
-      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "moon",
       "status": "present",
-      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "ultra-sun",
       "status": "present",
-      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "ultra-moon",
       "status": "present",
-      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {

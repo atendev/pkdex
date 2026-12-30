@@ -11,7 +11,7 @@ const location = (rows: [species: string, method: string][]) => ({
   name: 'hoenn-route-103', locationnames: [{ name: 'Hoenn Route 103' }],
   locationareas: [{
     name: 'hoenn-route-103-area',
-    encounters: rows.map(([name, method]) => ({ version: { name: 'omega-ruby' }, pokemon: { name }, encounterslot: { encountermethod: { name: method } } })),
+    encounters: rows.map(([name, method]) => ({ version: { name: 'omega-ruby' }, pokemon: { name }, min_level: 2, max_level: 3, encounterslot: { rarity: 40, encountermethod: { name: method } }, encounterconditionvaluemaps: [] })),
   }],
 }) as unknown as RawLocation;
 
@@ -51,7 +51,16 @@ describe('buildCatchEncounters', () => {
     const result = buildCatchEncounters(input([entry('261', 'Grass', '2-3', '40%'), entry('263', 'Grass', '2-3', '40%')], [['poochyena', 'walk']]));
     expect(result.extra).toEqual({});
     expect(result.findings.filter(f => f.check === 'catch:difference').map(f => f.message)).toEqual([
-      'omega-ruby hoenn-route-103-area walk: Bulbapedia also lists zigzagoon, which PokeAPI does not',
+      'omega-ruby hoenn-route-103-area walk: the page lists zigzagoon, which PokeAPI does not',
+    ]);
+  });
+
+  test('levels, rates and species only PokeAPI has are reported', () => {
+    const result = buildCatchEncounters(input([entry('261', 'Grass', '2-4', '30%')], [['poochyena', 'walk'], ['zigzagoon', 'walk']]));
+    expect(result.findings.filter(f => f.check === 'catch:difference').map(f => f.message.split(': ')[1])).toEqual([
+      'poochyena is levels 2-4 on the page and 2-3 in PokeAPI',
+      'poochyena has rate 30 on the page and 40 in PokeAPI',
+      'PokeAPI lists zigzagoon, which the page does not',
     ]);
   });
 
