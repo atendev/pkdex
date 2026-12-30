@@ -16,6 +16,10 @@ export interface TrainerContext {
   type(name: string): string | undefined;
   location(name: string): string | undefined;
   facility(page: string): string | undefined;
+  /** The games of a page whose own marks are wider than the place exists in. */
+  games(page: string): string[] | undefined;
+  /** The location of a page that is named for a facility and not for the place it stands in. */
+  place(page: string): string | undefined;
 }
 
 /** `dropped` is the conditions that cost a value of a battle that still ships. */
@@ -131,15 +135,15 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
 export function blockToBattle(block: TrainerBlock, page: string, context: TrainerContext): BlockResult {
   const caption = block.caption === undefined ? {} : readCaption(block.caption);
   if (!caption) return { reason: `caption that cannot be expressed: ${block.caption}` };
-  const games = caption.games ?? readGames(block);
+  const games = context.games(page) ?? caption.games ?? readGames(block);
   if (!games) return { reason: 'no game stated' };
   if (games.length === 0) return { reason: 'game that pkdex does not hold' };
   const scope: Scope = { context, games, dropped: [] };
   const facts: { condition?: TrainerCondition; unused?: true } = {};
   try {
     const trainers = block.trainers.map(row => trainer(row, scope, facts, caption.when));
-    const location = context.location(block.location ?? page);
-    const facility = context.facility(block.location ?? page);
+    const location = context.place(page) ?? context.location(block.location ?? page);
+    const facility = context.facility(block.location ?? page) ?? context.facility(page);
     return {
       battle: {
         games: games as TrainerBattle['games'],
@@ -297,6 +301,8 @@ export type TrainerFacilities = Readonly<Record<string, string>>;
 export interface TrainerLookups {
   notes: NoteTable;
   facilities: TrainerFacilities;
+  pageGames: Readonly<Record<string, readonly string[]>>;
+  pagePlaces: Readonly<Record<string, string>>;
   forms: BulbapediaForms;
   species: Readonly<Record<string, { num: number; formes: readonly string[] }>>;
   items: ReadonlySet<string>;
@@ -317,7 +323,7 @@ const BASE_SUFFIXES: readonly string[] = ['Full', 'Shield', 'Plant', 'West', 'Ea
 /** An id without its hyphens: a table writes a name as its game did, so spaces, hyphens and case do not count. */
 const bare = (name: string) => idOf(name).replaceAll('-', '');
 
-export function trainerContext({ notes, facilities, forms, species, items, moves, abilities, types, locations, aliases }: TrainerLookups): TrainerContext {
+export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms, species, items, moves, abilities, types, locations, aliases }: TrainerLookups): TrainerContext {
   const byNumber = new Map(Object.values(species).map(s => [String(s.num), s] as const));
   const byPlace = new Map(Object.keys(locations).map(id => [bare(id), id] as const));
   const byName = new Map(Object.entries(locations).map(([id, l]) => [bare(l.name), id] as const));
@@ -348,7 +354,15 @@ export function trainerContext({ notes, facilities, forms, species, items, moves
     move: known(moves, aliases.moves),
     ability: known(abilities, aliases.abilities),
     type: known(types),
-    location: name => byPlace.get(bare(name)) ?? byName.get(bare(name)),
+    location(name) {
+      const find = (text: string) => byPlace.get(bare(text)) ?? byName.get(bare(text));
+      // A gym stands in its town, and a page tells two places of one name apart by the region after it.
+      const [, town] = / Gym$/.test(name) ? [name, name.replace(/ Gym$/, '')] : [];
+      const [, place, region] = /^(.+) \((\w+)\)$/.exec(name) ?? [];
+      return find(name) ?? (town ? find(`${town} City`) ?? find(`${town} Town`) : undefined) ?? (place ? find(`${region} ${place}`) : undefined);
+    },
     facility: page => facilities[page],
+    games: page => pageGames[page]?.slice(),
+    place: page => pagePlaces[page],
   };
 }

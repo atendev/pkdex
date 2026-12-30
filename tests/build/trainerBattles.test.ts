@@ -9,6 +9,8 @@ const context: TrainerContext = {
   item: slug, move: slug, ability: slug, type: slug,
   location: name => (name === 'Unova Route 9' ? 'unova-route-9' : undefined),
   facility: () => undefined,
+  games: () => undefined,
+  place: () => undefined,
 };
 
 const difficulty = (easy: number, challenge: number) => `${easy} in Easy Mode, ${challenge} in Challenge Mode`;

@@ -1181,11 +1181,14 @@ export const STEPS: readonly Step[] = [
     async run(bag) {
       const conflicts = new Set((await loadJson('tables/trainer-conflicts.json')).conflicts as string[]);
       const groupOf = new Map(Object.entries(bag.versionGroups).flatMap(([id, g]) => g.versions.map(game => [game as string, id] as const)));
+      const facilities = await loadJson('tables/trainer-facilities.json');
       const built = buildTrainers({
         pages: bag.bulbapedia.trainerPages(),
         context: trainerContext({
           notes: await loadJson('tables/trainer-conditions.json'),
-          facilities: (await loadJson('tables/trainer-facilities.json')).pages as TrainerFacilities,
+          facilities: facilities.pages as TrainerFacilities,
+          pageGames: facilities.games as Record<string, string[]>,
+          pagePlaces: facilities.places as Record<string, string>,
           forms: await loadJson('tables/bulbapedia-forms.json'),
           species: bag.speciesSnapshots,
           items: new Set(Object.keys(bag.itemSnapshots)),
