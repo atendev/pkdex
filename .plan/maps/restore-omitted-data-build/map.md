@@ -40,6 +40,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship random-battle sets](./tickets/012-random-battles.md): `dex.competitive.randomBattles` and `dex.cap.randomBattles` ship 28 files from the same Showdown commit as the tiers; Draft Factory is an index and parts of 250.
 - [Ship stat formulas and battle constants](./tickets/016-stat-battle-rules.md): `dex.statRules` and `dex.battleRules` ship the numbers by version group, 13 moves gain Plus Move effects, Curse gains its Ghost HP cost, and `manifests/` still need a fresh-source build.
 - [Ship one-time Pokémon and event gifts](./tickets/017-one-time-pokemon.md): `dex.encounters.special`, Shadow `places` and event gifts ship; Sword and Shield weather rows ship only with fixed IVs or moves, and `manifests/` still need a fresh-source build.
+- [Ship raids and event outbreaks](./tickets/020-raids-outbreaks.md): `dex.encounters.raids` and `.outbreaks` ship from PKHeX; move numbers 356 to 373 no longer read as XD Shadow moves, which removes 51 duplicate gift events; `manifests/` still need a fresh-source build.
+- [Ship Paldea, Hisui and Z-A spawns and the Pokéwalker](./tickets/018-wild-places.md): spawn rows for Paldea, Hisui and Z-A, the Pokéwalker courses, `dex.locations.undergroundLevels()` and seven own locations ship; PKHeX's Tera battles are `tera` rows, and `manifests/` still need a fresh-source build.
+- [Ship cooking data](./tickets/026-cooking.md): eight food files ship through `dex.cooking` with pret's gold Pokéblock and Poffin smoothness numbers; text without a second source is left out, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 

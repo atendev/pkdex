@@ -20,3 +20,6 @@
 | 012 Random-battle sets | task | claude-sonnet-5-6 | medium | default | 1 | none | 9.2M | $2.99 |
 | 016 Stat formulas and constants | task | claude-sonnet-5-6 | medium | default | 2 | none | 15.5M | $5.07 |
 | 017 One-time Pokémon and gifts | task | claude-sonnet-5-6 | medium | default | 4 | none | 62.8M | $20.49 |
+| 018 Wild places and Pokéwalker | task | claude-sonnet-5-6, then claude-opus-5-6 | medium | default; opus after one stop | 2 | 1 stop (Bulbapedia 503), 3 handoffs | 33.4M | $16.43 |
+| 020 Raids and outbreaks | task | claude-sonnet-5-6 | medium | default | 3 | 1 handoff | 19.0M | $5.65 |
+| 026 Cooking data | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 34.9M | $8.90 |
