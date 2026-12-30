@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [002-loading-and-limits, 004-species-item-fields]
-assets: []
+assets: [017-one-time-pokemon-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T14:38:33Z
 ---
@@ -23,5 +23,11 @@ Implements: [Places, encounters and prices to add](../../restore-omitted-data/ti
 
 ## Done when
 
-- [ ] `dex.encounters.special` answers for every source in ticket 012's accepted table.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] `dex.encounters.special` answers for every source in ticket 012's accepted table.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+`dex.encounters.special` ships from PKHeX's tables and Bulbapedia, with `tables/pkhex-locations.json` as the location join table. `ShadowPokemon.places`, the PKHeX event gifts and the Champions gifts with `statPoints`, `startDate` and `endDate` ship too. The new index is 448 KB in 655 files, the largest 5 KB, and no size limit changed.
+
+Choices and doubts: [report](../assets/017-one-time-pokemon-report.md) (decided in auto mode). Gaps are listed in `docs/limitations.md`, the largest being location numbers that join to no place, such as most of Legends: Z-A. `manifests/` still need a fresh-source build.
