@@ -145,6 +145,376 @@
         "optional": true
       }
     },
+    "ConquestAbility": {
+      "id": {
+        "type": "AbilityId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "ConquestEpisode": {
+      "id": {
+        "type": "ConquestEpisodeId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "warriors": {
+        "type": "ConquestWarriorId<string>[]",
+        "optional": true
+      }
+    },
+    "ConquestEvolution": {
+      "item": {
+        "type": "ItemId<string>",
+        "optional": true
+      },
+      "kingdom": {
+        "type": "ConquestKingdomId<string>",
+        "optional": true
+      },
+      "koRequired": {
+        "type": "true",
+        "optional": true
+      },
+      "minimumLink": {
+        "type": "number",
+        "optional": true
+      },
+      "stat": {
+        "type": "ConquestEvolutionStat",
+        "optional": true
+      },
+      "warriorGender": {
+        "type": "'male' | 'female'",
+        "optional": true
+      }
+    },
+    "ConquestEvolutionStat": {
+      "minimum": {
+        "type": "number",
+        "optional": false
+      },
+      "name": {
+        "type": "'hp' | 'attack' | 'defense' | 'speed' | 'range'",
+        "optional": false
+      }
+    },
+    "ConquestKingdom": {
+      "id": {
+        "type": "ConquestKingdomId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "type": {
+        "type": "TypeId<string>",
+        "optional": false
+      }
+    },
+    "ConquestMove": {
+      "accuracy": {
+        "type": "number",
+        "optional": true
+      },
+      "displacement": {
+        "type": "number",
+        "optional": true
+      },
+      "effect": {
+        "type": "number",
+        "optional": false
+      },
+      "effectChance": {
+        "type": "number",
+        "optional": true
+      },
+      "id": {
+        "type": "MoveId<string>",
+        "optional": false
+      },
+      "power": {
+        "type": "number",
+        "optional": true
+      },
+      "range": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "ConquestMoveDisplacement": {
+      "affectsTarget": {
+        "type": "true",
+        "optional": true
+      },
+      "effect": {
+        "type": "string",
+        "optional": false
+      },
+      "id": {
+        "type": "number",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "shortEffect": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "ConquestMoveEffect": {
+      "effect": {
+        "type": "string",
+        "optional": false
+      },
+      "id": {
+        "type": "number",
+        "optional": false
+      },
+      "shortEffect": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "ConquestMoveRange": {
+      "description": {
+        "type": "string",
+        "optional": false
+      },
+      "id": {
+        "type": "number",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "targets": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "ConquestMoves": {
+      "displacements": {
+        "type": "Record<string, ConquestMoveDisplacement>",
+        "optional": false
+      },
+      "effects": {
+        "type": "Record<string, ConquestMoveEffect>",
+        "optional": false
+      },
+      "moves": {
+        "type": "Record<MoveId<string>, ConquestMove>",
+        "optional": false
+      },
+      "ranges": {
+        "type": "Record<string, ConquestMoveRange>",
+        "optional": false
+      }
+    },
+    "ConquestSkill": {
+      "id": {
+        "type": "ConquestSkillId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "ConquestSpecies": {
+      "abilities": {
+        "type": "AbilityId<string>[]",
+        "optional": false
+      },
+      "evolution": {
+        "type": "ConquestEvolution",
+        "optional": true
+      },
+      "galleryNumber": {
+        "type": "number",
+        "optional": false
+      },
+      "id": {
+        "type": "SpeciesId<string>",
+        "optional": false
+      },
+      "move": {
+        "type": "MoveId<string>",
+        "optional": false
+      },
+      "stats": {
+        "type": "ConquestStats",
+        "optional": false
+      }
+    },
+    "ConquestSpeciesRow": {
+      "galleryNumber": {
+        "type": "number",
+        "optional": false
+      },
+      "id": {
+        "type": "SpeciesId<string>",
+        "optional": false
+      }
+    },
+    "ConquestStats": {
+      "attack": {
+        "type": "number",
+        "optional": false
+      },
+      "defense": {
+        "type": "number",
+        "optional": false
+      },
+      "hp": {
+        "type": "number",
+        "optional": false
+      },
+      "range": {
+        "type": "number",
+        "optional": false
+      },
+      "speed": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "ConquestTransformation": {
+      "automatic": {
+        "type": "true",
+        "optional": true
+      },
+      "collectionType": {
+        "type": "TypeId<string>",
+        "optional": true
+      },
+      "completedEpisode": {
+        "type": "ConquestEpisodeId<string>",
+        "optional": true
+      },
+      "currentEpisode": {
+        "type": "ConquestEpisodeId<string>",
+        "optional": true
+      },
+      "distantWarrior": {
+        "type": "ConquestWarriorId<string>",
+        "optional": true
+      },
+      "femaleWarlords": {
+        "type": "number",
+        "optional": true
+      },
+      "pokemonCount": {
+        "type": "number",
+        "optional": true
+      },
+      "requiredLink": {
+        "type": "number",
+        "optional": true
+      },
+      "species": {
+        "type": "SpeciesId<string>[]",
+        "optional": true
+      },
+      "warriorCount": {
+        "type": "number",
+        "optional": true
+      },
+      "warriors": {
+        "type": "ConquestWarriorId<string>[]",
+        "optional": true
+      }
+    },
+    "ConquestWarrior": {
+      "archetype": {
+        "type": "string",
+        "optional": true
+      },
+      "gender": {
+        "type": "'male' | 'female'",
+        "optional": false
+      },
+      "id": {
+        "type": "ConquestWarriorId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "ranks": {
+        "type": "ConquestWarriorRank[]",
+        "optional": false
+      },
+      "specialties": {
+        "type": "TypeId<string>[]",
+        "optional": false
+      }
+    },
+    "ConquestWarriorRank": {
+      "linkLimits": {
+        "type": "Record<SpeciesId<string>, number>",
+        "optional": false
+      },
+      "rank": {
+        "type": "number",
+        "optional": false
+      },
+      "skill": {
+        "type": "ConquestSkillId<string>",
+        "optional": false
+      },
+      "stats": {
+        "type": "ConquestWarriorStats",
+        "optional": false
+      },
+      "transformation": {
+        "type": "ConquestTransformation",
+        "optional": true
+      }
+    },
+    "ConquestWarriorRow": {
+      "archetype": {
+        "type": "string",
+        "optional": true
+      },
+      "id": {
+        "type": "ConquestWarriorId<string>",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "ConquestWarriorStats": {
+      "capacity": {
+        "type": "number",
+        "optional": false
+      },
+      "charisma": {
+        "type": "number",
+        "optional": false
+      },
+      "power": {
+        "type": "number",
+        "optional": false
+      },
+      "wisdom": {
+        "type": "number",
+        "optional": false
+      }
+    },
     "DescriptionText": {
       "text": {
         "type": "string",

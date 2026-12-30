@@ -12,6 +12,7 @@ describe('source adapters', () => {
       ['pkhex', 'pkhex', 'rawPkhex', 'pkhex'],
       ['pkhexWild', 'pkhexwild', 'rawPkhexWild', 'pkhexwild'],
       ['xdCode', 'xdcode', 'rawXdCode', 'xdcode'],
+      ['pokeapiCsv', 'pokeapi-csv', 'rawPokeapiCsv', 'pokeapicsv'],
       ['pret', 'pret', 'rawPret', 'pret'],
       ['almars', 'almars', 'rawAlmars', 'almars'],
       ['serebii', 'serebii', 'rawSerebii', 'serebii'],
@@ -23,6 +24,6 @@ describe('source adapters', () => {
   test('keep the key order of the source manifest', () => {
     const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.2' }, { paged: {} });
     expect(Object.keys(manifest)).toEqual(['pkmn', 'pokeapi', ...ADAPTER_KEYS, 'champions', 'trust']);
-    expect(ADAPTER_KEYS).toEqual(['sprites', 'showdown', 'zaTextport', 'pkhex', 'pkhexWild', 'xdCode', 'pret', 'almars', 'serebii', 'bulbapedia']);
+    expect(ADAPTER_KEYS).toEqual(['sprites', 'showdown', 'zaTextport', 'pkhex', 'pkhexWild', 'xdCode', 'pokeapiCsv', 'pret', 'almars', 'serebii', 'bulbapedia']);
   });
 });

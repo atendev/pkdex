@@ -6,7 +6,8 @@ import { fixtureReader } from './fixture.ts';
 test('species.get, formes.list and dex.at read only what they always read', async () => {
   const fixture = fixtureReader();
   const reads: string[] = [];
-  const dex = createDex({ dataSource: { read: path => (reads.push(path), fixture.read(path)) } });
+  const every: string[] = [];
+  const dex = createDex({ dataSource: { read: path => (reads.push(path), every.push(path), fixture.read(path)) } });
   const readBy = async (call: () => Promise<unknown>) => {
     reads.length = 0;
     await call();
@@ -15,6 +16,10 @@ test('species.get, formes.list and dex.at read only what they always read', asyn
   expect(await readBy(() => dex.species.get('pikachu'))).toEqual(['meta.json', 'species/index.json', 'species/pikachu.json']);
   expect(await readBy(() => dex.formes.list())).toEqual(['formes/index.json']);
   expect(await readBy(() => dex.at('scarlet-violet'))).toEqual(['version-groups.json']);
+  await dex.moves.get('surf');
+  await dex.abilities.get('static');
+  await dex.moves.list();
+  expect(every.filter(path => path.startsWith('conquest/'))).toEqual([]);
 });
 
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {

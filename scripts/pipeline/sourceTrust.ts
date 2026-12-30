@@ -30,6 +30,7 @@ export const SOURCE_TRUST = {
   zaTextport: { tier: 'game-data', updates: 'per-game-update', basis: 'A dump of the Legends: Z-A game files into JSON, with no value edited.' },
   pkhex: { tier: 'game-data', updates: 'per-game-update', basis: 'The personal tables PKHeX ships, which are the games\' own tables, read as numbers.' },
   pkhexWild: { tier: 'game-data', updates: 'per-game-update', basis: 'The wild encounter files PKHeX builds from the games\' own area tables, read as levels per species.' },
+  pokeapiCsv: { tier: 'curated-database', updates: 'frozen', basis: 'PokeAPI\'s Conquest tables, read from the repository\'s CSV files at a pinned commit.' },
   xdCode: { tier: 'game-data', updates: 'frozen', basis: 'JSON exports of Pokémon XD\'s move and species tables, read from the game\'s files by the project\'s own tool.' },
   pret: { tier: 'game-data', updates: 'frozen', basis: 'Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games\' own.' },
   almars: { tier: 'community-compiled', updates: 'manual', basis: 'Lists one site compiled from the games\' data for Colosseum and XD, checked here against the games\' own tables and ROM-derived prices.' },

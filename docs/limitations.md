@@ -352,6 +352,12 @@ Some move, type, species and item fields come from Pokémon Showdown's data, rea
 - `habitat` is FireRed and LeafGreen's grouping, so later species have none.
 - The Fling powers filled from PokeAPI were not checked against a game.
 
+## Pokémon Conquest
+
+- The 60 abilities only Conquest has carry a name and no description.
+- Conquest data names no game version and has no history.
+- PokeAPI names an `energy` stat and holds no value for it, so it is left out.
+
 ## Learn records and legality
 
 Each learn record states one way that a source says a forme gets one move in a version group. pkdex does not judge whether a Pokémon is legal. It does not promise that:

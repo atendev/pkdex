@@ -149,6 +149,23 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   counts.sprites = Object.keys(sprites).length;
   dirIds.set('sprites', sortedKeys(sprites));
 
+  // Pokémon Conquest, apart from every other record.
+  const conquestSpecies = get<Records>('conquestSpecies');
+  const conquestWarriors = get<Records>('conquestWarriors');
+  for (const [dir, records, fields, count] of [['conquest/species', conquestSpecies, ['id', 'galleryNumber'], 'conquestSpecies'], ['conquest/warriors', conquestWarriors, ['id', 'name', 'archetype'], 'conquestWarriors']] as const) {
+    const ids = sortedKeys(records);
+    for (const id of ids) put(`${dir}/${id}.json`, records[id]);
+    writeEntities(dir, records, ids.map(id => pick(records[id]!, fields)), count);
+  }
+  const conquestMoves = get<Rec>('conquestMoves');
+  put('conquest/moves.json', conquestMoves);
+  counts.conquestMoves = Object.keys(conquestMoves.moves ?? {}).length;
+  for (const [name, file, count] of [['conquestAbilities', 'abilities', 'conquestAbilities'], ['conquestSkills', 'skills', 'conquestSkills'], ['conquestKingdoms', 'kingdoms', 'conquestKingdoms'], ['conquestEpisodes', 'episodes', 'conquestEpisodes']] as const) {
+    const value = get<Rec>(name);
+    counts[count] = Object.keys(value).length;
+    put(`conquest/${file}.json`, value);
+  }
+
   // Precomputed indexes.
   put('indexes/forme-species.json', Object.fromEntries(sortedKeys(formes).map(id => [id, formes[id]!.species])));
   const speciesChain: Record<string, string> = {};

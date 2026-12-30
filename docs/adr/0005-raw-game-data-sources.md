@@ -504,3 +504,7 @@ Both are numbers and ids from files this decision already allows.
 - **Pokéwalker moves:** the species and four move numbers of each slot of `PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl`, for the `pokewalker` learn method.
 
 This replaces "no other field of that table is read" in the update on Legends: Z-A base experience.
+
+## Update 2026-12-30: PokeAPI's Conquest CSV files
+
+The PokeAPI GraphQL API has no Pokémon Conquest tables, so the build reads the `conquest_*.csv` files of `PokeAPI/pokeapi` (BSD-3-Clause, checked at the pin) and the ID columns of the tables they join through. Unlike the game-table sources above, this one is a curated database, and its prose and names ship as PokeAPI holds them.
