@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
@@ -356,6 +356,9 @@ export interface View {
   learnMethods: Dex['learnMethods'];
   statusConditions: Dex['statusConditions'];
   effortLevels: Dex['effortLevels'];
+  /** The rows that name the view's group. */
+  statRules: Dex['statRules'];
+  battleRules: Dex['battleRules'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;
@@ -413,6 +416,10 @@ export interface Dex {
   farmHarvests: ClosedSet<FarmHarvest>;
   /** `contests.json`: the contest systems with their games, types and effect tables. A view of a game with no contests gives `undefined`. */
   contests: { get(options?: CallOptions): Promise<DeepReadonly<Contests> | undefined> };
+  /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
+  statRules: { get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined> };
+  /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
+  battleRules: { get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined> };
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;

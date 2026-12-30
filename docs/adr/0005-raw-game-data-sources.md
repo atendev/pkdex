@@ -526,3 +526,7 @@ The same commit's `data/random-battles/` JSON files are read for the random-batt
 ## Update 2026-12-30: older names and bag pockets from Bulbapedia
 
 No new source. `name` and `pocket` history come from Bulbapedia's move, ability and item pages: the dated spellings in a page's first sentence, and the bag rows of an item's infobox. No wiki prose is taken. The pages are listed in `tables/entity-pages.json`, chosen by a one-time scan: every item page, for its pockets, and the move and ability pages that give an older name. They are read through the API, one request every 5 seconds. Which values ship is decided in [ticket 013 of the decision map](../../.plan/maps/restore-omitted-data/tickets/013-battle-values-rules.md).
+
+## Update 2026-12-30: stat and battle rules
+
+`stat-rules.json`, `battle-rules.json`, the Plus Move effects of 13 moves and Curse's cost are read by hand into `scripts/build/statRules.ts`, `scripts/build/battleRules.ts`, `scripts/history/zaPageFacts.ts` and `scripts/build/moves.ts`, from Bulbapedia's pages at the revisions those files list, from PKHeX's stat code and from pret (`pokered`, `pokecrystal`, `pokeemerald` and `pokeplatinum` at the pinned commits, `pokeheartgold` at `8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa`, read once and not fetched by the build). Numbers and join keys only.

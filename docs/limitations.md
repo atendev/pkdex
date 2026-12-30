@@ -323,6 +323,18 @@ These rules explain gaps that stay `no-source` or have no field. They are rules 
 - Champions, abilities and items. Both sources that can be read agree on the count: Serebii's 254 species pages list 228 distinct abilities, the `@pkmn` mod's carriers are the same 228, and each species has the same set in both (254 of 254). That is neither the 315 of op.gg nor the 215 of dittobase, which may not be read. Since then, 89 abilities that the `@pkmn` Champions mod marks `Unobtainable` read `absent` (see [Old names, bag pockets and presence](#old-names-bag-pockets-and-presence)), and `simple` stays `unknown`. Serebii's Champions item page prices items in Victory Points, which has no field; the two `item.price` markers of Champions are TM01 and TM02, which the page does not list. Gift Pokémon (species, ability, nature, stat points, moves) have no record.
 - veekun's move and ability changelogs equal PokeAPI's tables (196 of 197 move rows identical, the other is a wrong PP of Mind Reader, and 52 of 52 ability rows identical), so they add nothing. An ability changelog row is an ability and the version group it changed in, with the change as prose, so there is no value to fill. Carrying "changed in this group" as a bare fact would be a new field, and none was added.
 
+## Stat and battle rule gaps
+
+`stat-rules.json` and `battle-rules.json` ([stat rules](./schema/stat-rules.md), [battle rules](./schema/battle-rules.md)) hold numbers read by hand. A statement about a generation covers its main games, so a side game or a Legends game has a value only where a source names it. A `no-source` marker, or no row, means no source read states the number. Neither file states the order of the steps in a damage formula.
+
+- Stats and training: effort value caps in Colosseum, XD and Legends: Z-A, training item amounts in Legends: Z-A, hyper training in Legends: Z-A and Let's Go, and vitamins and Pokérus in Colosseum and XD. What vitamins do at the 510 total is not stated.
+- Damage: no formula for Colosseum, XD, Let's Go or Champions.
+- Stages and critical hits: none for Colosseum, XD, Legends: Z-A or Champions, no Let's Go stages and no critical hit chance in Legends: Arceus.
+- Experience: no formula for Colosseum, XD, Let's Go, Legends or Champions.
+- Catching: no ball values for Colosseum, XD, Let's Go beyond its formula, Legends: Z-A or Champions.
+- Friendship: the amounts of Legends: Arceus, the level-up gain at high friendship in Legends: Z-A, Champions beyond level-up, and the gains from Pokémon Refresh's Colorful Shake, Sword and Shield camping and curry, and Scarlet and Violet picnics, and from the Juice Shoppe's Colorful Shake in X and Y. The Generation 2 shake probability table is not transcribed.
+- Sources that differ: pret decides where it has the game. Generation 2 sandstorm damage is 1/8 of maximum HP (pokecrystal), where Bulbapedia says 1/16. For Let's Go, PKHeX's rounding of stats and CP ships.
+
 ## Effort level rules
 
 `effort-levels.json` holds the effort level rules of Legends: Arceus ([schema](./schema/effort-level-rules.md)): the starting level by IV, the Grit items and the stat multiplier of each level. In Legends: Arceus a stat's bonus comes from an effort level from 0 to 10, not from effort values. The game still adds effort values after a battle (Bulbapedia's Effort values page: they cannot be viewed, have no effect on the game's stats, and HOME keeps them), so `forme.evYield` is not `did-not-exist` there. Sources: Bulbapedia's Effort level and Grit pages, read through its API as `community-compiled` ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-14-bulbapedia-through-its-api-for-gaps-nothing-else-fills)), and PKHeX's `IGanbaru.cs` at the pinned commit, which is `game-data`.

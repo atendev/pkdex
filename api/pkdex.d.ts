@@ -52,7 +52,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -437,6 +437,9 @@ export interface View {
     learnMethods: Dex['learnMethods'];
     statusConditions: Dex['statusConditions'];
     effortLevels: Dex['effortLevels'];
+    /** The rows that name the view's group. */
+    statRules: Dex['statRules'];
+    battleRules: Dex['battleRules'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -492,6 +495,14 @@ export interface Dex {
     /** `contests.json`: the contest systems with their games, types and effect tables. A view of a game with no contests gives `undefined`. */
     contests: {
         get(options?: CallOptions): Promise<DeepReadonly<Contests> | undefined>;
+    };
+    /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
+    statRules: {
+        get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined>;
+    };
+    /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
+    battleRules: {
+        get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined>;
     };
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
@@ -629,7 +640,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'statRules' | 'battleRules'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -1602,6 +1613,11 @@ export interface HpCut {
      * @source bulbapedia
      */
     of: 'current' | 'max';
+    /**
+     * The cost is paid only by a user of this type: Curse costs a Ghost. Left out where every user pays.
+     * @source bulbapedia
+     */
+    userType?: TypeId;
 }
 /** The values of a Legends: Z-A move's Plus Move or Rogue Mega Evolution variant (`Move.plusMove`, `Move.rogueMega`): its own power, left out where the variant has none, its cooldown, and its timing and range. */
 export interface MoveVariant {
@@ -1640,6 +1656,26 @@ export interface MoveVariant {
      * @source za-textport
      */
     range: MoveRange;
+    /**
+     * The HP the Plus Move restores, where it differs from the plain move.
+     * @source curated:scripts/history/zaPageFacts.ts
+     */
+    heal?: Fraction;
+    /**
+     * The share of the damage the Plus Move drains.
+     * @source curated:scripts/history/zaPageFacts.ts
+     */
+    drain?: Fraction;
+    /**
+     * The chance in percent of the Plus Move's effect.
+     * @source curated:scripts/history/zaPageFacts.ts
+     */
+    chance?: number;
+    /**
+     * The Plus Move's critical stage plus one, as `Move.critRatio`.
+     * @source curated:scripts/history/zaPageFacts.ts
+     */
+    critRatio?: number;
 }
 /** The range of a Legends: Z-A move (`Move.range`), in the units of the za-textport dump, which names none. */
 export interface MoveRange {
@@ -5290,6 +5326,473 @@ export interface RandomBattleDraftIndex extends RandomBattleHeader {
     }[];
 }
 export type RandomBattleFile = RandomBattlePoolFile | RandomBattleFactoryFile | RandomBattleDraftFile;
+export type StatFormulaId = 'generation-1' | 'standard' | 'lets-go' | 'legends-arceus' | 'champions';
+export type TrainingKind = 'stat-experience' | 'effort-values' | 'awakening-values' | 'effort-levels' | 'stat-points';
+/** A stat that training raises. */
+export type TrainedStat = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
+/** How a Pokémon is trained in a group. */
+export interface StatTraining {
+    /**
+     * The kind of training value. Effort levels are in `effort-levels.json`.
+     * @source curated:scripts/build/statRules.ts
+     */
+    kind: TrainingKind;
+    /**
+     * The most one stat holds.
+     * @source curated:scripts/build/statRules.ts
+     */
+    perStatMax?: number | Missing;
+    /**
+     * The most all six stats hold together. Left out where the game states no total.
+     * @source curated:scripts/build/statRules.ts
+     */
+    totalMax?: number | Missing;
+    /**
+     * How many training points make one stat point at level 100.
+     * @source curated:scripts/build/statRules.ts
+     */
+    pointsPerStat?: number;
+    /**
+     * What a defeated Pokémon gives: its base stats as stat experience, or its effort yield.
+     * @source curated:scripts/build/statRules.ts
+     */
+    yieldFrom?: 'base-stats' | 'effort-yield';
+    /**
+     * The effort values that convert to the first stat point of a stat and to each further one.
+     * @source curated:scripts/build/statRules.ts
+     */
+    effortValueConversion?: {
+        firstPoint: number;
+        nextPoint: number;
+    };
+}
+/** The stat formula of a set of version groups and its constants. The schema docs write out each formula. */
+export interface StatRule {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/statRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The formula that uses the constants.
+     * @source curated:scripts/build/statRules.ts
+     */
+    formula: StatFormulaId;
+    /**
+     * The formula's constants by name.
+     * @source curated:scripts/build/statRules.ts
+     */
+    constants: Record<string, number>;
+    /**
+     * The highest level, and the level every Pokémon battles at where there is one.
+     * @source curated:scripts/build/statRules.ts
+     */
+    level: {
+        max: number;
+        fixed?: number;
+    };
+    /**
+     * The range of the individual values. Left out where the game has none.
+     * @source curated:scripts/build/statRules.ts
+     */
+    individualValues?: {
+        kind: 'iv' | 'dv';
+        min: number;
+        max: number;
+    };
+    /**
+     * How stats are trained.
+     * @source curated:scripts/build/statRules.ts
+     */
+    training: StatTraining;
+    /**
+     * The nature multipliers. Left out where natures change no stat.
+     * @source curated:scripts/build/statRules.ts
+     */
+    natureMultipliers?: {
+        raised: number;
+        neutral: number;
+        lowered: number;
+    };
+    /**
+     * Let\'s Go: the stat bonus from friendship, in equal steps.
+     * @source curated:scripts/build/statRules.ts
+     */
+    friendshipBonus?: {
+        maxFriendship: number;
+        steps: number;
+        percentPerStep: number;
+    };
+    /**
+     * The lowest level for hyper training, and what it gives: the individual value the stat counts as, or in Legends: Arceus the lowest effort level.
+     * @source curated:scripts/build/statRules.ts
+     */
+    hyperTraining?: {
+        minLevel: number;
+        countsAsIv?: number;
+        minEffortLevel?: number;
+    } | Missing;
+    /**
+     * Let\'s Go: the constants of CP.
+     * @source curated:scripts/build/statRules.ts
+     */
+    combatPower?: {
+        max: number;
+        levelMultiplier: number;
+        levelDivisor: number;
+        awakeningLevelMultiplier: number;
+        awakeningLevelDivisor: number;
+        awakeningBonus: number;
+    };
+    /**
+     * A species with this base HP has 1 HP.
+     * @source curated:scripts/build/statRules.ts
+     */
+    oneHpBaseStat?: number;
+}
+/** What an item does to a training value. */
+export interface TrainingItem {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/statRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The item.
+     * @source curated:scripts/build/statRules.ts
+     */
+    item: ItemId;
+    /**
+     * The stats it changes.
+     * @source curated:scripts/build/statRules.ts
+     */
+    stats?: TrainedStat[];
+    /**
+     * The training points added. Negative where the item takes them away.
+     * @source curated:scripts/build/statRules.ts
+     */
+    amount: number;
+    /**
+     * The item raises a stat only to this value.
+     * @source curated:scripts/build/statRules.ts
+     */
+    upTo?: number;
+    /**
+     * What happens at the cap: the item cannot be used, or it gives what is left.
+     * @source curated:scripts/build/statRules.ts
+     */
+    atCap: 'refuses' | 'clamps' | Missing;
+    /**
+     * The lowest level that takes the item.
+     * @source curated:scripts/build/statRules.ts
+     */
+    minLevel?: number;
+    /**
+     * A stat above `above` drops to `to` instead of losing `amount`.
+     * @source curated:scripts/build/statRules.ts
+     */
+    dropsTo?: {
+        above: number;
+        to: number;
+    };
+}
+/** An effect that changes what battles give while a Pokémon holds an item or has Pokérus. */
+export interface TrainingModifier {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/statRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * An item ID, or `pokerus`.
+     * @source curated:scripts/build/statRules.ts
+     */
+    source: string;
+    /**
+     * Multiplies the training values gained.
+     * @source curated:scripts/build/statRules.ts
+     */
+    multiply?: number;
+    /**
+     * Adds training values of one stat.
+     * @source curated:scripts/build/statRules.ts
+     */
+    add?: {
+        stat: TrainedStat;
+        amount: number;
+    };
+    /**
+     * Multiplies Speed while held.
+     * @source curated:scripts/build/statRules.ts
+     */
+    speed?: number;
+}
+/** Let's Go: how many candies one more awakening value costs. */
+export interface CandyCost {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/statRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The candy size.
+     * @source curated:scripts/build/statRules.ts
+     */
+    size: 'regular' | 'l' | 'xl' | 'species';
+    /**
+     * The first awakening value the cost holds for.
+     * @source curated:scripts/build/statRules.ts
+     */
+    from: number;
+    /**
+     * The last one.
+     * @source curated:scripts/build/statRules.ts
+     */
+    to: number;
+    /**
+     * Candies for each point.
+     * @source curated:scripts/build/statRules.ts
+     */
+    cost: number;
+}
+/** `stat-rules.json`. */
+export interface StatRules {
+    /**
+     * The stat formulas.
+     * @source curated:scripts/build/statRules.ts
+     */
+    rules: StatRule[];
+    /**
+     * The training items.
+     * @source curated:scripts/build/statRules.ts
+     */
+    items: TrainingItem[];
+    /**
+     * Pokérus, the Macho Brace and the Power items.
+     * @source curated:scripts/build/statRules.ts
+     */
+    modifiers: TrainingModifier[];
+    /**
+     * Let's Go's candy cost table.
+     * @source curated:scripts/build/statRules.ts
+     */
+    candyCosts: CandyCost[];
+}
+/** A number, or a fraction as `[numerator, denominator]`. */
+export type RuleValue = number | Fraction;
+/** One constant of a battle formula. */
+export interface BattleFactor {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * What the constant is.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    id: string;
+    /**
+     * The constant.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    value?: RuleValue | Missing;
+    /**
+     * The constants, where the rule has several in order.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    values?: RuleValue[];
+    /**
+     * Condition codes that all apply.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    when?: string[];
+    /**
+     * The inclusive span of the input the row covers; `null` has no upper end.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    range?: [number, number | null];
+}
+/** A Poké Ball's catch multiplier. */
+export interface BallRule {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * What the constant is.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    id: string;
+    /**
+     * The constant.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    value?: RuleValue | Missing;
+    /**
+     * The constants, where the rule has several in order.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    values?: RuleValue[];
+    /**
+     * Condition codes that all apply.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    when?: string[];
+    /**
+     * The inclusive span of the input the row covers; `null` has no upper end.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    range?: [number, number | null];
+    /**
+     * The ball.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    ball: ItemId;
+}
+/** Legends: Z-A: a constant of move cooldown. */
+export interface CooldownRule {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * What the constant is.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    id: string;
+    /**
+     * The constant.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    value?: RuleValue | Missing;
+    /**
+     * The constants, where the rule has several in order.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    values?: RuleValue[];
+    /**
+     * Condition codes that all apply.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    when?: string[];
+    /**
+     * The inclusive span of the input the row covers; `null` has no upper end.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    range?: [number, number | null];
+    /**
+     * Set where the number rests on community testing.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    evidence?: 'community';
+}
+/** What an action does to friendship. */
+export interface FriendshipRule {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The action.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    action: string;
+    /**
+     * The friendship each change applies from.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    bands?: number[];
+    /**
+     * The change in each band.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    changes: (number | Missing)[] | Missing;
+}
+/** An ability known to act in a game that stores abilities and otherwise gives them no effect. */
+export interface ActiveAbility {
+    /**
+     * The version groups the row holds for.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The ability.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    ability: AbilityId;
+}
+/** `battle-rules.json`. */
+export interface BattleRules {
+    /**
+     * Damage formula constants.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    damage: BattleFactor[];
+    /**
+     * Damage multipliers: same-type bonus, critical damage, weather, terrain, screens, items and abilities.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    multipliers: BattleFactor[];
+    /**
+     * Stat, accuracy and evasion stage multipliers, stages -6 to 6.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    stages: BattleFactor[];
+    /**
+     * Critical hit chances.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    criticalHits: BattleFactor[];
+    /**
+     * Catch formula constants.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    catch: BattleFactor[];
+    /**
+     * Poké Ball multipliers.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    balls: BallRule[];
+    /**
+     * Experience constants.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    experience: BattleFactor[];
+    /**
+     * Friendship changes.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    friendship: FriendshipRule[];
+    /**
+     * Cooldown constants.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    cooldown: CooldownRule[];
+    /**
+     * Plus Move bonuses.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    plusMove: BattleFactor[];
+    /**
+     * Abilities known to act although stored.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    activeAbilities: ActiveAbility[];
+    /**
+     * Frames a second.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    frameRate: BattleFactor[];
+    /**
+     * Hyper Mode constants.
+     * @source curated:scripts/build/battleRules.ts
+     */
+    hyperMode: BattleFactor[];
+}
 export {};
 
 // ===== source.d.ts =====
@@ -5318,7 +5821,7 @@ export declare function buildSprites(core: Core, items: Dex['items']): Dex['spri
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'statRules' | 'battleRules'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];

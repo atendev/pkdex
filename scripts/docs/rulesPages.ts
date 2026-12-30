@@ -1,0 +1,46 @@
+/** The introductions of the stat and battle rule pages. `tests/docs/ruleExamples.test.ts` computes every worked example from the data. */
+export function statRulesIntro(): string[] {
+  return [
+    'Read it through `dex.statRules.get()`. pkdex ships no calculator: the formulas below use the constants of the rule that names the version group. `floor` rounds down, `B` is the base stat, `L` the level and `N` the nature multiplier.', '',
+    'The stat experience a defeated Pokémon gives in Generations 1 and 2 is its base stats. Legends: Arceus trains effort levels, whose multipliers are in [effort level rules](./effort-level-rules.md). Numbers no source states hold a `no-source` marker.', '',
+    '## Formulas', '',
+    '### `generation-1` (Generations 1 and 2)', '',
+    '```', 'bonus = floor(min(255, ceil(sqrt(statExperience))) / 4)', 'core  = floor(((B + DV) * 2 + bonus) * L / 100)', 'HP    = core + L + 10', 'other = core + 5', '```', '',
+    'Base 35, DV 7, stat experience 22850 at level 81: the bonus is `floor(152 / 4) = 38`, the core `floor(122 * 81 / 100) = 98`, and HP is `98 + 81 + 10 = 189`.', '',
+    '### `standard` (Generation 3 on, Colosseum, XD and Legends: Z-A)', '',
+    '```', 'core  = floor((2 * B + IV + floor(EV / 4)) * L / 100)', 'HP    = core + L + 10', 'other = floor((core + 5) * N)', '```', '',
+    'A species whose base HP is `oneHpBaseStat` (1) has 1 HP.', '',
+    'Base HP 108, IV 24, EV 74 at level 78: the core is `floor(258 * 78 / 100) = 201` and HP is `289`. Base Attack 130, IV 12, EV 190 with a raising nature: the core is `floor(319 * 78 / 100) = 248` and Attack is `floor(253 * 1.1) = 278`.', '',
+    '### `lets-go`', '',
+    '```', 'core  = floor((2 * B + IV) * L / 100)', 'HP    = core + L + 10 + AV', 'F     = 100 + floor(10 * friendship / 255)', 'other = floor(floor(floor((core + 5) * N)) * F / 100) + AV', '```', '',
+    'Base Attack 55, IV 31, AV 20 at level 50 with friendship 255 and a raising nature: the core is `70`, the nature gives `floor(75 * 1.1) = 82`, `F` is `110`, and Attack is `floor(82 * 110 / 100) + 20 = 110`.', '',
+    'CP is `min(10000, floor(statSum * 6 * L / 100) + floor(avSum * (4 * L / 100 + 2)))`, where `statSum` adds the six stats without awakening values and `avSum` the awakening values. A stat sum of 400 and 60 awakening values at level 50 give `1200 + 240 = 1440`.', '',
+    '### `legends-arceus`', '',
+    '```', 'ELB   = round((sqrt(B) * M + L) / 2.5)', 'HP    = floor((L / 100 + 1) * B + L) + ELB', 'other = floor(floor((L / 50 + 1) * B / 1.5) * N) + ELB', '```', '',
+    '`M` is the multiplier of the stat\'s effort level. Base HP 100 at level 50 and effort level 0 (`M` 0): `floor(1.5 * 100 + 50) = 200`, ELB is `round(50 / 2.5) = 20`, and HP is `220`.', '',
+    '### `champions`', '',
+    '```', 'HP    = B + SP + 75', 'other = floor((B + SP + 20) * N)', '```', '',
+    'Every Pokémon is level 50. Base HP 108 with 32 stat points gives `215`. Base Attack 130 with 32 stat points and a raising nature gives `floor(182 * 1.1) = 200`.', '',
+    '## Training items', '',
+    'An item row adds `amount` training points to `stats`. `upTo` is the highest value it raises a stat to, and `atCap` says what happens there. `dropsTo` (Generation 4) lowers a stat above 110 to 100 instead of by 10.', '',
+  ];
+}
+
+export function battleRulesIntro(): string[] {
+  return [
+    'Read it through `dex.battleRules.get()`. pkdex ships no calculator. A row is one constant of one formula: `id` names it, `when` holds condition codes that all apply, and `range` is the span of the input it covers. Every list holds rows for several version groups. A number that no source states holds a `no-source` marker, and a game with no row has no number here. The capture bonus and damage changes of a status are in [status conditions](./status-condition.md).', '',
+    '## Damage', '',
+    '```', 'base = floor(floor(floor(L * 2 / 5 + 2) * power * attack / defense) / 50) + 2', '```', '',
+    'The constants are `level-multiplier` (2/5), `level-bonus`, `divisor` and `base-bonus`. Then the multipliers apply, and the `random-factor` draws from its `range` over the divisor in `values`. Generations differ in the order of those steps, which this data does not state.', '',
+    'Level 50, power 90, attack 150 and defense 120 give `floor(floor(22 * 90 * 150 / 120) / 50) + 2 = 51`. Legends: Z-A multiplies the result by `final` (0.7), giving `35`.', '',
+    'Legends: Arceus: `floor((100 + attack + 15 * L) * power / (defense + 50) / 5)`. With the same numbers that is `105`.', '',
+    '## Catching', '',
+    'Generations 3 and 4:', '',
+    '```', 'a = floor((3 * maxHP - 2 * HP) * catchRate * ball / (3 * maxHP)) * status', 'b = floor(1048560 / floor(sqrt(floor(sqrt(floor(16711680 / a))))))', '```', '',
+    'The Pokémon is caught when four random numbers from 0 to 65535 are all below `b`. Maximum HP 100, HP 25, catch rate 45 and an Ultra Ball (2) with no status give `a = 75` and `b = 49931`.', '',
+    'Generations 5 on raise `modified-rate-max / a` to `shake-exponent` and make `shake-checks` checks.', '',
+    '## Experience', '',
+    'Generations 1 to 4 and 6: `floor(baseExperience * L / flat-divisor)`, where `L` is the defeated Pokémon\'s level. A base experience of 142 at level 50 gives `1014`.', '',
+    'Generation 5 and 7 on: `floor(floor(baseExperience * L / scaled-divisor) * ((2 * L + 10) / (L + Lp + 10)) ^ 2.5) + 1`, where `Lp` is the level of the Pokémon that gains it. With `Lp` 50 the same Pokémon gives `1421`.', '',
+  ];
+}

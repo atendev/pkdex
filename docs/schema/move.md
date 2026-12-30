@@ -109,6 +109,10 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `windUpFrames` | `number` | yes | `za-textport` | - | The variant's wind-up, in frames. |
 | `executionFrames` | `number` | yes | `za-textport` | - | The variant's execution, in frames. |
 | `range` | `MoveRange` | yes | `za-textport` | - | The variant's range. |
+| `heal` | `Fraction` | no | [`curated:scripts/history/zaPageFacts.ts`](../../scripts/history/zaPageFacts.ts) | - | The HP the Plus Move restores, where it differs from the plain move. |
+| `drain` | `Fraction` | no | [`curated:scripts/history/zaPageFacts.ts`](../../scripts/history/zaPageFacts.ts) | - | The share of the damage the Plus Move drains. |
+| `chance` | `number` | no | [`curated:scripts/history/zaPageFacts.ts`](../../scripts/history/zaPageFacts.ts) | - | The chance in percent of the Plus Move's effect. |
+| `critRatio` | `number` | no | [`curated:scripts/history/zaPageFacts.ts`](../../scripts/history/zaPageFacts.ts) | - | The Plus Move's critical stage plus one, as `Move.critRatio`. |
 
 ## MoveStyles
 
@@ -148,6 +152,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `target` | `'user' \| 'all'` | yes | `bulbapedia` | - | Who loses the HP: the user alone, or every Pokémon in the battle, the user included. |
 | `fraction` | `Fraction` | yes | `bulbapedia` | - | The share of the HP lost, as `[numerator, denominator]`. |
 | `of` | `'current' \| 'max'` | yes | `bulbapedia` | - | The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. |
+| `userType` | `TypeId` | no | `bulbapedia` | - | The cost is paid only by a user of this type: Curse costs a Ghost. Left out where every user pays. |
 
 ## StatusCure
 

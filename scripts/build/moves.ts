@@ -64,8 +64,8 @@ const ailmentsOf = (m: PkmnMove, generation: number): Ailment[] => {
 /** `power` is absent on status moves, where @pkmn's basePower is 0, and on every Max, G-Max and generic Z-move placeholder (spec 6.1, 6.4). */
 export const hasPower = (m: PkmnMove) => m.category !== 'Status' && m.basePower > 0 && !m.isMax && !(m.isZ && m.basePower === 1);
 
-/** Moves whose text states a cost in maximum HP that not every successful use pays: Curse costs only a Ghost, and crash damage follows a miss. */
-const HP_CUT_LEFT_OUT: ReadonlySet<string> = new Set(['curse', 'jumpkick', 'highjumpkick', 'axekick', 'supercellslam']);
+/** Moves whose text states a cost in maximum HP that not every successful use pays: crash damage follows a miss. */
+const HP_CUT_LEFT_OUT: ReadonlySet<string> = new Set(['jumpkick', 'highjumpkick', 'axekick', 'supercellslam']);
 const HP_COST_TEXT = /the user (?:loses|takes|losing) (\d+)(?:\/(\d+)|%) of its maximum HP/i;
 const ANY_HP_COST_TEXT = /the user (?:loses|takes|is losing|losing)\b[^.]*\bof its maximum HP/i;
 /** `@pkmn`'s cost flags, with the share the simulator takes for each. */
@@ -73,6 +73,8 @@ const HP_COST_FLAGS = { struggleRecoil: [1, 4], mindBlownRecoil: [1, 2], chlorob
 
 /** The HP every successful use of the move takes from its user. Throws where the effect text, the cost flags and `selfdestruct` do not give one answer. */
 export function hpCutOf(m: PkmnMove): NonNullable<Move['hpCut']> | undefined {
+  // Curse's text states the cost of a Ghost alone (Bulbapedia, Curse 4680601).
+  if (m.id === 'curse') return [{ target: 'user', fraction: [1, 2], of: 'max', userType: 'ghost' }];
   const leftOut = HP_CUT_LEFT_OUT.has(m.id);
   const read = leftOut ? null : HP_COST_TEXT.exec(m.desc ?? '');
   const fraction: [number, number] | undefined = read ? [Number(read[1]), Number(read[2] ?? 100)] : undefined;

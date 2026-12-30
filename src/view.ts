@@ -12,7 +12,13 @@ import { checkKeys, strictOptions } from './options.js';
 import type { VersionGroup } from './records.js';
 import { buildViewEntities, type ViewBase } from './viewEntities.js';
 
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests'>;
+/** The rows of each table that name the group, or `undefined` where no table has one. */
+function rowsOf<T extends object>(tables: T | undefined, group: string): T | undefined {
+  const kept = Object.entries(tables!).map(([key, rows]) => [key, (rows as { versionGroups: readonly string[] }[]).filter(row => row.versionGroups.includes(group))] as const);
+  return kept.some(([, rows]) => rows.length > 0) ? (deepFreeze(Object.fromEntries(kept)) as T) : undefined;
+}
+
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'statRules' | 'battleRules'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 
@@ -50,12 +56,14 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
         return Object.values(all!.systems).some(s => s.versionGroups.includes(group.id)) ? all : undefined;
       },
     };
+    const statRules: Dex['statRules'] = { get: async callOptions => rowsOf(await base.statRules.get(callOptions), group.id) };
+    const battleRules: Dex['battleRules'] = { get: async callOptions => rowsOf(await base.battleRules.get(callOptions), group.id) };
     const hint = `This view already answers as of "${group.id}".`;
     const namespaces = strictOptions(
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests,
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, statRules, battleRules,
         learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,
