@@ -52,7 +52,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -457,6 +457,7 @@ export interface View {
     /** The rows that name the view's group. */
     statRules: Dex['statRules'];
     battleRules: Dex['battleRules'];
+    trainers: Dex['trainers'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -527,6 +528,16 @@ export interface Dex {
     /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
     battleRules: {
         get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined>;
+    };
+    /**
+     * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
+     * A version group without trainers, and a view of another version group, gives `[]` or `undefined`.
+     */
+    trainers: {
+        get(versionGroup: VersionGroupId, id: string, options?: CallOptions): Promise<DeepReadonly<TrainerBattle> | undefined>;
+        list(versionGroup: VersionGroupId, options?: CallOptions): Promise<DeepReadonly<TrainerBattleIndexRow>[]>;
+        /** The label of each trainer class. */
+        classes(options?: CallOptions): Promise<DeepReadonly<Record<string, string>>>;
     };
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
@@ -664,7 +675,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'statRules' | 'battleRules'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'statRules' | 'battleRules' | 'trainers'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -7380,6 +7391,304 @@ export interface Cooking {
      */
     'poke-beans'?: PokeBeanCooking;
 }
+export type TrainerBattleType = 'single' | 'double' | 'triple' | 'rotation' | 'sky' | 'inverse';
+export type TrainerCurrency = 'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon';
+/** When a whole trainer battle exists. Every key that is set holds at the same time. */
+export interface TrainerCondition {
+    /**
+     * The day of the week, in lower case.
+     * @source curated:tables/trainer-conditions.json
+     */
+    weekday?: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+    /**
+     * The time of day.
+     * @source curated:tables/trainer-conditions.json
+     */
+    time?: 'morning' | 'day' | 'evening' | 'night';
+    /**
+     * A story point the battle exists before, as a slug.
+     * @source curated:tables/trainer-conditions.json
+     */
+    before?: string;
+    /**
+     * A story point the battle exists after, as a slug.
+     * @source curated:tables/trainer-conditions.json
+     */
+    after?: string;
+}
+/** When one team of a trainer battle is used. Every key that is set holds at the same time. */
+export interface TrainerTeamCondition {
+    /**
+     * The species the player chose as the first partner.
+     * @source curated:tables/trainer-conditions.json
+     */
+    starter?: SpeciesId;
+    /**
+     * The rival's Eevee evolution in Yellow.
+     * @source curated:tables/trainer-conditions.json
+     */
+    rivalEevee?: SpeciesId;
+    /**
+     * The Isle of Armor tower the player chose.
+     * @source curated:tables/trainer-conditions.json
+     */
+    tower?: 'darkness' | 'waters';
+    /**
+     * The difficulty setting.
+     * @source curated:tables/trainer-conditions.json
+     */
+    difficulty?: 'easy' | 'normal' | 'challenge';
+    /**
+     * The rematch number, from 1.
+     * @source curated:tables/trainer-conditions.json
+     */
+    rematch?: number;
+    /**
+     * With `rematch`: the team is also used for every later rematch. Never `false`.
+     * @source curated:tables/trainer-conditions.json
+     */
+    onwards?: true;
+    /**
+     * A story point the team is used before, as a slug.
+     * @source curated:tables/trainer-conditions.json
+     */
+    before?: string;
+    /**
+     * A story point the team is used after, as a slug.
+     * @source curated:tables/trainer-conditions.json
+     */
+    after?: string;
+    /**
+     * The round of a repeating tournament or gauntlet.
+     * @source curated:tables/trainer-conditions.json
+     */
+    round?: number;
+    /**
+     * The player's rank, as a slug.
+     * @source curated:tables/trainer-conditions.json
+     */
+    rank?: string;
+    /**
+     * The stronger team the game offers. Never `false`.
+     * @source curated:tables/trainer-conditions.json
+     */
+    strong?: true;
+}
+export interface TrainerPrize {
+    /**
+     * The money or points paid. 0 where the source states that there is none.
+     * @source bulbapedia
+     */
+    amount: number;
+    /**
+     * The currency. Absent only where `amount` is 0.
+     * @source bulbapedia
+     */
+    currency?: TrainerCurrency;
+}
+/** One Pokémon of a trainer's team. A field that is absent is one no source states. */
+export interface TrainerPokemon {
+    /**
+     * The forme.
+     * @source bulbapedia
+     */
+    forme: FormeId;
+    /**
+     * The appearance, where it is not the default one.
+     * @source bulbapedia
+     */
+    appearance?: AppearanceId;
+    /**
+     * The level. Absent where no source states it, such as a facility team that scales.
+     * @source bulbapedia
+     */
+    level?: number;
+    /**
+     * The gender.
+     * @source bulbapedia
+     */
+    gender?: 'M' | 'F';
+    /**
+     * The ability.
+     * @source bulbapedia
+     */
+    ability?: AbilityId;
+    /**
+     * The item it holds.
+     * @source bulbapedia
+     */
+    heldItem?: ItemId;
+    /**
+     * The moves it knows.
+     * @source bulbapedia
+     */
+    moves?: MoveId[];
+    /**
+     * The Tera Type, in Scarlet and Violet.
+     * @source bulbapedia
+     */
+    teraType?: TypeId;
+    /**
+     * Set where it can Dynamax. Never `false`.
+     * @source bulbapedia
+     */
+    dynamax?: true;
+    /**
+     * Set where it is Gigantamax. Never `false`.
+     * @source bulbapedia
+     */
+    gigantamax?: true;
+    /**
+     * Set on a Shadow Pokémon. Never `false`.
+     * @source bulbapedia
+     */
+    shadow?: true;
+    /**
+     * Set where it is shiny. Never `false`.
+     * @source bulbapedia
+     */
+    shiny?: true;
+    /**
+     * Set where it is an Alpha. Never `false`.
+     * @source bulbapedia
+     */
+    alpha?: true;
+}
+/** One team a trainer can bring. A team without `when` applies only when no other team's `when` holds. */
+export interface TrainerTeam {
+    /**
+     * When the team is used.
+     * @source curated:tables/trainer-conditions.json
+     */
+    when?: TrainerTeamCondition;
+    /**
+     * The games that use this team, where not every game of the battle does.
+     * @source bulbapedia
+     */
+    games?: GameId[];
+    /**
+     * The format. Absent where no source states it, which does not mean `single`.
+     * @source bulbapedia
+     */
+    battleType?: TrainerBattleType;
+    /**
+     * What the player wins. Absent where the source gives none, and for a partner.
+     * @source bulbapedia
+     */
+    prize?: TrainerPrize;
+    /**
+     * The team in the source's order, which is not promised to be the order sent out.
+     * @source bulbapedia
+     */
+    members: TrainerPokemon[];
+}
+/** One person of a trainer battle. */
+export interface Trainer {
+    /**
+     * The trainer class, a key of `trainers/classes.json`.
+     * @source bulbapedia
+     */
+    class?: string;
+    /**
+     * The person's name, where the game gives one.
+     * @source bulbapedia
+     */
+    name?: string;
+    /**
+     * Set for someone who fights beside the player.
+     * @source bulbapedia
+     */
+    role?: 'partner';
+    /**
+     * Every team the person can bring.
+     * @source bulbapedia
+     */
+    teams: TrainerTeam[];
+}
+/** A record of `trainers/{versionGroupId}/`: one fight against a trainer, with every team they can bring. */
+export interface TrainerBattle {
+    /**
+     * `{place}-{class}-{name}`, with a number for identical ones. A checked-in table fixes the numbers, so a rebuild never renumbers.
+     * @source derived (the place, else the facility, else `no-place`; then the class and name of each person; then the number from `tables/trainer-ids.json`)
+     */
+    id: string;
+    /**
+     * The games that have the battle.
+     * @source bulbapedia
+     */
+    games: GameId[];
+    /**
+     * Where it is fought.
+     * @source bulbapedia
+     */
+    location?: LocationId;
+    /**
+     * The floor or part of the location, as a slug, where the page states one.
+     * @source bulbapedia
+     */
+    area?: string;
+    /**
+     * A fixed facility or tournament, as a slug, such as `battle-cafe`.
+     * @source bulbapedia
+     */
+    facility?: string;
+    /**
+     * Set where each side has two people. Never `false`.
+     * @source bulbapedia
+     */
+    multi?: true;
+    /**
+     * Set for a trainer the game holds but nobody can fight. Never `false`.
+     * @source bulbapedia
+     */
+    unused?: true;
+    /**
+     * When the battle exists at all.
+     * @source curated:tables/trainer-conditions.json
+     */
+    condition?: TrainerCondition;
+    /**
+     * The people fought, and any partner.
+     * @source bulbapedia
+     */
+    trainers: Trainer[];
+}
+/** A row of `trainers/{versionGroupId}/index.json`. */
+export interface TrainerBattleIndexRow {
+    /**
+     * The battle's ID.
+     * @source derived (the ID of the record in the part)
+     */
+    id: string;
+    /**
+     * The games that have the battle.
+     * @source bulbapedia
+     */
+    games: GameId[];
+    /**
+     * The class and name of each person.
+     * @source bulbapedia
+     */
+    trainers: {
+        class?: string;
+        name?: string;
+    }[];
+    /**
+     * Where it is fought.
+     * @source bulbapedia
+     */
+    location?: LocationId;
+    /**
+     * The facility, where there is one.
+     * @source bulbapedia
+     */
+    facility?: string;
+    /**
+     * The number of the part file that holds the record.
+     * @source derived (parts fill in ID order up to 800,000 bytes)
+     */
+    part: number;
+}
 export {};
 
 // ===== source.d.ts =====
@@ -7403,6 +7712,12 @@ export declare function fileReader(root: URL): DataReader;
 import type { Core } from './core.js';
 import type { Dex } from './dex.js';
 export declare function buildSprites(core: Core, items: Dex['items']): Dex['sprites'];
+
+// ===== trainers.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+/** `dex.trainers`. `group` limits the answers to one version group, as on a view. */
+export declare function buildTrainerLookup(core: Core, group?: string): Dex['trainers'];
 
 // ===== view.d.ts =====
 import { type Core } from './core.js';

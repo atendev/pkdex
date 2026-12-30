@@ -4,7 +4,7 @@ import type { BulbapediaForms } from '../history/spawnRows';
 import type { TrainerBlock, TrainerMonRow, TrainerPage, TrainerRow, Value } from '../history/bulbapediaTrainers';
 import { readCaption, readGames, readNote, type NoteReading, type NoteTable } from '../history/trainerConditions';
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerTeam, TrainerTeamCondition } from '../../src/records';
-import { numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
+import { idOf, numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
 
 /** The joins from a page's words to pkdex ids. Each gives nothing for a name it does not know. */
 export interface TrainerContext {
@@ -124,10 +124,9 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
       members: row.mons.map(m => member(m, when, scope)),
     };
   });
-  return { ...(row.class && { class: slugOf(row.class) }), ...(row.name && { name: row.name }), teams };
+  return { ...(row.class && { class: idOf(row.class) }), ...(row.name && { name: row.name }), teams };
 }
 
-const slugOf = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export function blockToBattle(block: TrainerBlock, page: string, context: TrainerContext): BlockResult {
   const caption = block.caption === undefined ? {} : readCaption(block.caption);
@@ -275,7 +274,7 @@ export function buildTrainers({ pages, context, ids, recorded, versionGroup }: T
         continue;
       }
       for (const note of result.dropped) list(title, `value dropped: ${note}`);
-      for (const { class: label } of block.trainers) if (label) classes[slugOf(label)] ??= label;
+      for (const { class: label } of block.trainers) if (label) classes[idOf(label)] ??= label;
       found.push({ kind: block.kind, battle: result.battle, ...(block.caption !== undefined && { group: JSON.stringify([title, block.headings]) }) });
     }
   }
@@ -315,8 +314,8 @@ const REGION_LETTERS: Readonly<Record<string, string>> = { A: 'alola', G: 'galar
 /** Suffixes that name the base forme. */
 const BASE_SUFFIXES: readonly string[] = ['Full', 'Shield', 'Plant', 'West', 'East', 'Red', 'Baile', 'Single Strike', 'M'];
 
-/** Letters and digits only, so that a cell such as `???` is the empty name. */
-const bare = (name: string) => name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
+/** An id without its hyphens: a table writes a name as its game did, so spaces, hyphens and case do not count. */
+const bare = (name: string) => idOf(name).replaceAll('-', '');
 
 export function trainerContext({ notes, facilities, forms, species, items, moves, abilities, types, locations, aliases }: TrainerLookups): TrainerContext {
   const byNumber = new Map(Object.values(species).map(s => [String(s.num), s] as const));
@@ -329,8 +328,10 @@ export function trainerContext({ notes, facilities, forms, species, items, moves
   };
   return {
     notes,
-    forme(dex, form) {
-      const suffix = form?.replace(/^-/, '');
+    forme(cellNumber, form) {
+      // The suffix stands in the number cell or in its own parameter.
+      const [, dex = cellNumber, attached] = /^(\d+)-?(.+)?$/.exec(cellNumber) ?? [];
+      const suffix = (form || attached)?.replace(/^-/, '');
       const cell = suffix ? `${dex}-${suffix}` : dex;
       const found = byNumber.get(dex);
       if (/^\d+$/.test(cell)) return found?.formes[0];
@@ -339,7 +340,7 @@ export function trainerContext({ notes, facilities, forms, species, items, moves
       if (suffix === 'Female') return found?.formes.find(f => f.endsWith('-f')) ?? found?.formes[0];
       if (forms[cell]) return forms[cell].forme;
       if (!found || !suffix) return undefined;
-      const word = REGION_LETTERS[suffix] ?? suffix.toLowerCase().replace(/ /g, '-');
+      const word = REGION_LETTERS[suffix] ?? idOf(suffix);
       const named = found.formes.find(f => f === `${found.formes[0]}-${word}`);
       return named ?? (BASE_SUFFIXES.includes(suffix) ? found.formes[0] : undefined);
     },

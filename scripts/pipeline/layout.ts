@@ -125,7 +125,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   const cooking = get<Rec>('cooking');
   for (const food of sortedKeys(cooking)) put(`cooking/${food}.json`, cooking[food]);
   counts.cooking = Object.keys(cooking).length;
-  for (const [path, value] of get<[string, unknown][]>('trainers')) put(path, value);
+  for (const [path, value] of (input.get('trainers') ?? []) as [string, unknown][]) put(path, value);
   put('machines.json', get('machines'));
   put('renames.json', {});
   put('aliases.json', {});

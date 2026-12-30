@@ -1179,7 +1179,7 @@ export const STEPS: readonly Step[] = [
     inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'locations', 'versionGroups', 'bulbapedia'],
     outputs: ['trainers', 'trainerFindings'],
     async run(bag) {
-      const conflicts = await loadExceptions('history-conflicts');
+      const conflicts = new Set((await loadJson('tables/trainer-conflicts.json')).conflicts as string[]);
       const groupOf = new Map(Object.entries(bag.versionGroups).flatMap(([id, g]) => g.versions.map(game => [game as string, id] as const)));
       const built = buildTrainers({
         pages: bag.bulbapedia.trainerPages(),
@@ -1196,7 +1196,7 @@ export const STEPS: readonly Step[] = [
           aliases: buildAliases({ moves: bag.moveSnapshots, abilities: bag.abilitySnapshots, items: bag.itemSnapshots }, {}),
         }),
         ids: (await loadJson('tables/trainer-ids.json')).ids as TrainerIds,
-        recorded: key => conflicts.allows(`trainers|${key}`),
+        recorded: key => conflicts.has(key),
         versionGroup(game) {
           const group = groupOf.get(game);
           if (!group) throw new Error(`trainers: ${game} is in no version group`);

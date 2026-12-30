@@ -1,5 +1,6 @@
 /** Numbers the trainer battles and lays out the files of one version group. */
 
+import { toId } from '../ids/toId';
 import { splitParts } from '../pipeline/parts';
 import type { TrainerBattle, TrainerBattleIndexRow } from '../../src/records';
 
@@ -11,10 +12,11 @@ export type UnnumberedBattle = Omit<TrainerBattle, 'id'>;
  */
 export type TrainerIds = Readonly<Record<string, readonly string[]>>;
 
-const slug = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** The id of a class or name. A cell such as `???` has none. */
+export const idOf = (text: string): string => (/[a-z]/i.test(text) ? toId(text) : '');
 
 const baseId = ({ location, facility, trainers }: UnnumberedBattle) =>
-  [location ?? facility ?? 'no-place', ...trainers.flatMap(t => [t.class, t.name].flatMap(part => (part ? slug(part) : [])))].join('-');
+  [location ?? facility ?? 'no-place', ...trainers.flatMap(t => [t.class, t.name].flatMap(part => (part ? idOf(part) || [] : [])))].join('-');
 
 /** Levels, moves and prizes are left out, so a corrected value keeps the battle's number. */
 const fingerprint = ({ games, area, trainers }: UnnumberedBattle) =>

@@ -1,0 +1,22 @@
+{
+  "comment": "Values two Bulbapedia tables of one battle do not agree on, as {place}|{names}|{field}. The team block, else the first table, ships (ticket 019). pret has no table for these games. A conflict that is not listed fails the build.",
+  "conflicts": [
+    "cipher-key-lair|Ibsol|level",
+    "cipher-key-lair|Lok|prize",
+    "cipher-key-lair|Targ|prize",
+    "cipher-lab|Cabol|prize",
+    "cipher-lab|Remil|prize",
+    "citadark-isle|Grupel|prize",
+    "citadark-isle|Litnar|prize",
+    "no-place|Berin|prize",
+    "no-place|Chobin|level",
+    "no-place|Egrog|prize",
+    "no-place|Fostin|prize",
+    "no-place|Frena|level",
+    "phenac-city|Gonrag|prize",
+    "pyrite-cave|Ferma|prize",
+    "pyrite-cave|Twan|prize",
+    "pyrite-cave|Zalo|prize",
+    "snagem-hideout|Biden|prize"
+  ]
+}
