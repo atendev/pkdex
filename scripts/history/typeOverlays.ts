@@ -23,6 +23,8 @@ const attacks = (type: PokemonType) => !NON_ATTACKING_TYPES.has(type.id);
 
 /** A group's `immuneTo` where it differs from the snapshot's. Showdown's chart does not describe the status rules of the unsourced groups. */
 function immunityOverlay(type: PokemonType, generation: number, group: string): { immuneTo?: TypeImmunity[] | Missing } {
+  // Legends: Arceus states one immunity: Ice types cannot get frostbite.
+  if (group === 'legends-arceus' && type.id === 'ice') return { immuneTo: ['frostbite'] };
   if (UNSOURCED_MOVE_GROUPS.has(group)) return { immuneTo: marker('no-source') };
   // No earlier generation gives a type an immunity it lacks today.
   if (!type.immuneTo) return {};

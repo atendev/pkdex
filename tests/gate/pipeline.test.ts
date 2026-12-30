@@ -237,7 +237,8 @@ describe('curated renames', () => {
     const { out } = await pipelineBuild(await tempDir());
     const written = JSON.parse(await readFile(join(out, 'status-conditions.json'), 'utf-8')) as Record<string, import('../../src/records').StatusCondition>;
     const client = createClient(() => fileReader(pathToFileURL(`${out}/`)));
-    expect((await client.statusConditions.list()).map(c => c.id).sort()).toEqual(['drowsy', 'frostbite']);
+    expect((await client.statusConditions.list()).map(c => c.id).sort()).toEqual((Object.keys(written) as import('../../src/records').StatusConditionId[]).sort());
+    expect(Object.keys(written)).toHaveLength(14);
     expect(await client.statusConditions.get('frostbite')).toEqual(written['frostbite']);
     expect((await client.statusConditions.get('drowsy'))!.rules.length).toBe(written['drowsy']!.rules.length);
   }, 180_000);

@@ -135,10 +135,10 @@ export const markerHook: ViewHook = {
 };
 
 /**
- * Outputs outside `HISTORY_OUTPUTS` that may hold a marker, to the record interface that lists where. Empty today: no such output
- * lists `Missing`, so a marker in one fails. `pokedexes` lists its `introducedIn` (039), and `formesBase`, the forme rows before the overlays, lists its four fields. 033 adds the outputs whose types gain `Missing`.
+ * Outputs outside `HISTORY_OUTPUTS` that may hold a marker, to the record interface that lists where. A marker in any other fails.
+ * `pokedexes` lists its `introducedIn` (039), and `formesBase`, the forme rows before the overlays, lists its four fields. `statusConditions` lists the values its rules leave unsourced.
  */
-export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item', berries: 'Berry', moveSnapshots: 'Move', typeSnapshots: 'PokemonType' };
+export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item', berries: 'Berry', moveSnapshots: 'Move', typeSnapshots: 'PokemonType', statusConditions: 'StatusCondition' };
 
 /** `history:markers` for outputs the view hooks skip: a marker anywhere the type does not list `Missing` fails (spec 12.1), one finding per output. */
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {

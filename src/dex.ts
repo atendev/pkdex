@@ -385,7 +385,7 @@ export interface Dex {
   versionGroups: SourcedSet<VersionGroup, VersionGroupId>;
   generations: ClosedSet<GenerationRecord, Generation>;
   learnMethods: ClosedSet<LearnMethodRecord, LearnMethod>;
-  /** The statuses that replace freeze and sleep in Legends: Arceus and Legends: Z-A. Each rule names the version groups it holds in. */
+  /** The status conditions and what each does. Each rule names the version groups it holds in. */
   statusConditions: ClosedSet<StatusCondition, StatusConditionId>;
   /** The effort level rules of Legends: Arceus, which replace effort values: the starting level by IV, the Grit items and the stat multiplier of each level. */
   effortLevels: ClosedSet<EffortLevelRules, EffortLevelSetId>;

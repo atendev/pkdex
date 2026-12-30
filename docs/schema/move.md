@@ -54,6 +54,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `stalling` | `true` | no | `pkmn` | - | Set where success falls when moves of this kind are used in a row. |
 | `callsMove` | `true` | no | `pkmn` | - | Set where the move uses another move. |
 | `thawsTarget` | `true` | no | `pkmn` | - | Set where the move thaws a frozen target. |
+| `cures` | `StatusCure[]` | no | [`curated:scripts/build/statusMoves.ts`](../../scripts/build/statusMoves.ts) | - | The statuses the move cures, and on which side: `user` is the user or its team, `target` what the move hits. Only the moves a read page names have it. It does not repeat `thawsTarget`. |
 | `switchesTarget` | `true` | no | `pkmn` | - | Set where the move forces the target to switch out. |
 | `switchesUser` | `'plain' \| 'baton-pass' \| 'shed-tail'` | no | `pkmn` | - | How the move switches its user out: `plain`, passing on its stat changes (`baton-pass`) or leaving a substitute (`shed-tail`). |
 | `crashDamage` | `true` | no | `pkmn` | - | Set where the user takes damage when the move fails to hit. |
@@ -148,6 +149,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `fraction` | `Fraction` | yes | `bulbapedia` | - | The share of the HP lost, as `[numerator, denominator]`. |
 | `of` | `'current' \| 'max'` | yes | `bulbapedia` | - | The HP the fraction is taken of: the HP a Pokémon has when the effect applies, or its maximum HP. |
 
+## StatusCure
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `status` | `StatusConditionId` | yes | [`curated:scripts/build/statusMoves.ts`](../../scripts/build/statusMoves.ts) | - | The status cured. |
+| `target` | `'user' \| 'target'` | yes | [`curated:scripts/build/statusMoves.ts`](../../scripts/build/statusMoves.ts) | - | The side that is cured. |
+
 ## ByStyle
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
@@ -202,6 +210,7 @@ These fields may differ by version group. The record's `history` holds one overl
 | `stalling` | `move.stalling` | none |
 | `callsMove` | `move.callsMove` | none |
 | `thawsTarget` | `move.thawsTarget` | none |
+| `cures` | `move.cures` | none |
 | `switchesTarget` | `move.switchesTarget` | none |
 | `switchesUser` | `move.switchesUser` | none |
 | `crashDamage` | `move.crashDamage` | none |

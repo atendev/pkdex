@@ -512,3 +512,7 @@ The PokeAPI GraphQL API has no Pokémon Conquest tables, so the build reads the 
 ## Update 2026-12-30: CAP and special entries
 
 This adds no new source. `data/cap/` and `data/special/` are read from the pinned `@pkmn/dex` and `@pkmn/sim` packages. `versionGroups` of special entries comes from `tables/special-version-groups.json`.
+
+## Update 2026-12-30: status condition rules
+
+`status-conditions.json`, `Move.cures` and `Forme.revertsOn` are read by hand into `scripts/build/statusRules.ts` and `scripts/build/statusMoves.ts`, from Bulbapedia's pages at the revisions those files list and from pret's `pokered` and `pokecrystal` at the pinned commits. Numbers and join keys only. This replaces the build's reading of the Status condition page.

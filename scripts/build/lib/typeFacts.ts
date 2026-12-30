@@ -1,7 +1,7 @@
 import { Dex } from '@pkmn/dex';
 import { Dex as Sim } from '@pkmn/sim';
 
-export const TYPE_IMMUNITIES = ['par', 'brn', 'psn', 'tox', 'frz', 'powder', 'prankster', 'sandstorm', 'hail'] as const;
+export const TYPE_IMMUNITIES = ['par', 'brn', 'psn', 'tox', 'frz', 'powder', 'prankster', 'sandstorm', 'hail', 'frostbite'] as const;
 export type TypeImmunity = (typeof TYPE_IMMUNITIES)[number];
 
 /** The statuses and effects a type is immune to in one generation, from the keys of Showdown's type chart that name no type. */

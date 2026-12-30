@@ -14,6 +14,7 @@ import { buildNatures } from '@build/natures';
 import { buildEffortLevels } from '@build/effortLevels';
 import { buildConquest } from '@build/conquest';
 import { buildStatusConditions } from '@build/statusConditions';
+import { addReversions, addStatusCures } from '@build/statusMoves';
 import { buildContests } from '@build/contests';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
 import { checkPretBerries, checkPretContests } from '../history/pretContests';
@@ -267,12 +268,6 @@ export const STEPS: readonly Step[] = [
       const crosswalk = await loadRepoCrosswalk();
       return { cap: await buildCap(crosswalk), special: await buildSpecial(crosswalk, await loadJson('tables/special-version-groups.json')) };
     },
-  }),
-  step({
-    name: 'status-conditions',
-    inputs: ['bulbapedia', 'versionGroupSnapshots', 'typeSnapshots'],
-    outputs: ['statusConditions'],
-    run: bag => ({ statusConditions: buildStatusConditions(bag.bulbapedia, new Set(Object.keys(bag.versionGroupSnapshots)), new Set(Object.keys(bag.typeSnapshots))) }),
   }),
   step({
     name: 'conquest',
@@ -897,7 +892,7 @@ export const STEPS: readonly Step[] = [
     inputs: ['formeSnapshots', 'speciesSnapshots', 'history', 'historySnapshot', 'versionGroups', 'presence'],
     outputs: ['formes', 'species'],
     async run(bag) {
-      return buildFormeHistory({
+      const built = buildFormeHistory({
         formes: bag.formeSnapshots,
         species: bag.speciesSnapshots,
         groups: bag.versionGroups,
@@ -905,6 +900,7 @@ export const STEPS: readonly Step[] = [
         settled: bag.history,
         snapshot: bag.historySnapshot,
       });
+      return { ...built, formes: addReversions(built.formes) };
     },
   }),
   step({
@@ -912,6 +908,12 @@ export const STEPS: readonly Step[] = [
     inputs: ['typeSnapshots', 'history', 'versionGroups'],
     outputs: ['types'],
     run: bag => ({ types: buildTypeHistory(bag.typeSnapshots, (bag.history).type, bag.versionGroups) }),
+  }),
+  step({
+    name: 'status-conditions',
+    inputs: ['versionGroups', 'types', 'moves'],
+    outputs: ['statusConditions'],
+    run: bag => ({ statusConditions: buildStatusConditions(bag.versionGroups, bag.types, new Set(Object.keys(bag.moves))) }),
   }),
   step({
     name: 'moves-history',
@@ -940,7 +942,7 @@ export const STEPS: readonly Step[] = [
           ...(omitted.length > 0 ? [{ severity: 'report' as const, check: 'arceus-effects:style-omitted', message: omitted.sort().join(', ') }] : []),
           ...checkArceusStyleValues(history)],
         moves: attach(addFlavorText({
-          kind: 'move', records: history, rows: bag.rawMoveFlavorText, bulbapedia: bag.bulbapedia.descriptions('move'),
+          kind: 'move', records: addStatusCures(history, bag.versionGroupSnapshots, bag.presence), rows: bag.rawMoveFlavorText, bulbapedia: bag.bulbapedia.descriptions('move'),
           groups: bag.versionGroupSnapshots, presence: bag.presence, redactions,
         }), 'contests', bag.moveContests),
       };

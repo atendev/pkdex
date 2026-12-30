@@ -10,7 +10,6 @@ import type { ShadowExtract, ShadowRushExtract } from './bulbapediaShadow';
 import type { ShadowPokemonRow } from './bulbapediaShadowPokemon';
 import { BULBAPEDIA_PAGES, type BulbapediaData } from './bulbapediaSource';
 import { descriptionPageId, type DescriptionExtract, type DescriptionKind, type DescriptionRow } from './bulbapediaText';
-import type { StatusExtract } from './bulbapediaStatus';
 import { squash } from './serebiiSource';
 import { ZA_MOVE_PAGES, type ZaEffectRow } from './zaEffects';
 import { ZA_MOVES_PAGE, type ZaMoveRow } from './zaMoves';
@@ -75,10 +74,6 @@ export class Bulbapedia {
 
   shadowPokemon(): ShadowPokemonRow[] {
     return this.page('shadow-pokemon');
-  }
-
-  statusConditions(): Record<string, StatusExtract> {
-    return this.page('statusCondition');
   }
 
   effortLevel(): EffortLevelExtract {

@@ -107,7 +107,8 @@ LICENSE-DATA:
   markup and no page is kept or shipped. pkdex takes numeric facts and rules,
   and, where PokéAPI has no description of a move, ability or item, the page's
   copy of the game's own text, which is not Bulbapedia's writing. The
-  Status condition page fills `status-conditions.json`, and the Effort level and
+  status condition pages and pret's code fill `status-conditions.json`, `Move.cures`
+  and `Forme.revertsOn`, and the Effort level and
   Grit pages fill `effort-levels.json`, and the pages of the 26 Legends: Arceus
   drop materials fill their prices (the licence text is in LICENSE-DATA).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its

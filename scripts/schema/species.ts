@@ -8,6 +8,8 @@ import { SpriteMapSchema } from './sprite.ts';
 
 export const SPECIES_TAGS = ['legendary', 'restricted-legendary', 'sub-legendary', 'mythical', 'baby', 'ultra-beast', 'paradox', 'starter'] as const;
 export const HABITATS = ['cave', 'forest', 'grassland', 'mountain', 'rare', 'rough-terrain', 'sea', 'urban', 'waters-edge'] as const;
+import { STATUS_CONDITIONS } from './statusCondition.ts';
+
 export const FORME_KINDS = ['default', 'regional', 'gender', 'mega', 'primal', 'gmax', 'totem', 'transformation', 'alternate'] as const;
 /** A closed enum. Adding a value takes a reviewed commit (spec 6.3). */
 export const TRIGGER_CONDITIONS = ['gigantamax', 'fusion', 'scripted', 'costume'] as const;
@@ -78,6 +80,7 @@ export const FormeSchema = z.object({
   evYield: orMissing(Stats.partial()),
   hiddenAbilityUnreleased: z.literal(true).optional(),
   hiddenAbilityMaleOnly: z.literal(true).optional(),
+  revertsOn: z.array(z.enum(STATUS_CONDITIONS)).min(1).optional(),
   baseExperience: orMissing(z.number().int()),
   availability: Availability,
   changesFrom: Id.optional(),
