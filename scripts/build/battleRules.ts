@@ -52,7 +52,7 @@ const w = (...when: string[]) => ({ when });
 const q = (n: number): [number, number] => [n, 4096];
 
 const damage: BattleFactor[] = [
-  f(G12, 'level-multiplier', [2, 5]), f([...G34, ...G5ON, ...ZA], 'level-multiplier', [2, 5]),
+  f([...G12, ...G34, ...G5ON, ...ZA], 'level-multiplier', [2, 5]),
   f([...G12, ...G34, ...G5ON, ...ZA], 'level-bonus', 2), f([...G12, ...G34, ...G5ON, ...ZA], 'divisor', 50), f([...G12, ...G34, ...G5ON, ...ZA], 'base-bonus', 2),
   f(LA, 'attack-bonus', 100), f(LA, 'level-multiplier', 15), f(LA, 'defense-bonus', 50), f(LA, 'divisor', 5),
   f(ZA, 'final', 0.7),
@@ -162,7 +162,7 @@ const catchRules: BattleFactor[] = [
   f(G1, 'shake-status-bonus', 10, w('sleep-or-freeze')), f(G1, 'shake-status-bonus', 5, w('poison-burn-paralysis')),
   f(G1, 'shake-thresholds', undefined, { values: [10, 30, 70] }),
   f(G1, 'safari-bait', 0.5), f(G1, 'safari-rock', 2),
-  f(G2, 'shake-checks', 3), f(G34, 'shake-checks', 4), f([...G34], 'shake-numerator', 1048560), f(G34, 'shake-radicand', 16711680),
+  f(G2, 'shake-checks', 3), f(G34, 'shake-checks', 4), f(G34, 'shake-numerator', 1048560), f(G34, 'shake-radicand', 16711680),
   f(GAMECUBE, 'shake-checks', 4),
   f(G5, 'shake-checks', 3), f(G5, 'shake-exponent', 0.25), f(G6ON, 'shake-checks', 4), f(G6ON, 'shake-exponent', 0.1875),
   f([...G5, ...G6ON], 'modified-rate-max', 1044480),
@@ -183,7 +183,7 @@ const catchRules: BattleFactor[] = [
   f(G5ON, 'catching-charm', 2), f(G5ON, 'critical-capture-divisor', 6),
   f(G3, 'safari-catch-factor-divisor', 12.75), f(RS, 'safari-approach', undefined, { values: [4, 3, 2, 1] }), f(EMERALD, 'safari-approach', undefined, { values: [4, 3, 2, 1] }),
   f(FRLG, 'safari-bait', 0.5, { range: [3, null] }), f(FRLG, 'safari-rock', 2, { range: [0, 20] }),
-  stageRow([...G4], 'great-marsh-stage', atk), f(G4, 'great-marsh-mud-chance', 0.9),
+  stageRow(G4, 'great-marsh-stage', atk), f(G4, 'great-marsh-mud-chance', 0.9),
   f(LGPE, 'base', 1.25), f(LGPE, 'rate-root', 1.85), f(LGPE, 'early-bonus', 1.5, w('before-viridian-forest')),
   f(LGPE, 'throw', 1.5, w('nice')), f(LGPE, 'throw', 2, w('great')), f(LGPE, 'throw', 2.5, w('excellent')),
   f(LGPE, 'berry', 1.5, w('razz-berry')), f(LGPE, 'berry', 2.25, w('silver-razz-berry')), f(LGPE, 'berry', 4, w('golden-razz-berry')),
