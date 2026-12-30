@@ -28,20 +28,26 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Handoff
 
-Branch `wayfinder/restore-omitted-data-build-022` (the commit holding this note). The ticket is several threads of work; splitting it (read, build, ship) is worth weighing.
+Branch `wayfinder/restore-omitted-data-build-022b` (the commit holding this note), pushed.
 
-**Done:** record types (end of `src/records.ts`); `bulbapediaTrainers.ts` (page reader); `trainerConditions.ts` (`readGames`, `readNote`) with `tables/trainer-conditions.json` (62 story notes, slugs made from the note, unchecked); `scripts/build/trainers.ts` (ID numbering, index and parts).
+**Done:** the whole ticket is built and wired (`dex.trainers`, step, schema, fixtures, docs, tables). Before the audit fixes: `bun test tests` 2101 pass, `tsc` and `docs:check` passed. Deslop skipped. No full real build.
 
-**Left, in order:**
-1. Register `tables/trainer-pages.json` in `BULBAPEDIA_PAGES` (`titles`, about ten entries) with a reader method. Do it with step 4: the fixtures need the extracts.
-2. Finish conditions. `readGames` misses 1,791 of 18,424 blocks, mostly under a bare "Trainers" or "Generation X > floor" heading. `readNote` misses 389 notes (1,729 uses): "First/Third battle", "Reward match N", Gold Writ prizes, seasons, long `before`/`after` keys cut at 40. Headings and captions (starter, difficulty, rematch, rank) are not read yet. Unknown must fail the build.
-3. `scripts/build/trainers.ts`: join, merge, conflicts file, `tables/trainer-ids.json`, `classes.json`, café, buffet and food court `facility`, leftovers listed. Test the Zeke example and the unrecorded conflict.
-4. Step, layout, schema, gate, `dex.trainers` and view, golden records, fixtures, docs, NOTICE, CHANGELOG, ADR 0005.
+**Left:** fix the council's round 1 problems, re-run tests, regenerate `tables/trainer-ids.json` (from empty) and `trainer-conflicts.json`, then council round 2.
 
-**Facts:** `lop/*` templates after `Party` are facility pools (ticket 024). `TrainerPoké` is the anime. `Stadium`, `PBR`, `Champs` do not ship. Run `bun install` first; history tests need `--timeout 120000`.
+**Council round 1:** claude (opus) DISAPPROVE 3. Gemini and GPT skipped (quota; recheck). 1 round of 5 used. All open, none rebutted:
+1. blocking: a bare generation `game` code gives every game of the generation. Narrow by the location's `region` (location records have it), else list.
+2. blocking: ` (game)` link text ships in names and ids.
+3. blocking: same battle twice when names differ ("Steven" / "Steven Stone").
+4. blocking: rows without `when` duplicate captioned starter teams (`nuvema-town-pkmn-trainer-cheren`).
+5. blocking: a name or caption condition discards difficulty and rematch values, unlisted (`trainer()` in `trainerBattles.ts`).
+6. blocking: caption plus name note makes two teams, not one with both keys.
+7. minor: duplicate or broken slugs in `trainer-conditions.json` (lake of rage, mahogany town, `snagging-all-shadow-pok-mon`).
+8. minor: `base ?? fallback` puts a condition-only value on the unconditional team.
 
-**Read first:** this ticket, the three scripts, decision tickets 019 and 039.
+**Offline data check:** scripts `code/build.ts` in the scratch folder below run `buildTrainers` over `wiki/pages.json` with the built data of worktree `t3-cbdc7af8-8664f9794606f20a/data`; `code/ids.json` and `code/conflicts.json` become the two tables (`OUT=<scratch>/code bun <scratch>/code/build.ts`). Scratch: `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-ce15db25-c34d755c491e3848/390d5c3c-5679-4618-82bf-dde817557ff7/scratchpad/`.
 
-**Scratch copy (may be gone):** `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-4be6a938-ea82bfe8457842ad/d67f1e4c-d445-4c94-a695-5e4878d067c5/scratchpad/wiki/` (`pages.json` wikitext, `extract.json`).
+**Facts:** `build:fixtures` leaves `data/`; delete it and `git checkout src/generated` before `bun test`. Full tests can take 10 minutes under load.
 
-Decisions, council rounds, user answers: none yet.
+**Read first:** this ticket, `scripts/build/trainerBattles.ts`, `scripts/history/trainerConditions.ts`, decision tickets 019 and 039.
+
+Decisions, user answers: none.
