@@ -58,6 +58,8 @@ const CALLS: Record<string, Record<string, Call>> = {
   effortLevels: CLOSED,
   farmHarvests: CLOSED,
   contests: { get: [0] },
+  statRules: { get: [0] },
+  battleRules: { get: [0] },
   special: LOOKUP,
   learnsets: { get: [1, 'method', 'includeEvents', 'includePrevoEggMoves'], versionGroups: [1] },
   encounters: { forForme: [1], forSpecies: [1] },

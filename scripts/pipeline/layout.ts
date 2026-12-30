@@ -116,7 +116,7 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   };
 
   // Root single files.
-  for (const [name, file] of [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['versionGroups', 'version-groups'], ['generations', 'generations'], ['learnMethods', 'learn-methods'], ['statusConditions', 'status-conditions'], ['effortLevels', 'effort-levels'], ['contests', 'contests'], ['farmHarvests', 'farm-harvests']] as const) {
+  for (const [name, file] of [['types', 'types'], ['natures', 'natures'], ['games', 'games'], ['versionGroups', 'version-groups'], ['generations', 'generations'], ['learnMethods', 'learn-methods'], ['statusConditions', 'status-conditions'], ['effortLevels', 'effort-levels'], ['contests', 'contests'], ['farmHarvests', 'farm-harvests'], ['statRules', 'stat-rules'], ['battleRules', 'battle-rules']] as const) {
     const value = get<Rec>(name);
     counts[name] = Object.keys(value).length;
     put(`${file}.json`, value);

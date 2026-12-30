@@ -3088,7 +3088,11 @@
             "min": 0,
             "max": 99,
             "effective": 99
-          }
+          },
+          "heal": [
+            2,
+            5
+          ]
         },
         "effect": {
           "missing": "no-source",
@@ -3150,7 +3154,11 @@
             "min": 0,
             "max": 99,
             "effective": 99
-          }
+          },
+          "heal": [
+            2,
+            5
+          ]
         },
         "effect": {
           "missing": "no-source",

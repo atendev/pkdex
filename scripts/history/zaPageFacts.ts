@@ -1,3 +1,5 @@
+import type { MoveVariant } from '../../src/records.ts';
+
 /**
  * The Legends: Z-A values single Bulbapedia move pages state (ticket 013 of restore-omitted-data). They are few and fixed, so they are written here with the revision each was read at
  * and not read by the build. Numbers and join keys only (ADR 0005).
@@ -12,6 +14,23 @@ export const ZA_PAGE_FACTS: Readonly<Record<string, Readonly<Partial<Record<'ohk
   // Self-Destruct, revision 4692572, and Explosion, revision 4681312: the user faints.
   'self-destruct': { hpCut: [{ target: 'user', fraction: [1, 1], of: 'current' }] },
   explosion: { hpCut: [{ target: 'user', fraction: [1, 1], of: 'current' }] },
+};
+
+/** What single moves gain as Plus Moves (Bulbapedia, Plus Move, revision 4663448). */
+export const ZA_PLUS_EFFECTS: Readonly<Record<string, Readonly<Pick<MoveVariant, 'heal' | 'drain' | 'chance' | 'critRatio'>>>> = {
+  recover: { heal: [2, 5] },
+  'morning-sun': { heal: [2, 5] },
+  synthesis: { heal: [2, 5] },
+  moonlight: { heal: [2, 5] },
+  wish: { heal: [2, 5] },
+  'shore-up': { heal: [3, 5] },
+  'dream-eater': { drain: [13, 20] },
+  'ancient-power': { chance: 60 },
+  'ominous-wind': { chance: 60 },
+  'charge-beam': { chance: 100 },
+  scald: { chance: 50 },
+  'fake-out': { critRatio: 7 },
+  'first-impression': { critRatio: 7 },
 };
 
 /**

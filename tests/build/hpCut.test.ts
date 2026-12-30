@@ -20,15 +20,15 @@ describe('hpCutOf', () => {
       }
     }
     expect(found).toEqual({
-      substitute: [1, max(1, 4)], selfdestruct: [1, faint], explosion: [1, faint], bellydrum: [2, max(1, 2)], memento: [3, faint],
+      substitute: [1, max(1, 4)], selfdestruct: [1, faint], explosion: [1, faint], curse: [2, [{ target: 'user', fraction: [1, 2], of: 'max', userType: 'ghost' }]], bellydrum: [2, max(1, 2)], memento: [3, faint],
       struggle: [4, max(1, 4)], healingwish: [4, faint], lunardance: [4, faint], finalgambit: [5, faint], mindblown: [7, max(1, 2)],
       mistyexplosion: [8, faint], steelbeam: [8, max(1, 2)], clangoroussoul: [8, max(33, 100)],
       chloroblast: [9, max(1, 2)], filletaway: [9, max(1, 2)], shedtail: [9, max(1, 2)],
     });
   });
 
-  test('leaves Curse out by name', () => {
-    expect(hpCutOf(move({ id: 'curse', desc: 'If the user is a Ghost type, the user loses 1/2 of its maximum HP.' }))).toBeUndefined();
+  test('gives Curse a cost that only a Ghost pays', () => {
+    expect(hpCutOf(move({ id: 'curse' }))).toEqual([{ target: 'user', fraction: [1, 2], of: 'max', userType: 'ghost' }]);
   });
 
   test('fails where a cost flag and the text disagree', () => {

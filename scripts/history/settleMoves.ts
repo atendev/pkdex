@@ -22,7 +22,7 @@ import { XD_GROUP, XDCODE_NAME, type XdCode, type XdMove } from './xdCode.ts';
 import { ZA_UNCODED, type ZaEffectRow } from './zaEffects.ts';
 import { zaVariants } from './zaMoves.ts';
 import { PAGE_FACTS } from './pageFacts.ts';
-import { ZA_DURATIONS, ZA_PAGE_FACTS } from './zaPageFacts.ts';
+import { ZA_DURATIONS, ZA_PAGE_FACTS, ZA_PLUS_EFFECTS } from './zaPageFacts.ts';
 import { ZA_GROUPS } from './zaMod.ts';
 import { ZA_TEXTPORT_NAME, type ZaMove, type ZaTextport, type ZaTiming } from './zaTextport.ts';
 
@@ -245,7 +245,8 @@ export function settleMoves(
       // A move's variant where the page and the dump agree on the power, a marker where they do not.
       const variant = variants[field === 'plusMove' ? 'plus' : 'rogue'].get(num);
       if (variant === undefined) return undefined;
-      return variant ? { value: variant, source: ZA_TEXTPORT_NAME } : NO_SOURCE_VALUE;
+      if (!variant) return NO_SOURCE_VALUE;
+      return { value: field === 'plusMove' ? { ...variant, ...ZA_PLUS_EFFECTS[id] } : variant, source: ZA_TEXTPORT_NAME };
     }
     const timing = zat?.timing(num)?.[field as keyof ZaTiming];
     const box = field === 'duration' ? ZA_DURATIONS[id] : undefined;

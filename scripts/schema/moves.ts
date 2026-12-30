@@ -12,7 +12,7 @@ const fraction = z.tuple([z.number().int(), z.number().int()]);
 const chance = z.union([z.number(), MissingSchema]).optional();
 const statChanges = z.array(z.object({ stat: Stat.or(z.enum(['accuracy', 'evasion'])), stages: z.number().int(), target, chance, forme: Id.optional(), when: z.enum(['higher-offense', 'higher-defense']).optional() }).strict());
 const swapsStats = z.array(z.tuple([Stat, Stat])).min(1);
-const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']) }).strict());
+const hpCut = z.array(z.object({ target: z.enum(['user', 'all']), fraction, of: z.enum(['current', 'max']), userType: Id.optional() }).strict());
 const ailments = z.array(z.object({ status: z.string().optional(), volatile: z.string().optional(), oneOf: z.array(z.string()).min(2).optional(), target, chance, turns: z.number().int().positive().optional() }).strict());
 const weather = z.object({ id: Id, turns: z.number().int().positive() }).strict();
 const flag = z.literal(true).optional();
@@ -25,6 +25,7 @@ const ZaVariant = z.object({
   power: z.number().int().optional(), cooldown: z.number().int(),
   duration: z.number().nonnegative(), windUpFrames: z.number().int(), executionFrames: z.number().int(), range: ZaRange,
   multihit: z.number().int().optional(),
+  heal: fraction.optional(), drain: fraction.optional(), chance: z.number().optional(), critRatio: z.number().int().optional(),
 }).strict();
 
 /** One group's overlay as stored: the build checks it against the strict overlay schema derived from the record (spec 12.1). */

@@ -17,6 +17,8 @@ import { buildConquest } from '@build/conquest';
 import { buildStatusConditions } from '@build/statusConditions';
 import { addReversions, addStatusCures } from '@build/statusMoves';
 import { buildContests } from '@build/contests';
+import { buildStatRules } from '@build/statRules';
+import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
 import { checkPretBerries, checkPretContests } from '../history/pretContests';
 import yieldCorrections from '../../tables/berry-yield-corrections.json';
@@ -973,6 +975,12 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'rules',
+    inputs: ['versionGroups'],
+    outputs: ['statRules', 'battleRules'],
+    run: bag => ({ statRules: buildStatRules(bag.versionGroups), battleRules: buildBattleRules(bag.versionGroups) }),
+  }),
+  step({
     name: 'contests',
     inputs: ['moveSnapshots', 'bulbapedia', 'rawMoveContests', 'rawContestTypes', 'rawContestEffects', 'rawSuperContestEffects', 'rawContestCombos', 'rawSuperContestCombos', 'rawPret'],
     outputs: ['moveContests', 'contests'],
@@ -1067,6 +1075,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   effortLevels: 'effort-levels.json',
   contests: 'contests.json',
   farmHarvests: 'farm-harvests.json',
+  statRules: 'stat-rules.json',
+  battleRules: 'battle-rules.json',
   conquestSpecies: 'conquest-species.json',
   conquestMoves: 'conquest-moves.json',
   conquestAbilities: 'conquest-abilities.json',

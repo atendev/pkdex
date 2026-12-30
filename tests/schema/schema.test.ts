@@ -45,6 +45,11 @@ const samples: Record<EntityName, unknown> = {
     contestEffects: { 1: { appeal: 4, jam: 0, text: 'A highly appealing move.', effect: 'No other effects.' } }, superContestEffects: {}, contestSpectacularEffects: {}, superContestShowEffects: {},
   },
   farmHarvest: { id: 'medicinal-leek', name: 'Medicinal leek', versionGroup: 'legends-arceus', cost: 100, pokemonToCatch: 1, crops: [{ items: ['medicinal-leek'], min: 1, max: 2 }] },
+  statRules: { rules: [], items: [{ versionGroups: ['emerald'], item: 'pomeg-berry', stats: ['hp'], amount: -10, atCap: marker('no-source') }], modifiers: [], candyCosts: [] },
+  battleRules: {
+    damage: [], multipliers: [], stages: [], criticalHits: [], catch: [], balls: [], experience: [], friendship: [], cooldown: [],
+    plusMove: [{ versionGroups: ['legends-za'], id: 'damage', value: 1.2 }], activeAbilities: [], frameRate: [], hyperMode: [],
+  },
   presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },
   pokedex: { id: 'kanto', name: 'Kanto', ...base, versionGroups: ['red-blue'], isMainSeries: true, entries: [{ species: 'bulbasaur', number: 1 }] },
   sprites: { species: 'bulbasaur', formes: { bulbasaur: { stem: '1', sets: { main: ['front', 'back'] } } }, appearances: [] },
