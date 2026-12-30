@@ -1,0 +1,132 @@
+/** Reads the games and tooltip notes of Bulbapedia's trainer tables. A note no rule or table row covers is unknown, and the build fails on it. */
+
+import type { TrainerBattleType, TrainerCondition, TrainerTeamCondition } from '../../src/records';
+
+/** The `notes` of `tables/trainer-conditions.json`: a story point's note to its condition. */
+export type StoryNotes = Readonly<Record<string, TrainerTeamCondition>>;
+
+type Difficulty = NonNullable<TrainerTeamCondition['difficulty']>;
+
+export type NoteReading =
+  | { kind: 'when'; when: TrainerTeamCondition[] }
+  /** The value the note sits on, per difficulty. */
+  | { kind: 'values'; values: Partial<Record<Difficulty, number>> }
+  | { kind: 'condition'; condition: TrainerCondition }
+  | { kind: 'battleType'; battleType: TrainerBattleType }
+  | { kind: 'ignored' };
+
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
+
+/** Notes that say nothing the record holds: how to reach a trainer, who can join, and the letters that mark a version. */
+const IGNORED = [
+  /^Requires /,
+  /^Potential (Multi|Double)( or (Multi|Double))? Battle with/,
+  /^(Multi|Double) Battle with /,
+  /^[A-Z]{1,4}$/,
+];
+
+function rematches(note: string): TrainerTeamCondition[] | undefined {
+  const match = /^([a-z, ]+?) rematch( onwards?)?$/i.exec(note);
+  if (!match) return undefined;
+  const numbers = match[1]!.toLowerCase().split(/, and |, | and /).map(word => ORDINALS.indexOf(word) + 1);
+  if (numbers.includes(0)) return undefined;
+  return numbers.map((rematch, i) => (match[2] && i === numbers.length - 1 ? { rematch, onwards: true } : { rematch }));
+}
+
+function difficultyValues(note: string): Partial<Record<Difficulty, number>> | undefined {
+  const match = /^([\d,]+) in (Easy|Normal) Mode, ([\d,]+) in Challenge Mode$/i.exec(note);
+  if (!match) return undefined;
+  const number = (text: string) => Number(text.replaceAll(',', ''));
+  return { [match[2]!.toLowerCase()]: number(match[1]!), challenge: number(match[3]!) };
+}
+
+export function readNote(note: string, story: StoryNotes): NoteReading | undefined {
+  const listed = story[note];
+  if (listed) return { kind: 'when', when: [listed] };
+  const when = rematches(note);
+  if (when) return { kind: 'when', when };
+  const difficulty = /^(Easy|Normal|Challenge) Mode$/.exec(note)?.[1];
+  if (difficulty) return { kind: 'when', when: [{ difficulty: difficulty.toLowerCase() as Difficulty }] };
+  const values = difficultyValues(note);
+  if (values) return { kind: 'values', values };
+  const time = /^(Morning|Day|Evening|Night) only$/.exec(note)?.[1];
+  if (time) return { kind: 'condition', condition: { time: time.toLowerCase() as NonNullable<TrainerCondition['time']> } };
+  const battle = /^(Single|Double|Triple|Rotation|Sky|Inverse) Battle$/.exec(note)?.[1];
+  if (battle) return { kind: 'battleType', battleType: battle.toLowerCase() as TrainerBattleType };
+  return IGNORED.some(rule => rule.test(note)) ? { kind: 'ignored' } : undefined;
+}
+
+const GENERATIONS: readonly (readonly string[])[] = [
+  ['red', 'blue', 'yellow'],
+  ['gold', 'silver', 'crystal'],
+  ['ruby', 'sapphire', 'emerald', 'firered', 'leafgreen', 'colosseum', 'xd'],
+  ['diamond', 'pearl', 'platinum', 'heartgold', 'soulsilver'],
+  ['black', 'white', 'black-2', 'white-2'],
+  ['x', 'y', 'omega-ruby', 'alpha-sapphire'],
+  ['sun', 'moon', 'ultra-sun', 'ultra-moon', 'lets-go-pikachu', 'lets-go-eevee'],
+  ['sword', 'shield', 'brilliant-diamond', 'shining-pearl', 'legends-arceus'],
+  ['scarlet', 'violet', 'legends-za'],
+];
+
+/** The codes of the `game` parameter. An empty list is a title pkdex holds no trainers for. */
+const CODES: Readonly<Record<string, readonly string[]>> = {
+  RGB: ['red', 'blue'], Yellow: ['yellow'], Y: ['yellow'], RGBY: ['red', 'blue', 'yellow'],
+  GS: ['gold', 'silver'], C: ['crystal'], GSC: ['gold', 'silver', 'crystal'],
+  RS: ['ruby', 'sapphire'], RuSa: ['ruby', 'sapphire'], Ru: ['ruby'], Sa: ['sapphire'], E: ['emerald'], RSE: ['ruby', 'sapphire', 'emerald'],
+  FRLG: ['firered', 'leafgreen'], Colo: ['colosseum'], colo: ['colosseum'], Colosseum: ['colosseum'], XD: ['xd'], xd: ['xd'],
+  DP: ['diamond', 'pearl'], Pt: ['platinum'], DPPt: ['diamond', 'pearl', 'platinum'], HGSS: ['heartgold', 'soulsilver'],
+  BW: ['black', 'white'], B2W2: ['black-2', 'white-2'], B2: ['black-2'], W2: ['white-2'],
+  XY: ['x', 'y'], ORAS: ['omega-ruby', 'alpha-sapphire'], OR: ['omega-ruby'], AS: ['alpha-sapphire'],
+  SM: ['sun', 'moon'], USUM: ['ultra-sun', 'ultra-moon'], US: ['ultra-sun'], UM: ['ultra-moon'], SMUSUM: ['sun', 'moon', 'ultra-sun', 'ultra-moon'],
+  LGPE: ['lets-go-pikachu', 'lets-go-eevee'], PE: ['lets-go-pikachu', 'lets-go-eevee'], LGP: ['lets-go-pikachu'], LGE: ['lets-go-eevee'],
+  SwSh: ['sword', 'shield'], Sw: ['sword'], Sh: ['shield'], BDSP: ['brilliant-diamond', 'shining-pearl'], LA: ['legends-arceus'],
+  SV: ['scarlet', 'violet'], Sc: ['scarlet'], V: ['violet'], ZA: ['legends-za'],
+  stad: [], stad2: [], Stadium: [], Stadium2: [], PBR: [], Champs: [],
+};
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+
+const TITLES: Readonly<Record<string, readonly string[]>> = {
+  red: ['red'], blue: ['blue'], yellow: ['yellow'], gold: ['gold'], silver: ['silver'], crystal: ['crystal'],
+  ruby: ['ruby'], sapphire: ['sapphire'], emerald: ['emerald'], firered: ['firered'], leafgreen: ['leafgreen'],
+  colosseum: ['colosseum'], 'xd: gale of darkness': ['xd'], diamond: ['diamond'], pearl: ['pearl'], platinum: ['platinum'],
+  heartgold: ['heartgold'], soulsilver: ['soulsilver'], black: ['black'], white: ['white'], 'black 2': ['black-2'], 'white 2': ['white-2'],
+  x: ['x'], y: ['y'], 'omega ruby': ['omega-ruby'], 'alpha sapphire': ['alpha-sapphire'], sun: ['sun'], moon: ['moon'],
+  'ultra sun': ['ultra-sun'], 'ultra moon': ['ultra-moon'], "let's go, pikachu!": ['lets-go-pikachu'], "let's go, eevee!": ['lets-go-eevee'],
+  sword: ['sword'], shield: ['shield'], 'brilliant diamond': ['brilliant-diamond'], 'shining pearl': ['shining-pearl'],
+  'legends: arceus': ['legends-arceus'], scarlet: ['scarlet'], violet: ['violet'], 'legends: z-a': ['legends-za'],
+  stadium: [], 'stadium 2': [], 'battle revolution': [],
+};
+
+/** A heading as the games it names, or nothing where any part of it is something else. A heading of 40 characters was cut, so its last name may be. */
+function titles(heading: string): string[] | undefined {
+  if (heading in CODES) return [...CODES[heading]!];
+  const roman = /^Generation ([IVX]+)$/.exec(heading)?.[1];
+  if (roman) return [...GENERATIONS[ROMAN.indexOf(roman)]!];
+  // A heading of three titles is often written without commas.
+  if (/^[A-Z][a-z]+( [A-Z][a-z]+)+$/.test(heading)) {
+    const words = heading.toLowerCase().split(' ');
+    if (words.every(word => word in TITLES)) return words.flatMap(word => TITLES[word]!);
+  }
+  const names = heading.toLowerCase().replace(/pokémon |versions?/g, '').replace(/let's go, /g, "let's go~ ").split(/,? and |, /).map(n => n.replace('~', ',').trim());
+  const out = names.map((name, i) => {
+    if (name in TITLES) return TITLES[name];
+    if (heading.length < 39 || i !== names.length - 1) return undefined;
+    const whole = Object.keys(TITLES).filter(t => t.startsWith(name));
+    return whole.length === 1 ? TITLES[whole[0]!] : undefined;
+  });
+  return out.every(ids => ids !== undefined) ? out.flat() as string[] : undefined;
+}
+
+/** The games a block holds in: its `game` code, else the innermost heading that names games. A generation number is narrowed by the heading. */
+export function readGames({ game, headings }: { game?: string; headings: readonly string[] }): string[] | undefined {
+  const named = headings.map(titles).findLast(ids => ids !== undefined);
+  if (game === undefined) return named;
+  if (/^[1-9]$/.test(game)) {
+    const generation = GENERATIONS[Number(game) - 1]!;
+    const both = named?.filter(id => generation.includes(id));
+    return both?.length ? both : [...generation];
+  }
+  if (game in CODES) return [...CODES[game]!];
+  return titles(game);
+}

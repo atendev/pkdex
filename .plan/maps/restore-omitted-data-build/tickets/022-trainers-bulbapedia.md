@@ -28,20 +28,20 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Handoff
 
-Branch `t3/trainer-battles-bulbapedia-auto-mode`, SHA 0fe09f85. Stopped at 180k context, before the limit: the rest does not fit in what was left.
+Branch `wayfinder/restore-omitted-data-build-022` (the commit holding this note). The ticket is several threads of work; splitting it (read, build, ship) is worth weighing.
 
-**Done:** record types at the end of `src/records.ts`; `scripts/history/bulbapediaTrainers.ts` (`extractTrainers`, 5 tests pass, typecheck passes); `tables/trainer-pages.json` (1,378 titles). On all pages it reads 9,756 rows and 7,165 team blocks and lists 458 blocks by reason.
+**Done:** record types (end of `src/records.ts`); `bulbapediaTrainers.ts` (page reader); `trainerConditions.ts` (`readGames`, `readNote`) with `tables/trainer-conditions.json` (62 story notes, slugs made from the note, unchecked); `scripts/build/trainers.ts` (ID numbering, index and parts).
 
 **Left, in order:**
-1. Register the pages in `BULBAPEDIA_PAGES` (`titles`, about ten entries, as `bulbapediaSpawns.ts` does) and add a `Bulbapedia` reader method. Check `proseProblems` is empty (4 prize cells failed before the last `key` fix).
-2. `tables/trainer-conditions.json` and the classifier: games from the `game` parameter or headings (about 1,900 distinct headings), difficulty, rematch and starter from headings, captions and value notes. Unknown fails the build.
-3. `scripts/build/trainers.ts`: join, merge, conflicts file, `tables/trainer-ids.json`, `splitParts`, `classes.json`, café, buffet and food court `facility`, leftovers listed.
+1. Register `tables/trainer-pages.json` in `BULBAPEDIA_PAGES` (`titles`, about ten entries) with a reader method. Do it with step 4: the fixtures need the extracts.
+2. Finish conditions. `readGames` misses 1,791 of 18,424 blocks, mostly under a bare "Trainers" or "Generation X > floor" heading. `readNote` misses 389 notes (1,729 uses): "First/Third battle", "Reward match N", Gold Writ prizes, seasons, long `before`/`after` keys cut at 40. Headings and captions (starter, difficulty, rematch, rank) are not read yet. Unknown must fail the build.
+3. `scripts/build/trainers.ts`: join, merge, conflicts file, `tables/trainer-ids.json`, `classes.json`, café, buffet and food court `facility`, leftovers listed. Test the Zeke example and the unrecorded conflict.
 4. Step, layout, schema, gate, `dex.trainers` and view, golden records, fixtures, docs, NOTICE, CHANGELOG, ADR 0005.
 
-**Facts found:** row games are a `game` parameter (`1`, `6`, `colo`, `xd`, `PE`) on 4,100 of them, else from headings; team games are codes (`RS`, `B2W2`, `SwSh`, `Champs`, `Stadium` and `PBR` do not ship). `lop/*` templates after `Party` are facility pools (ticket 024). `TrainerPoké` is the anime. Difficulty values are tooltips on level and prize.
+**Facts:** `lop/*` templates after `Party` are facility pools (ticket 024). `TrainerPoké` is the anime. `Stadium`, `PBR`, `Champs` do not ship. Run `bun install` first; history tests need `--timeout 120000`.
 
-**Read first:** this ticket, `scripts/history/bulbapediaTrainers.ts`, `scripts/history/bulbapediaSource.ts`, decision tickets 019 and 039.
+**Read first:** this ticket, the three scripts, decision tickets 019 and 039.
 
-**Scratch copy (may be gone):** downloaded wikitext `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-4be6a938-ea82bfe8457842ad/d67f1e4c-d445-4c94-a695-5e4878d067c5/scratchpad/wiki/pages.json`, extract `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-4be6a938-ea82bfe8457842ad/d67f1e4c-d445-4c94-a695-5e4878d067c5/scratchpad/wiki/extract.json`, runner `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-4be6a938-ea82bfe8457842ad/d67f1e4c-d445-4c94-a695-5e4878d067c5/scratchpad/tool/run.ts`.
+**Scratch copy (may be gone):** `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-4be6a938-ea82bfe8457842ad/d67f1e4c-d445-4c94-a695-5e4878d067c5/scratchpad/wiki/` (`pages.json` wikitext, `extract.json`).
 
 Decisions, council rounds, user answers: none yet.

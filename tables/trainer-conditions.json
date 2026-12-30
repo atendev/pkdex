@@ -1,0 +1,191 @@
+{
+ "comment": "Story point notes of Bulbapedia's trainer tables, to the condition they state.",
+ "notes": {
+  "After Darkest Day": {
+   "after": "darkest-day"
+  },
+  "After Galarian Star Tournament": {
+   "after": "galarian-star-tournament"
+  },
+  "After Mega Dimension": {
+   "after": "mega-dimension"
+  },
+  "After Mochi Mayhem": {
+   "after": "mochi-mayhem"
+  },
+  "After Reward Match 20": {
+   "after": "reward-match-20"
+  },
+  "After Reward macth 20": {
+   "after": "reward-match-20"
+  },
+  "After Stark Mountain": {
+   "after": "stark-mountain"
+  },
+  "After acquiring Maingate Key": {
+   "after": "acquiring-maingate-key"
+  },
+  "After arriving at Pyrite Town": {
+   "after": "arriving-at-pyrite-town"
+  },
+  "After becoming Champion": {
+   "after": "champion"
+  },
+  "After clearing out Cipher Key Lair": {
+   "after": "clearing-out-cipher-key-lair"
+  },
+  "After defeating Dakim": {
+   "after": "defeating-dakim"
+  },
+  "After defeating Eagun": {
+   "after": "defeating-eagun"
+  },
+  "After defeating Ein": {
+   "after": "defeating-ein"
+  },
+  "After defeating Evice": {
+   "after": "defeating-evice"
+  },
+  "After defeating Gonzap": {
+   "after": "defeating-gonzap"
+  },
+  "After defeating Greevil": {
+   "after": "defeating-greevil"
+  },
+  "After defeating Miror B.": {
+   "after": "defeating-miror-b"
+  },
+  "After delivering the Sapphire to Celio": {
+   "after": "delivering-the-sapphire-to-celio"
+  },
+  "After earning the Balance": {
+   "after": "balance"
+  },
+  "After earning the Cliff": {
+   "after": "cliff"
+  },
+  "After earning the Dynamo": {
+   "after": "dynamo"
+  },
+  "After earning the Feather": {
+   "after": "feather"
+  },
+  "After earning the Hall of Fame": {
+   "after": "hall-of-fame"
+  },
+  "After earning the Heat": {
+   "after": "heat"
+  },
+  "After earning the Knuckle": {
+   "after": "knuckle"
+  },
+  "After earning the Mind": {
+   "after": "mind"
+  },
+  "After earning the Rain": {
+   "after": "rain"
+  },
+  "After earning the Stone": {
+   "after": "stone"
+  },
+  "After entering the Hall of Fame": {
+   "after": "hall-of-fame"
+  },
+  "After finishing The Way Home": {
+   "after": "the-way-home"
+  },
+  "After reaching Celadon City": {
+   "after": "reaching-celadon-city"
+  },
+  "After reaching Cianwood City": {
+   "after": "reaching-cianwood-city"
+  },
+  "After reaching Fuchsia City": {
+   "after": "reaching-fuchsia-city"
+  },
+  "After reaching Mahogany Town": {
+   "after": "reaching-mahogany-town"
+  },
+  "After reaching the Lake of Rage": {
+   "after": "reaching-the-lake-of-rage"
+  },
+  "After receiving Duking's email": {
+   "after": "receiving-duking-s-email"
+  },
+  "After receiving Mayor's Note": {
+   "after": "receiving-mayor-s-note"
+  },
+  "After receiving Secc's third email": {
+   "after": "receiving-secc-s-third-email"
+  },
+  "After returning the Machine Part": {
+   "after": "returning-the-machine-part"
+  },
+  "After snagging Shadow Flaaffy": {
+   "after": "snagging-shadow-flaaffy"
+  },
+  "After snagging Shadow Misdreavus": {
+   "after": "snagging-shadow-misdreavus"
+  },
+  "After snagging Shadow Noctowl": {
+   "after": "snagging-shadow-noctowl"
+  },
+  "After snagging Shadow Quagsire": {
+   "after": "snagging-shadow-quagsire"
+  },
+  "After snagging Shadow Skiploom": {
+   "after": "snagging-shadow-skiploom"
+  },
+  "After snagging Shadow Slugma": {
+   "after": "snagging-shadow-slugma"
+  },
+  "After snagging all Shadow Pokémon": {
+   "after": "snagging-all-shadow-pok-mon"
+  },
+  "After talking to Perr": {
+   "after": "talking-to-perr"
+  },
+  "After the Mahogany Town incident": {
+   "after": "the-mahogany-town-incident"
+  },
+  "After the Robo Groudon battle": {
+   "after": "the-robo-groudon-battle"
+  },
+  "After visiting Pyrite Town": {
+   "after": "visiting-pyrite-town"
+  },
+  "Before Darkest Day": {
+   "before": "darkest-day"
+  },
+  "Before Galarian Star Tournament": {
+   "before": "galarian-star-tournament"
+  },
+  "Before Reward Match 20": {
+   "before": "reward-match-20"
+  },
+  "Before Stark Mountain": {
+   "before": "stark-mountain"
+  },
+  "Before completing Mega Dimensions": {
+   "before": "mega-dimension"
+  },
+  "Before completing The Indigo Disk": {
+   "before": "the-indigo-disk"
+  },
+  "Before finishing The Way Home": {
+   "before": "the-way-home"
+  },
+  "after Stark Mountain": {
+   "after": "stark-mountain"
+  },
+  "after completing Mega Dimensions": {
+   "after": "mega-dimension"
+  },
+  "before Stark Mountain": {
+   "before": "stark-mountain"
+  },
+  "before completing Mega Dimension": {
+   "before": "mega-dimension"
+  }
+ }
+}
