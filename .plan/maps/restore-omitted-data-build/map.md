@@ -34,6 +34,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship contest values and berry values by game](./tickets/005-contests-berries.md): contest values ship as four blocks per move and berry values as rows naming their games; the build checks Generation 3 and 4 values against pret.
 - [Ship Pokémon Conquest data](./tickets/006-conquest.md): Conquest ships apart from all other data, read from PokeAPI's CSV files at a pinned commit.
 - [Ship CAP, Pokéstar and MissingNo. apart from ordinary data](./tickets/010-cap-special.md): `dex.cap` and `dex.special` ship apart, CAP learnsets take a `versionGroup`, and `dex.cap.tiers` waits for ticket 011. CAP and Conquest both have a `mountaineer` ability, told apart by lookup.
+- [Ship tiers, formats and ability ratings, read weekly](./tickets/011-competitive-files.md): `dex.competitive` and `dex.cap.tiers()` ship Showdown's data from one parsed commit that `release check` watches; `hasCodeRules` marks 51 formats, not 48.
+- [Ship status conditions as data](./tickets/015-status-rules.md): `dex.statusConditions` holds 14 statuses with `no-source` markers for unstated values; `Move.cures` and `Forme.revertsOn` ship, and `manifests/` still need a fresh-source build.
+- [Add presence states, old names and bag pockets](./tickets/014-creature-presence-values.md): the new presence values, older names through `aliases.json`, bag pocket by generation and National Pokédex groups ship; 89 Champions abilities read `absent`.
 
 ## Not yet specified
 
