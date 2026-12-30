@@ -2,6 +2,8 @@
 type: task
 blocked_by: [017-one-time-pokemon, 018-wild-places]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-30T20:11:19Z
 ---
 
 # Fill encounter holes in older games
