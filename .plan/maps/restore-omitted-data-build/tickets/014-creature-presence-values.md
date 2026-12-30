@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [001-za-base-experience, 007-missing-items, 013-move-battle-values]
-assets: []
+assets: [../assets/014-creature-presence-values-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T12:03:34Z
 ---
@@ -27,21 +27,9 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] Ticket 013's creature table is complete.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Ticket 013's creature table is complete.
+- [x] Tests above, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Branch `t3/add-presence-old-names-pockets-2` (from `-pockets`, same ticket). Code at the `wip:` commit before this note. Tests (1912), type check, fixture build and `docs:check` pass.
-
-Done: everything in the question. This run added `@pkmn/mods` 0.11.3 (Champions `Unobtainable` abilities read `absent`, the Special Order exception removed), name history, `aliases.json`, pocket history, CHANGELOG, fixture extracts from real pages.
-
-Left, in order:
-1. Docs: schema notes (National Dex name dates from Gen 3; what Champions `absent` means: "no Pokémon can have it, per Showdown, can change with an update"), `docs/limitations.md`, `NOTICE`, `LICENSE-DATA`, ADR 0005 (entity pages; a one-time scan chose `tables/entity-pages.json`).
-2. Deslop, council, decision report, record.
-
-Decisions this run: aliases are a new `aliases.json`, not `renames.json`; name pages listed only where a scan found an older name (all item pages, for pockets); spellings dated only by spin-offs or game-specific phrasing are not read (Dowsing MCHN, Conversion2); side groups for pockets are Colosseum, XD, Let's Go, both Legends, Champions; an item with no Bulbapedia page keeps its pocket (list as gap); `TM` pages' old names alias only where unambiguous; `name` added to the per-group index rows.
-Earlier: ability presence in Let's Go stays empty; PokeAPI comparisons run only where they did before `stored`.
-Open: an unlisted group still reads National Dex `unknown` in views (`src/viewEntities.ts`, `dexStanding`); view tests expect `unknown`. Add a Z-A friendship changelog line and test if missing. A real build (fresh sources) has not run; size limits are only checked on fixtures.
-
-Read first: `scripts/history/bulbapediaNames.ts`, `nameOverlays.ts`, the decision ticket's "Creature, name and presence values" table.
+Every row of ticket 013's creature, name and presence table ships, with the `stored` state, the `accuracy` and `pp` mechanics and the held-item states of Let's Go, Legends: Arceus and Z-A. Old names resolve through a new `aliases.json`. No build from fresh sources has run. Choices and audit: [report](../assets/014-creature-presence-values-report.md).
