@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [017-one-time-pokemon, 018-wild-places]
-assets: []
+assets: [assets/019-encounter-holes-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T20:11:19Z
 ---
@@ -21,21 +21,13 @@ Implements: [Places, encounters and prices to add](../../restore-omitted-data/ti
 
 ## Done when
 
-- [ ] Coverage tables show the new state of each game.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Coverage tables show the new state of each game.
+- [x] Tests above, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Branch `t3/fill-encounter-holes-older-games`; the work is in the `wip:` commits above this note. No council round has run.
+The holes are filled. In a trial on the real Bulbapedia pages, 1,006 rows fill them: Omega Ruby and Alpha Sapphire 434 each, Sun and Moon 41 each, Ultra Sun and Ultra Moon 28 each. X and Y get none, because no row of their pages passes the rules. PokeAPI's rows stay, and the build reports species, level and rate differences, 280 in the trial. Solaceon Ruins ships as 28 `wildPlaces` rows per game with `spot` and `rate`, and the Backlot and the Shellos, Gastrodon and Unown looks ship for Brilliant Diamond and Shining Pearl.
 
-Done: BDSP Solaceon Ruins (28 rows per game, `spot` and `rate`), Backlot and look rows. Gen 6/7 hole filling (`scripts/history/catchExtract.ts`, `catchEncounters.ts`, `decodeSlots`): a trial run on the real pages fills 1,006 rows (ORAS 434 each, SM 41 each, USUM 28 each; X and Y none). Docs, NOTICE, LICENSE-DATA, ADR 0005, CHANGELOG, coverage notes and fixtures written. Type check was clean before the last small edits.
+Left out and listed in `docs/limitations.md`: split areas the page does not name, spots with several tables, special tables and methods PokeAPI has no name for.
 
-Left, in order:
-1. Full tests: 2050 pass, 28 fail. Delete the gitignored `data/` I built (likely the "real build" failures), run `bun run api-report`, fix `tests/transform/encounters.test.ts` expectations and goldens for the new coverage notes (a note's `cite` must be an issue or PR, or the test must allow Bulbapedia) and `wildPlaces` on BD and SP; see the packed-tarball test.
-2. Coverage notes: X and Y got no rows, so their new note should not claim any.
-3. `bun run typecheck`, `bun run docs:check` (after `bun run compile`).
-4. Write `assets/019-encounter-holes-report.md`, deslop, council-audit, resolve the ticket.
-
-Decisions (decided in auto mode): a hole is an area, game and method PokeAPI has no row for; "Tall grass", cave and sand count as covered by `walk` or `rough-terrain`; a spot with several tables summing past 100 is left out; areas are matched by heading, else the main or only area, else left out; DexNav, Island Scan, ally and gift tables are left out. User answer: the shell guard held one edit command and the user chose Run it.
-
-Scratch (may be cleared): `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-cbdc7af8-8664f9794606f20a/ce31c061-a718-4cb8-9155-18f5b28b78e3/scratchpad` holds the 229 pages (`wiki/`), `pkhexwild.json`, `bin/run.ts` (trial run, writes `findings.txt`). Refetch with `bin/wiki.py`, one request every 5 seconds.
+The trial used every forme as the roster, so a real build can fill fewer rows. No full build was run, and `manifests/` still need a fresh-source build. Decisions and the audit: [report](../assets/019-encounter-holes-report.md).
