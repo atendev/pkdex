@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [002-loading-and-limits, 013-move-battle-values]
-assets: []
+assets: [../assets/016-stat-battle-rules-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T14:38:33Z
 ---
@@ -22,5 +22,9 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] Both files ship, gaps are listed, and no calculator code ships.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Both files ship, gaps are listed, and no calculator code ships.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+`dex.statRules` and `dex.battleRules` ship `stat-rules.json` and `battle-rules.json`, rows by version group, read on first call and filtered on a view. The schema pages write out the formulas with worked examples that a test computes from the data. `Move.plusMove` gains `heal`, `drain`, `chance` and `critRatio` on 13 moves, and Curse gains an `hpCut` with `userType: 'ghost'`. No calculator ships. Gaps are in `docs/limitations.md`. `manifests/` still need a fresh-source build. Choices and audit: [report](../assets/016-stat-battle-rules-report.md).
