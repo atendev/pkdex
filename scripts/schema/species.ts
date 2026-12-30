@@ -39,6 +39,9 @@ export const EventSchema = z.object({
   ball: Id.optional(),
   versionGroup: Id.optional(),
   emeraldEgg: z.literal(true).optional(),
+  statPoints: Stats.partial().optional(),
+  startDate: z.iso.date().optional(),
+  endDate: z.iso.date().optional(),
 }).strict();
 
 export const SimulatorEncounterSchema = EventSchema.pick({ generation: true, level: true, ball: true, shiny: true, gender: true, nature: true, ivs: true, abilities: true })
@@ -63,6 +66,7 @@ export const ShadowPokemonSchema = z.object({
   moves: z.array(Id).min(1).max(4),
   purificationMoves: z.array(Id).min(1).max(4),
   eReader: z.literal(true).optional(),
+  places: z.array(z.object({ location: Id, rematch: z.literal(true).optional() }).strict()).min(1).optional(),
 }).strict();
 
 export const FormeSchema = z.object({

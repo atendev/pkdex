@@ -281,6 +281,80 @@
       "PKHeX.Core/Resources/legality/wild/Gen9/encounter_za.pkl": "38299970bf032893bff8b09f8f230a5b682ccbb8e57ef25ba281baabc8efdd2b"
     }
   },
+  "pkhexSpecial": {
+    "repo": "https://github.com/kwsch/PKHeX.git",
+    "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "fetched": "2026-12-30",
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "file": "LICENSE",
+      "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
+    },
+    "files": {
+      "PKHeX.Core/Legality/Encounters/Data/Gen1/Encounters1.cs": "4097df77e0bc692240ba40314f46308ee3b1ed759d0cc404e44cef77374b2d5f",
+      "PKHeX.Core/Legality/Encounters/Data/Gen1/Encounters1GBEra.cs": "95ae1f76cedf88ea6666f3d5917c38c4cea64a92ba9ad6052598b7bc22788c17",
+      "PKHeX.Core/Legality/Encounters/Data/Gen1/Encounters1VC.cs": "cebf8e2ba8859ac5e4768ecfc080172f197e8665c64178dff1e2e9836c0090fa",
+      "PKHeX.Core/Legality/Encounters/Data/Gen2/Encounters2.cs": "f1b476360b63883a638dc89055a1e97da763659704b7425458bfc0fa8a315dfa",
+      "PKHeX.Core/Legality/Encounters/Data/Gen2/Encounters2GBEra.cs": "0d6fd28a31c3e3f463eb643fb89b0aa8e26629df28500577bd75cc6c5799d3e5",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3Colo.cs": "1889c8a1b24e9d25c5114ab5a37740923d0f57d76f6f62cc572085c7d50e5e6c",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3ColoShadow.cs": "62e67a207731ace10e45c1ef7e9a5a6614d524bf9d8caeec8293585925c0bd9b",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3ColoTeams.cs": "ed146ee82c66564cf739901272ff0fd5c0f4547ebc53ef491efe8b36216bb3df",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3FRLG.cs": "af9fe5878e3371fd9f375c13d14b1fcc18dfde79537a30629babbc6e3e9f935c",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3RSE.cs": "27ae0e1bae59107833bc69e7a27ab09a46ae6cee2cd17f24b82f8cd16486163a",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XD.cs": "a1f3b83cddc1db09440f617a81f0e1651b291da23a484b7f7547ef9ee650d99b",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XDShadow.cs": "db2331a89b1e3e86fa8b5429568969db91acdc284124df97dd8d3d6b6a1233f5",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XDTeams.cs": "4912996a4995efdfd4e4295b251884905dbf5ae5ae65bd196a0853c3ea4d7f76",
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/EncountersWC3.cs": "b0cf5e9ee856764d994df5638752d530f5cc01e30254d6f2a4b0bb5436eb91cd",
+      "PKHeX.Core/Legality/Encounters/Data/Gen4/Encounters4DPPt.cs": "ba4236342f28bc47cd3b2146ebe8af76866f20b394fdbc951dc6d83cc6ac981f",
+      "PKHeX.Core/Legality/Encounters/Data/Gen4/Encounters4HGSS.cs": "039eabeec5c3243b7424f0cce67cb9e2275bb02120bc461d8abc37db6501b529",
+      "PKHeX.Core/Legality/Encounters/Data/Gen5/Encounters5B2W2.cs": "cea05e281d0753af72f05a051104b3cbd8bb3ea9f07c0cbefe74a8ec4c30dbb1",
+      "PKHeX.Core/Legality/Encounters/Data/Gen5/Encounters5BW.cs": "8bb1bfd5152f47a668eb8e08e964f1c438255d70ee6abc8bd7243c41b0541dcd",
+      "PKHeX.Core/Legality/Encounters/Data/Gen5/Encounters5Dream.cs": "ea397d97a78456cca16f130bb25b4763237098595abf4f8d4ee26f87cf0c96bb",
+      "PKHeX.Core/Legality/Encounters/Data/Gen6/Encounters6AO.cs": "b52b0961e7d3d780b6e0abd5787cbb02e4ae23bc48603791e594ecd869bbc060",
+      "PKHeX.Core/Legality/Encounters/Data/Gen6/Encounters6XY.cs": "b8434433f0b020c26725d61cb43dd73920562687547382bd94c5c81c8767253a",
+      "PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7GG.cs": "0b6b03b58338336d828d83495f38f312ab47864d5f37499e8d33a743484dc337",
+      "PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7SM.cs": "26f8d02fa57fd7e26c2f262a6d7805933b5ac066cc5a20126c01b27a5db61dae",
+      "PKHeX.Core/Legality/Encounters/Data/Gen7/Encounters7USUM.cs": "042f06be2e98a9f72e4625290c797c67694db0ad53c347e3ec45c5b3ece46d74",
+      "PKHeX.Core/Legality/Encounters/Data/Gen8/Encounters8.cs": "82568bc4f594dc0c3b6ade52fb4df7774960d7992436a63e6b7f7d2607629cc0",
+      "PKHeX.Core/Legality/Encounters/Data/Gen8/Encounters8Nest.cs": "f93b089aad476eebc9b23a3ea99f33137d2f4f2ae13fcef7a4c62b2dc9419fdf",
+      "PKHeX.Core/Legality/Encounters/Data/Gen8/Encounters8a.cs": "80dd6095d1a76531a0af99f136565414e5743b3eb44c25eeb20778146b3394dc",
+      "PKHeX.Core/Legality/Encounters/Data/Gen8/Encounters8b.cs": "62353b520c3af9766cd48fc532cc37d2a5a8a5703d43f05f47f647fd0aa876a7",
+      "PKHeX.Core/Legality/Encounters/Data/Gen9/Encounters9.cs": "1893eea808a914c4d77fe4f8027641967b8bbc0fcfdd4d94890e6a46dd31c521",
+      "PKHeX.Core/Legality/Encounters/Data/Gen9/Encounters9a.cs": "f7d19912dce009b44aea2d3c7c4566f5ed379e896cf302749f8db32829cbde23",
+      "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f"
+    }
+  },
+  "pkhexEvent": {
+    "repo": "https://github.com/kwsch/PKHeX.git",
+    "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
+    "fetched": "2026-12-30",
+    "license": {
+      "spdx": "GPL-3.0-or-later",
+      "file": "LICENSE",
+      "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
+    },
+    "files": {
+      "PKHeX.Core/Legality/Encounters/Data/Gen3/EncountersWC3.cs": "b0cf5e9ee856764d994df5638752d530f5cc01e30254d6f2a4b0bb5436eb91cd",
+      "PKHeX.Core/Legality/Encounters/Templates/Gen3/Gifts/Distribution3JPN.cs": "93ed5109c445400f0cb4306015dbb699099c8250c4238a5610c759bbb021d5c0",
+      "PKHeX.Core/Legality/Encounters/Templates/Gen3/Gifts/EncounterGift3JPN.cs": "c9b3bb3751ce6decab82946e4d369e10a5deaaeb91190c5fa7e03bbac57612bc",
+      "PKHeX.Core/PKM/Util/Conversion/SpeciesConverter.cs": "906fd0fec0cb54333b5d9df5d9a6c8c265308d1a25f402cfd3126715892593bf",
+      "PKHeX.Core/Resources/legality/mgdb/event1.pkl": "b558d18bcd1df5a230695913c7b9f7012770632a59f7794aa9e5e603a769619a",
+      "PKHeX.Core/Resources/legality/mgdb/event2.pkl": "4878f3de2206f392e978547f26c1cd5e1031b0a11c2977ab6bbc52cf4ab7eb8f",
+      "PKHeX.Core/Resources/legality/mgdb/pgf.pkl": "c22fee868cf6a39dacb3aeec8cd8b8d906f3370f34f9d1a8071d8372fae14e9b",
+      "PKHeX.Core/Resources/legality/mgdb/wa8.pkl": "70aca3fe500403f002df1ac5b6fd7023afad0a7fc4c732b2df4a1c9798128c50",
+      "PKHeX.Core/Resources/legality/mgdb/wa9.pkl": "0b8863cb1bbc39e38ff881b6fb283456ddfeb5ca66b5668d045dafcc8e9e3629",
+      "PKHeX.Core/Resources/legality/mgdb/wb7full.pkl": "2916481c5cd6cbc6eb86a1db218291b483e430b50f3d14bb592cbb71291e1753",
+      "PKHeX.Core/Resources/legality/mgdb/wb8.pkl": "13bca8b4388c0b6c69968597cf95b2d4c50748ee2fd180dc085d5bbd7bbafd4c",
+      "PKHeX.Core/Resources/legality/mgdb/wc4.pkl": "14523c2356e2b8a33b4fa697c8d68a68a3a45fac4f7a9c39c3696a9d0f7f8d67",
+      "PKHeX.Core/Resources/legality/mgdb/wc6.pkl": "c803ae22ec84c2d4936d36e87efeee99b1ae692e00687640a606cb28d3a19010",
+      "PKHeX.Core/Resources/legality/mgdb/wc6full.pkl": "546bdbb91600dd77d1322a79a14973898246ceb084fa068067807aedc68b7844",
+      "PKHeX.Core/Resources/legality/mgdb/wc7.pkl": "058a8a31a39e98ff56fb6c1204a3bfa5aa9d02e2b2c5737517ac904e453d4189",
+      "PKHeX.Core/Resources/legality/mgdb/wc7full.pkl": "65dfc25dd7cdd5c6a92f3df3515f5d63e6a6ecb86efcde4a21d1c59576e8c925",
+      "PKHeX.Core/Resources/legality/mgdb/wc8.pkl": "1ce18c99d1031806d082d27c0189255479a80a8c705dfc9d8996a809e8bb78ac",
+      "PKHeX.Core/Resources/legality/mgdb/wc9.pkl": "9dcccf2b8ed69d58ab7bcf4e8c7af7b074682f16811a512e29e4770d367c92dd",
+      "PKHeX.Core/Resources/legality/wild/Gen3/encounter_pcny.pkl": "76e4c9030e863702ff0b721d1a1111d89b2a4d395c5ae5d1453e992af9eb573d"
+    }
+  },
   "xdCode": {
     "repo": "https://github.com/PekanMmd/Pokemon-XD-Code.git",
     "commit": "ecb439a6a625be5a977d9cf43fd595e9ea798a06",
@@ -464,6 +538,12 @@
       "swsh/holditems": "41ad04929c8fd684a46efc9cf129a89c4c6a36aedf441aa4f38666e25b429481",
       "za/wildzones": "6e417f5c59d9d5c72b2f5c82290d036d6176f21f3f333713299c4890449dbb5b"
     }
+  },
+  "serebiiGifts": {
+    "site": "https://www.serebii.net",
+    "path": "/pokemonchampions/giftpokemon.shtml",
+    "retrieved": "2026-12-30",
+    "sha256": "4d8c7522c5ba4a2017b6979097497f9dc9bc9fcde04b2d46bcf1d20537f7d658"
   },
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
@@ -1183,15 +1263,15 @@
       "updates": "per-game-update",
       "basis": "Showdown's mod for Legends: Z-A, written by its contributors from the game and checked in play."
     },
-    "champions": {
-      "tier": "curated-database",
-      "updates": "per-game-update",
-      "basis": "Showdown's Champions mod in a pinned @pkmn/mods release, maintained by the same contributors as the other mods."
-    },
     "showdownCompetitive": {
       "tier": "curated-database",
       "updates": "continuous",
       "basis": "Showdown's tiers, formats and ability ratings, its contributors' own judgement, read from its repository at each release."
+    },
+    "champions": {
+      "tier": "curated-database",
+      "updates": "per-game-update",
+      "basis": "Showdown's Champions mod in a pinned @pkmn/mods release, maintained by the same contributors as the other mods."
     },
     "zaTextport": {
       "tier": "game-data",
@@ -1207,6 +1287,16 @@
       "tier": "game-data",
       "updates": "per-game-update",
       "basis": "The wild encounter files PKHeX builds from the games' own area tables, read as levels per species."
+    },
+    "pkhexSpecial": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "PKHeX's static, gift and trade lists, which its legality check holds against the games, read as numbers."
+    },
+    "pkhexEvent": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The gift cards and event tables PKHeX ships, which are the files the games received, read as numbers."
     },
     "pokeapiCsv": {
       "tier": "curated-database",
@@ -1232,6 +1322,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "One site's lists of Arceus and Champions moves, wild held items, zone and area species and Champions abilities, checked against PKHeX, rosters or the mod."
+    },
+    "serebiiGifts": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "One site's page of Champions gift Pokémon, read for what Bulbapedia lacks."
     },
     "bulbapedia": {
       "tier": "community-compiled",

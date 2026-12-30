@@ -12,11 +12,14 @@ describe('source adapters', () => {
       ['zaTextport', 'zatextport', 'rawZaTextport', 'zatextport'],
       ['pkhex', 'pkhex', 'rawPkhex', 'pkhex'],
       ['pkhexWild', 'pkhexwild', 'rawPkhexWild', 'pkhexwild'],
+      ['pkhexSpecial', 'pkhexspecial', 'rawPkhexSpecial', 'pkhexspecial'],
+      ['pkhexEvent', 'pkhexevent', 'rawPkhexEvent', 'pkhexevent'],
       ['xdCode', 'xdcode', 'rawXdCode', 'xdcode'],
       ['pokeapiCsv', 'pokeapi-csv', 'rawPokeapiCsv', 'pokeapicsv'],
       ['pret', 'pret', 'rawPret', 'pret'],
       ['almars', 'almars', 'rawAlmars', 'almars'],
       ['serebii', 'serebii', 'rawSerebii', 'serebii'],
+      ['serebiiGifts', 'serebiigifts', 'rawSerebiiGifts', 'serebiigifts'],
       ['bulbapedia', 'bulbapedia', 'rawBulbapedia', 'bulbapedia'],
     ]);
     expect([...SOURCE_GROUPS]).toEqual(['pokeapi', ...ADAPTER_KEYS.map(key => ADAPTERS[key].refresh)]);
@@ -25,6 +28,6 @@ describe('source adapters', () => {
   test('keep the key order of the source manifest', () => {
     const manifest = buildSourceManifest({ '@pkmn/mods': '0.11.3' }, { paged: {} });
     expect(Object.keys(manifest)).toEqual(['pkmn', 'pokeapi', ...ADAPTER_KEYS, 'champions', 'trust']);
-    expect(ADAPTER_KEYS).toEqual(['sprites', 'showdown', 'showdownCompetitive', 'zaTextport', 'pkhex', 'pkhexWild', 'xdCode', 'pokeapiCsv', 'pret', 'almars', 'serebii', 'bulbapedia']);
+    expect(ADAPTER_KEYS).toEqual(['sprites', 'showdown', 'showdownCompetitive', 'zaTextport', 'pkhex', 'pkhexWild', 'pkhexSpecial', 'pkhexEvent', 'xdCode', 'pokeapiCsv', 'pret', 'almars', 'serebii', 'serebiiGifts', 'bulbapedia']);
   });
 });

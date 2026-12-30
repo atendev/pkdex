@@ -118,11 +118,11 @@
           "cite": "PokeAPI/pokeapi#1732"
         },
         {
-          "note": "Trade encounters are missing from the PokeAPI data.",
+          "note": "PokeAPI has no in-game trade rows for X, Y, Omega Ruby and Alpha Sapphire, or for games after Sword and Shield. Every one-time trade is in the special encounter rows of `dex.encounters.special`.",
           "cite": "PokeAPI/pokeapi#1451"
         },
         {
-          "note": "Pokemon that appear only once in a game, such as gifts and static encounters, are partly missing from the PokeAPI data.",
+          "note": "PokeAPI's encounter rows hold only some gifts and static encounters, and none for games after Sword and Shield. The full list of one-time Pokemon is in the special encounter rows, which overlap the encounter rows, so do not add them up.",
           "cite": "PokeAPI/pokeapi#695"
         }
       ]

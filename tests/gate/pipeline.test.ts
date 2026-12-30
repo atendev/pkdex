@@ -332,7 +332,7 @@ describe('curated renames', () => {
     const formes = await Promise.all((await client.formes.list()).map(async r => (await client.formes.get(r.id))!));
     expect(formes.filter(f => f.eventOnly)).toHaveLength(202);
     const entries = formes.flatMap(f => [f, ...(f.appearances ?? [])]);
-    expect(entries.flatMap(e => e.events ?? [])).toHaveLength(1467);
+    expect(entries.flatMap(e => e.events ?? [])).toHaveLength(2043);
     expect(entries.flatMap(e => e.simulatorEncounters ?? [])).toHaveLength(449);
     const items = await Promise.all((await client.items.list()).map(async r => (await client.items.get(r.id))!));
     expect(items.filter(i => i.boosts)).toHaveLength(13);

@@ -28,8 +28,8 @@ PokeAPI does not cover every game completely. A game's encounter block carries a
 <!-- generated:begin encounter-coverage -->
 Gaps that affect every game:
 
-- Trade encounters are missing from the PokeAPI data. ([PokeAPI/pokeapi#1451](https://github.com/PokeAPI/pokeapi/issues/1451))
-- Pokemon that appear only once in a game, such as gifts and static encounters, are partly missing from the PokeAPI data. ([PokeAPI/pokeapi#695](https://github.com/PokeAPI/pokeapi/issues/695))
+- PokeAPI has no in-game trade rows for X, Y, Omega Ruby and Alpha Sapphire, or for games after Sword and Shield. Every one-time trade is in the special encounter rows of `dex.encounters.special`. ([PokeAPI/pokeapi#1451](https://github.com/PokeAPI/pokeapi/issues/1451))
+- PokeAPI's encounter rows hold only some gifts and static encounters, and none for games after Sword and Shield. The full list of one-time Pokemon is in the special encounter rows, which overlap the encounter rows, so do not add them up. ([PokeAPI/pokeapi#695](https://github.com/PokeAPI/pokeapi/issues/695))
 
 | Version | Coverage | Notes |
 |---|---|---|
@@ -87,6 +87,22 @@ Gaps that affect every game:
 | `y` | `present` | Shaking-grass encounters are missing. ([PokeAPI/pokeapi#1454](https://github.com/PokeAPI/pokeapi/issues/1454)) |
 | `yellow` | `present` | - |
 <!-- generated:end encounter-coverage -->
+
+## One-time Pokémon and gifts
+
+`dex.encounters.special` reads PKHeX's static, gift, Egg and trade lists and, for Champions, Bulbapedia's Roster Ranch page.
+
+- **Location.** A PKHeX location number is turned into a pkdex location through `tables/pkhex-locations.json`. A number that joins to no location ships the row without `location`, and the build report lists them by game. PokeAPI has few of the places of Legends: Z-A, so most of its rows have none, and it has no Deep Colosseum.
+- **Kind.** PKHeX marks trades and Eggs. `gift` and `static` are set only where PokeAPI says so for the forme and game, so games PokeAPI has no encounters for, such as those after Sword and Shield, mostly have no `kind`.
+- **Asked for.** A trade's `asksFor` is absent where any Pokémon is taken, where no source says, and where either of two Pokémon is taken.
+- **Weather spawns.** A Sword and Shield Pokémon that PKHeX lists with its weathers and with neither fixed IVs nor fixed moves is read as one that comes back, and is not in any lookup. This is pkdex's rule, not a flag in the source.
+- **Roaming Pokémon.** A Pokémon that wanders its region, such as Johto's Raikou, has no `location`: PKHeX names one route of the roaming area, which is not where it is. The Galarian Articuno, Zapdos and Moltres wander too.
+- **Gifts only Serebii lists.** A Champions gift that only Serebii lists ships as the base forme, with no gender, ball or `shiny`, because the page does not say. Its missing `shiny` does not mean it is never shiny.
+- **Level ranges.** A row whose level is a range has no `level`.
+- **No field.** The move a Dream World Pokémon arrives with out of several, that a Pokémon is an Alpha, that it is always shiny, and that the game picks its form at random are not recorded. A row with a random form names the species' base forme.
+- **Champions.** Which first Pokémon leads to which tutorial team is not recorded. Champions has no levels: the special rows have none, and a gift in `Forme.events` reads 50, the level it battles at. A gift's held item has no field.
+- **Shadow Pokémon.** Suicune's second row and Shuckle are snagged in Deep Colosseum only, which has no location, so they have no `places`. Murkrow's second row differs in its heart gauge, and no allowed source says it is the rematch.
+- **Event gifts.** `Forme.events` gets PKHeX's gifts only where the forme has no event of the same generation, level and moves. Cards that fix no moves ship an empty `moves`. A PKHeX gift has no date or game, except the version group of the Brilliant Diamond and Shining Pearl, Legends: Arceus and Legends: Z-A cards.
 
 ## Sprite gaps
 

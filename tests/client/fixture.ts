@@ -94,6 +94,7 @@ const FILES: Record<string, unknown> = {
     { version: 'scarlet', forme: 'pikachu', location: 'pallet-town', kind: 'fixed', level: 12 },
     { version: 'violet', forme: 'pikachu', location: 'pallet-town', kind: 'wild' },
   ],
+  'indexes/forme-special-encounters/pikachu.json': [{ game: 'red', forme: 'pikachu', kind: 'gift', level: 5 }, { game: 'scarlet', forme: 'pikachu' }],
   'indexes/forme-drops/pikachu.json': [
     { version: 'legends-arceus', forme: 'pikachu', item: 'oran-berry', chance: 30, alpha: false },
     { version: 'legends-arceus', forme: 'pikachu', item: 'oran-berry', chance: 100, alpha: true },

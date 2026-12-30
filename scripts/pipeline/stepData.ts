@@ -42,6 +42,7 @@ import type { ArceusVetoes } from '../history/settleMoves';
 import type { buildTypeHistory } from '../history/typeOverlays';
 import type { buildGranularity } from '../history/versionGroupGranularity';
 import type { buildWildPlaces } from '../history/wildPlaces';
+import type { buildSpecialEncounters } from '../build/specialEncounters';
 import type { mergeWildZones } from '../history/wildZones';
 import type { XdCode } from '../history/xdCode';
 import type { ZaTextport } from '../history/zaTextport';
@@ -174,6 +175,10 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   formeWildPlaces: ReturnType<typeof buildWildPlaces>['places'];
   wildPlaceCounts: ReturnType<typeof buildWildPlaces>['counts'];
   wildPlaceFindings: Finding[];
+  formeSpecialEncounters: ReturnType<typeof buildSpecialEncounters>['rows'];
+  specialCounts: ReturnType<typeof buildSpecialEncounters>['counts'];
+  specialFindings: Finding[];
+  giftFindings: Finding[];
   xdCodeFindings: Finding[];
   almarsFindings: Finding[];
   almarsDisagreements: ReturnType<typeof checkAlmars>['disagreements'];

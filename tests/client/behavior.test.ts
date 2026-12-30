@@ -423,6 +423,16 @@ describe('encounters', () => {
     expect(reader.reads).toContain('drop-tiers.json');
     await expect(dex.drops.forForme('pikachu', { nope: 1 } as never)).rejects.toThrow();
   });
+  test('special gives the one-time rows of a forme, on a view only in its games, and no ordinary call reads them', async () => {
+    const { dex, reader } = make();
+    await dex.encounters.forForme('pikachu');
+    await dex.formes.get('pikachu');
+    expect(reader.reads.some(p => p.startsWith('indexes/forme-special-encounters/'))).toBe(false);
+    expect((await dex.encounters.special('pikachu'))!.map(r => r.game)).toEqual(['red', 'scarlet']);
+    expect((await (await dex.at({ game: 'scarlet' })).encounters.special('pikachu'))!.map(r => r.game)).toEqual(['scarlet']);
+    expect(await dex.encounters.special('raichu')).toEqual([]);
+    expect(await dex.encounters.special('nobody')).toBeUndefined();
+  });
   test('a wild-level game carries wildZones from the zone index, empty where the forme has none', async () => {
     const { dex, reader } = make();
     const blocks = (await dex.encounters.forForme('pikachu'))!;

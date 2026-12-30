@@ -42,6 +42,7 @@ function bag(): Record<string, unknown> {
     formeWildZones: { bulbasaur: [{ version: 'legends-za', forme: 'bulbasaur', kind: 'wild-zone', zone: 'wild-zone-1' }] },
     formeDrops: { 'growlithe-hisui': [{ version: 'legends-arceus', forme: 'growlithe-hisui', item: 'oran-berry', chance: 30, alpha: false }] },
     dropTiers: [{ version: 'legends-arceus', minLevel: 15, item: 'grit-dust', chance: 20 }],
+    formeSpecialEncounters: { bulbasaur: [{ game: 'red', forme: 'bulbasaur', kind: 'gift', level: 5 }] },
     formeWildPlaces: { bulbasaur: [{ version: 'scarlet', forme: 'bulbasaur', location: 'los-platos', kind: 'wild' }] },
   };
 }
@@ -65,7 +66,7 @@ describe('buildLayout', () => {
       'moves/index.json', 'moves/tackle.json', 'items/index.json', 'abilities/index.json', 'pokedexes/index.json', 'evolution-chains/index.json',
       'evolution-chains/bulbasaur.json', 'locations/index.json', 'locations/route.json', 'location-areas/route-area.json', 'learnsets/bulbasaur.json',
       'sprites/bulbasaur.json', 'indexes/forme-species.json', 'indexes/species-chain.json', 'indexes/species-pokedexes.json',
-      'indexes/move-learners/tackle.json', 'indexes/forme-encounters/bulbasaur.json', 'indexes/forme-wild-levels/bulbasaur.json', 'indexes/forme-wild-zones/bulbasaur.json', 'indexes/forme-wild-places/bulbasaur.json',
+      'indexes/move-learners/tackle.json', 'indexes/forme-encounters/bulbasaur.json', 'indexes/forme-wild-levels/bulbasaur.json', 'indexes/forme-wild-zones/bulbasaur.json', 'indexes/forme-wild-places/bulbasaur.json', 'indexes/forme-special-encounters/bulbasaur.json',
       'indexes/forme-drops/growlithe-hisui.json', 'drop-tiers.json',
     ]) expect(paths(r)).toContain(p);
     expect(read(r, 'renames.json')).toEqual({});

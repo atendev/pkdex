@@ -143,72 +143,188 @@ export interface FormeTrigger {
   partner?: FormeId;
 }
 
+/** How the game gives a one-time Pokémon: as a gift, as an Egg, for a trade with a character, or as a fixed encounter the player battles. */
+export type SpecialEncounterKind = 'gift' | 'egg' | 'trade' | 'static';
+
+/**
+ * A row of `indexes/forme-special-encounters/{formeId}.json`: one Pokémon a game gives, trades or places once. This is the full list of one-time Pokémon. It overlaps
+ * PokeAPI's `gift`, `static` and `npc-trade` encounter rows and some of `Forme.events`, so do not add them up. A field the source does not fix is absent. A forme can
+ * have several rows in one game, which differ in level, place or any other field.
+ */
+export interface SpecialEncounter {
+  /**
+   * The game that has the Pokémon.
+   * @source pkhex > bulbapedia
+   */
+  game: GameId;
+  /**
+   * The forme. Where the game picks the forme at random, such as a Vivillon pattern, this is the species' base forme.
+   * @source pkhex > bulbapedia
+   */
+  forme: FormeId;
+  /**
+   * The appearance, where it is not the default one.
+   * @source pkhex
+   */
+  appearance?: AppearanceId;
+  /**
+   * `trade` and `egg` are PKHeX's. `gift` and `static` are set only where PokeAPI or Bulbapedia says so for this forme and game, and `kind` is absent elsewhere.
+   * @source pkhex > pokeapi > bulbapedia
+   */
+  kind?: SpecialEncounterKind;
+  /**
+   * The level it arrives at. Absent where the game gives a range of levels or none, and in Champions, which has no levels.
+   * @source pkhex
+   */
+  level?: number;
+  /**
+   * Where the player gets it. Absent where the game has no place, or the source's place matches none of pkdex's.
+   * @source pkhex > pokeapi > bulbapedia
+   */
+  location?: LocationId;
+  /**
+   * The forme the player hands over in a trade. Absent where any Pokémon is taken and where no source says.
+   * @source pokeapi > bulbapedia
+   */
+  asksFor?: FormeId;
+  /**
+   * Fixed gender.
+   * @source pkhex > bulbapedia
+   */
+  gender?: Gender;
+  /**
+   * Fixed nature.
+   * @source pkhex > bulbapedia
+   */
+  nature?: NatureId;
+  /**
+   * The fixed ability slot: `0`, `1` or `H` for the hidden ability.
+   * @source pkhex > bulbapedia
+   */
+  abilitySlot?: '0' | '1' | 'H';
+  /**
+   * The IVs the game fixes, by stat, or `{perfect: n}` for `n` stats of 31. In Generations 1 and 2 the values are DVs from 0 to 15, and `spa` and `spd` are the one Special DV.
+   * @source pkhex
+   */
+  ivs?: Partial<StatTable> | { perfect: number };
+  /**
+   * Stat points by stat, in Champions only.
+   * @source bulbapedia
+   */
+  statPoints?: Partial<StatTable>;
+  /**
+   * The moves it arrives with, where the game fixes them.
+   * @source pkhex > bulbapedia
+   */
+  moves?: MoveId[];
+  /**
+   * The ball it arrives in.
+   * @source pkhex
+   */
+  ball?: ItemId;
+  /**
+   * The item it holds.
+   * @source pkhex > bulbapedia
+   */
+  heldItem?: ItemId;
+  /**
+   * The Tera Type, in Scarlet and Violet.
+   * @source pkhex
+   */
+  teraType?: TypeId;
+  /**
+   * Set where it can never be shiny. Never `false`.
+   * @source pkhex
+   */
+  shinyLocked?: true;
+  /**
+   * Set on a Titan Pokémon of Scarlet and Violet. Never `false`.
+   * @source pkhex
+   */
+  titan?: true;
+}
+
 export interface FormeEvent {
   /**
    * Generation of the distribution.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   generation: Generation;
   /**
-   * Level the Pokémon is given at.
-   * @source pkmn
+   * Level the Pokémon is given at. A Champions gift reads 50, the level Champions battles every Pokémon at, because Champions has no levels.
+   * @source pkmn > pkhex > bulbapedia
    */
   level: number;
   /**
-   * Moves the Pokémon is given with.
-   * @source pkmn
+   * Moves the Pokémon is given with. Empty where the source fixes none.
+   * @source pkmn > pkhex > bulbapedia
    */
   moves: MoveId[];
   /**
    * `always` when the event is always shiny, `possible` when it may be. Absent when never.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   shiny?: 'always' | 'possible';
   /**
    * Fixed gender of the event Pokémon.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   gender?: Gender;
   /**
    * Fixed nature of the event Pokémon.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   nature?: NatureId;
   /**
    * Abilities the event Pokémon may have.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   abilities?: AbilityId[];
   /**
    * Whether the event Pokémon may have its hidden ability.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   hiddenAbility?: boolean;
   /**
    * Fixed IVs, for the stats the event sets.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   ivs?: Partial<StatTable>;
   /**
    * Number of guaranteed perfect IVs.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   perfectIvs?: number;
   /**
    * Ball the event Pokémon comes in.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   ball?: ItemId;
   /**
    * Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   versionGroup?: VersionGroupId;
   /**
    * Set on an event Egg that hatches in Emerald. Never `false`.
-   * @source pkmn
+   * @source pkmn > pkhex > bulbapedia
    */
   emeraldEgg?: true;
+  /**
+   * Stat points by stat, on a Champions gift.
+   * @source bulbapedia > serebii
+   */
+  statPoints?: Partial<StatTable>;
+  /**
+   * The first day of a Champions gift, as `YYYY-MM-DD`.
+   * @source bulbapedia > serebii
+   */
+  startDate?: string;
+  /**
+   * The last day of a Champions gift, as `YYYY-MM-DD`. Absent where the gift has no end.
+   * @source bulbapedia > serebii
+   */
+  endDate?: string;
 }
 
 /** One encounter as the simulator lists it, apart from `events`. The source names no game. */
@@ -295,7 +411,7 @@ export interface FlavorText {
   text: string;
 }
 
-/** A Shadow Pokémon of Colosseum or XD: the forme as the player snags it. The item it holds is in `heldItems`. */
+/** A Shadow Pokémon of Colosseum or XD: the forme as the player snags it. The item it holds is in `heldItems`. A game can have two rows for one forme, which differ in level, heart gauge or moves. */
 export interface ShadowPokemon {
   /**
    * The game that has the Shadow Pokémon.
@@ -332,6 +448,24 @@ export interface ShadowPokemon {
    * @source pkhex
    */
   eReader?: true;
+  /**
+   * Where it is snagged with this level, heart gauge and moves. A game can have two rows for one forme.
+   * @source pkhex
+   */
+  places?: ShadowPlace[];
+}
+
+export interface ShadowPlace {
+  /**
+   * The location.
+   * @source pkhex
+   */
+  location: LocationId;
+  /**
+   * Set where the Pokémon can be snagged again here after it was missed. Never `false`.
+   * @source pokeapi
+   */
+  rematch?: true;
 }
 
 export interface HeldItem {

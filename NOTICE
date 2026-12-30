@@ -33,6 +33,15 @@ LICENSE-DATA:
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
   Only numeric facts extracted from the game tables are used. No PKHeX code or
   file is redistributed, and no game text is taken.
+- One-time Pokémon and event gifts (species, form, level, location number, moves,
+  IVs, nature, ball and the like) from the encounter lists and gift data of
+  kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
+  The table that joins its location numbers to pkdex locations was written from
+  its location name files. Only numbers are taken. No PKHeX code or file is
+  redistributed, and no name, message or trainer name is taken.
+- Champions first lineup, tutorial teams and gift Pokémon, and what a character
+  asks for in an in-game trade, from Bulbapedia (numbers and join keys), with
+  Champions gifts Bulbapedia lacks from one page of Serebii (www.serebii.net).
 - Alpha moves of Legends: Z-A and the moves of the Pokéwalker (move numbers by
   species and forme), read from the personal table and the Pokéwalker file of
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.

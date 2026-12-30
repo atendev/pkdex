@@ -505,6 +505,16 @@ Both are numbers and ids from files this decision already allows.
 
 This replaces "no other field of that table is read" in the update on Legends: Z-A base experience.
 
+## Update 2026-12-30: one-time Pokémon and event gifts
+
+What ships is decided in [ticket 012 of the decision map](../../.plan/maps/restore-omitted-data/tickets/012-places-encounters-prices.md). PKHeX is read at commit `cd20cbed02fb817663cd52ee711418a5d4563a4c`, numbers, flags and enum values only, under the limits of the 2026-12-27 update on its encounter tables.
+
+- **PKHeX encounter lists:** the static, gift, egg and trade lists of `PKHeX.Core/Legality/Encounters/Data/Gen1` to `Gen9` (`Encounters*.cs`), and the hidden-ability slots of `personal_b2w2`. The Shadow lists also give their location number. The Pokémon GO lists are not read.
+- **PKHeX event data:** the gift card files of `mgdb/`, `encounter_pcny.pkl` and the Generation 3 event tables in C#. Names, messages, trainer names and IDs are not taken.
+- **The location join table.** `tables/pkhex-locations.json` was written once from the English location text files of `PKHeX.Core/Resources/text/locations` and PokeAPI's location names. It holds location numbers and pkdex location ids only, and the build reads no name from PKHeX.
+- **Bulbapedia**, through the API: "Roster Ranch" (revision 4652526), "List of event distributions in Pokémon Champions" (4695092), "List of game-based distributions in Pokémon Champions" (4690929) and "In-game trade" (4675589). Numbers and join keys only.
+- **Serebii:** the one page `/pokemonchampions/giftpokemon.shtml`, for the Champions gifts Bulbapedia lacks, after its robots.txt. Its differences from Bulbapedia are reported, and Bulbapedia's value ships.
+
 ## Update 2026-12-30: PokeAPI's Conquest CSV files
 
 The PokeAPI GraphQL API has no Pokémon Conquest tables, so the build reads the `conquest_*.csv` files of `PokeAPI/pokeapi` (BSD-3-Clause, checked at the pin) and the ID columns of the tables they join through. Unlike the game-table sources above, this one is a curated database, and its prose and names ship as PokeAPI holds them.

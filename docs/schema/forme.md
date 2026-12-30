@@ -4,7 +4,7 @@
 
 A forme record, embedded in `species/{speciesId}.json` after the species.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) (`game-data`) and [za-textport](https://github.com/projectpokemon/za-textport) (numbers from Legends: Z-A's tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Serebii](https://www.serebii.net) (numbers and join keys only) (`community-compiled`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) (`game-data`) and [za-textport](https://github.com/projectpokemon/za-textport) (numbers from Legends: Z-A's tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -71,19 +71,22 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `generation` | `Generation` | yes | `pkmn` | - | Generation of the distribution. |
-| `level` | `number` | yes | `pkmn` | - | Level the Pokémon is given at. |
-| `moves` | `MoveId[]` | yes | `pkmn` | - | Moves the Pokémon is given with. |
-| `shiny` | `'always' \| 'possible'` | no | `pkmn` | - | `always` when the event is always shiny, `possible` when it may be. Absent when never. |
-| `gender` | `Gender` | no | `pkmn` | - | Fixed gender of the event Pokémon. |
-| `nature` | `NatureId` | no | `pkmn` | - | Fixed nature of the event Pokémon. |
-| `abilities` | `AbilityId[]` | no | `pkmn` | - | Abilities the event Pokémon may have. |
-| `hiddenAbility` | `boolean` | no | `pkmn` | - | Whether the event Pokémon may have its hidden ability. |
-| `ivs` | `Partial<StatTable>` | no | `pkmn` | - | Fixed IVs, for the stats the event sets. |
-| `perfectIvs` | `number` | no | `pkmn` | - | Number of guaranteed perfect IVs. |
-| `ball` | `ItemId` | no | `pkmn` | - | Ball the event Pokémon comes in. |
-| `versionGroup` | `VersionGroupId` | no | `pkmn` | - | Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A. |
-| `emeraldEgg` | `true` | no | `pkmn` | - | Set on an event Egg that hatches in Emerald. Never `false`. |
+| `generation` | `Generation` | yes | `pkmn` > `pkhex` > `bulbapedia` | - | Generation of the distribution. |
+| `level` | `number` | yes | `pkmn` > `pkhex` > `bulbapedia` | - | Level the Pokémon is given at. A Champions gift reads 50, the level Champions battles every Pokémon at, because Champions has no levels. |
+| `moves` | `MoveId[]` | yes | `pkmn` > `pkhex` > `bulbapedia` | - | Moves the Pokémon is given with. Empty where the source fixes none. |
+| `shiny` | `'always' \| 'possible'` | no | `pkmn` > `pkhex` > `bulbapedia` | - | `always` when the event is always shiny, `possible` when it may be. Absent when never. |
+| `gender` | `Gender` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Fixed gender of the event Pokémon. |
+| `nature` | `NatureId` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Fixed nature of the event Pokémon. |
+| `abilities` | `AbilityId[]` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Abilities the event Pokémon may have. |
+| `hiddenAbility` | `boolean` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Whether the event Pokémon may have its hidden ability. |
+| `ivs` | `Partial<StatTable>` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Fixed IVs, for the stats the event sets. |
+| `perfectIvs` | `number` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Number of guaranteed perfect IVs. |
+| `ball` | `ItemId` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Ball the event Pokémon comes in. |
+| `versionGroup` | `VersionGroupId` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Version group of the event, for one from Brilliant Diamond and Shining Pearl, Legends: Arceus or Legends: Z-A. |
+| `emeraldEgg` | `true` | no | `pkmn` > `pkhex` > `bulbapedia` | - | Set on an event Egg that hatches in Emerald. Never `false`. |
+| `statPoints` | `Partial<StatTable>` | no | `bulbapedia` > `serebii` | - | Stat points by stat, on a Champions gift. |
+| `startDate` | `string` | no | `bulbapedia` > `serebii` | - | The first day of a Champions gift, as `YYYY-MM-DD`. |
+| `endDate` | `string` | no | `bulbapedia` > `serebii` | - | The last day of a Champions gift, as `YYYY-MM-DD`. Absent where the gift has no end. |
 
 ## SimulatorEncounter
 
@@ -119,6 +122,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `moves` | `MoveId[]` | yes | `bulbapedia` | - | The moves it has when snagged, one to four. The Shadow moves come first. In Colosseum the only Shadow move is the first one. |
 | `purificationMoves` | `MoveId[]` | yes | `pkhex` > `bulbapedia` | - | The moves it learns on purification: `purificationMoves[i]` replaces `moves[i]`, one for each Shadow move. |
 | `eReader` | `true` | no | `pkhex` | - | Set where only the Japanese Colosseum offers it, through an e-Reader card. |
+| `places` | `ShadowPlace[]` | no | `pkhex` | - | Where it is snagged with this level, heart gauge and moves. A game can have two rows for one forme. |
 
 ## Appearance
 
@@ -130,6 +134,13 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `events` | `FormeEvent[]` | no | `pkmn` | - | Event distributions of this look, where `@pkmn` gives the look its own. The same shapes as on a forme. They do not enter learnsets. |
 | `eventOnly` | `true` | no | `pkmn` | - | Set where the simulator labels this look as obtainable only from events. Never `false`. |
 | `simulatorEncounters` | `SimulatorEncounter[]` | no | `pkmn` | - | The simulator's encounters of this look. |
+
+## ShadowPlace
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `location` | `LocationId` | yes | `pkhex` | - | The location. |
+| `rematch` | `true` | no | `pokeapi` | - | Set where the Pokémon can be snagged again here after it was missed. Never `false`. |
 
 ## History
 
