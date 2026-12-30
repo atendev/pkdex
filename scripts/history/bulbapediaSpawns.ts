@@ -92,8 +92,13 @@ function read(body: string): { positional: string[]; named: Map<string, string> 
   return { positional, named };
 }
 
+/** Combee's alpha level on four Hisui pages: the ends are the wrong way round and no source gives the right ones, so the row ships without them. */
+const MISPRINTED_LEVELS = '32-25';
+
+/** The ranges of a level cell, which a comma or a line break splits. */
 function levels(cell: string, where: string): [number, number][] {
-  return cell.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean).map(part => {
+  if (cell === MISPRINTED_LEVELS) return [];
+  return cell.split(/<br\s*\/?>|,/i).map(s => s.trim()).filter(Boolean).map(part => {
     const match = /^(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/.exec(part);
     if (!match) return fail(where, `a level cell is ${JSON.stringify(cell)}`);
     const min = Number(match[1]);
@@ -116,16 +121,18 @@ function paldeaRow(body: string, where: string): SpawnRow[] {
   const only = scarlet === 'yes' ? (violet === 'yes' ? undefined : 'scarlet') : violet === 'yes' ? 'violet' : fail(where, `${dex} is in neither game`);
   const all = named.get('all');
   const weights = Object.fromEntries(TIMES.flatMap(time => {
-    const cell = all ?? named.get(time) ?? weight ?? (fail(where, `${dex} has no weight`) as string);
+    const cell = (all ?? named.get(time) ?? weight ?? (fail(where, `${dex} has no weight`) as string)).replace(/<br\s*\/?>|<ref[^>]*>.*?<\/ref>/gi, '');
+    if (cell === '?') return [];
     if (!/^\d+$/.test(cell)) fail(where, `${dex} has the weight ${JSON.stringify(cell)}`);
     return Number(cell) > 0 ? [[time, Number(cell)]] : [];
   }));
+  const times = TIMES.filter(t => t in weights);
   const scaled = named.get('levelscaled');
   const terrain = TERRAINS.flatMap(([key, value]) => (named.get(key) === 'yes' ? [value] : []));
   return levels(level ?? '', where).map(([minLevel, maxLevel]) => ({
     dex: dexCell(dex!, where), kind: 'wild', ...(only ? { versions: only } : {}), minLevel, maxLevel,
     ...(scaled ? { scaledMinLevel: levels(scaled, where)[0]![0], scaledMaxLevel: levels(scaled, where)[0]![1] } : {}),
-    times: TIMES.filter(t => t in weights), ...(terrain.length > 0 ? { terrain } : {}), weights,
+    ...(terrain.length > 0 ? { terrain } : {}), ...(times.length > 0 ? { times, weights } : {}),
   }));
 }
 

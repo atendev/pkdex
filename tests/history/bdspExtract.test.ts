@@ -64,14 +64,14 @@ describe('extractBdsp', () => {
   });
 
   test('only the pages whose catch/div labels the build reads are at version 2', () => {
-    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version !== 1).map(([id]) => id).sort()).toEqual(
+    expect(Object.entries(BDSP_PAGES).filter(([, p]) => p.version === 2).map(([id]) => id).sort()).toEqual(
       ['bdsp-great-marsh', 'bdsp-honey-tree', 'bdsp-maniac-tunnel', 'bdsp-oreburgh-mine', 'bdsp-snowpoint-temple'],
     );
   });
 
   test('a page whose labels the build does not read leaves them out of its extract', () => {
-    const wikitext = ['==Pokémon==', '{{catch/div|cave|After obtaining the National Pokédex and more}}', '{{Catch/entrybdsp|74|Geodude|yes|yes|Cave|16-63|all=Varies}}'].join('\n');
-    const { rows } = BDSP_PAGES['bdsp-big-bluff-cavern']!.extract(wikitext, 'test') as BdspExtract;
+    const wikitext = ['==Generation VIII==', '{{catch/div|cave|After obtaining the National Pokédex and more}}', '{{Catch/entrybdsp|74|Geodude|yes|yes|Cave|16-63|all=Varies}}'].join('\n');
+    const { rows } = BDSP_PAGES['bdsp-lake-verity']!.extract(wikitext, 'test') as BdspExtract;
     expect(rows).toHaveLength(1);
     expect(rows[0]).not.toHaveProperty('div');
   });

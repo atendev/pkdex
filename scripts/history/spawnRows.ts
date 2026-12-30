@@ -126,6 +126,9 @@ export interface PlaceSpawnInput extends Shared {
 const folderOfTitle = (index: number): PlaceFolder => (index <= PALDEA_TITLES.indexOf('Great Crater of Paldea') ? 'paldea' : index < PALDEA_TITLES.indexOf('Canyon Biome') ? 'kitakami' : 'terarium');
 const PALDEA_FOLDERS: ReadonlyMap<string, PlaceFolder> = new Map(PALDEA_TITLES.map((title, i) => [squash(title), folderOfTitle(i)]));
 
+/** Pages of places PokeAPI has no location for, listed in `docs/limitations.md`. Their rows ship once PokeAPI has one. */
+const UNPLACED_PAGES: ReadonlySet<string> = new Set(['colonnadehollow', 'crevassepassage', 'secrethollow']);
+
 /** The place rows of Scarlet, Violet, their DLC and Legends: Arceus: Serebii's, the spawn tables of Bulbapedia and PKHeX's fixed spawns. */
 export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace> {
   const { bulbapedia, wild, species, rosters, serebii, locations, paldeaNumbers } = input;
@@ -138,6 +141,10 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     for (const region of ['paldea', 'hisui']) if (id.startsWith(`${region}-`)) locationByKey.set(squash(id.slice(region.length + 1)), id);
   }
   const locate = (page: string) => locationByKey.get(page) ?? locationByKey.get(page.replace(/(paldea|hisui)$/, ''));
+  const unplaced = ({ page, rows }: SpawnPage) => {
+    if (UNPLACED_PAGES.has(page)) r.leave(`${page}: PokeAPI has no location for it`, rows.length);
+    else r.error(`the page ${page} joins to no location`);
+  };
   const added: WildPlace[] = [];
   const paldeaSupport = supportOf(wild, 'sv', pkhex, species);
   const gamesOf = (folder: PlaceFolder, dex: number, only?: string) => {
@@ -153,7 +160,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
   for (const page of paldea) {
     const folder = PALDEA_FOLDERS.get(page.page)!;
     const location = page.page === 'greatcraterofpaldea' ? 'great-crater-of-paldea' : locate(page.page);
-    if (location === undefined) { r.error(`the page ${page.page} joins to no location`); continue; }
+    if (location === undefined) { unplaced(page); continue; }
     const roster = rosterOf(rosters, PLACE_GAMES[folder].group);
     for (const row of page.rows) {
       const found = resolver.resolve(row.dex, roster);
@@ -176,7 +183,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     for (const [why, n] of Object.entries(page.skipped)) r.leave(`Legends: Arceus ${why}`, n);
     if (page.rows.length === 0) continue;
     const location = locate(page.page);
-    if (location === undefined) { r.error(`the page ${page.page} joins to no location`); continue; }
+    if (location === undefined) { unplaced(page); continue; }
     const areas = locations.get(location) ?? [];
     for (const row of page.rows) {
       const found = resolver.resolve(row.dex, hisuiRoster);

@@ -29,18 +29,21 @@ Implements: [Places, encounters and prices to add](../../restore-omitted-data/ti
 
 ## Handoff
 
-Branch `t3/ship-wild-places-pokewalker-auto-2`, the second `wip:` handoff commit (the old branch `t3/ship-wild-places-pokewalker-auto` is behind).
+Branch `t3/ship-wild-places-pokewalker-auto-2`, its last `wip:` commit. Second attempt; the council has not started, round 0 of 5.
 
-Done: everything in the first note's steps 1 and 2 (typecheck passes, public types, `undergroundLevels()`, schema checks, layout, `api-report`, `docs:schema`), cave divider labels shortened, tests `tests/history/spawns.test.ts` plus unlock, rare and seven-places tests, first drafts of CHANGELOG, NOTICE, LICENSE-DATA, limitations and ADR 0005.
+Done: code, public types, schemas, API report and schema pages, ticket tests, drafts of CHANGELOG, NOTICE, LICENSE-DATA, limitations and ADR 0005. On 2026-12-30 at 12:05 CST the build read all of Bulbapedia with no 503. Every page is now in `.cache/sources` of `/home/aten/.t3/worktrees/pkdex/t3-44b47086-7d5a5dae3e6f7a4e`: copy it, and use `bun run build --offline`. Thirteen Bulbapedia extracts there were copied from the cache of worktree `t3-55250dc6-9affc3257f9b4d13` (same page and extractor version).
 
-Stopped: `bun run build` got HTTP 503 from Bulbapedia on "Riverbank Cave". This was the second 503 on this ticket, so it was not run again. The pipeline has never completed.
+Build errors left: five golden records only: `venusaur`, `weakness-policy`, `macho-brace`, `antidote`, `flower-sweet`. Not looked into. Read each difference before accepting it with `bun run golden --write`.
 
 Left, in order:
-1. `bun run build` (cache is `.cache/`, copied from the main checkout; ask before retrying if it was not agreed). Check row counts, `tables/bulbapedia-forms.json` errors, the level table.
-2. `bun run generate`, `bun run build:fixtures`, `bun run docs:regions`, `bun run api-report`.
-3. `bun test tests`: 29 fail now, mostly because the pipeline fixtures lack the new pages and PKHeX `fixed`. Also the `extractBdsp` test on page versions expects 2, caves are now 3.
-4. `bun run docs:check`; put real counts in limitations and CHANGELOG; CONTEXT.md terms.
-5. deslop, council, decision report, `## Answer`.
+1. Settle the golden records and finish the build. `data/` has never been written.
+2. Check `merge` in `scripts/history/spawnRows.ts`: its key has no game, so a Scarlet-only table row also drops the bare Violet row of Serebii. Count those rows. The ticket says existing Serebii rows keep their values.
+3. Update the pipeline fixtures (`scripts/trim-fixtures.ts`) with the new pages and PKHeX `fixed`; then `generate`, `docs:regions`, `api-report`.
+4. `bun test tests`: the last full run had 29 failures and 1 error, 15 of them from the missing fixture pages. Fix `undergroundZones.test.ts` counts (782 and 790).
+5. `bun run docs:check`; real counts in limitations and CHANGELOG; page coverage; CONTEXT.md terms. Find out what `nearby=yes` on Hisui rows means: it is not read.
+6. deslop, council, decision report, `## Answer`.
+
+Coverage from the build report: Paldea 51 of 51 pages, Hisui 82 of 83 (Galaxy Hall has gifts only), Z-A 20 of 20, Grand Underground 1,572 rows. Left out: 90 PKHeX fixed spawns with no place, 12 with no forme, 10 Hisui gift rows, 4 Z-A mission rows, 1 Hisui row PKHeX lacks.
 
 Decisions (auto mode):
 - A detailed row replaces the bare Serebii row with the same place, kind and forme.
@@ -48,5 +51,5 @@ Decisions (auto mode):
 - Not shipped, list as gaps: Mega Dimension hyperspace lists, Saison Canal and other non-zone Z-A pages, gift and mission-only rows, Paldea `entry9/special` rows, herd `group` values, the Research Station story battles.
 - Great Crater ships its table of fixed encounters.
 - `rate`, `spot` and Solaceon rows belong to ticket 019, as do ORAS and Backlot.
-
-Council: not started, round 0.
+- Colonnade Hollow (16 rows), Crevasse Passage (2) and Secret Hollow (1) are gaps: PokeAPI has no location for them and ticket 012 allows seven own locations. Surface a ticket for them.
+- The alpha level `32-25` (Combee, four Hisui pages) is left out as a misprint. A `?` weight gives no weights or times. A level cell with several ranges gives one row for each.
