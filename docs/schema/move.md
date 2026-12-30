@@ -172,8 +172,8 @@ These fields may differ by version group. The record's `history` holds one overl
 | `type` | `move.type` | `presence:type values` |
 | `category` | `move.category` | `moveCategory shape` |
 | `power` | `move.power` | none |
-| `accuracy` | `move.accuracy` | none |
-| `pp` | `move.pp` | none |
+| `accuracy` | `move.accuracy` | `accuracy field` |
+| `pp` | `move.pp` | `pp field` |
 | `priority` | `move.priority` | none |
 | `target` | `move.target` | none |
 | `critRatio` | `move.critRatio` | none |

@@ -238,12 +238,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -308,12 +308,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -616,12 +616,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 20,
@@ -688,12 +688,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 20,
@@ -963,12 +963,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 15,
@@ -1026,12 +1026,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 15,
@@ -1244,12 +1244,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 6,
         "duration": 0,
@@ -1307,12 +1307,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 6,
         "duration": 0,
@@ -2329,12 +2329,12 @@
       "legends-za": {
         "power": 150,
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 20,
         "duration": 0,
@@ -2384,12 +2384,12 @@
       "mega-dimension": {
         "power": 150,
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 20,
         "duration": 0,
@@ -2608,12 +2608,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -2671,12 +2671,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 8,
         "duration": 0,
@@ -2998,12 +2998,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 0,
@@ -3060,12 +3060,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 15,
         "duration": 0,
@@ -3436,12 +3436,12 @@
       },
       "legends-za": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 7,
         "duration": 0,
@@ -3487,12 +3487,12 @@
       },
       "mega-dimension": {
         "accuracy": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "pp": {
-          "missing": "no-source",
-          "note": "No source supplies this value."
+          "missing": "did-not-exist",
+          "note": "The mechanic this value belongs to did not exist in this game."
         },
         "cooldown": 7,
         "duration": 0,

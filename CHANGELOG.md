@@ -69,6 +69,8 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Breaking (schema)
 
+- `versionGroup.mechanics` has a new state, `stored`: the game's data holds the value and it has no effect in play. Abilities, hidden abilities, breeding and effort yields read `stored` in Let's Go and Legends: Arceus, and abilities, hidden abilities and breeding in Legends: Z-A and Mega Dimension. Legends: Arceus effort yields move from `present` to `stored`.
+- `Move.accuracy` and `Move.pp` read `did-not-exist` in Legends: Z-A and Mega Dimension.
 - The flat Pokémon record becomes a species, its formes and their appearances.
 - `Species.flavorTextEntries` is now `Species.flavorText`, a list of `{ game, text }` with one English entry per game.
 - IDs and file paths change. `renames.json` maps the 0.1.x form, move, ability and evolution chain IDs that went away to their current ones. A cosmetic form maps to its base forme and a typed Hidden Power to `hidden-power`, so the variant is not carried over. The four DLC game IDs (`the-isle-of-armor`, `the-crown-tundra`, `the-teal-mask`, `the-indigo-disk`) split into one game per version and are not mapped.
@@ -79,6 +81,9 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
+- `versionGroup.mechanics.accuracy` and `.pp`.
+- `Forme.baseFriendship` in Legends: Z-A and Mega Dimension, where a forme's friendship differs from its species'.
+- The National Pokédex record lists its version groups (Generations 1 to 6 and Brilliant Diamond and Shining Pearl) and has `introducedIn` 1. The name itself dates from Generation 3.
 - `Move.cooldown` (additive): the cooldown of a Legends: Z-A move, in the `legends-za` and `mega-dimension` history of all 340 base moves, from the za-textport dump's shot table. The unit is seconds, on community evidence only. Plus Move and Rogue Mega Evolution variants are not shipped.
 - Wild place indexes for Scarlet, Violet, The Teal Mask and The Indigo Disk (additive). `indexes/forme-wild-places/{formeId}.json` lists where each forme turns up (`WildPlace`: version, forme, location, kind, and a level for a fixed spawn or a Tera battle). `location` is a PokeAPI location, because PokeAPI has no area for these places, so there is no area, method, rate or condition. 5,827 rows for 554 formes from 75 area pages of Serebii's Pokéarth maps (a `community-compiled` source, numbers only): 1,610 for Scarlet, 1,622 for Violet, 870 and 873 for the two Teal Mask games and 426 each for the two Indigo Disk games. 4,589 are `wild` (on the page's species list), 1,018 `fixed` and 220 `tera`. `Game.encounterCoverage.wildPlaces` is `true` for the six games and `EncounterBlock.wildPlaces` carries the rows. A Pokémon in the map's Scarlet-only or Violet-only layer has a row for that game, and any other has a row for both. Thirteen formes the page lists as wild but PKHeX's Paldea wild file lacks are left out (recorded in `exceptions/history-conflicts.json`). Seven pages the maps list have no PokeAPI location and are not read: the Great Crater of Paldea, the Zero Gate, Research Stations 1 to 4 and Blueberry Academy.
 - Wild held items of Brilliant Diamond and Shining Pearl (179 rows each, 162 species) and of Scarlet and Violet (40 rows each), from Serebii's two wild held item lists (a `community-compiled` source, numbers only). Ten Brilliant Diamond and Shining Pearl species whose page chance (90%) the game's table does not confirm, and Oricorio, are left without rows. Those four games are `present` for `heldItemCoverage`.

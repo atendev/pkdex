@@ -32,7 +32,7 @@ export function checkFormeHistory(data: ReadonlyMap<string, unknown>, listed?: E
         error('history:gen1-special', `${at}: Special is combined and spa ${view.baseStats?.spa} differs from spd ${view.baseStats?.spd}`);
       }
       const mark = view.hiddenAbilityUnreleased;
-      if (mechanics.hiddenAbilities === 'present' && (ZA_GROUPS as readonly string[]).includes(group)) {
+      if ((mechanics.hiddenAbilities === 'present' || mechanics.hiddenAbilities === 'stored') && (ZA_GROUPS as readonly string[]).includes(group)) {
         // The dump gives the hidden slot and no release flag, so a forme with a slot reads `no-source` and one without has no flag.
         const hasSlot = Boolean(view.abilities?.H) && !isMissing(view.abilities.H);
         const matches = hasSlot ? isDeepStrictEqual(mark, marker('no-source'))

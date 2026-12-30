@@ -6,7 +6,7 @@ import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS } from '../schema/world.ts';
 import { buildRosters, exceptionKey, parsePresenceKey, type PresenceEntity, type PresenceKind, type PresenceOverride, type PresenceState, type Roster } from './rosters';
 import { checkPresence, checkShadowPage, learnsetRowTest, PRESENCE_CHECKS, type CheckRecord, type LearnRow } from '../checks/presence';
-import { createScope, createVerdict } from './sources';
+import { createScope, createVerdict, noAbilityInPlay } from './sources';
 import { arceusBagItems, type ArceusBagMap } from './arceusBag';
 import { createLaterDebut, formeDebuts, type FormDebutRow } from './debut';
 import type { Resolution } from '../ids/crosswalk.ts';
@@ -153,7 +153,8 @@ export function buildPresence(input: PresenceInput): PresenceBuild {
   // A group whose `abilities` mechanic is `absent` has no ability at all, whatever its generation's table lists.
   const verdict: typeof sourceVerdict = (group, kind, entity) => {
     if (kind === 'items' && group.id === 'legends-arceus' && bag.items.has(entity.id)) return 'present';
-    if (kind === 'abilities' && input.abilitiesMechanic[group.id]?.state === 'absent') return 'absent';
+    const mechanic = input.abilitiesMechanic[group.id];
+    if (kind === 'abilities' && (mechanic?.state === 'absent' || noAbilityInPlay(mechanic))) return 'absent';
     return debutAbsent(group, kind, entity) ? 'absent' : sourceVerdict(group, kind, entity);
   };
   const inScope = createScope({ formes: entities.formes, arceusBag: bag.items });

@@ -464,7 +464,6 @@ A required field can be absent only through an entry in the exceptions list. Opt
 | item | `introducedIn` | 1 | PokeAPI row 543 has no game indices and @pkmn has no Oak's Parcel. | `oaks-parcel` |
 | item | `introducedIn` | 1 | PokeAPI-only row 2278 has no game indices and no @pkmn entry. | `hopo-berry` |
 | item | `name` | 1 | PokeAPI-only row 2278 has no English name and @pkmn has no Hopo Berry. | `hopo-berry` |
-| pokedex | `introducedIn` | 1 | The National Dex belongs to no PokeAPI version group, so no generation gives its introducedIn. | `national` |
 <!-- generated:end absent-values -->
 
 ## Description gaps

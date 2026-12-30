@@ -9,7 +9,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 1 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 1 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:no-egg-learns", "reason": "No species has an egg learn source in generation 1 of @pkmn, and PokeAPI has no egg-method learn row there.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "blue-japan", "mechanics": {
       "abilities": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:abilities-placeholder", "reason": "Generation 1 of @pkmn has no standard ability beside the placeholder, and no hidden ability slot.", "added": "2026-12-05"},
@@ -20,7 +22,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 1 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 1 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:no-egg-learns", "reason": "No species has an egg learn source in generation 1 of @pkmn, and PokeAPI has no egg-method learn row there.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "red-blue", "mechanics": {
       "abilities": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:abilities-placeholder", "reason": "Generation 1 of @pkmn has no standard ability beside the placeholder, and no hidden ability slot.", "added": "2026-12-05"},
@@ -31,7 +35,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 1 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 1 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:no-egg-learns", "reason": "No species has an egg learn source in generation 1 of @pkmn, and PokeAPI has no egg-method learn row there.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "yellow", "mechanics": {
       "abilities": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:abilities-placeholder", "reason": "Generation 1 of @pkmn has no standard ability beside the placeholder, and no hidden ability slot.", "added": "2026-12-05"},
@@ -42,7 +48,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 1 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 1 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:no-egg-learns", "reason": "No species has an egg learn source in generation 1 of @pkmn, and PokeAPI has no egg-method learn row there.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "gold-silver", "mechanics": {
       "abilities": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:abilities-placeholder", "reason": "Generation 2 of @pkmn has no standard ability beside the placeholder, and no hidden ability slot.", "added": "2026-12-05"},
@@ -53,7 +61,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 2 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 2 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 2 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "crystal", "mechanics": {
       "abilities": {"state": "absent", "source": "@pkmn/dex", "check": "mechanics:abilities-placeholder", "reason": "Generation 2 of @pkmn has no standard ability beside the placeholder, and no hidden ability slot.", "added": "2026-12-05"},
@@ -64,7 +74,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 2 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 2 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 2 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"}
+      "effortYield": {"state": "not-in-sources", "reason": "PokeAPI yields are effort values, and no allowed source gives what the stat experience system of this game yielded.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "ruby-sapphire", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 3 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -75,7 +87,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 3 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 3 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 3 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "emerald", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 3 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -86,7 +100,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 3 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 3 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 3 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "colosseum", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 3 of @pkmn has standard abilities. colosseum takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
@@ -97,7 +113,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 3 of @pkmn. colosseum takes its generation's state: no source shows a difference. Shadow moves are the exception: each takes PokeAPI's per-move damage class, and their type does not set one.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 3 in @pkmn have a prevo. colosseum takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3. colosseum takes its generation's state: no source shows a difference.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3. colosseum takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "xd", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 3 of @pkmn has standard abilities. xd takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
@@ -108,7 +126,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 3 of @pkmn. xd takes its generation's state: no source shows a difference. Shadow moves are the exception: each takes PokeAPI's per-move damage class, and their type does not set one.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 3 in @pkmn have a prevo. xd takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3. xd takes its generation's state: no source shows a difference.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3. xd takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "firered-leafgreen", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 3 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -119,7 +139,9 @@
       "moveCategory": {"state": "by-type", "source": "@pkmn/dex", "check": "mechanics:category-by-type", "reason": "Every damaging move of one type has the same category in generation 3 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 3 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 3 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 3.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "diamond-pearl", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 4 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -130,7 +152,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 4 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 4 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 4 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 4.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 4.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "platinum", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 4 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -141,7 +165,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 4 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 4 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 4 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 4.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 4.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "heartgold-soulsilver", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 4 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -152,7 +178,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 4 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 4 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 4 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 4.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 4.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "black-white", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 5 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -163,7 +191,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 5 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 5 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 5 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 5.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 5.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "black-2-white-2", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 5 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -174,7 +204,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 5 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 5 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 5 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 5.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 5.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "x-y", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 6 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -185,7 +217,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 6 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 6 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 6 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 6.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 6.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "omega-ruby-alpha-sapphire", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 6 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -196,7 +230,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 6 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 6 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 6 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 6.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 6.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "sun-moon", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 7 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -207,7 +243,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 7 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 7 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 7 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 7.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 7.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "ultra-sun-ultra-moon", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 7 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -218,18 +256,22 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 7 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 7 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 7 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 7.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 7.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "lets-go-pikachu-lets-go-eevee", "mechanics": {
-      "abilities": {"state": "absent", "source": "@pkmn/mods", "check": "mechanics:lets-go-no-ability", "reason": "The gen7letsgo mod replaces every ability with \"No Ability\".", "added": "2026-12-05"},
-      "hiddenAbilities": {"state": "absent", "source": "@pkmn/mods", "check": "mechanics:lets-go-no-ability", "reason": "The gen7letsgo mod replaces every ability with \"No Ability\".", "added": "2026-12-05"},
+      "abilities": {"state": "stored", "source": "@pkmn/mods", "check": "mechanics:lets-go-no-ability", "reason": "The gen7letsgo mod replaces every ability with No Ability, and PKHeX's gg table still holds ability numbers (Bulbapedia, Ability 4694494).", "added": "2026-12-30"},
+      "hiddenAbilities": {"state": "stored", "source": "@pkmn/mods", "check": "mechanics:lets-go-no-ability", "reason": "The gen7letsgo mod replaces every ability with No Ability, and PKHeX's gg table still holds ability numbers (Bulbapedia, Ability 4694494).", "added": "2026-12-30"},
       "natures": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:natures-standard", "reason": "Generation 7 of @pkmn has standard natures. lets-go-pikachu-lets-go-eevee takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "heldItems": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has held items.", "added": "2026-12-05"},
       "specialStat": {"state": "split", "source": "@pkmn/dex", "check": "mechanics:special-split", "reason": "Species of generation 7 in @pkmn have unequal Special Attack and Special Defense. lets-go-pikachu-lets-go-eevee takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 7 of @pkmn. lets-go-pikachu-lets-go-eevee takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 7 in @pkmn have a prevo. lets-go-pikachu-lets-go-eevee takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
-      "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "not-in-sources", "reason": "No allowed source gives the effort system of this game.", "added": "2026-12-05"}
+      "breeding": {"state": "stored", "source": "pkhex", "check": "mechanics:pkhex-stored", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "effortYield": {"state": "stored", "source": "pkhex", "check": "mechanics:pkhex-stored", "reason": "PKHeX's gg table holds an effort yield, and the game has no effort values in play.", "added": "2026-12-30"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "sword-shield", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 8 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -240,7 +282,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 8 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "the-isle-of-armor", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 8 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -251,7 +295,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 8 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "the-crown-tundra", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 8 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -262,7 +308,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 8 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "brilliant-diamond-shining-pearl", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 8 of @pkmn has standard abilities. brilliant-diamond-shining-pearl takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
@@ -273,18 +321,22 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn. brilliant-diamond-shining-pearl takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo. brilliant-diamond-shining-pearl takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 8 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI. brilliant-diamond-shining-pearl takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8. brilliant-diamond-shining-pearl takes its generation's state: no source shows a difference.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 8. brilliant-diamond-shining-pearl takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "legends-arceus", "mechanics": {
-      "abilities": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has abilities.", "added": "2026-12-05"},
-      "hiddenAbilities": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has abilities.", "added": "2026-12-05"},
+      "abilities": {"state": "stored", "source": "pkhex", "check": "mechanics:pkhex-stored", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "hiddenAbilities": {"state": "stored", "source": "pkhex", "check": "mechanics:pkhex-stored", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
       "natures": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:natures-standard", "reason": "Generation 8 of @pkmn has standard natures. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "heldItems": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has held items.", "added": "2026-12-05"},
       "specialStat": {"state": "split", "source": "@pkmn/dex", "check": "mechanics:special-split", "reason": "Species of generation 8 in @pkmn have unequal Special Attack and Special Defense. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 8 of @pkmn. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 8 in @pkmn have a prevo. legends-arceus takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
-      "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "bulbapedia", "check": "mechanics:arceus-effort-values", "reason": "Bulbapedia's Effort values page says the game still adds effort values after a battle, though it cannot show them and they change none of its stats.", "added": "2026-12-23"}
+      "breeding": {"state": "stored", "source": "pkhex", "check": "mechanics:pkhex-stored", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "effortYield": {"state": "stored", "source": "bulbapedia", "check": "mechanics:arceus-effort-values", "reason": "PKHeX's la table holds an effort yield, and the effort values the game adds do not come from it (ticket 013 of the decision map).", "added": "2026-12-30"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "scarlet-violet", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -295,7 +347,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 9 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "the-teal-mask", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -306,7 +360,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 9 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "the-indigo-disk", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities.", "added": "2026-12-05"},
@@ -317,29 +373,35 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 9 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } },
     { "key": "legends-za", "mechanics": {
-      "abilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-abilities", "reason": "Every Pokémon in the personal table of the za-textport datamine, which holds Legends: Z-A, has ability numbers.", "added": "2026-12-09"},
-      "hiddenAbilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-hidden-slot", "reason": "The personal table of the za-textport datamine, which holds Legends: Z-A, has a hidden ability slot that differs from the normal slots on some Pokémon. It does not say whether the game hands that ability out.", "added": "2026-12-09"},
+      "abilities": {"state": "stored", "source": "za-textport", "check": "mechanics:za-textport-abilities", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "hiddenAbilities": {"state": "stored", "source": "za-textport", "check": "mechanics:za-textport-hidden-slot", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
       "natures": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:natures-standard", "reason": "Generation 9 of @pkmn has standard natures. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "heldItems": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has held items.", "added": "2026-12-05"},
       "specialStat": {"state": "split", "source": "@pkmn/dex", "check": "mechanics:special-split", "reason": "Species of generation 9 in @pkmn have unequal Special Attack and Special Defense. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo. legends-za takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
-      "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-effort-yields", "reason": "The personal table of the za-textport datamine, which holds Legends: Z-A, gives effort points per stat for every Pokémon.", "added": "2026-12-09"}
+      "breeding": {"state": "stored", "source": "za-textport", "check": "mechanics:za-textport-egg-groups", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "effortYield": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-effort-yields", "reason": "The personal table of the za-textport datamine, which holds Legends: Z-A, gives effort points per stat for every Pokémon.", "added": "2026-12-09"},
+      "accuracy": {"state": "absent", "source": "za-textport", "check": "mechanics:za-no-accuracy", "reason": "The game's move table has no accuracy, and its moves run on cooldowns.", "added": "2026-12-30"},
+      "pp": {"state": "absent", "source": "za-textport", "check": "mechanics:za-no-accuracy", "reason": "The game's move table has no power points, and its moves run on cooldowns.", "added": "2026-12-30"}
     } },
     { "key": "mega-dimension", "mechanics": {
-      "abilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-abilities", "reason": "Every Pokémon in the personal table of the za-textport datamine, which holds Mega Dimension, has ability numbers.", "added": "2026-12-09"},
-      "hiddenAbilities": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-hidden-slot", "reason": "The personal table of the za-textport datamine, which holds Mega Dimension, has a hidden ability slot that differs from the normal slots on some Pokémon. It does not say whether the game hands that ability out.", "added": "2026-12-09"},
+      "abilities": {"state": "stored", "source": "za-textport", "check": "mechanics:za-textport-abilities", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "hiddenAbilities": {"state": "stored", "source": "za-textport", "check": "mechanics:za-textport-hidden-slot", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
       "natures": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:natures-standard", "reason": "Generation 9 of @pkmn has standard natures. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "heldItems": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has held items.", "added": "2026-12-05"},
       "specialStat": {"state": "split", "source": "@pkmn/dex", "check": "mechanics:special-split", "reason": "Species of generation 9 in @pkmn have unequal Special Attack and Special Defense. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:evolution-prevo", "reason": "Species of generation 9 in @pkmn have a prevo. mega-dimension takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
-      "breeding": {"state": "not-in-sources", "reason": "No allowed source shows whether the game has breeding.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-effort-yields", "reason": "The personal table of the za-textport datamine, which holds Mega Dimension, gives effort points per stat for every Pokémon.", "added": "2026-12-09"}
+      "breeding": {"state": "stored", "source": "za-textport", "check": "mechanics:za-textport-egg-groups", "reason": "The game's own table holds the value, and Bulbapedia (Ability 4694494, Breeding 4674996) says the mechanic has no effect in play.", "added": "2026-12-30"},
+      "effortYield": {"state": "present", "source": "za-textport", "check": "mechanics:za-textport-effort-yields", "reason": "The personal table of the za-textport datamine, which holds Mega Dimension, gives effort points per stat for every Pokémon.", "added": "2026-12-09"},
+      "accuracy": {"state": "absent", "source": "za-textport", "check": "mechanics:za-no-accuracy", "reason": "The game's move table has no accuracy, and its moves run on cooldowns.", "added": "2026-12-30"},
+      "pp": {"state": "absent", "source": "za-textport", "check": "mechanics:za-no-accuracy", "reason": "The game's move table has no power points, and its moves run on cooldowns.", "added": "2026-12-30"}
     } },
     { "key": "champions", "mechanics": {
       "abilities": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:abilities-standard", "reason": "Generation 9 of @pkmn has standard abilities. champions takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
@@ -350,7 +412,9 @@
       "moveCategory": {"state": "per-move", "source": "@pkmn/dex", "check": "mechanics:category-per-move", "reason": "Damaging moves of one type differ in category in generation 9 of @pkmn. champions takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
       "evolution": {"state": "not-in-sources", "reason": "The game is battle only. No PokeAPI evolution row is tagged Champions and the Champions mod carries no evos or prevo data.", "added": "2026-12-05"},
       "breeding": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:egg-learns", "reason": "Generation 9 has egg learn sources in @pkmn and egg-method learn rows in PokeAPI. champions takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
-      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9. champions takes its generation's state: no source shows a difference.", "added": "2026-12-05"}
+      "effortYield": {"state": "present", "source": "pokeapi", "check": "mechanics:effort-yields", "reason": "PokeAPI holds nonzero effort yields in generation 9. champions takes its generation's state: no source shows a difference.", "added": "2026-12-05"},
+      "accuracy": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have an accuracy in @pkmn.", "added": "2026-12-30"},
+      "pp": {"state": "present", "source": "@pkmn/dex", "check": "mechanics:accuracy-standard", "reason": "Moves of the generation have power points in @pkmn.", "added": "2026-12-30"}
     } }
   ]
 }

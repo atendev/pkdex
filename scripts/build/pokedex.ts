@@ -10,6 +10,8 @@ import { PokedexSchema, type Pokedex } from '../schema/world.ts';
 /** The shipped Pokédex file cap (spec 11.7). */
 export const FILE_CAP_BYTES = 1_000_000;
 const NATIONAL = 'national';
+/** The games Bulbapedia's National Pokédex page (revision 4694766) names, which PokeAPI does not list. Generations 1 and 2 had the mode before the name existed. */
+const hasNationalDex = (g: { name: string; generation: number }) => g.generation <= 6 || g.name === 'brilliant-diamond-shining-pearl';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** `tables/pokedex-coverage.json`: the curated `no-dex` and `not-in-sources` groups, in the encounter-gap format (spec 11.6). */
@@ -127,7 +129,10 @@ export function buildPokedexes(input: PokedexInputs): PokedexResult {
     const region = row.region?.name;
     if (region !== undefined && !regions.has(region)) errors.push(`pokedex ${id}: region ${region} is not a PokeAPI region`);
 
-    const versionGroups = row.pokedexversiongroups.map(v => v.versiongroup.name).sort(byKey);
+    const versionGroups = (id === NATIONAL
+      // A group the coverage table marks has no Pokédex at all.
+      ? input.versionGroups.filter(g => hasNationalDex(g) && !input.coverage.some(c => c.key === g.name && c.status === 'no-dex')).map(g => g.name)
+      : row.pokedexversiongroups.map(v => v.versiongroup.name)).sort(byKey);
     const generations: number[] = [];
     for (const g of versionGroups) {
       const known = groups.get(g);

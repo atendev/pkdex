@@ -4,7 +4,7 @@
 
 A forme record, embedded in `species/{speciesId}.json` after the species.
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`) and [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [Pokemon-XD-Code](https://github.com/PekanMmd/Pokemon-XD-Code) (numbers from XD's move and species tables) (`game-data`) and [za-textport](https://github.com/projectpokemon/za-textport) (numbers from Legends: Z-A's tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -28,6 +28,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `height` | `number \| Missing` | yes | `pkhex` > `pokeapi` | - | Height in metres. A `no-source` marker where an exceptions entry says so. |
 | `evYield` | `Partial<StatTable> \| Missing` | yes | `pkhex` > `pokeapi` | - | EVs given on defeat, for the stats that give any. A `no-source` marker where an exceptions entry says so. |
 | `baseExperience` | `number \| Missing` | yes | `xdcode` > `pkhex` > `pokeapi` | - | Base experience given on defeat. A `no-source` marker where an exceptions entry says so. |
+| `baseFriendship` | `number` | no | `za-textport` | - | The forme's own friendship when caught, set only in a game where it differs from the species' `baseFriendship`. |
 | `availability` | `Availability` | yes | `pkmn` | - | Availability in the Generation 9 games. |
 | `changesFrom` | `FormeId` | no | `pkmn` | - | The forme this one is changed into from. Set on formes with a trigger. |
 | `revertsTo` | `FormeId[]` | no | `pkmn` | - | The formes a battle-only forme returns to. |
@@ -144,3 +145,4 @@ These fields may differ by version group. The record's `history` holds one overl
 | `height` | `forme.height` | none |
 | `evYield` | `forme.evYield` | `effortYield field` |
 | `baseExperience` | `forme.baseExperience` | none |
+| `baseFriendship` | `forme.baseFriendship` | none |

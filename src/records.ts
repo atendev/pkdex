@@ -451,6 +451,13 @@ export interface Forme extends Keyed {
    */
   baseExperience: number | Missing;
   /**
+   * The forme's own friendship when caught, set only in a game where it differs from the species' `baseFriendship`.
+   * @source za-textport
+   * @history
+   * @mechanic none
+   */
+  baseFriendship?: number;
+  /**
    * Availability in the Generation 9 games.
    * @source pkmn
    */
@@ -1119,14 +1126,14 @@ export interface StandardMove extends Keyed {
    * Accuracy, or `always` when the move never misses.
    * @source pkmn
    * @history
-   * @mechanic none
+   * @mechanic accuracy field
    */
   accuracy: number | 'always';
   /**
    * Base PP.
    * @source pkmn
    * @history
-   * @mechanic none
+   * @mechanic pp field
    */
   pp: number;
   /**
@@ -2277,18 +2284,18 @@ export interface PresenceCoverage {
   items: PresenceCoverageState;
 }
 
-/** The mechanic states of a version group. `not-in-sources` means no allowed source shows the state. */
+/** The mechanic states of a version group. `stored` means the game's data holds the value and it has no effect in play. `not-in-sources` means no allowed source shows the state. */
 export interface Mechanics {
   /**
    * Whether Pokémon have abilities.
    * @source curated:tables/mechanics.json
    */
-  abilities: 'present' | 'absent' | 'not-in-sources';
+  abilities: 'present' | 'stored' | 'absent' | 'not-in-sources';
   /**
    * Whether Pokémon have hidden abilities.
    * @source curated:tables/mechanics.json
    */
-  hiddenAbilities: 'present' | 'absent' | 'not-in-sources';
+  hiddenAbilities: 'present' | 'stored' | 'absent' | 'not-in-sources';
   /**
    * Whether Pokémon have natures.
    * @source curated:tables/mechanics.json
@@ -2318,12 +2325,22 @@ export interface Mechanics {
    * Whether Pokémon can breed.
    * @source curated:tables/mechanics.json
    */
-  breeding: 'present' | 'absent' | 'not-in-sources';
+  breeding: 'present' | 'stored' | 'absent' | 'not-in-sources';
   /**
    * Whether defeating a Pokémon yields effort values.
    * @source curated:tables/mechanics.json
    */
-  effortYield: 'present' | 'not-in-sources';
+  effortYield: 'present' | 'stored' | 'not-in-sources';
+  /**
+   * Whether moves have an accuracy. `absent` makes `Move.accuracy` read `did-not-exist`.
+   * @source curated:tables/mechanics.json
+   */
+  accuracy: 'present' | 'absent' | 'not-in-sources';
+  /**
+   * Whether moves have power points. `absent` makes `Move.pp` read `did-not-exist`.
+   * @source curated:tables/mechanics.json
+   */
+  pp: 'present' | 'absent' | 'not-in-sources';
 }
 
 export interface VersionGroup extends Keyed {

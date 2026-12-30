@@ -6,12 +6,13 @@ import { SHADOW_TYPE_ID } from '../history/chart';
 import { toId } from '../ids/toId';
 import { pastEfforts } from '../history/pokeapiRows';
 import type { Bulbapedia } from '../history/bulbapedia';
+import type { Pkhex } from '../history/pkhex';
 import type { ZaTextport } from '../history/zaTextport';
 import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawStatPast } from '../pipeline/rawTypes';
 import { MECHANIC_STATES, type MechanicKey, type Mechanics } from '../schema/world.ts';
 
-export const MECHANIC_SOURCES = ['pokeapi', '@pkmn/dex', '@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'za-textport', 'bulbapedia'] as const;
+export const MECHANIC_SOURCES = ['pokeapi', '@pkmn/dex', '@pkmn/data', '@pkmn/mods', '@pkmn/sim', 'smogon/pokemon-showdown', 'za-textport', 'bulbapedia', 'pkhex'] as const;
 
 const cell = <K extends MechanicKey>(key: K) => z.object({
   state: z.enum(MECHANIC_STATES[key]),
@@ -27,7 +28,7 @@ export const MechanicsTableSchema = z.object({
     mechanics: z.object({
       abilities: cell('abilities'), hiddenAbilities: cell('hiddenAbilities'), natures: cell('natures'), heldItems: cell('heldItems'),
       specialStat: cell('specialStat'), moveCategory: cell('moveCategory'), evolution: cell('evolution'), breeding: cell('breeding'),
-      effortYield: cell('effortYield'),
+      effortYield: cell('effortYield'), accuracy: cell('accuracy'), pp: cell('pp'),
     }).strict(),
   }).strict()),
 }).strict();
@@ -57,6 +58,8 @@ export interface MechanicsInput {
   zat?: ZaTextport;
   /** The Bulbapedia extracts. A cell they prove needs them. */
   bulbapedia?: Bulbapedia;
+  /** The PKHeX tables. A cell they prove needs them. */
+  pkhex?: Pkhex;
 }
 
 interface Group {
@@ -75,6 +78,7 @@ interface Evidence {
   formes: MechanicsInput['formes'];
   zat?: ZaTextport;
   bulbapedia?: Bulbapedia;
+  pkhex?: Pkhex;
 }
 
 /** `undefined` when the claim holds, else what contradicts it. */
@@ -128,7 +132,7 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
     holds: g => fail(abilities(g.generation).length > 0 || withHidden(g.generation).length > 0, `generation ${g.generation} has a standard ability beside the placeholder, or a hidden ability slot`),
   },
   'mechanics:lets-go-no-ability': {
-    source: '@pkmn/mods', proves: { abilities: 'absent', hiddenAbilities: 'absent' }, generations: [7], groups: [LETS_GO],
+    source: '@pkmn/mods', proves: { abilities: 'stored', hiddenAbilities: 'stored' }, generations: [7], groups: [LETS_GO],
     holds: letsGoAbilities,
   },
   'mechanics:hidden-slot': {
@@ -203,11 +207,11 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
     },
   },
   'mechanics:za-textport-abilities': {
-    source: 'za-textport', proves: { abilities: 'present' }, generations: [9], groups: ZA_GROUPS,
+    source: 'za-textport', proves: { abilities: 'stored' }, generations: [9], groups: ZA_GROUPS,
     holds: (_, evidence) => fail(!evidence.zat?.data.personal.length, 'the dump has no personal row with an ability'),
   },
   'mechanics:za-textport-hidden-slot': {
-    source: 'za-textport', proves: { hiddenAbilities: 'present' }, generations: [9], groups: ZA_GROUPS,
+    source: 'za-textport', proves: { hiddenAbilities: 'stored' }, generations: [9], groups: ZA_GROUPS,
     holds: (_, evidence) => fail(!evidence.zat?.hasHiddenSlot(), 'no row of the dump has a hidden ability apart from its normal slots'),
   },
   'mechanics:za-textport-effort-yields': {
@@ -215,9 +219,29 @@ export const MECHANIC_PROOFS: Readonly<Record<string, Proof>> = {
     holds: (_, evidence) => fail(!evidence.zat?.hasEffortYield(), 'no row of the dump yields effort points'),
   },
   'mechanics:arceus-effort-values': {
-    source: 'bulbapedia', proves: { effortYield: 'present' }, generations: [8], groups: ['legends-arceus'],
+    source: 'bulbapedia', proves: { effortYield: 'stored' }, generations: [8], groups: ['legends-arceus'],
     holds: (g, evidence) => fail(!evidence.bulbapedia?.effortValues().gaining.includes(g.id),
       'the Effort values page does not say the game adds effort values'),
+  },
+  'mechanics:za-textport-egg-groups': {
+    source: 'za-textport', proves: { breeding: 'stored' }, generations: [9], groups: ZA_GROUPS,
+    holds: (_, evidence) => fail(!evidence.zat?.data.personal.length, 'the dump has no personal row with egg groups'),
+  },
+  'mechanics:pkhex-stored': {
+    source: 'pkhex', proves: { abilities: 'stored', hiddenAbilities: 'stored', breeding: 'stored', effortYield: 'stored' },
+    generations: [7, 8], groups: [LETS_GO, 'legends-arceus'],
+    holds: (g, evidence) => fail(!Object.keys(evidence.formes).some(id => evidence.pkhex?.forme(id, g.id)?.eggGroups), 'the PKHeX table has no row with egg groups'),
+  },
+  'mechanics:accuracy-standard': {
+    source: '@pkmn/dex', proves: { accuracy: 'present', pp: 'present' }, generations: from(1),
+    holds: g => fail(!standard(dexOf(g.generation).moves.all()).some(mv => typeof mv.accuracy === 'number' && mv.pp > 1), `no move of generation ${g.generation} has an accuracy and power points`),
+  },
+  'mechanics:za-no-accuracy': {
+    source: 'za-textport', proves: { accuracy: 'absent', pp: 'absent' }, generations: [9], groups: ZA_GROUPS,
+    holds: (_, evidence) => {
+      const moves = evidence.zat?.data.moves ?? [];
+      return fail(!moves.length || moves.some(mv => 'accuracy' in mv || 'pp' in mv), 'the dump has no move row, or one has an accuracy or power points');
+    },
   },
   'mechanics:effort-yields': {
     source: 'pokeapi', proves: { effortYield: 'present' }, generations: from(3),
@@ -256,6 +280,7 @@ function evidenceOf(input: MechanicsInput, groups: ReadonlyMap<string, Group>): 
     formes: input.formes,
     zat: input.zat,
     bulbapedia: input.bulbapedia,
+    pkhex: input.pkhex,
   };
 }
 

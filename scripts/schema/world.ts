@@ -107,15 +107,17 @@ export const GameSchema = z.object({
 }).strict();
 
 export const MECHANIC_STATES = {
-  abilities: ['present', 'absent', 'not-in-sources'],
-  hiddenAbilities: ['present', 'absent', 'not-in-sources'],
+  abilities: ['present', 'stored', 'absent', 'not-in-sources'],
+  hiddenAbilities: ['present', 'stored', 'absent', 'not-in-sources'],
   natures: ['present', 'absent', 'not-in-sources'],
   heldItems: ['present', 'absent', 'not-in-sources'],
   specialStat: ['split', 'combined', 'not-in-sources'],
   moveCategory: ['per-move', 'by-type', 'not-in-sources'],
   evolution: ['present', 'absent', 'not-in-sources'],
-  breeding: ['present', 'absent', 'not-in-sources'],
-  effortYield: ['present', 'not-in-sources'],
+  breeding: ['present', 'stored', 'absent', 'not-in-sources'],
+  effortYield: ['present', 'stored', 'not-in-sources'],
+  accuracy: ['present', 'absent', 'not-in-sources'],
+  pp: ['present', 'absent', 'not-in-sources'],
 } as const;
 
 export type MechanicKey = keyof typeof MECHANIC_STATES;
@@ -131,6 +133,8 @@ export const MechanicsSchema = z.object({
   evolution: z.enum(MECHANIC_STATES.evolution),
   breeding: z.enum(MECHANIC_STATES.breeding),
   effortYield: z.enum(MECHANIC_STATES.effortYield),
+  accuracy: z.enum(MECHANIC_STATES.accuracy),
+  pp: z.enum(MECHANIC_STATES.pp),
 }).strict();
 
 export const PRESENCE_KINDS = ['formes', 'moves', 'abilities', 'items'] as const;

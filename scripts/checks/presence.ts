@@ -7,7 +7,7 @@ import type { ExceptionSet } from '../pipeline/exceptions';
 import type { Finding } from '../pipeline/report';
 import { PRESENCE_KINDS, type PresenceCoverage } from '../schema/world.ts';
 import { exceptionKey, PRESENCE_STATES, type PresenceExceptions,type PresenceGroup, type PresenceKind, type Roster } from '../presence/rosters';
-import { SHADOW_GROUPS } from '../presence/sources';
+import { noAbilityInPlay, SHADOW_GROUPS } from '../presence/sources';
 
 /** Spec Appendix A section B checks 20 to 23 and 28 to 31, and the listing checks for groups whose moves or formes a mod decides. */
 export const PRESENCE_CHECKS = {
@@ -64,7 +64,7 @@ export interface PresenceCheckInput {
   groups: readonly PresenceGroup[];
   coverage: Readonly<Record<string, PresenceCoverage>>;
   /** Each group's `abilities` mechanic state, which checks 43 read against the abilities roster. */
-  abilitiesMechanic: Readonly<Record<string, { state: string }>>;
+  abilitiesMechanic: Readonly<Record<string, { state: string; source?: string }>>;
   rosters: Readonly<Record<string, Roster>>;
   records: Readonly<Record<PresenceKind, readonly CheckRecord[]>>;
   /** Keys of `exceptions/presence-unknown.json` the build accepted, by `exceptionKey`. */
@@ -335,9 +335,10 @@ export function checkShadowPage(lists: ShadowLists, candidates: readonly string[
  */
 function checkAbilitiesMechanic(input: PresenceCheckInput, out: Finding[]): void {
   for (const group of input.groups) {
-    const state = input.abilitiesMechanic[group.id]?.state;
+    const mechanic = input.abilitiesMechanic[group.id];
+    const state = mechanic?.state;
     const abilities = input.rosters[group.id]?.abilities;
-    if (state === 'absent' && abilities) report(out, PRESENCE_CHECKS.absentMechanic, group.id, 'abilities present though the abilities mechanic is absent', abilities.present);
+    if ((state === 'absent' || noAbilityInPlay(mechanic)) && abilities) report(out, PRESENCE_CHECKS.absentMechanic, group.id, 'abilities present though the abilities mechanic is absent', abilities.present);
     if (state === 'not-in-sources' && abilities) out.push(error(PRESENCE_CHECKS.unsourcedMechanic, `${group.id}: the roster has an abilities key though the abilities mechanic is not-in-sources`));
   }
 }

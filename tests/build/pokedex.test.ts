@@ -60,11 +60,12 @@ describe('pokedex records (spec 11.4)', () => {
     expect(Object.keys(built.pokedexes)).toEqual(['champions', 'kanto', 'kitakami', 'national', 'original-unova', 'paldea']);
     for (const p of Object.values(built.pokedexes)) expect(p.sourceIds).toEqual({ pokeapi: p.id });
   });
-  test('introducedIn is the lowest generation of its version groups, and a no-source marker on national', () => {
+  test('introducedIn is the lowest generation of its version groups', () => {
     expect(built.pokedexes.kitakami!.introducedIn).toBe(9);
     expect(built.pokedexes.kanto!.introducedIn).toBe(1);
-    expect(built.pokedexes.national!.introducedIn).toEqual(marker('no-source'));
-    expect(isMissing(built.pokedexes.national!.introducedIn)).toBe(true);
+    expect(built.pokedexes.national!.introducedIn).toBe(1);
+    expect(built.pokedexes.national!.versionGroups).toContain('red-blue');
+    expect(built.pokedexes.national!.versionGroups).not.toContain('xd');
   });
   test('region is absent on national and champions, and entries are in number order', () => {
     expect(built.pokedexes.national).not.toHaveProperty('region');
@@ -98,18 +99,18 @@ describe('species reverse index (spec 11.5)', () => {
 
 describe('pokedexCoverage (spec 11.6)', () => {
   test('present is derived from the dexes, the table gives no-dex', () => {
-    expect(built.versionGroups['red-blue']).toEqual({ status: 'present', pokedexes: ['kanto'] });
+    expect(built.versionGroups['red-blue']).toEqual({ status: 'present', pokedexes: ['kanto', 'national'] });
     expect(built.versionGroups['scarlet-violet']).toEqual({ status: 'present', pokedexes: ['kitakami', 'paldea'] });
     expect(built.versionGroups.colosseum).toEqual({ status: 'no-dex', pokedexes: [] });
     expect(built.versionGroups.xd!.status).toBe('no-dex');
   });
   test('a group with no dex and no table entry fails the build', () => {
-    expect(failure({ coverage: coverage.filter(e => e.key !== 'xd') })).toContain('version group xd: no shipped dex lists it');
+    expect(failure({ rows: rows().filter(r => r.name !== 'champions') })).toContain('version group champions: no shipped dex lists it');
   });
   test('a table entry for a group that has a dex is reported as stale', () => {
     const stale = [...coverage, { key: 'yellow', status: 'not-in-sources' as const, reason: 'x', citation: 'y', added: '2026-12-02' }];
     const result = buildPokedexes(inputs({ coverage: stale }));
-    expect(result.notes).toEqual(['pokedex-coverage: stale entry yellow (not-in-sources), it has a dex now (kanto)']);
+    expect(result.notes).toEqual(['pokedex-coverage: stale entry yellow (not-in-sources), it has a dex now (kanto, national)']);
     expect(result.versionGroups.yellow!.status).toBe('present');
   });
   test('a table entry for an unknown group fails the build', () => {
@@ -155,7 +156,7 @@ describe('section 11.7 checks (each one an error)', () => {
     expect(failure({ rows: withRow('kanto', r => { r.pokedexversiongroups.push({ versiongroup: { name: 'nope', generation: { id: 1 }, versions: [] } }); }) })).toContain('version group nope is not a PokeAPI version group');
   });
   test('a dex with no generation needs an absent-fields entry', () => {
-    expect(failure({ absent: new ExceptionSet('absent-fields', []) })).toContain('pokedex:national:introducedIn');
+    expect(failure({ rows: withRow('kanto', r => { r.pokedexversiongroups = []; }) })).toContain('pokedex:kanto:introducedIn');
   });
   test('a file over the cap, and the reverse index over the cap', () => {
     expect(failure({ fileCap: 200 })).toContain('byte cap');

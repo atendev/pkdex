@@ -562,7 +562,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'mechanics',
-    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'zaTextport', 'bulbapedia'],
+    inputs: ['mechanicsTable', 'rawGames', 'rawSpecies', 'rawStatPast', 'rawLearnsets', 'formeSnapshots', 'zaTextport', 'bulbapedia', 'pkhex'],
     outputs: ['mechanicsFindings'],
     async run(bag) {
       return {
@@ -575,6 +575,7 @@ export const STEPS: readonly Step[] = [
           formes: bag.formeSnapshots,
           zat: bag.zaTextport,
           bulbapedia: bag.bulbapedia,
+          pkhex: bag.pkhex,
         }),
       };
     },
