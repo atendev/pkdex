@@ -1109,11 +1109,13 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'cooking',
-    inputs: ['itemSnapshots', 'formeSnapshots', 'speciesSnapshots', 'bulbapedia', 'rawCookingChecks'],
+    inputs: ['itemSnapshots', 'formeSnapshots', 'speciesSnapshots', 'bulbapedia', 'rawCookingChecks', 'berries'],
     outputs: ['cooking', 'cookingFindings'],
-    run(bag) {
+    async run(bag) {
+      const conflicts = await loadExceptions('history-conflicts');
       const built = buildCooking({
         ...bag.bulbapedia.cooking(), berryRarity: bag.bulbapedia.curryRarities(), checks: bag.rawCookingChecks,
+        npcRows: bag.bulbapedia.pokeblockNpcResults(), berries: bag.berries, excused: key => conflicts.allows(key),
         items: new Set(Object.keys(bag.itemSnapshots)),
         forme: id => (bag.formeSnapshots[id] ? id : bag.speciesSnapshots[id]?.formes[0]),
       });

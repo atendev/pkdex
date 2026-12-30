@@ -1,12 +1,15 @@
 /**
- * The cooking data (ticket 027): sandwiches, curries and donuts. The recipe, ingredient, curry and Flavor Power rows are extracted from Bulbapedia;
+ * The cooking data (ticket 027). This file builds sandwiches, curries and donuts, and puts in the other foods from `contestFoods.ts` and
+ * `petFoods.ts`. The recipe, ingredient, curry and Flavor Power rows are extracted from Bulbapedia;
  * the rules are numbers and join keys read by hand from the same pages. A description ships only where Serebii has the same words.
  *
  * Bulbapedia revisions: Sandwich 4668725, Curry 4671300, Donut 4546081, the six butter pages 4501028 to 4566361.
  */
 import { toId } from '../ids/toId.ts';
 import { checkSecondSource, comparable } from './lib/secondSource.ts';
-import type { CurryExtract, DonutPowerRow, SandwichIngredientRow, SandwichRecipeRow } from '../history/bulbapediaCooking.ts';
+import { POFFINS, pokeblocks, type BerryTastes } from './contestFoods.ts';
+import { petFoods } from './petFoods.ts';
+import type { CurryExtract, DonutPowerRow, SandwichIngredientRow, SandwichRecipeRow, PokeblockNpcRow } from '../history/bulbapediaCooking.ts';
 import type { CookingChecks, PkhexDonutBerry } from '../history/cookingChecksSource.ts';
 import type { BerryPage } from '../history/bulbapediaBerries.ts';
 import type { Finding } from '../pipeline/report.ts';
@@ -62,11 +65,12 @@ const INGREDIENT_RARITY: [number, string][] = [
   [10, 'Gigantamix'],
 ];
 
+// The base experience is Serebii's (`swordshield/currydex.shtml`), which gives none for the lowest and highest rating.
 const RATINGS = [
   { name: 'Koffing Class', hpShare: 0.25, sociability: 5, spawnPercent: 1 },
-  { name: 'Wobbuffet Class', hpShare: 0.5, sociability: 7, spawnPercent: 5 },
-  { name: 'Milcery Class', hpShare: 1, curesStatus: true, sociability: 10, spawnPercent: 15 },
-  { name: 'Copperajah Class', hpShare: 1, restoresPp: true, curesStatus: true, sociability: 15, spawnPercent: 20 },
+  { name: 'Wobbuffet Class', hpShare: 0.5, baseExperience: 480, sociability: 7, spawnPercent: 5 },
+  { name: 'Milcery Class', hpShare: 1, baseExperience: 1050, curesStatus: true, sociability: 10, spawnPercent: 15 },
+  { name: 'Copperajah Class', hpShare: 1, baseExperience: 1890, restoresPp: true, curesStatus: true, sociability: 15, spawnPercent: 20 },
   { name: 'Charizard Class', hpShare: 1, restoresPp: true, curesStatus: true, sociability: 20, spawnPercent: 25 },
 ];
 
@@ -155,6 +159,9 @@ export interface CookingInput {
   berryRarity: Readonly<Record<string, number>>;
   donutPowers: readonly DonutPowerRow[];
   checks: CookingChecks;
+  npcRows: readonly PokeblockNpcRow[];
+  berries: Readonly<Record<string, BerryTastes>>;
+  excused(key: string): boolean;
 }
 
 export function buildCooking(input: CookingInput): { cooking: CookingFiles; findings: Finding[] } {
@@ -259,7 +266,15 @@ export function buildCooking(input: CookingInput): { cooking: CookingFiles; find
     powerRules: input.checks.donutRules,
   };
 
-  return { cooking: CookingSchema.parse({ sandwiches, curries, donuts }), findings };
+  findings.push({ severity: 'report', check: 'second-source-text', message: 'aprijuice: the taste messages left out, no second source' });
+  // The two constants where pret's number ships instead of Bulbapedia's are recorded like every other difference.
+  for (const key of ['cooking:pokeblocks:colors.goldAbove:ruby-sapphire', 'cooking:poffins:smoothness.floor:platinum']) {
+    if (!input.excused(key)) throw new Error(`cooking: ${key} is pret's number; record it in exceptions/history-conflicts.json`);
+  }
+  const species = (name: string) => forme({ name, galarian: false }) && toId(name);
+  const foods = { sandwiches, curries, donuts, poffins: POFFINS, pokeblocks: pokeblocks(item, input.npcRows, input.berries), ...petFoods(item, species) };
+
+  return { cooking: CookingSchema.parse(foods), findings };
 }
 
 type DonutValues = NonNullable<BerryPage['donut']>;

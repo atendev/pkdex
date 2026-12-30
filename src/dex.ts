@@ -423,7 +423,7 @@ export interface Dex {
   /** `contests.json`: the contest systems with their games, types and effect tables. A view of a game with no contests gives `undefined`. */
   contests: { get(options?: CallOptions): Promise<DeepReadonly<Contests> | undefined> };
   /**
-   * `cooking/{food}.json`: `sandwiches`, `curries` or `donuts`, each read on the first call for it. An unknown food gives `undefined`, and so does a view of a
+   * `cooking/{food}.json`: `sandwiches`, `curries`, `donuts`, `poffins`, `pokeblocks`, `poke-puffs`, `aprijuice` or `poke-beans`, each read on the first call for it. An unknown food gives `undefined`, and so does a view of a
    * game that the file does not name.
    */
   cooking: { get<F extends keyof Cooking>(food: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Cooking[F]>> | undefined> };

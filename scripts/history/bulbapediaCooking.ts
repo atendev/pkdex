@@ -87,9 +87,32 @@ export function extractDonutPowers(wikitext: string, where: string): DonutPowerR
   });
 }
 
+export interface PokeblockNpcRow {
+  berry: string;
+  /** The Pokéblock with one, two and three NPCs, then with the Blend Master, which e-Reader Berries have no cell for. */
+  blocks: { color: string; level: number }[];
+}
+
+export function extractPokeblockNpcResults(wikitext: string, where: string): PokeblockNpcRow[] {
+  const table = sectionTables(wikitext, 'Blending with non-playable characters').find(t => t.includes('Lvl at 100')) ?? fail(where, 'no NPC results table');
+  return wikiRows(table).map(row => {
+    const berry = shown(row[2] ?? '');
+    const blocks = [];
+    // e-Reader Berries have `N/A` for the Blend Master, who is only in Emerald.
+    for (let at = 3; at + 1 < row.length && !row[at]!.startsWith('N/A'); at += 2) {
+      // `Gold/Purple{{tt|*|...}}` is gold at the speed of the level column and purple below it.
+      const color = /^[A-Za-z]+/.exec(row[at]!)?.[0] ?? fail(where, `${berry} has the color ${row[at]}`);
+      blocks.push({ color: color.toLowerCase(), level: Number.parseInt(row[at + 1]!, 10) });
+    }
+    if (!berry || blocks.length < 3 || blocks.some(b => !Number.isInteger(b.level))) fail(where, `row ${row.join(' | ').slice(0, 80)}`);
+    return { berry, blocks };
+  });
+}
+
 export const COOKING_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   'sandwich-recipes': { title: 'Sandwich recipe', version: 1, gameText: true, extract: extractSandwichRecipes },
   'sandwich-ingredients': { title: 'Ingredient', version: 1, extract: extractSandwichIngredients },
   'curry-dex': { title: 'Curry', version: 2, gameText: true, extract: extractCurries },
   'donut-powers': { title: 'Donut', version: 1, gameText: true, extract: extractDonutPowers },
+  'pokeblock-npc': { title: 'Pokéblock', version: 1, extract: extractPokeblockNpcResults },
 };

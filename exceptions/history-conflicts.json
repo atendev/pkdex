@@ -5282,6 +5282,16 @@
       "key": "move:spicy-extract:duration:mega-dimension",
       "reason": "Bulbapedia's move box gives 15 seconds, the za-textport dump 30. The dump wins: the value is the game's own. Ticket 013 of restore-omitted-data.",
       "added": "2026-12-29"
+    },
+    {
+      "key": "cooking:pokeblocks:colors.goldAbove:ruby-sapphire",
+      "reason": "pret's number ships: a flavor above 50 makes a gold Pokéblock (CalculatePokeblockColor in pokeemerald berry_blender.c at d2e25d2, Blender_GetPokeblockColor in pokeruby at 5784633). Bulbapedia's Pokéblock page says 50 or higher. Ticket 027.",
+      "added": "2026-12-30"
+    },
+    {
+      "key": "cooking:poffins:smoothness.floor:platinum",
+      "reason": "pret's number ships: Poffin smoothness never goes below 15 in Platinum (ov83_0223FFD4 in pokeplatinum ov83_0223F7F4.c at 458f659). Bulbapedia's Poffin page gives 6 as the lowest. Ticket 027.",
+      "added": "2026-12-30"
     }
   ]
 }

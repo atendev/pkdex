@@ -476,7 +476,11 @@ What stays a `no-source` marker, and why:
 ## Cooking data
 
 - A description ships only where Serebii has the same words. The rest are listed in the build report. Donut Flavor Power and kind descriptions have no second source and do not ship.
-- How the taste rating and level change curry experience is not known, so ratings are only ranked. How cooking decides the rating is not known.
+- Serebii gives a base experience for three taste ratings only, and how level changes the amount is not known. How cooking decides the rating is not known.
+- Aprijuice taste messages do not ship, because no second source has them.
+- The exact odds of Pokéblocks + are not known, only their order.
+- Poffin smoothness bonuses by friendship in the remakes are not known. The smoothness floor and the Foul Poffin rule for four negative flavors ship for Platinum only, because Diamond, Pearl and the remakes were not checked.
+- Ten cells of the table of Pokéblocks made with NPCs are not given by the shipped rules, mostly for e-Reader Berries. They ship as `npcResults`.
 - The curry gift chance of other Trainers' Pokémon follows sociability, with no numbers.
 - Bulbapedia marks the Egg Power details as incomplete.
 - How a donut's powers are picked beyond Serebii's budget rules is not known.

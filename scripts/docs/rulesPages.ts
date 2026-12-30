@@ -49,6 +49,7 @@ export function cookingIntro(): string[] {
   return [
     'Read a food through `dex.cooking.get(food)`. `text` is the game\'s own description and ships only where a second source has the same words. `name` is an official name. `effects` are named numbers per level.', '',
     'Donut stars come at 120, 240, 350, 700 and 960 total flavor, from Bulbapedia. PKHeX\'s hand-written rule has 360 as the third step. Serebii\'s Flavor Power budget by total flavor also has a step at 350, and its budget by single flavor has one at 360. That supports 350 but does not prove it.', '',
-    'A curry gift row without `locations` holds in most places. `experienceRank` orders the taste ratings, because the amounts are not known. A sandwich recipe lists an ingredient once for each time it is used.', '',
+    'A curry gift row without `locations` holds in most places. `experienceRank` orders the taste ratings. `baseExperience` is Serebii\'s number, which three ratings have. A sandwich recipe lists an ingredient once for each time it is used.', '',
+    'Where pret\'s code and Bulbapedia differ, pret\'s number ships: a gold Pokéblock needs a flavor above 50, and Poffin smoothness in Platinum is at least 15. Aprijuice taste messages are left out, because no second source has them. `priceBase` of an Aprijuice stand drink is pkdex\'s name, as pret does not name the number.', '',
   ];
 }

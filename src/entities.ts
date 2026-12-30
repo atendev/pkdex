@@ -85,7 +85,7 @@ export function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: 
   };
 }
 
-const COOKING_FOODS: readonly string[] = ['sandwiches', 'curries', 'donuts'];
+const COOKING_FOODS: readonly string[] = ['sandwiches', 'curries', 'donuts', 'poffins', 'pokeblocks', 'poke-puffs', 'aprijuice', 'poke-beans'];
 
 function closedFile(core: Core, file: string, signal?: AbortSignal): Promise<Record<string, Row>> {
   return core.shared(signal, `closed:${file}`, async () => {

@@ -5126,10 +5126,15 @@ export interface CurryRating {
    */
   spawnPercent: number;
   /**
-   * Order of the experience given, 1 the least. The amounts are not known.
+   * Order of the experience given, 1 the least.
    * @source curated:scripts/build/cooking.ts
    */
   experienceRank: number;
+  /**
+   * Serebii's base experience. Its change with level is not known, and no number is given for the lowest and highest rating.
+   * @source curated:scripts/build/cooking.ts
+   */
+  baseExperience?: number;
 }
 
 /** `cooking/curries.json`. */
@@ -5278,6 +5283,406 @@ export interface DonutCooking {
   powerRules: DonutPowerRules;
 }
 
+/** Poffins. */
+export interface PoffinCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The flavor that takes from each flavor.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  flavorWeakening: { flavor: BerryFlavor; weakenedBy: BerryFlavor }[];
+  /**
+   * Which of two equal flavors counts as stronger, strongest first.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  tieOrder: BerryFlavor[];
+  /**
+   * Flavors are multiplied by this over the seconds cooked.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  cookTimeBase: number;
+  /**
+   * The highest level.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  levelCaps: { versionGroups: VersionGroupId[]; max: number }[];
+  /**
+   * The kinds. A Poffin is the first kind it fits.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  kinds: PoffinKind[];
+  /**
+   * A Foul Poffin: made with a Berry twice or with every flavor at 0, or, in the games `negativeFlavors` names, with that many negative flavors. It gets `randomFlavors` flavors of `strength`.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  foul: { randomFlavors: number; strength: number; negativeFlavors: { count: number; versionGroups: VersionGroupId[] } };
+  /**
+   * Smoothness is the average Berry smoothness, rounded down, minus the number of Berries and any bonus.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  smoothness: PoffinSmoothness;
+  /**
+   * On every condition when the strongest flavor is the liked one, rounded down.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  likedMultiplier: number;
+  /**
+   * On every condition when the strongest flavor is the disliked one, rounded down.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  dislikedMultiplier: number;
+  /**
+   * The contest condition each flavor raises.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  conditions: { flavor: BerryFlavor; condition: ContestTypeId }[];
+  /**
+   * The one gift Poffin.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  gift: { name: string; versionGroups: VersionGroupId[]; level: number; smoothness: number; flavors: Partial<Record<BerryFlavor, number>> };
+  /**
+   * The Poffins for sale.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  shop: { versionGroups: VersionGroupId[]; poffins: { level: number; flavors: Partial<Record<BerryFlavor, number>>; smoothness: number; price: number }[] };
+}
+
+/** One kind of Poffin and what makes it. */
+export interface PoffinKind {
+  /**
+   * The game's name.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  name: string;
+  /**
+   * Made under the `foul` rules.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  foul?: boolean;
+  /**
+   * The lowest level that makes it.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  minLevel?: number;
+  /**
+   * Only without spills and burns.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  noMistakes?: boolean;
+  /**
+   * The number of flavors that makes it.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  flavorCount?: number;
+  /**
+   * Exactly these flavors, the stronger first.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  flavors?: BerryFlavor[];
+  /**
+   * Only these games have it. Absent: every game of the file.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  versionGroups?: VersionGroupId[];
+}
+
+/** Poffin smoothness numbers. */
+export interface PoffinSmoothness {
+  /**
+   * The sheen at which a Pokémon eats no more.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  sheenCap: number;
+  /**
+   * The lowest smoothness, in the games named.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  floor: { min: number; versionGroups: VersionGroupId[] };
+  /**
+   * Taken off when players stir together.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  stirringBonus: { min: number; max: number; versionGroups: VersionGroupId[] };
+  /**
+   * Taken off for cooking in Amity Square.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  amitySquareBonus: { max: number; versionGroups: VersionGroupId[] };
+}
+
+/** Pokéblocks. */
+export interface PokeblockCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The Berry Blender of Ruby, Sapphire and Emerald.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  blending: PokeblockBlending;
+  /**
+   * Omega Ruby and Alpha Sapphire.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  remake: PokeblockRemake;
+  /**
+   * Blocks made with NPCs at 100 RPM that the constants do not give. Absent when they give every row of Bulbapedia's table.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  npcResults?: { berry: string; blender: 'one-npc' | 'two-npcs' | 'three-npcs' | 'blend-master'; color: string; level: number }[];
+}
+
+/** Flavors are the summed Berry flavors, weakened, less the number of negative flavors, then times `RPM / speedBase + 1`. */
+export interface PokeblockBlending {
+  /**
+   * The version groups the block holds for.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The flavor that takes from each flavor.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  flavorWeakening: { flavor: BerryFlavor; weakenedBy: BerryFlavor }[];
+  /**
+   * Which of two equal flavors counts as stronger, strongest first.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  tieOrder: BerryFlavor[];
+  /**
+   * The highest RPM is divided by this.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  speedBase: number;
+  /**
+   * The color from the number of flavors and the strongest one. A block of one or two flavors with a flavor above `goldAbove` is gold.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  colors: { one: Record<BerryFlavor, string>; two: Record<BerryFlavor, string>; goldAbove: number; grayFlavors: number; whiteFlavors: number };
+  /**
+   * What makes a black block, and the random flavors it gets.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  black: { sameBerry: boolean; negativeFlavors: number; randomFlavors: number; strength: number };
+  /**
+   * Feel is the average Berry smoothness, rounded down, less this per Berry. It adds to sheen.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  feel: { subtractPerBerry: number; sheenCap: number };
+  /**
+   * On the liked flavor, rounded to the nearest number.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  likedMultiplier: number;
+  /**
+   * On the disliked flavor, rounded to the nearest number.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  dislikedMultiplier: number;
+  /**
+   * The contest condition each flavor raises.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  conditions: { flavor: BerryFlavor; condition: ContestTypeId }[];
+  /**
+   * What the NPCs add.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  npcs: PokeblockNpcs;
+}
+
+/** The Berries the NPCs and the Blend Master add, and how well they press. */
+export interface PokeblockNpcs {
+  /**
+   * The NPCs' five Berries.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  ownBerries: ItemId[];
+  /**
+   * When the player adds one of `ownBerries`: the NPC Berries, in the order of `ownBerries`.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  ownSets: ItemId[][];
+  /**
+   * For any other Berry: the set at (Berry number - 1) % 5. The Enigma and e-Reader Berries take the set at the place of their weakest flavor.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  otherSets: ItemId[][];
+  /**
+   * The Blend Master's Berry, at the same place as `otherSets`.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  blendMaster: ItemId[];
+  /**
+   * The Blend Master's Berry when the player adds the one at that place in `blendMaster`.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  blendMasterWhenOwn: ItemId[];
+  /**
+   * Percent chances of each press from `minRpm` up, and the RPM a press adds.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  accuracy: { npc: string; minRpm: number; perfect: number; good: number; miss: number; ignore: number; rpm: number }[];
+}
+
+/** Omega Ruby and Alpha Sapphire Pokéblocks. */
+export interface PokeblockRemake {
+  /**
+   * The version groups the block holds for.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * Condition points of a Pokéblock and a Pokéblock +.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  points: { regular: number; plus: number };
+  /**
+   * What a regular block gives from a condition total up.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  regularPointsByConditionTotal: { minTotal: number; points: number }[];
+  /**
+   * Extra points by affection hearts.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  affectionBonus: { minHearts: number; points: number }[];
+  /**
+   * The most one condition reaches.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  conditionCap: number;
+  /**
+   * Berries of this many colors make Rainbow blocks.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  rainbowBerryColors: number;
+  /**
+   * The block color of each Berry and its chance of Pokéblocks +. The exact odds are not known.
+   * @source curated:scripts/build/contestFoods.ts
+   */
+  berries: { item: ItemId; color: string; plusChance: 'very-low' | 'low' | 'medium' | 'medium-high' | 'high' | 'guaranteed' }[];
+}
+
+/** Poké Puffs. */
+export interface PokePuffCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The flavors of a level. They change nothing.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  flavors: string[];
+  /**
+   * The four levels and the affection each gives.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  levels: { id: string; name: string; affection: number }[];
+  /**
+   * The Supreme puffs.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  supreme: { id: string; name: string; affection: number }[];
+  /**
+   * Fullness from a whole puff, and from one bite by the number of bites the species takes.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  fullness: { perPuff: number; perBite: { bites: number; fullness: number }[]; max: number };
+  /**
+   * The most a player holds.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  limit: number;
+  /**
+   * Species that cannot eat them.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  cannotEat: SpeciesId[];
+}
+
+/** Aprijuice. */
+export interface AprijuiceCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * What each Apricorn adds to each flavor.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  apricorns: { item: ItemId; flavors: Partial<Record<BerryFlavor, number>> }[];
+  /**
+   * The Pokéathlon stat of each flavor.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  stats: { flavor: BerryFlavor; stat: PokeathlonStat }[];
+  /**
+   * Which of two equal flavors counts as stronger, strongest first.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  tieOrder: BerryFlavor[];
+  /**
+   * Mixing numbers.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  blending: { maxApricorns: number; drinksPerBatch: number; stepsToMix: number; flavorMax: number; totalFlavorMax: number; mildnessMax: number; stepsPerMildness: number; offFlavorMildnessLoss: number };
+  /**
+   * The strongest flavor raises its stat by the flavor times `flavorMultiplier` plus `strongestBonus`, the second without the bonus. The weakest lowers its stat by `percent` of the two strongest flavors.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  boosts: { flavorMultiplier: number; strongestBonus: number; penalty: { minMildness: number; percent: number }[] };
+  /**
+   * The strength ranges with their own taste message, for the strongest (rank 1), second and third flavor.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  tastes: { rank: number; min: number; max: number }[];
+  /**
+   * The stand. A price is `priceBase / priceBaseDivisor + perFlavor × total flavor`, kept between `min` and `max`. A place with no stored drink sells default drink `(weekday + placeStep × place) % 5`.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  stand: { drinks: { flavors: Partial<Record<BerryFlavor, number>>; mildness: number; priceBase: number }[]; price: { priceBaseDivisor: number; perFlavor: number; min: number; max: number }; places: number; placeStep: number };
+}
+
+/** Poké Beans. Beans are not items. */
+export interface PokeBeanCooking {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The three varieties. `colors` counts the colors, which change nothing.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  varieties: { id: string; name: string; colors: number; affection: number; plainBeansExchange: number; crateMinutes: number }[];
+  /**
+   * Fullness from a whole bean.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  fullness: { upToThreeBites: number; fiveBites: number; max: number };
+  /**
+   * Holding, crate, café and Bean Bottle numbers.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  limits: { perKind: number; crate: number[]; cafeDaily: number; bottle: number; exchangeStopsAtPlainBeans: number };
+  /**
+   * Species that cannot eat them.
+   * @source curated:scripts/build/petFoods.ts
+   */
+  cannotEat: SpeciesId[];
+}
+
 /** The cooking files by food, as `dex.cooking.get(food)` returns each. */
 export interface Cooking {
   /**
@@ -5295,4 +5700,29 @@ export interface Cooking {
    * @source curated:scripts/build/cooking.ts
    */
   donuts?: DonutCooking;
+  /**
+   * `cooking/poffins.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  poffins?: PoffinCooking;
+  /**
+   * `cooking/pokeblocks.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  pokeblocks?: PokeblockCooking;
+  /**
+   * `cooking/poke-puffs.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  'poke-puffs'?: PokePuffCooking;
+  /**
+   * `cooking/aprijuice.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  aprijuice?: AprijuiceCooking;
+  /**
+   * `cooking/poke-beans.json`.
+   * @source curated:scripts/build/cooking.ts
+   */
+  'poke-beans'?: PokeBeanCooking;
 }
