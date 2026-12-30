@@ -29,3 +29,21 @@ Implements: [Battle values and rules to add](../../restore-omitted-data/tickets/
 
 - [ ] Ticket 013's creature table is complete.
 - [ ] Tests above, type check and `bun run docs:check` pass
+
+## Handoff
+
+Branch `t3/add-presence-old-names-pockets`, code at `c3191d7e`. Tests (1904), type check and `docs:check` pass.
+
+Done: `stored` state, `accuracy`/`pp` mechanics, `Forme.baseFriendship`, National Pokédex groups and `introducedIn`, CHANGELOG.
+
+Left, in order:
+1. `@pkmn/mods` to 0.11.3 (`package.json`, `bun.lock`, `scripts/pipeline/manifest.ts`, `tests/pipeline/lockfile.test.ts`); 89 Champions abilities read `absent`, `simple` stays `unknown`.
+2. `name` history for moves, abilities, items; `get` takes an old name matching one record. Bulbapedia entity pages say "spelled X prior to Y" (`DESCRIPTION_PAGES` already reads them).
+3. `pocket` history by generation from `ItemInfobox/BagRow`; side games `no-source`.
+4. Docs: schema notes (National Dex name dates from Gen 3; Champions abilities meaning), `docs/limitations.md`, `NOTICE`, `LICENSE-DATA`, ADR 0005.
+5. Deslop, council, decision report, record.
+
+Choices so far: ability presence in Let's Go stays empty (the mod's No Ability); PokeAPI comparisons run only where they did before `stored`.
+Open: an unlisted group still reads National Dex `unknown` in views (`src/viewEntities.ts`, `dexStanding`). Decide whether it should read `absent` except in Champions; view tests expect `unknown`. Also add a changelog line and test for the Z-A friendship if missing.
+
+Read first: `scripts/checks/mechanics.ts`, the decision ticket's "Creature, name and presence values" table.
