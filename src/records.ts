@@ -6097,3 +6097,303 @@ export interface Cooking {
    */
   'poke-beans'?: PokeBeanCooking;
 }
+
+export type TrainerBattleType = 'single' | 'double' | 'triple' | 'rotation' | 'sky' | 'inverse';
+
+export type TrainerCurrency = 'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon';
+
+/** When a whole trainer battle exists. Every key that is set holds at the same time. */
+export interface TrainerCondition {
+  /**
+   * The day of the week, in lower case.
+   * @source curated:tables/trainer-conditions.json
+   */
+  weekday?: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+  /**
+   * The time of day.
+   * @source curated:tables/trainer-conditions.json
+   */
+  time?: 'morning' | 'day' | 'evening' | 'night';
+  /**
+   * A story point the battle exists before, as a slug.
+   * @source curated:tables/trainer-conditions.json
+   */
+  before?: string;
+  /**
+   * A story point the battle exists after, as a slug.
+   * @source curated:tables/trainer-conditions.json
+   */
+  after?: string;
+}
+
+/** When one team of a trainer battle is used. Every key that is set holds at the same time. */
+export interface TrainerTeamCondition {
+  /**
+   * The species the player chose as the first partner.
+   * @source curated:tables/trainer-conditions.json
+   */
+  starter?: SpeciesId;
+  /**
+   * The rival's Eevee evolution in Yellow.
+   * @source curated:tables/trainer-conditions.json
+   */
+  rivalEevee?: SpeciesId;
+  /**
+   * The Isle of Armor tower the player chose.
+   * @source curated:tables/trainer-conditions.json
+   */
+  tower?: 'darkness' | 'waters';
+  /**
+   * The difficulty setting.
+   * @source curated:tables/trainer-conditions.json
+   */
+  difficulty?: 'easy' | 'normal' | 'challenge';
+  /**
+   * The rematch number, from 1.
+   * @source curated:tables/trainer-conditions.json
+   */
+  rematch?: number;
+  /**
+   * With `rematch`: the team is also used for every later rematch. Never `false`.
+   * @source curated:tables/trainer-conditions.json
+   */
+  onwards?: true;
+  /**
+   * A story point the team is used before, as a slug.
+   * @source curated:tables/trainer-conditions.json
+   */
+  before?: string;
+  /**
+   * A story point the team is used after, as a slug.
+   * @source curated:tables/trainer-conditions.json
+   */
+  after?: string;
+  /**
+   * The round of a repeating tournament or gauntlet.
+   * @source curated:tables/trainer-conditions.json
+   */
+  round?: number;
+  /**
+   * The player's rank, as a slug.
+   * @source curated:tables/trainer-conditions.json
+   */
+  rank?: string;
+  /**
+   * The stronger team the game offers. Never `false`.
+   * @source curated:tables/trainer-conditions.json
+   */
+  strong?: true;
+}
+
+export interface TrainerPrize {
+  /**
+   * The money or points paid. 0 where the source states that there is none.
+   * @source bulbapedia
+   */
+  amount: number;
+  /**
+   * The currency. Absent only where `amount` is 0.
+   * @source bulbapedia
+   */
+  currency?: TrainerCurrency;
+}
+
+/** One Pokémon of a trainer's team. A field that is absent is one no source states. */
+export interface TrainerPokemon {
+  /**
+   * The forme.
+   * @source bulbapedia
+   */
+  forme: FormeId;
+  /**
+   * The appearance, where it is not the default one.
+   * @source bulbapedia
+   */
+  appearance?: AppearanceId;
+  /**
+   * The level. Absent where no source states it, such as a facility team that scales.
+   * @source bulbapedia
+   */
+  level?: number;
+  /**
+   * The gender.
+   * @source bulbapedia
+   */
+  gender?: 'M' | 'F';
+  /**
+   * The ability.
+   * @source bulbapedia
+   */
+  ability?: AbilityId;
+  /**
+   * The item it holds.
+   * @source bulbapedia
+   */
+  heldItem?: ItemId;
+  /**
+   * The moves it knows.
+   * @source bulbapedia
+   */
+  moves?: MoveId[];
+  /**
+   * The Tera Type, in Scarlet and Violet.
+   * @source bulbapedia
+   */
+  teraType?: TypeId;
+  /**
+   * Set where it can Dynamax. Never `false`.
+   * @source bulbapedia
+   */
+  dynamax?: true;
+  /**
+   * Set where it is Gigantamax. Never `false`.
+   * @source bulbapedia
+   */
+  gigantamax?: true;
+  /**
+   * Set on a Shadow Pokémon. Never `false`.
+   * @source bulbapedia
+   */
+  shadow?: true;
+  /**
+   * Set where it is shiny. Never `false`.
+   * @source bulbapedia
+   */
+  shiny?: true;
+  /**
+   * Set where it is an Alpha. Never `false`.
+   * @source bulbapedia
+   */
+  alpha?: true;
+}
+
+/** One team a trainer can bring. A team without `when` applies only when no other team's `when` holds. */
+export interface TrainerTeam {
+  /**
+   * When the team is used.
+   * @source curated:tables/trainer-conditions.json
+   */
+  when?: TrainerTeamCondition;
+  /**
+   * The games that use this team, where not every game of the battle does.
+   * @source bulbapedia
+   */
+  games?: GameId[];
+  /**
+   * The format. Absent where no source states it, which does not mean `single`.
+   * @source bulbapedia
+   */
+  battleType?: TrainerBattleType;
+  /**
+   * What the player wins. Absent where the source gives none, and for a partner.
+   * @source bulbapedia
+   */
+  prize?: TrainerPrize;
+  /**
+   * The team in the source's order, which is not promised to be the order sent out.
+   * @source bulbapedia
+   */
+  members: TrainerPokemon[];
+}
+
+/** One person of a trainer battle. */
+export interface Trainer {
+  /**
+   * The trainer class, a key of `trainers/classes.json`.
+   * @source bulbapedia
+   */
+  class?: string;
+  /**
+   * The person's name, where the game gives one.
+   * @source bulbapedia
+   */
+  name?: string;
+  /**
+   * Set for someone who fights beside the player.
+   * @source bulbapedia
+   */
+  role?: 'partner';
+  /**
+   * Every team the person can bring.
+   * @source bulbapedia
+   */
+  teams: TrainerTeam[];
+}
+
+/** A record of `trainers/{versionGroupId}/`: one fight against a trainer, with every team they can bring. */
+export interface TrainerBattle {
+  /**
+   * `{place}-{class}-{name}`, with a number for identical ones. A checked-in table fixes the numbers, so a rebuild never renumbers.
+   * @source derived (the place, else the facility, else `no-place`; then the class and name of each person; then the number from `tables/trainer-ids.json`)
+   */
+  id: string;
+  /**
+   * The games that have the battle.
+   * @source bulbapedia
+   */
+  games: GameId[];
+  /**
+   * Where it is fought.
+   * @source bulbapedia
+   */
+  location?: LocationId;
+  /**
+   * The floor or part of the location, as a slug, where the page states one.
+   * @source bulbapedia
+   */
+  area?: string;
+  /**
+   * A fixed facility or tournament, as a slug, such as `battle-cafe`.
+   * @source bulbapedia
+   */
+  facility?: string;
+  /**
+   * Set where each side has two people. Never `false`.
+   * @source bulbapedia
+   */
+  multi?: true;
+  /**
+   * When the battle exists at all.
+   * @source curated:tables/trainer-conditions.json
+   */
+  condition?: TrainerCondition;
+  /**
+   * The people fought, and any partner.
+   * @source bulbapedia
+   */
+  trainers: Trainer[];
+}
+
+/** A row of `trainers/{versionGroupId}/index.json`. */
+export interface TrainerBattleIndexRow {
+  /**
+   * The battle's ID.
+   * @source derived (the ID of the record in the part)
+   */
+  id: string;
+  /**
+   * The games that have the battle.
+   * @source bulbapedia
+   */
+  games: GameId[];
+  /**
+   * The class and name of each person.
+   * @source bulbapedia
+   */
+  trainers: { class?: string; name?: string }[];
+  /**
+   * Where it is fought.
+   * @source bulbapedia
+   */
+  location?: LocationId;
+  /**
+   * The facility, where there is one.
+   * @source bulbapedia
+   */
+  facility?: string;
+  /**
+   * The number of the part file that holds the record.
+   * @source derived (parts fill in ID order up to 800,000 bytes)
+   */
+  part: number;
+}
