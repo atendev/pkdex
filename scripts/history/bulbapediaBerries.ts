@@ -65,7 +65,7 @@ function growthOf(body: string, where: string): Pick<BerryPage, 'growth' | 'pest
 export function extractBerryPage(wikitext: string, where: string): BerryPage {
   const flavorRows = [...wikitext.matchAll(/\{\{ItemInfobox\/FlavorRow\|([^}]*)\}\}/g)].map(m => {
     const [games, ...cells] = parts(m[1]!);
-    const [smoothness] = cells.slice(5, 6);
+    const smoothness = cells[5];
     return {
       games: games!,
       flavors: cells.slice(0, 5).map(c => numberOf(c, `${where} flavor row ${games}`)),
