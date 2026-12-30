@@ -5,6 +5,7 @@ import { pkhexWildAdapter } from '../history/pkhexWildSource';
 import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
 import { pretAdapter } from '../history/pretSource';
 import { serebiiAdapter } from '../history/serebiiSource';
+import { showdownCompetitiveAdapter } from '../history/showdownCompetitiveSource';
 import { showdownAdapter } from '../history/showdownSource';
 import { xdCodeAdapter } from '../history/xdCodeSource';
 import { zaTextportAdapter } from '../history/zaTextportSource';
@@ -16,6 +17,7 @@ import { spritesAdapter } from './spriteSource';
 export const ADAPTERS = {
   sprites: spritesAdapter,
   showdown: showdownAdapter,
+  showdownCompetitive: showdownCompetitiveAdapter,
   zaTextport: zaTextportAdapter,
   pkhex: pkhexAdapter,
   pkhexWild: pkhexWildAdapter,

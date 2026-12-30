@@ -69,10 +69,13 @@ describe('manual input and no baseline', () => {
 });
 
 describe('signals', () => {
-  const base = { pkmn: { '@pkmn/dex': '1' }, pokeapiHash: 'h', spritesCommit: 's' };
+  const base = { pkmn: { '@pkmn/dex': '1' }, pokeapiHash: 'h', spritesCommit: 's', showdownFiles: { 'data/formats-data.ts': 'a' } };
   test('no change means nothing to build', () => expect(sourceChanges(base, { ...base })).toEqual([]));
   test('each source differing is listed', () => {
-    expect(sourceChanges(base, { pkmn: { '@pkmn/dex': '2' }, pokeapiHash: 'g', spritesCommit: 't' })).toHaveLength(3);
+    expect(sourceChanges(base, { ...base, pkmn: { '@pkmn/dex': '2' }, pokeapiHash: 'g', spritesCommit: 't' })).toHaveLength(3);
+  });
+  test('a changed Showdown tier file is reported', () => {
+    expect(sourceChanges(base, { ...base, showdownFiles: { 'data/formats-data.ts': 'b' } })).toEqual(['Showdown data/formats-data.ts changed']);
   });
   test('lag is any count mismatch', () => {
     const rest = { pokemon: 1, 'pokemon-species': 2, move: 3, item: 4, 'version-group': 5, 'location-area': 6 };

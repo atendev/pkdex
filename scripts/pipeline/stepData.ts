@@ -11,6 +11,7 @@ import type { crossCheckLearnsets } from '@build/learnsetCrossCheck';
 import type { buildMoves } from '@build/moves';
 import type { buildNatures } from '@build/natures';
 import type { CapBuild } from '../build/cap';
+import type { Competitive } from '../build/competitive';
 import type { buildSpecial } from '../build/special';
 import type { buildPokedexes } from '@build/pokedex';
 import type { buildSpecies } from '@build/species';
@@ -88,6 +89,10 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   itemSpriteFindings: ReturnType<typeof attachItemSprites>['findings'];
   natures: ReturnType<typeof buildNatures>;
   cap: CapBuild;
+  competitive: Competitive;
+  competitiveMatched: string[];
+  competitiveUnmatched: string[];
+  competitiveFindings: Finding[];
   special: Awaited<ReturnType<typeof buildSpecial>>;
   statusConditions: ReturnType<typeof buildStatusConditions>;
   effortLevels: ReturnType<typeof buildEffortLevels>;

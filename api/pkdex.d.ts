@@ -5,6 +5,12 @@ import type { DataReader } from './source.js';
 /** Builds a client over the entry's default reader. `createDex` in each entry point is this with its own reader. */
 export declare function createClient(defaultReader: () => DataReader, options?: DexOptions): Dex;
 
+// ===== competitive.d.ts =====
+import type { Core } from './core.js';
+import type { CompetitiveNamespace } from './dex.js';
+/** `competitive/`, read only by these calls. */
+export declare function buildCompetitive(core: Core): CompetitiveNamespace;
+
 // ===== conquest.d.ts =====
 import type { Core } from './core.js';
 import type { ConquestNamespace } from './dex.js';
@@ -42,7 +48,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -249,6 +255,12 @@ export type CapAbilityRow = Omit<AbilityRow, 'introducedIn'>;
 export interface CapItemRow extends Head {
     introducedIn: Generation;
 }
+/** Showdown's tiers, formats and ability ratings. They are dated opinion, apart from every record, and on the dex only. */
+export interface CompetitiveNamespace {
+    tiers(ruleset: CompetitiveRuleset, options?: CallOptions): Promise<DeepReadonly<TierFile> | undefined>;
+    formats(options?: CallOptions): Promise<DeepReadonly<FormatsFile> | undefined>;
+    abilityRatings(options?: CallOptions): Promise<DeepReadonly<AbilityRatingsFile> | undefined>;
+}
 /** Smogon's fan-made Create-A-Pokémon entries. No ordinary lookup, list or index holds them. */
 export interface CapNamespace {
     species: Lookup<CapSpecies, CapSpeciesRow, SpeciesId>;
@@ -258,6 +270,7 @@ export interface CapNamespace {
     items: Lookup<CapItem, CapItemRow, ItemId>;
     learnsets: CapLearnsetsNamespace;
     evolution: CapEvolutionNamespace;
+    tiers(options?: CallOptions): Promise<DeepReadonly<CapTiersFile> | undefined>;
 }
 export interface SpecialRow extends Head {
     num: number;
@@ -473,6 +486,7 @@ export interface Dex {
     sprites: SpritesNamespace;
     evolution: EvolutionNamespace;
     cap: CapNamespace;
+    competitive: CompetitiveNamespace;
     /** Pokéstar props and MissingNo. No ordinary lookup, list or index holds them. */
     special: Lookup<SpecialEntry, SpecialRow>;
     /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
@@ -4471,6 +4485,176 @@ export interface SpecialEntry {
      * @source derived
      */
     sourceIds: SourceIds;
+}
+/** A Showdown tier string, kept as written: `(OU)` is not `OU`. `Illegal` is never stored. */
+export type CompetitiveTier = 'AG' | 'Uber' | '(Uber)' | '(AG)' | 'OU' | '(OU)' | 'UUBL' | 'UU' | 'RUBL' | 'RU' | 'NUBL' | 'NU' | 'PUBL' | 'PU' | 'ZUBL' | 'ZU' | 'NFE' | 'LC' | 'DUber' | '(DUber)' | 'DOU' | '(DOU)' | 'DBL' | 'DUU' | '(DUU)' | 'Unreleased' | 'CAP' | 'CAP NFE' | 'CAP LC';
+/** A generation, `'1'` to `'9'`, or a real game that Showdown gives its own tiers, by the ID that formats name in `mod`. */
+export type CompetitiveRuleset = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'gen1stadium' | 'gen3rs' | 'gen3frlg' | 'gen4pt' | 'gen5bw1' | 'gen6xy' | 'gen7sm' | 'gen7letsgo' | 'gen8bdsp' | 'gen8dlc1' | 'gen9predlc' | 'gen9dlc1' | 'champions' | 'championsregmb';
+/** The tiers of one forme in one ruleset. A slot Showdown calls `Illegal` or does not state is left out. */
+export interface TierSlots {
+    /**
+     * The singles tier.
+     * @source showdown
+     */
+    singles?: CompetitiveTier;
+    /**
+     * The doubles tier, only where the row that applies states one.
+     * @source showdown
+     */
+    doubles?: CompetitiveTier;
+    /**
+     * The National Dex tier, only where the row that applies states one.
+     * @source showdown
+     */
+    nationalDex?: CompetitiveTier;
+}
+/** The tiers of one ruleset, `competitive/tiers/{ruleset}.json`. */
+export interface TierFile {
+    /**
+     * The date of the last Showdown change to a file the competitive data is read from, `YYYY-MM-DD`.
+     * @source showdown
+     */
+    asOf: string;
+    /**
+     * The ruleset of the file.
+     * @source derived
+     */
+    ruleset: CompetitiveRuleset;
+    /**
+     * Showdown names with a tier that the pinned `@pkmn` packages do not know yet, so they are left out.
+     * @source showdown
+     */
+    unmatched?: string[];
+    /**
+     * Tiers by forme ID. A forme with no usable tier is left out.
+     * @source showdown
+     */
+    formes: Record<FormeId, TierSlots>;
+}
+/** A way to play on Showdown. Its lists alone never tell whether a team is legal. */
+export interface Format {
+    /**
+     * Showdown's name, such as `[Gen 9] OU`.
+     * @source showdown
+     */
+    name: string;
+    /**
+     * The mod the format runs on, which names a tier file where it is not a whole generation.
+     * @source showdown
+     */
+    mod: string;
+    /**
+     * The battle type, such as `doubles`. Left out for singles.
+     * @source showdown
+     */
+    gameType?: string;
+    /**
+     * Showdown's description, which may hold HTML.
+     * @source showdown
+     */
+    description?: string;
+    /**
+     * The team generator, such as `random`, where players do not bring a team.
+     * @source showdown
+     */
+    team?: string;
+    /**
+     * The rules in force, as Showdown's strings. A string that starts with `!` removes a rule.
+     * @source showdown
+     */
+    rules: string[];
+    /**
+     * What the format bans: names, tiers and tags, as Showdown writes them.
+     * @source showdown
+     */
+    bans: string[];
+    /**
+     * What the format allows again.
+     * @source showdown
+     */
+    unbans: string[];
+    /**
+     * What a team may bring only a limited number of.
+     * @source showdown
+     */
+    restricted: string[];
+    /**
+     * Set where the format also has rules written as code, so its lists are incomplete.
+     * @source derived
+     */
+    hasCodeRules?: true;
+}
+/** A named rule that formats use. */
+export interface FormatRule {
+    /**
+     * Showdown's name, as format rule lists write it.
+     * @source showdown
+     */
+    name: string;
+    /**
+     * What the rule does.
+     * @source showdown
+     */
+    description: string;
+    /**
+     * The rules it includes.
+     * @source showdown
+     */
+    rules?: string[];
+    /**
+     * What it bans.
+     * @source showdown
+     */
+    bans?: string[];
+}
+/** `competitive/formats.json`. */
+export interface FormatsFile {
+    /**
+     * As `TierFile.asOf`.
+     * @source showdown
+     */
+    asOf: string;
+    /**
+     * Formats by Showdown's format ID, such as `gen9ou`.
+     * @source showdown
+     */
+    formats: Record<string, Format>;
+    /**
+     * Rules by Showdown's rule ID.
+     * @source showdown
+     */
+    rules: Record<string, FormatRule>;
+}
+/** `competitive/ability-ratings.json`. */
+export interface AbilityRatingsFile {
+    /**
+     * As `TierFile.asOf`.
+     * @source showdown
+     */
+    asOf: string;
+    /**
+     * For each of Generations 3 to 9, a score from -1 to 5 by ability ID.
+     * @source showdown
+     */
+    byGeneration: Record<string, Record<AbilityId, number>>;
+}
+/** `cap/tiers.json`: the tiers and ability ratings of the CAP entries. */
+export interface CapTiersFile {
+    /**
+     * As `TierFile.asOf`.
+     * @source showdown
+     */
+    asOf: string;
+    /**
+     * CAP forme tiers by ruleset and forme ID.
+     * @source showdown
+     */
+    rulesets: Record<string, Record<FormeId, TierSlots>>;
+    /**
+     * CAP ability ratings by generation and ability ID.
+     * @source showdown
+     */
+    abilityRatings: Record<string, Record<AbilityId, number>>;
 }
 export {};
 

@@ -135,4 +135,5 @@ for (const id of Object.keys(paged).sort(compareCodeUnits)) await save(id, paged
 await save('meta', fetched.meta!.value);
 const bulbapedia = fetched.bulbapedia!.value as BulbapediaData;
 bulbapedia.extracts = await trimDescriptionPages(bulbapedia.extracts);
-for (const key of ADAPTER_KEYS) await save(ADAPTERS[key].fixture, key === 'sprites' ? spriteTree : fetched[key]!.value);
+// Competitive data stays at the Showdown commit `@pkmn/sim` was built from, which its test compares it with.
+for (const key of ADAPTER_KEYS.filter(k => k !== 'showdownCompetitive')) await save(ADAPTERS[key].fixture, key === 'sprites' ? spriteTree : fetched[key]!.value);

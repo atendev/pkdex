@@ -9,6 +9,7 @@ import { STRICT_STALE } from '../checks/stale';
 import { beginExceptionSession, endExceptionSession, loadAllExceptions } from './exceptions';
 import { createGraphqlClient, type GraphqlClient } from './graphql';
 import { checkPkmnLockfile, type PkmnVersions } from './lockfile';
+import { lostMatches } from '../build/competitive';
 import {
   buildBuildManifest, buildSourceManifest, MANIFESTS_DIR, readBuildManifest, serializeManifest, writeManifests,
   type SourceManifest,
@@ -149,7 +150,8 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
       for (const id of writeGolden(data, join(env.root, 'tests/golden'))) say(`  golden ${id} rewritten`);
     }
     const gate = validate({ ...gateInput, goldenDir: join(env.root, 'tests/golden') });
-    report.findings = [...fillFindings, ...gate.findings];
+    const lostFindings = lostMatches(previous?.competitiveMatched ?? [], (data.get('competitiveUnmatched') ?? []) as string[]);
+    report.findings = [...fillFindings, ...lostFindings, ...gate.findings];
     report.missing = collectMissing(data);
     for (const set of exceptions) {
       if (set.check in STRICT_STALE) continue;
@@ -218,7 +220,7 @@ export async function runBuild(cli: CliOptions, env: BuildEnv): Promise<BuildRes
       await writeFile(join(reportDir, 'learnset-cross-check.md'), crossCheck);
     }
     const sourceText = serializeManifest(sourceManifest);
-    await writeManifests(manifestsDir, sourceText, serializeManifest(buildBuildManifest(sourceText, entities, written)));
+    await writeManifests(manifestsDir, sourceText, serializeManifest(buildBuildManifest(sourceText, entities, written, data.get('competitiveMatched') as string[] | undefined)));
     say(`  wrote ${written.length} files to ${outDir}`);
 
     report.status = 'passed';

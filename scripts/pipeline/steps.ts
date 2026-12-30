@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildCap } from '../build/cap';
+import { buildCompetitive } from '../build/competitive';
 import { buildSpecial } from '../build/special';
 import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
@@ -266,6 +267,15 @@ export const STEPS: readonly Step[] = [
     async run() {
       const crosswalk = await loadRepoCrosswalk();
       return { cap: await buildCap(crosswalk), special: await buildSpecial(crosswalk, await loadJson('tables/special-version-groups.json')) };
+    },
+  }),
+  step({
+    name: 'competitive',
+    inputs: ['rawShowdownCompetitive', 'formes', 'abilities', 'cap', 'special'],
+    outputs: ['competitive', 'competitiveMatched', 'competitiveUnmatched', 'competitiveFindings'],
+    run(bag) {
+      const built = buildCompetitive({ source: bag.rawShowdownCompetitive, formes: bag.formes, abilities: bag.abilities, cap: bag.cap, special: bag.special });
+      return { competitive: built.competitive, competitiveMatched: built.matched, competitiveUnmatched: built.unmatched, competitiveFindings: built.findings };
     },
   }),
   step({
@@ -1037,6 +1047,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   natures: 'natures.json',
   cap: 'cap.json',
   special: 'special.json',
+  competitive: 'competitive.json',
   pokedexes: 'pokedexes.json',
   speciesPokedexes: 'species-pokedexes.json',
   pokedexCoverage: 'pokedex-coverage.json',

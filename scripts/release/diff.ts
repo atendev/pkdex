@@ -16,7 +16,7 @@ export function pathPattern(path: string): string {
   const parts = path.split('/');
   const file = parts[parts.length - 1]!;
   if (parts.length === 1 || file === 'index.json') return path;
-  if ((parts[0] === 'indexes' || parts[0] === 'conquest') && parts.length === 2) return path;
+  if ((parts[0] === 'indexes' || parts[0] === 'conquest' || parts[0] === 'competitive') && parts.length === 2) return path;
   if (parts[0] === 'cap' && parts[1] === 'indexes') return path;
   return `${[...parts.slice(0, -1), '*.json'].join('/')}`;
 }

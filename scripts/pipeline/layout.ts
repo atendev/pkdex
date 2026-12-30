@@ -2,6 +2,7 @@ import { buildItemHolders, buildVersionGroupIndexes, INDEX_FIELDS } from '../bui
 import { checkItemHolders, checkVersionGroupIndexes } from '../checks/indexes';
 import { collectIds } from '../release/diff';
 import type { CapBuild } from '../build/cap';
+import type { Competitive } from '../build/competitive';
 import { checkApart } from '../checks/apart';
 import type { SpecialEntry } from '../schema/apart';
 import { flattenRenames, type RenameEntry } from './renames';
@@ -243,6 +244,14 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   const special = get<Record<string, SpecialEntry>>('special');
   findings.push(...checkApart({ cap, special, species, formes, moves, abilities, items: get<Records>('items'), conquestAbilities: get<Records>('conquestAbilities'), files }));
   writeCap(cap);
+  const competitive = get<Partial<Competitive>>('competitive');
+  for (const [ruleset, file] of Object.entries(competitive.tiers ?? {})) put(`competitive/tiers/${ruleset}.json`, file);
+  if (competitive.formats) {
+    put('competitive/formats.json', competitive.formats);
+    put('competitive/ability-ratings.json', competitive.abilityRatings);
+    put('cap/tiers.json', competitive.capTiers);
+    counts.competitiveFormats = Object.keys(competitive.formats.formats).length;
+  }
   for (const id of sortedKeys(special)) put(`special/${id}.json`, special[id]);
   writeEntities('special', special, sortedKeys(special).map(id => ({ ...head(special[id] as Rec), ...pick(special[id] as Rec, ['num', 'kind', 'types', 'versionGroups', 'formeOf']) })));
 

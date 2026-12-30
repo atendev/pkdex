@@ -20,6 +20,7 @@ test('species.get, formes.list and dex.at read only what they always read', asyn
   await dex.abilities.get('static');
   await dex.moves.list();
   expect(every.filter(path => path.startsWith('conquest/'))).toEqual([]);
+  expect(every.filter(path => path.startsWith('competitive/') || path === 'cap/tiers.json')).toEqual([]);
 });
 
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {

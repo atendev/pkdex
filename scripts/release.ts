@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseAliases, parseRecords } from './docs/records';
+import { cloneShowdownCompetitive, competitiveHashes } from './history/showdownCompetitiveSource';
 import { PAGES } from './docs/schema';
 import { SCHEMA_VERSION } from './pipeline/build';
 import { POKEAPI_META_URL } from './pipeline/sources';
@@ -62,7 +63,8 @@ async function liveSourceState() {
   const hash = ((await meta.json()) as { hash: string }).hash;
   const ls = spawnSync('git', ['ls-remote', 'https://github.com/PokeAPI/sprites', 'HEAD'], { encoding: 'utf8' });
   if (ls.status !== 0) throw new Error(`git ls-remote failed: ${ls.stderr.trim()}`);
-  return { pkmn, pokeapiHash: hash, spritesCommit: ls.stdout.split(/\s/)[0] ?? null };
+  const showdownFiles = competitiveHashes(await cloneShowdownCompetitive());
+  return { pkmn, pokeapiHash: hash, spritesCommit: ls.stdout.split(/\s/)[0] ?? null, showdownFiles };
 }
 
 async function cmdCheck(argv: string[]) {
