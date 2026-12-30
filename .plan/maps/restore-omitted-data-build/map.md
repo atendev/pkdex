@@ -37,6 +37,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship tiers, formats and ability ratings, read weekly](./tickets/011-competitive-files.md): `dex.competitive` and `dex.cap.tiers()` ship Showdown's data from one parsed commit that `release check` watches; `hasCodeRules` marks 51 formats, not 48.
 - [Ship status conditions as data](./tickets/015-status-rules.md): `dex.statusConditions` holds 14 statuses with `no-source` markers for unstated values; `Move.cures` and `Forme.revertsOn` ship, and `manifests/` still need a fresh-source build.
 - [Add presence states, old names and bag pockets](./tickets/014-creature-presence-values.md): the new presence values, older names through `aliases.json`, bag pocket by generation and National Pokédex groups ship; 89 Champions abilities read `absent`.
+- [Ship random-battle sets](./tickets/012-random-battles.md): `dex.competitive.randomBattles` and `dex.cap.randomBattles` ship 28 files from the same Showdown commit as the tiers; Draft Factory is an index and parts of 250.
+- [Ship stat formulas and battle constants](./tickets/016-stat-battle-rules.md): `dex.statRules` and `dex.battleRules` ship the numbers by version group, 13 moves gain Plus Move effects, Curse gains its Ghost HP cost, and `manifests/` still need a fresh-source build.
+- [Ship one-time Pokémon and event gifts](./tickets/017-one-time-pokemon.md): `dex.encounters.special`, Shadow `places` and event gifts ship; Sword and Shield weather rows ship only with fixed IVs or moves, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 

@@ -17,3 +17,6 @@
 | 011 Tiers, formats and ratings | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 13.7M | $4.38 |
 | 014 Presence states and old names | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 30.7M | $7.99 |
 | 015 Status conditions | task | claude-sonnet-5-6 | medium | default | 3 | none | 11.2M | $3.79 |
+| 012 Random-battle sets | task | claude-sonnet-5-6 | medium | default | 1 | none | 9.2M | $2.99 |
+| 016 Stat formulas and constants | task | claude-sonnet-5-6 | medium | default | 2 | none | 15.5M | $5.07 |
+| 017 One-time Pokémon and gifts | task | claude-sonnet-5-6 | medium | default | 4 | none | 62.8M | $20.49 |
