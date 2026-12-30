@@ -2,6 +2,8 @@
 type: task
 blocked_by: [002-loading-and-limits, 005-contests-berries, 007-missing-items]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-30T17:16:48Z
 ---
 
 # Ship cooking data
