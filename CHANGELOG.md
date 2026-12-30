@@ -4,6 +4,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+- CAP, Pokéstar and MissingNo. (additive). `dex.cap` has `species`, `formes`, `moves`, `abilities`, `items`, `learnsets` and `evolution` for Smogon's fan-made Create-A-Pokémon entries. `dex.special` holds the 17 Pokéstar entries and MissingNo. Ordinary lookups, lists and counts leave all of them out.
 - Species and item facts (additive). `Species.habitat` (also a `species.list` filter) and `Species.genderDifferences`. `Forme.mother`, `Forme.cannotDynamax`, `Forme.eventOnly`, `Forme.simulatorEncounters` and `Forme.hiddenAbilityMaleOnly` (history, Generation 5). Events gain `versionGroup` and `emeraldEgg`, and `Appearance` gains `events`, `eventOnly` and `simulatorEncounters`. `Item.boosts` and `Item.ignoresKlutz`. `Nature.likedFlavor`, `Nature.dislikedFlavor`, `Nature.pokeathlon` and `Nature.battlePalace`.
 - Data: `fling` is filled from PokeAPI's power for the items `@pkmn` gives none for, and Flower Sweet's is 10 (`@pkmn` gives 0).
 - Data: Berserk Gene is an item (`berserk-gene`), and Mewtwo has its wild held item row in Gold, Silver and Crystal.

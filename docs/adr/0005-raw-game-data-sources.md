@@ -504,3 +504,7 @@ Both are numbers and ids from files this decision already allows.
 - **Pokéwalker moves:** the species and four move numbers of each slot of `PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl`, for the `pokewalker` learn method.
 
 This replaces "no other field of that table is read" in the update on Legends: Z-A base experience.
+
+## Update 2026-12-30: CAP and special entries
+
+This adds no new source. `data/cap/` and `data/special/` are read from the pinned `@pkmn/dex` and `@pkmn/sim` packages. `versionGroups` of special entries comes from `tables/special-version-groups.json`.

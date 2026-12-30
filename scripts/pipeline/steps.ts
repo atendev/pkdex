@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
+import { buildCap } from '../build/cap';
+import { buildSpecial } from '../build/special';
 import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
@@ -244,6 +246,15 @@ export const STEPS: readonly Step[] = [
     inputs: ['rawNatures', 'rawNatureTraits'],
     outputs: ['natures'],
     run: async bag => ({ natures: buildNatures(bag.rawNatures, bag.rawNatureTraits, await loadRepoCrosswalk()) }),
+  }),
+  step({
+    name: 'apart',
+    inputs: [],
+    outputs: ['cap', 'special'],
+    async run() {
+      const crosswalk = await loadRepoCrosswalk();
+      return { cap: await buildCap(crosswalk), special: await buildSpecial(crosswalk, await loadJson('tables/special-version-groups.json')) };
+    },
   }),
   step({
     name: 'status-conditions',
@@ -967,6 +978,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   dropTiers: 'drop-tiers.json',
   moves: 'moves.json',
   natures: 'natures.json',
+  cap: 'cap.json',
+  special: 'special.json',
   pokedexes: 'pokedexes.json',
   speciesPokedexes: 'species-pokedexes.json',
   pokedexCoverage: 'pokedex-coverage.json',

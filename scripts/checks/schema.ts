@@ -1,3 +1,5 @@
+import { Id } from '../schema/primitives.ts';
+import { CapAbilitySchema, CapEvolutionChainSchema, CapFormeSchema, CapItemSchema, CapMoveSchema, CapSpeciesSchema, SpecialSchema } from '../schema/apart.ts';
 import type { ZodType } from 'zod';
 import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, FormeEncounterSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
@@ -8,6 +10,16 @@ export interface SchemaBinding {
   schema: ZodType;
   mode: 'record' | 'whole';
 }
+const CapSchema = z.object({
+  species: z.record(Id, CapSpeciesSchema),
+  formes: z.record(Id, CapFormeSchema),
+  moves: z.record(Id, CapMoveSchema),
+  abilities: z.record(Id, CapAbilitySchema),
+  items: z.record(Id, CapItemSchema),
+  learnsets: z.record(Id, ENTITY_SCHEMAS.learnset),
+  evolutionChains: z.record(Id, CapEvolutionChainSchema),
+}).strict();
+
 
 /** Output name to schema. Outputs without a runtime schema yet (the legacy `pokemon` output and the pokedex indexes) are not listed. */
 export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
@@ -37,6 +49,8 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   formeDrops: { schema: z.array(DropSchema), mode: 'record' },
   dropTiers: { schema: z.array(DropTierSchema), mode: 'whole' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
+  cap: { schema: CapSchema, mode: 'whole' },
+  special: { schema: SpecialSchema, mode: 'record' },
   presence: { schema: ENTITY_SCHEMAS.presenceRoster, mode: 'record' },
 };
 

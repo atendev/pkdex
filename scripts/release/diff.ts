@@ -25,7 +25,7 @@ export const pathPatterns = (paths: Iterable<string>): string[] => sorted([...pa
 /** Entity type of a data path: the directory (or file stem) it lives under. Indexes and bookkeeping files have none. */
 export function typeOfPath(path: string): string | null {
   const parts = path.split('/');
-  if (parts[0] === 'indexes') return null;
+  if (parts[0] === 'indexes' || (parts[0] === 'cap' && parts[1] === 'indexes')) return null;
   if (parts.length === 1) {
     const stem = path.replace(/\.json$/, '');
     return path.endsWith('.json') && !['meta', 'manifest', 'renames', 'machines'].includes(stem) ? stem : null;

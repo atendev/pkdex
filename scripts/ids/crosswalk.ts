@@ -4,7 +4,9 @@ import { ID_PATTERN } from './toId.ts';
 
 /** PokeAPI resources that take crosswalk entries (spec 5.5). Closed resources must resolve every row. */
 export const CLOSED_RESOURCES = ['pokemon', 'pokemon-species', 'pokemon-form', 'move', 'ability', 'type', 'nature', 'egg-group', 'pokedex'] as const;
-export const RESOURCES = [...CLOSED_RESOURCES, 'item'] as const;
+/** CAP and special names, renamed where an ordinary record takes the ID. Their rows are @pkmn names, not PokeAPI ones. */
+export const APART_RESOURCES = ['cap-species', 'cap-move', 'cap-ability', 'cap-item', 'special'] as const;
+export const RESOURCES = [...CLOSED_RESOURCES, 'item', ...APART_RESOURCES] as const;
 export type Resource = (typeof RESOURCES)[number];
 
 const id = z.string().regex(ID_PATTERN);

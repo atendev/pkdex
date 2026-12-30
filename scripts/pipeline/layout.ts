@@ -1,6 +1,9 @@
 import { buildItemHolders, buildVersionGroupIndexes, INDEX_FIELDS } from '../build/indexes';
 import { checkItemHolders, checkVersionGroupIndexes } from '../checks/indexes';
 import { collectIds } from '../release/diff';
+import type { CapBuild } from '../build/cap';
+import { checkApart } from '../checks/apart';
+import type { SpecialEntry } from '../schema/apart';
 import { flattenRenames, type RenameEntry } from './renames';
 import type { SourceTrust } from '../../src/records.ts';
 import { ID_PATTERN } from '../ids/toId.ts';
@@ -81,6 +84,33 @@ export function buildLayout(input: LayoutInput): LayoutResult {
     }
     put(`${dir}/index.json`, rows);
     dirIds.set(dir, ids);
+  };
+
+  /** `cap/` mirrors the ordinary layout, so the client reads it with the same code. */
+  const writeCap = (cap: Partial<CapBuild>) => {
+    const records = (value: object | undefined) => (value ?? {}) as Records;
+    const speciesOfCap = records(cap.species);
+    const formesOfCap = records(cap.formes);
+    const chains = records(cap.evolutionChains);
+    for (const id of sortedKeys(speciesOfCap)) put(`cap/species/${id}.json`, { species: speciesOfCap[id], formes: (speciesOfCap[id]!.formes as string[]).map(f => formesOfCap[f]) });
+    writeEntities('cap/species', speciesOfCap, sortedKeys(speciesOfCap).map(id => ({ ...head(speciesOfCap[id]!), ...pick(speciesOfCap[id]!, INDEX_FIELDS.species!) })), 'cap.species');
+    put('cap/formes/index.json', sortedKeys(formesOfCap).map(id => ({ ...head(formesOfCap[id]!), ...pick(formesOfCap[id]!, INDEX_FIELDS.formes!) })));
+    counts['cap.formes'] = Object.keys(formesOfCap).length;
+    for (const [dir, value] of [['moves', cap.moves], ['abilities', cap.abilities], ['items', cap.items]] as const) {
+      const own = records(value);
+      for (const id of sortedKeys(own)) put(`cap/${dir}/${id}.json`, own[id]);
+      writeEntities(`cap/${dir}`, own, sortedKeys(own).map(id => ({ ...head(own[id]!), ...pick(own[id]!, INDEX_FIELDS[dir]!) })), `cap.${dir}`);
+    }
+    const learnsetsOfCap = records(cap.learnsets);
+    for (const id of sortedKeys(learnsetsOfCap)) put(`cap/learnsets/${id}.json`, learnsetsOfCap[id]);
+    counts['cap.learnsets'] = Object.keys(learnsetsOfCap).length;
+    const chainOf: Record<string, string> = {};
+    for (const root of sortedKeys(chains)) {
+      put(`cap/evolution-chains/${root}.json`, chains[root]);
+      for (const s of chains[root]!.species as string[]) chainOf[s] = root;
+    }
+    put('cap/indexes/forme-species.json', Object.fromEntries(sortedKeys(formesOfCap).map(id => [id, formesOfCap[id]!.species])));
+    put('cap/indexes/species-chain.json', Object.fromEntries(sortedKeys(chainOf).map(k => [k, chainOf[k]!])));
   };
 
   // Root single files.
@@ -191,6 +221,13 @@ export function buildLayout(input: LayoutInput): LayoutResult {
     const listed = index.map(r => r.id);
     if (listed.length !== ids.length || listed.some((id, i) => id !== ids[i])) err('layout-index', `${dir}/index.json does not list exactly the files in ${dir}/`);
   }
+
+  const cap = get<Partial<CapBuild>>('cap');
+  const special = get<Record<string, SpecialEntry>>('special');
+  findings.push(...checkApart({ cap, special, species, formes, moves, abilities, items: get<Records>('items'), files }));
+  writeCap(cap);
+  for (const id of sortedKeys(special)) put(`special/${id}.json`, special[id]);
+  writeEntities('special', special, sortedKeys(special).map(id => ({ ...head(special[id] as Rec), ...pick(special[id] as Rec, ['num', 'kind', 'types', 'versionGroups', 'formeOf']) })));
 
   put('meta.json', { schemaVersion: input.meta.schemaVersion, dataVersion: input.meta.dataVersion, generatedAt: input.meta.generatedAt, sources: input.meta.sources, trust: input.meta.trust, counts: Object.fromEntries(sortedKeys(counts).map(k => [k, counts[k]!])) });
   files.set('NOTICE', input.notices.notice);

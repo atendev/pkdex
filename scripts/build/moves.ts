@@ -107,6 +107,36 @@ export function moveEffectFields(m: PkmnMove, context: MoveContext) {
   };
 }
 
+/** Reads a move's `zMove` and `maxMove` fields, with the Max moves taken from `moves`. */
+function zAndMaxReader(moves: readonly PkmnMove[]) {
+  const maxByType = new Map<string, string>();
+  for (const m of moves) {
+    if (m.isMax !== true || m.category === 'Status') continue;
+    if (maxByType.has(toId(m.type))) throw new Error(`two Max moves of type ${m.type}`);
+    maxByType.set(toId(m.type), toId(m.name));
+  }
+  const guard = moves.find(m => m.isMax === true && m.category === 'Status');
+  if (!guard) throw new Error('no status Max move');
+  const maxGuard = toId(guard.name);
+  return (m: PkmnMove): Pick<Move, 'zMove' | 'maxMove'> => {
+    const zMove = isBaseMove(m) && m.zMove ? {
+      ...(m.zMove.basePower ? { power: m.zMove.basePower } : {}),
+      ...(m.zMove.boost ? { boost: m.zMove.boost as Record<string, number> } : {}),
+      ...(m.zMove.effect ? { effect: m.zMove.effect } : {}),
+    } : undefined;
+    let maxMove: Move['maxMove'];
+    if (isBaseMove(m) && m.category === 'Status') maxMove = { move: maxGuard };
+    else if (isBaseMove(m) && m.maxMove?.basePower) {
+      const move = maxByType.get(toId(m.type));
+      if (!move) throw new Error(`move ${m.id}: no Max move of type ${m.type}`);
+      maxMove = { power: m.maxMove.basePower, move };
+    }
+    return { ...(zMove && Object.keys(zMove).length > 0 ? { zMove } : {}), ...(maxMove ? { maxMove } : {}) };
+  };
+}
+
+export const zAndMaxOf = (m: PkmnMove) => zAndMaxReader(moveCandidates())(m);
+
 /**
  * `introducedIn` is `@pkmn`'s `gen`, except for the moves `tables/move-introduced-in.json` lists. An entry for a move `@pkmn` already
  * gives that generation, or for a move that does not exist, throws, so the table cannot go stale.
@@ -130,14 +160,7 @@ export function buildMoves(
   const shadowNames = new Set(shadow?.rows.map(r => r.name));
   const names = pokeapiNames('move', rows.filter(r => !shadowNames.has(r.name)), new Set(ids.keys()), crosswalk);
 
-  const maxByType = new Map<string, string>();
-  for (const [id, m] of ids) {
-    if (m.isMax !== true || m.category === 'Status') continue;
-    if (maxByType.has(toId(m.type))) throw new Error(`two Max moves of type ${m.type}`);
-    maxByType.set(toId(m.type), id);
-  }
-  const maxGuard = [...ids].find(([, m]) => m.isMax === true && m.category === 'Status')?.[0];
-  if (!maxGuard) throw new Error('no status Max move');
+  const zAndMaxOf = zAndMaxReader([...ids.values()]);
 
   const out: Record<string, Move> = {};
   for (const id of [...ids.keys()].sort()) {
@@ -147,18 +170,6 @@ export function buildMoves(
     const simulatorTags = simulatorTagsOf(m);
     const effect = redactions.text('move', id, 'effect', desc);
     const shortEffect = redactions.text('move', id, 'shortEffect', shortDesc);
-    const zMove = isBaseMove(m) && m.zMove ? {
-      ...(m.zMove.basePower ? { power: m.zMove.basePower } : {}),
-      ...(m.zMove.boost ? { boost: m.zMove.boost as Record<string, number> } : {}),
-      ...(m.zMove.effect ? { effect: m.zMove.effect } : {}),
-    } : undefined;
-    let maxMove: Move['maxMove'];
-    if (isBaseMove(m) && m.category === 'Status') maxMove = { move: maxGuard };
-    else if (isBaseMove(m) && m.maxMove?.basePower) {
-      const move = maxByType.get(toId(m.type));
-      if (!move) throw new Error(`move ${id}: no Max move of type ${m.type}`);
-      maxMove = { power: m.maxMove.basePower, move };
-    }
     const record = {
       id,
       name: m.name,
@@ -178,8 +189,7 @@ export function buildMoves(
       ...(effect ? { effect } : {}),
       ...(shortEffect ? { shortEffect } : {}),
       ...(m.isZ ? { gimmick: 'z' } : m.isMax ? { gimmick: 'max' } : {}),
-      ...(zMove && Object.keys(zMove).length > 0 ? { zMove } : {}),
-      ...(maxMove ? { maxMove } : {}),
+      ...zAndMaxOf(m),
       ...(typeof m.isZ === 'string' ? { zCrystal: toId(Dex.items.get(m.isZ).name) } : {}),
       ...(typeof m.isMax === 'string' ? { gmaxForme: toId(Dex.species.get(`${m.isMax}-Gmax`).name) } : {}),
     };

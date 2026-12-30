@@ -36,7 +36,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -221,6 +221,37 @@ export interface EvolutionNamespace {
     /** Edges that end at a forme. */
     evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<Evolution>[] | undefined>;
 }
+export interface CapEvolutionNamespace {
+    chain(speciesId: SpeciesId, options?: CallOptions): Promise<DeepReadonly<CapEvolutionChain> | undefined>;
+    evolvesInto(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<CapEvolution>[] | undefined>;
+    evolvesFrom(forme: FormeId | FormeRef, options?: CallOptions): Promise<readonly DeepReadonly<CapEvolution>[] | undefined>;
+}
+/** Index row of `dex.cap.species`. */
+export type CapSpeciesRow = Omit<SpeciesRow, 'tags' | 'habitat'>;
+/** Index row of `dex.cap.formes`. */
+export type CapFormeRow = Omit<FormeRow, 'availability' | 'battleOnly' | 'region' | 'appearances'>;
+export type CapMoveRow = Omit<MoveRow, 'introducedIn'>;
+export type CapAbilityRow = Omit<AbilityRow, 'introducedIn'>;
+export interface CapItemRow extends Head {
+    introducedIn: Generation;
+}
+/** Smogon's fan-made Create-A-Pokémon entries. No ordinary lookup, list or index holds them. */
+export interface CapNamespace {
+    species: Lookup<CapSpecies, CapSpeciesRow, SpeciesId>;
+    formes: Lookup<CapForme, CapFormeRow, FormeId> & Pick<FormesNamespace, 'species'>;
+    moves: Lookup<CapMove, CapMoveRow, MoveId>;
+    abilities: Lookup<CapAbility, CapAbilityRow, AbilityId>;
+    items: Lookup<CapItem, CapItemRow, ItemId>;
+    learnsets: LearnsetsNamespace;
+    evolution: CapEvolutionNamespace;
+}
+export interface SpecialRow extends Head {
+    num: number;
+    kind: 'pokestar' | 'glitch';
+    types: TypeId[];
+    versionGroups: VersionGroupId[];
+    formeOf?: string;
+}
 export interface MachinesNamespace {
     /** The machine item for a move in the view's version group. */
     get(moveId: MoveId, options?: CallOptions): Promise<ItemId | undefined>;
@@ -401,6 +432,9 @@ export interface Dex {
     drops: DropsNamespace;
     sprites: SpritesNamespace;
     evolution: EvolutionNamespace;
+    cap: CapNamespace;
+    /** Pokéstar props and MissingNo. No ordinary lookup, list or index holds them. */
+    special: Lookup<SpecialEntry, SpecialRow>;
     /** A view as of a version group ID or `{ game }`. An unknown ID is `bad-argument`. */
     at(query: VersionGroupId | GameQuery, options?: CallOptions): Promise<View>;
     /** `meta.json`, which carries `dataVersion` and `schemaVersion`. */
@@ -426,8 +460,15 @@ export declare function buildEncounters(core: Core, games: Dex['games'], scope?:
 
 // ===== entities.d.ts =====
 import type { Core } from './core.js';
-import type { CallOptions, Dex, FormesNamespace, ItemsNamespace, PokedexesNamespace } from './dex.js';
+import type { CallOptions, Dex, FormesNamespace, ItemsNamespace, Lookup, PokedexesNamespace } from './dex.js';
 import type { Forme, SpeciesFile } from './records.js';
+type Row = Record<string, unknown> & {
+    id: string;
+    sourceIds: {
+        showdown?: string;
+        pokeapi?: string;
+    };
+};
 interface EntitySpec {
     /** The client namespace. */
     ns: string;
@@ -495,8 +536,20 @@ export declare const SPECS: {
             readonly location: "locations";
         };
     };
+    readonly special: {
+        readonly ns: "special";
+        readonly dir: "special";
+        readonly fields: readonly ["num", "kind", "types", "versionGroups", "formeOf"];
+        readonly refs: {
+            readonly types: "types";
+            readonly versionGroups: "version-groups";
+            readonly formeOf: "special";
+        };
+    };
 };
 export declare function rewriteFilter(core: Core, spec: EntitySpec, filter: Record<string, unknown> | undefined, signal?: AbortSignal): Promise<Record<string, unknown> | undefined>;
+type Fetch<Rec> = (id: string, signal?: AbortSignal) => Promise<Rec | undefined>;
+export declare function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: EntitySpec, fetch: Fetch<Rec>): Lookup<Rec, R, Id>;
 /** The species file of a forme, found through `indexes/forme-species.json`. */
 export declare function speciesOfForme(core: Core, formeId: string, signal?: AbortSignal): Promise<string | undefined>;
 export declare const speciesFile: (core: Core, id: string, signal?: AbortSignal) => Promise<SpeciesFile>;
@@ -3444,6 +3497,62 @@ export interface FormeRef {
 export interface SpeciesFile {
     species: Species;
     formes: Forme[];
+}
+/** A Create-A-Pokémon (CAP) species: fan-made by Smogon, and never part of ordinary data. Fields only PokeAPI fills are not in the type. */
+export type CapSpecies = Pick<Species, 'id' | 'name' | 'sourceIds' | 'introducedIn' | 'eggGroups' | 'genderRatio' | 'color' | 'formes'> & {
+    /** Showdown's negative number. */
+    num: number;
+};
+export type CapForme = Pick<Forme, 'id' | 'name' | 'sourceIds' | 'introducedIn' | 'species' | 'formeName' | 'kind' | 'types' | 'baseStats' | 'abilities' | 'changesFrom' | 'revertsTo' | 'trigger' | 'fixedGender' | 'events' | 'eventOnly'> & {
+    /** In kilograms. */
+    weight: number;
+    /** In metres. */
+    height: number;
+};
+/** A CAP move. No game introduced it, so it has no `introducedIn`. */
+export type CapMove = Omit<StandardMove, 'introducedIn' | 'availability'>;
+export type CapAbility = Omit<Ability, 'introducedIn' | 'availability'>;
+export type CapItem = Pick<Item, 'id' | 'sourceIds' | 'effect' | 'shortEffect' | 'fling' | 'users'> & {
+    name: string;
+    introducedIn: Generation;
+};
+/** Showdown states no friendship threshold, so CAP's friendship condition has no `min`. */
+export type CapCondition = Condition | {
+    kind: 'friendship';
+};
+/** `recordedIn` is empty: no game records a CAP evolution. */
+export type CapEvolutionMethod = Omit<EvolutionMethod, 'conditions'> & {
+    conditions: CapCondition[];
+};
+export type CapEvolution = Omit<Evolution, 'methods'> & {
+    methods: CapEvolutionMethod[];
+};
+export type CapEvolutionChain = Omit<EvolutionChain, 'evolutions'> & {
+    evolutions: CapEvolution[];
+};
+/** A Pokéstar Studios prop or MissingNo. These come from the games, and are not ordinary Pokémon. */
+export interface SpecialEntry {
+    id: string;
+    name: string;
+    kind: 'pokestar' | 'glitch';
+    /** Showdown's number: negative for Pokéstar, `0` for MissingNo. */
+    num: number;
+    /** `bird`, which only MissingNo. has, has no type record. */
+    types: TypeId[];
+    baseStats: StatTable;
+    /** Empty for MissingNo. */
+    abilities: Partial<Forme['abilities']>;
+    height?: number;
+    weight?: number;
+    color?: string;
+    eggGroups: string[];
+    genderRatio: Species['genderRatio'];
+    versionGroups: VersionGroupId[];
+    formeOf?: string;
+    learnset?: MoveId[];
+    events?: FormeEvent[];
+    simulatorTags?: SimulatorTag[];
+    sourceIds: SourceIds;
 }
 export {};
 

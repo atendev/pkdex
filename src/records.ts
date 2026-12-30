@@ -2552,3 +2552,53 @@ export interface SpeciesFile {
   species: Species;
   formes: Forme[];
 }
+
+/** A Create-A-Pokémon (CAP) species: fan-made by Smogon, and never part of ordinary data. Fields only PokeAPI fills are not in the type. */
+export type CapSpecies = Pick<Species, 'id' | 'name' | 'sourceIds' | 'introducedIn' | 'eggGroups' | 'genderRatio' | 'color' | 'formes'> & {
+  /** Showdown's negative number. */
+  num: number;
+};
+
+export type CapForme = Pick<Forme, 'id' | 'name' | 'sourceIds' | 'introducedIn' | 'species' | 'formeName' | 'kind' | 'types' | 'baseStats' | 'abilities' | 'changesFrom' | 'revertsTo' | 'trigger' | 'fixedGender' | 'events' | 'eventOnly'> & {
+  /** In kilograms. */
+  weight: number;
+  /** In metres. */
+  height: number;
+};
+
+/** A CAP move. No game introduced it, so it has no `introducedIn`. */
+export type CapMove = Omit<StandardMove, 'introducedIn' | 'availability'>;
+export type CapAbility = Omit<Ability, 'introducedIn' | 'availability'>;
+export type CapItem = Pick<Item, 'id' | 'sourceIds' | 'effect' | 'shortEffect' | 'fling' | 'users'> & { name: string; introducedIn: Generation };
+
+/** Showdown states no friendship threshold, so CAP's friendship condition has no `min`. */
+export type CapCondition = Condition | { kind: 'friendship' };
+/** `recordedIn` is empty: no game records a CAP evolution. */
+export type CapEvolutionMethod = Omit<EvolutionMethod, 'conditions'> & { conditions: CapCondition[] };
+export type CapEvolution = Omit<Evolution, 'methods'> & { methods: CapEvolutionMethod[] };
+export type CapEvolutionChain = Omit<EvolutionChain, 'evolutions'> & { evolutions: CapEvolution[] };
+
+/** A Pokéstar Studios prop or MissingNo. These come from the games, and are not ordinary Pokémon. */
+export interface SpecialEntry {
+  id: string;
+  name: string;
+  kind: 'pokestar' | 'glitch';
+  /** Showdown's number: negative for Pokéstar, `0` for MissingNo. */
+  num: number;
+  /** `bird`, which only MissingNo. has, has no type record. */
+  types: TypeId[];
+  baseStats: StatTable;
+  /** Empty for MissingNo. */
+  abilities: Partial<Forme['abilities']>;
+  height?: number;
+  weight?: number;
+  color?: string;
+  eggGroups: string[];
+  genderRatio: Species['genderRatio'];
+  versionGroups: VersionGroupId[];
+  formeOf?: string;
+  learnset?: MoveId[];
+  events?: FormeEvent[];
+  simulatorTags?: SimulatorTag[];
+  sourceIds: SourceIds;
+}

@@ -407,7 +407,7 @@ describe('view answers every dex call', () => {
     const { dex } = make();
     const view = (await dex.at('gold-silver' as never)) as unknown as Record<string, unknown>;
     for (const [name, value] of Object.entries(dex)) {
-      if (name === 'at') continue;
+      if (name === 'at' || name === 'cap' || name === 'special') continue; // CAP and special entries are in no game's roster
       expect(Object.keys(view)).toContain(name);
       if (typeof value === 'object') expect(Object.keys(view[name] as object)).toEqual(expect.arrayContaining(Object.keys(value as object)));
     }

@@ -142,7 +142,7 @@ function distributionOf(dex: typeof Dex, e: Omit<Distribution, 'moves'>, where: 
   };
 }
 
-function eventsOf(dex: typeof Dex, learnset: Learnset, where: string): FormeEvent[] | undefined {
+export function eventsOf(dex: typeof Dex, learnset: Learnset, where: string): FormeEvent[] | undefined {
   const out = (learnset.eventData ?? []).map(e => {
     const versionGroup = e.source === undefined ? undefined : EVENT_VERSION_GROUPS[e.source];
     if (e.source !== undefined && versionGroup === undefined) throw new Error(`${where}: unknown event source ${e.source}`);

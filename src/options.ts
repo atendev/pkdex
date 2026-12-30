@@ -56,6 +56,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   learnMethods: CLOSED,
   statusConditions: CLOSED,
   effortLevels: CLOSED,
+  special: LOOKUP,
   learnsets: { get: [1, 'method', 'includeEvents', 'includePrevoEggMoves'], versionGroups: [1] },
   encounters: { forForme: [1], forSpecies: [1] },
   drops: { forForme: [1], forSpecies: [1], levelTiers: [0] },
