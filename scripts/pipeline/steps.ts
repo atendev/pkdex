@@ -8,7 +8,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
-import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber } from '@build/extraLearnsets';
+import { AlphaRowsSchema, buildExtraLearnsets } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
@@ -75,6 +75,9 @@ import { buildUndergroundZones } from '../history/undergroundZones';
 import { buildWildZones, mergeWildZones } from '../history/wildZones';
 import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
+import { buildPlaceSpawns, buildZoneSpawns } from '../history/spawnRows';
+import { movesByNumber } from '@build/extraLearnsets';
+import { OWN_LOCATIONS } from '../build/encounters';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
@@ -512,7 +515,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildPlaceCounts', 'bdspEncounters'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildZoneCounts', 'wildPlaceCounts', 'bdspEncounters'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -525,6 +528,7 @@ export const STEPS: readonly Step[] = [
         heldItemCoverage: bag.heldItemCoverage,
         wildLevelCounts: bag.wildLevelCounts,
         wildPlaceCounts: bag.wildPlaceCounts,
+        wildZoneCounts: bag.wildZoneCounts,
         extraEncounters: bag.bdspEncounters,
       });
       return {
@@ -752,8 +756,8 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'wild-zones',
-    inputs: ['serebii', 'bulbapedia', 'rawPkhexWild', 'speciesSnapshots', 'presence'],
-    outputs: ['formeWildZones', 'wildZoneCounts', 'wildZoneFindings'],
+    inputs: ['serebii', 'bulbapedia', 'rawPkhexWild', 'pkhex', 'moveSnapshots', 'speciesSnapshots', 'presence'],
+    outputs: ['formeWildZones', 'undergroundLevels', 'wildZoneCounts', 'wildZoneFindings'],
     async run(bag) {
       const built = buildWildZones({
         serebii: bag.serebii,
@@ -767,10 +771,22 @@ export const STEPS: readonly Step[] = [
         species: bag.speciesSnapshots,
         roster: new Set(bag.presence['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
       });
+      const spawns = buildZoneSpawns({
+        bulbapedia: bag.bulbapedia,
+        wild: bag.rawPkhexWild,
+        species: bag.speciesSnapshots,
+        rosters: bag.presence,
+        forms: await loadJson('tables/bulbapedia-forms.json'),
+        pkhexMap: bag.pkhex.map,
+        zones: mergeWildZones(built.zones, underground.zones),
+        walker: bag.pkhex.walker,
+        moveByNumber: movesByNumber(bag.moveSnapshots),
+      });
       return {
-        formeWildZones: mergeWildZones(built.zones, underground.zones),
-        wildZoneCounts: { ...built.counts, ...underground.counts },
-        wildZoneFindings: [...built.findings, ...underground.findings],
+        formeWildZones: spawns.rows,
+        undergroundLevels: underground.levels,
+        wildZoneCounts: spawns.counts,
+        wildZoneFindings: [...built.findings, ...underground.findings, ...spawns.findings],
       };
     },
   }),
@@ -790,7 +806,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'wild-places',
-    inputs: ['serebii', 'pkhex', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
+    inputs: ['serebii', 'bulbapedia', 'pkhex', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
     outputs: ['formeWildPlaces', 'wildPlaceCounts', 'wildPlaceFindings'],
     async run(bag) {
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
@@ -803,7 +819,20 @@ export const STEPS: readonly Step[] = [
         locations: new Set(bag.rawLocations.map(l => toId(l.name))),
         allows: key => conflicts.allows(key),
       });
-      return { formeWildPlaces: built.places, wildPlaceCounts: built.counts, wildPlaceFindings: built.findings };
+      const locationNumbers: { entries: { games: string[]; locations: Record<string, string> }[] } = await loadJson('tables/pkhex-locations.json');
+      const spawns = buildPlaceSpawns({
+        serebii: bag.serebii,
+        bulbapedia: bag.bulbapedia,
+        wild: bag.rawPkhexWild,
+        pkhexMap: bag.pkhex.map,
+        species: bag.speciesSnapshots,
+        rosters: bag.presence,
+        forms: await loadJson('tables/bulbapedia-forms.json'),
+        places: built.places,
+        locations: new Map([...OWN_LOCATIONS.map(([id]) => [id, []] as const), ...bag.rawLocations.map(l => [toId(l.name), l.locationareas.map(a => toId(a.name))] as const)]),
+        paldeaNumbers: locationNumbers.entries.find(e => e.games.includes('scarlet'))?.locations ?? {},
+      });
+      return { formeWildPlaces: spawns.rows, wildPlaceCounts: spawns.counts, wildPlaceFindings: [...built.findings, ...spawns.findings] };
     },
   }),
   step({
@@ -1148,6 +1177,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formeWildLevels: 'forme-wild-levels.json',
   formeWildZones: 'forme-wild-zones.json',
   formeWildPlaces: 'forme-wild-places.json',
+  undergroundLevels: 'underground-levels.json',
   formeSpecialEncounters: 'forme-special-encounters.json',
   formeDrops: 'forme-drops.json',
   dropTiers: 'drop-tiers.json',

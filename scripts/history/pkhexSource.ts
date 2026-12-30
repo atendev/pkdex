@@ -55,7 +55,7 @@ export const PKHEX_ARCEUS_BAG_FILE = 'PKHeX.Core/Items/ItemStorage8LA.cs';
  */
 export const PKHEX_WALKER_FILE = 'PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl';
 // The trailing tag changes when a decoder reads more, so an older cached extract is not reused.
-const PKHEX_DIR_KEY = `shadow-locations ${PKHEX_WALKER_FILE} ${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
+const PKHEX_DIR_KEY = `walker-levels shadow-locations ${PKHEX_WALKER_FILE} ${PKHEX_TABLE_DIR}/personal_* ${PKHEX_TABLE_DIR}/personal_za ${PKHEX_ARCEUS_BAG_FILE} ${PKHEX_ARCEUS_PP_FILE} ${PKHEX_GANBARU_FILE} ${Object.values(PKHEX_SHADOW_FILES).join(' ')}`;
 export const PKHEX_FILES: readonly string[] = [...PKHEX_GAMES.map(pkhexTableFile), pkhexTableFile('za'), PKHEX_ARCEUS_PP_FILE, PKHEX_ARCEUS_BAG_FILE, PKHEX_GANBARU_FILE, ...Object.values(PKHEX_SHADOW_FILES), PKHEX_WALKER_FILE, PKHEX_LICENSE_FILE];
 
 /** The fields a table can hold, as the extract names them. `ev` is the packed effort word, six 2-bit counts from the low bit: HP, Attack, Defense, Speed, Special Attack, Special Defense. */
@@ -158,6 +158,9 @@ export interface PkhexShadow {
 /** One Pokéwalker slot: the national number and the move numbers it arrives with. */
 export interface PkhexWalkerSlot {
   species: number;
+  level: number;
+  /** 0 is male, 1 female, 2 none. */
+  gender: number;
   moves: number[];
 }
 
@@ -171,7 +174,9 @@ export function decodeWalker(bytes: Uint8Array): PkhexWalkerSlot[] {
     const species = word(at);
     const moves = [4, 6, 8, 10].map(o => word(at + o)).filter(m => m !== 0);
     if (species < 1 || species > 493 || moves.length === 0) fail(PKHEX_WALKER_FILE, `slot ${i} holds species ${species} with ${moves.length} moves`);
-    return { species, moves };
+    const [level, gender] = [bytes[at + 2]!, bytes[at + 3]!];
+    if (level < 1 || level > 100 || gender > 2) fail(PKHEX_WALKER_FILE, `slot ${i} has level ${level} and gender ${gender}`);
+    return { species, level, gender, moves };
   });
 }
 

@@ -2,18 +2,10 @@ import type { Finding } from '../pipeline/report';
 import type { PkhexWildData } from './pkhexWildSource';
 import { ZONE_PAGES, type Serebii } from './serebii';
 import { squash } from './serebiiSource';
+import type { WildZone } from '../schema/world';
 import type { Rosters } from './entityGate';
 
-/** What a zone list is: the zones the game builds for wild Pokémon to live in, the areas a mass outbreak happens in, or the Grand Underground's biome caves. */
-export type WildZoneKind = (typeof ZONE_PAGES)[keyof typeof ZONE_PAGES]['kind'] | 'grand-underground';
-
-/** One row of `indexes/forme-wild-zones/{formeId}.json`. */
-export interface WildZone {
-  version: string;
-  forme: string;
-  kind: WildZoneKind;
-  zone: string;
-}
+export type { WildZone };
 
 export interface WildZoneInput {
   serebii: Serebii;

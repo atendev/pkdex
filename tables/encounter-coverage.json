@@ -23,8 +23,8 @@
     { "version": "diamond", "status": "present", "added": "2026-12-02" },
     { "version": "pearl", "status": "present", "added": "2026-12-02" },
     { "version": "platinum", "status": "present", "added": "2026-12-02" },
-    { "version": "heartgold", "status": "present", "added": "2026-12-02" },
-    { "version": "soulsilver", "status": "present", "added": "2026-12-02" },
+    { "version": "heartgold", "status": "present", "wildZones": true, "added": "2026-12-02" },
+    { "version": "soulsilver", "status": "present", "wildZones": true, "added": "2026-12-02" },
     { "version": "black", "status": "present", "added": "2026-12-02" },
     { "version": "white", "status": "present", "added": "2026-12-02" },
     { "version": "black-2", "status": "present", "added": "2026-12-02" },
@@ -94,8 +94,10 @@
     {
       "version": "legends-arceus",
       "status": "species-and-levels",
+      "wildPlaces": true,
       "notes": [
         { "note": "No encounter rows. wildLevels holds the lowest and highest level of each forme in the game's wild file (encounter_la). The levels include alpha, space-time distortion and mass outbreak slots.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
+        { "note": "Place rows, not encounters: wildPlaces lists levels, times and weather by place, from spawn tables. There is no rate.", "cite": "Bulbapedia area pages (ADR 0005)" },
         { "note": "PokeAPI has no Hisui encounter data.", "cite": "PokeAPI/pokeapi#1017" }
       ],
       "added": "2026-12-02"
@@ -126,7 +128,7 @@
       "wildPlaces": true,
       "notes": [
         { "note": "No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
-        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for the base game, by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Only a fixed spawn and a Tera battle have a level. There is no method, rate or condition, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
+        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for the base game, by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
       ],
       "added": "2026-12-05"
     },
@@ -136,7 +138,7 @@
       "wildPlaces": true,
       "notes": [
         { "note": "No encounter rows. Scarlet, Violet, The Teal Mask and The Indigo Disk share one wild file (encounter_wild_paldea) with no version or DLC split. wildLevels is that whole file for this game, so a forme may be in the other version only (Oranguru and Passimian are listed for both) or in a DLC area only.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
-        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for the base game, by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Only a fixed spawn and a Tera battle have a level. There is no method, rate or condition, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
+        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for the base game, by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
       ],
       "added": "2026-12-05"
     },
@@ -146,7 +148,7 @@
       "wildPlaces": true,
       "notes": [
         { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
-        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Teal Mask (Kitakami), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Only a fixed spawn and a Tera battle have a level. There is no method, rate or condition, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
+        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Teal Mask (Kitakami), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
       ],
       "added": "2026-12-05"
     },
@@ -156,7 +158,7 @@
       "wildPlaces": true,
       "notes": [
         { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
-        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Teal Mask (Kitakami), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Only a fixed spawn and a Tera battle have a level. There is no method, rate or condition, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
+        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Teal Mask (Kitakami), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
       ],
       "added": "2026-12-05"
     },
@@ -166,7 +168,7 @@
       "wildPlaces": true,
       "notes": [
         { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
-        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Indigo Disk (the Terarium), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Only a fixed spawn and a Tera battle have a level. There is no method, rate or condition, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
+        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Indigo Disk (the Terarium), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
       ],
       "added": "2026-12-05"
     },
@@ -176,7 +178,7 @@
       "wildPlaces": true,
       "notes": [
         { "note": "No wildLevels: the one wild file for the Paldea games has no DLC split, so none is shipped for a DLC game. See scarlet and violet.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" },
-        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Indigo Disk (the Terarium), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Only a fixed spawn and a Tera battle have a level. There is no method, rate or condition, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
+        { "note": "Place rows, not encounters: wildPlaces lists the formes that Serebii's area pages list for The Indigo Disk (the Terarium), by PokeAPI location (PokeAPI has no area for these places), as a wild species of the place, a fixed spawn or a wild Tera battle. Rows from Bulbapedia spawn tables add level ranges, times, terrain and weights, which are not percentages, and PKHeX adds fixed spawns. There is no method or rate, and a page does not split a Pokémon between Scarlet and Violet unless its map has a Scarlet-only or Violet-only layer for it.", "cite": "Serebii Pokéarth area pages, retrieved 2026-12-10 (ADR 0005, ticket 113)" }
       ],
       "added": "2026-12-05"
     },

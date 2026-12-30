@@ -45,33 +45,91 @@ export const WildLevelSchema = z.object({
   maxLevel: z.number().int().min(1).max(100),
 }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
+export const WILD_TIMES = ['morning', 'day', 'evening', 'night'] as const;
+export const WILD_WEATHERS = ['clear', 'sunny', 'cloudy', 'rain', 'thunderstorm', 'snow', 'blizzard', 'fog'] as const;
+export const WILD_TERRAINS = ['land', 'water-surface', 'underwater', 'overland', 'sky', 'air', 'shaking-tree', 'ore-deposit'] as const;
+export type WildTime = (typeof WILD_TIMES)[number];
+export type WildWeather = (typeof WILD_WEATHERS)[number];
+export type WildTerrain = (typeof WILD_TERRAINS)[number];
+
+const Level = z.number().int().min(1).max(100);
+const Percent = z.number().min(0).max(100);
+/** The fields a place row and a zone row share, each left out where the source has no value. */
+const spawnShape = {
+  minLevel: Level.optional(),
+  maxLevel: Level.optional(),
+  alphaMinLevel: Level.optional(),
+  alphaMaxLevel: Level.optional(),
+  fixedAlpha: z.literal(true).optional(),
+  times: z.array(z.enum(WILD_TIMES)).min(1).optional(),
+  weather: z.array(z.enum(WILD_WEATHERS)).min(1).optional(),
+};
+
+/** What has to happen before a Pokéwalker course or a Grand Underground spawn is there. */
+export const UnlockSchema = z.object({
+  watts: z.number().int().positive().optional(),
+  nationalDex: z.literal(true).optional(),
+  move: Id.optional(),
+  badge: Id.optional(),
+  tradedPokemon: z.literal('foreign').optional(),
+  transfer: Id.optional(),
+  eventDownload: z.literal(true).optional(),
+}).strict();
+
+export const WILD_ZONE_KINDS = ['wild-zone', 'mass-outbreak', 'grand-underground', 'pokewalker-course'] as const;
+
 /**
  * One row of `indexes/forme-wild-zones/{formeId}.json`: the forme lives in one zone of Legends: Z-A (`kind` `wild-zone`, zone `wild-zone-<number>`), comes in a mass
- * outbreak in one area of Legends: Arceus (`kind` `mass-outbreak`, zone the area's ID) or appears in one Grand Underground cave of Brilliant Diamond or Shining Pearl (`kind`
- * `grand-underground`, zone the cave's ID). It has no method, rate, level or condition.
+ * outbreak in one area of Legends: Arceus (`mass-outbreak`), appears in one Grand Underground cave of Brilliant Diamond or Shining Pearl (`grand-underground`) or is found on one
+ * Pokéwalker course of HeartGold or SoulSilver (`pokewalker-course`). A Grand Underground cave has a row for its visible spawns and another, with `rare`, for its rare ones.
+ * `rareShare` is the percent of the cave's rare spawns, not a chance of meeting the Pokémon. No row has an encounter rate.
  */
 export const WildZoneSchema = z.object({
   version: Id,
   forme: Id,
-  kind: z.enum(['wild-zone', 'mass-outbreak', 'grand-underground']),
+  kind: z.enum(WILD_ZONE_KINDS),
   zone: Id,
-}).strict();
+  ...spawnShape,
+  gender: Gender.optional(),
+  moves: z.array(Id).min(1).max(4).optional(),
+  rare: z.literal(true).optional(),
+  rareShare: Percent.optional(),
+  unlock: UnlockSchema.optional(),
+}).strict().refine(r => (r.minLevel === undefined) === (r.maxLevel === undefined) && (r.minLevel === undefined || r.minLevel <= r.maxLevel!), 'minLevel and maxLevel come together, in order');
 
-/** The three kinds of row of the place index: the forme is on an area's wild list, is one of its fixed spawns, or is one of its wild Tera battles. */
-export const WILD_PLACE_KINDS = ['wild', 'fixed', 'tera'] as const;
+/** The kinds of row of the place index. */
+export const WILD_PLACE_KINDS = ['wild', 'fixed', 'tera', 'mass-outbreak', 'distortion'] as const;
 
 /**
- * One row of `indexes/forme-wild-places/{formeId}.json`: the forme is at one PokeAPI location (a place with no area of PokeAPI's) of Scarlet, Violet or a DLC game, as a wild
- * species of the place, a fixed spawn or a wild Tera battle. It has no area, method, rate or condition. Only a fixed spawn and a Tera battle give a level, one level, and a
- * `wild` row has none.
+ * One row of `indexes/forme-wild-places/{formeId}.json`: the forme is at one location of Scarlet, Violet, a DLC game or Legends: Arceus, as a wild species of the place, a fixed
+ * spawn, a wild Tera battle, a mass outbreak or a space-time distortion. It has no rate. `level` is the one level Serebii gives a fixed spawn or Tera battle, or PKHeX a fixed
+ * spawn; `minLevel` and `maxLevel` are a spawn table's range, and `scaledMinLevel` and `scaledMaxLevel` the range after the story. `weights` are spawn weights by time, which are
+ * not percentages. A row of a Serebii page alone has no more than `level`.
  */
 export const WildPlaceSchema = z.object({
   version: Id,
   forme: Id,
   location: Id,
   kind: z.enum(WILD_PLACE_KINDS),
-  level: z.number().int().min(1).max(100).optional(),
-}).strict().refine(r => (r.kind === 'wild') === (r.level === undefined), 'only a fixed spawn or a Tera battle has a level');
+  level: Level.optional(),
+  area: Id.optional(),
+  appearance: Id.optional(),
+  ...spawnShape,
+  scaledMinLevel: Level.optional(),
+  scaledMaxLevel: Level.optional(),
+  terrain: z.array(z.enum(WILD_TERRAINS)).min(1).optional(),
+  weights: z.object({ morning: z.number().int().positive(), day: z.number().int().positive(), evening: z.number().int().positive(), night: z.number().int().positive() }).partial().strict().optional(),
+}).strict().refine(r => (r.minLevel === undefined) === (r.maxLevel === undefined) && (r.minLevel === undefined || r.minLevel <= r.maxLevel!), 'minLevel and maxLevel come together, in order');
+
+/**
+ * One row of `underground-levels.json`: the levels of the Grand Underground's wild Pokémon, the same in every cave, by the badges earned or after the Elite Four.
+ */
+export const UndergroundLevelSchema = z.object({
+  badges: z.number().int().min(1).max(8).optional(),
+  eliteFourDefeated: z.literal(true).optional(),
+  minLevel: Level,
+  maxLevel: Level,
+}).strict().refine(r => (r.badges === undefined) !== (r.eliteFourDefeated === undefined), 'a row is for a badge count or for after the Elite Four');
 
 export const SPECIAL_ENCOUNTER_KINDS = ['gift', 'egg', 'trade', 'static'] as const;
 
@@ -126,7 +184,7 @@ export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounte
 export const GameSchema = z.object({
   ...slugBase,
   versionGroup: Id,
-  encounterCoverage: z.object({ status: Coverage, wildLevels: z.enum(WILD_LEVEL_FILES).optional(), wildPlaces: z.literal(true).optional(), notes: CoverageNotes.optional() }).strict(),
+  encounterCoverage: z.object({ status: Coverage, wildLevels: z.enum(WILD_LEVEL_FILES).optional(), wildPlaces: z.literal(true).optional(), wildZones: z.literal(true).optional(), notes: CoverageNotes.optional() }).strict(),
   heldItemCoverage: z.object({ status: z.enum(HELD_ITEM_COVERAGE), notes: CoverageNotes.optional() }).strict(),
 }).strict();
 
@@ -227,6 +285,8 @@ export type WildZone = z.infer<typeof WildZoneSchema>;
 export type Drop = z.infer<typeof DropSchema>;
 export type DropTier = z.infer<typeof DropTierSchema>;
 export type WildPlace = z.infer<typeof WildPlaceSchema>;
+export type Unlock = z.infer<typeof UnlockSchema>;
+export type UndergroundLevel = z.infer<typeof UndergroundLevelSchema>;
 export type SpecialEncounter = z.infer<typeof SpecialEncounterSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type VersionGroup = z.infer<typeof VersionGroupSchema>;

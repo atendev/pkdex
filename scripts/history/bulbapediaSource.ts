@@ -1,3 +1,4 @@
+import { SPAWN_PAGES } from './bulbapediaSpawns';
 import { sortKeys, sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
@@ -87,6 +88,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   ...DESCRIPTION_PAGES,
   ...ENTITY_PAGES,
   ...BERRY_AND_CONTEST_PAGES,
+  ...SPAWN_PAGES,
 };
 
 /** The move names of the Legends: Arceus move list, in page order. */
