@@ -114,7 +114,6 @@ export class Bulbapedia {
       .map(id => ({ id, kind: BDSP_KINDS.get(id) ?? 'area', rows: this.page<BdspExtract>(id).rows }));
   }
 
-  /** The Grand Underground cave pages, in the games' order, each with the zone it is. */
   spawnPages(id: string): readonly SpawnPage[] {
     return this.page(id);
   }
@@ -123,6 +122,7 @@ export class Bulbapedia {
     return this.page(id);
   }
 
+  /** The Grand Underground cave pages, in the games' order, each with the zone it is. */
   bdspCaves(): { id: string; zone: string; rows: readonly BdspRow[]; levels: NonNullable<BdspExtract['levels']> }[] {
     return BDSP_CAVE_TITLES.map(title => {
       const id = bdspPageId(title);
