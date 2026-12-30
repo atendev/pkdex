@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { abilitySlots, AbilityMapSchema, checkPkhex, FormeMapSchema, gameOfGroup, GAME_GROUPS, Pkhex, PKHEX_GROUPS } from '../../scripts/history/pkhex';
 import {
-  decodeArceusBag, decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, pkhexAdapter, PKHEX_ARCEUS_BAG_FILE, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
+  decodeArceusBag, decodeArceusPp, decodeGanbaru, decodePersonal, extractPkhex, fetchPkhexSource, pkhexAdapter, PKHEX_ARCEUS_BAG_FILE, PKHEX_ARCEUS_PP_FILE, PKHEX_GANBARU_FILE, PKHEX_SHADOW_FILES, pkhexTableFile, PKHEX_WALKER_FILE, decodeWalker, PKHEX_COMMIT, PKHEX_FILES, PKHEX_GAMES, PKHEX_LICENSE_FILE, PKHEX_LICENSE_SHA256, type PkhexData, type PkhexGame,
 } from '../../scripts/history/pkhexSource';
 import { buildSourceManifest } from '../../scripts/pipeline/manifest';
 import { SourceCache } from '../../scripts/pipeline/cache';
@@ -46,6 +46,7 @@ const allFiles = (): Record<string, Uint8Array> => ({
   ...Object.fromEntries(PKHEX_GAMES.map(game => [pkhexTableFile(game), blank(game)])),
   // The Scarlet and Violet layout: the same row size and species count.
   [pkhexTableFile('za')]: blank('sv'),
+  [PKHEX_WALKER_FILE]: new Uint8Array([25, 0, 8, 0, 19, 0, 0, 0, 0, 0, 0, 0]),
   [PKHEX_ARCEUS_PP_FILE]: ppSource(),
   [PKHEX_ARCEUS_BAG_FILE]: bagSource(),
   [PKHEX_GANBARU_FILE]: ganbaruSource(),
@@ -160,6 +161,17 @@ describe('decodeGanbaru', () => {
     expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 26 => 2, >= 31 => 3, _ => 0' }))).toThrow('do not fall');
     expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 31 => 3, >= 20 => 1' }))).toThrow('no catch-all');
     expect(() => decodeGanbaru(ganbaruSource({ arms: '>= 31 => 3, < 20 => 1, _ => 0' }))).toThrow('is not understood');
+  });
+});
+
+describe('decodeWalker', () => {
+  test('reads the species and the moves of each slot, and drops empty move places', () => {
+    expect(decodeWalker(new Uint8Array([25, 0, 8, 0, 19, 0, 57, 0, 0, 0, 0, 0]))).toEqual([{ species: 25, moves: [19, 57] }]);
+  });
+
+  test('fails on a part slot and on a slot with no move', () => {
+    expect(() => decodeWalker(new Uint8Array(11))).toThrow('12-byte slots');
+    expect(() => decodeWalker(new Uint8Array([25, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0]))).toThrow('with 0 moves');
   });
 });
 

@@ -843,7 +843,7 @@ export type SimulatorTag = 'true-past' | 'past-unobtainable';
 export type TypeImmunity = 'par' | 'brn' | 'psn' | 'tox' | 'frz' | 'powder' | 'prankster' | 'sandstorm' | 'hail';
 export type SpeciesTag = 'legendary' | 'restricted-legendary' | 'sub-legendary' | 'mythical' | 'baby' | 'ultra-beast' | 'paradox' | 'starter';
 export type FormeKind = 'default' | 'regional' | 'gender' | 'mega' | 'primal' | 'gmax' | 'totem' | 'transformation' | 'alternate';
-export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu';
+export type LearnMethod = 'level-up' | 'machine' | 'tutor' | 'egg' | 'reminder' | 'form-change' | 'train' | 'xd-purification' | 'zygarde-cube' | 'light-ball-egg' | 'stadium-surfing-pikachu' | 'dream-world' | 'pokewalker' | 'alpha';
 export type SpriteVariant = 'front' | 'front-shiny' | 'front-female' | 'front-shiny-female' | 'back' | 'back-shiny' | 'back-female' | 'back-shiny-female';
 export type EncounterCoverage = 'none' | 'partial' | 'present' | 'species-and-levels' | 'species-and-levels-shared';
 /** Whose wild file a game's `WildLevel` rows come from when the game also has encounter rows: its `own`, or one `shared` with other games. */
@@ -3300,8 +3300,8 @@ export interface LearnRecord {
      */
     move: MoveId;
     /**
-     * How the move is learned.
-     * @source pokeapi
+     * How the move is learned. `dream-world` (from `@pkmn/dex`), `pokewalker` and `alpha` (both from PKHeX) are moves a Pokémon arrives with when it is obtained that way.
+     * @source pkmn > pkhex > pokeapi
      */
     method: LearnMethod;
     /**

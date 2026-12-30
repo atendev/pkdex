@@ -4,7 +4,7 @@
 
 A learnset as `learnsets.get` returns it. On disk, `learnsets/{formeId}.json` groups the records by version group and method and stores each as a bare move ID or a tuple; see the [schema guide](./README.md#learnset-tuples).
 
-Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`curated-database`) and [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) and [PKHeX](https://github.com/kwsch/PKHeX) (numbers from the games' own tables) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -20,7 +20,7 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `move` | `MoveId` | yes | `pokeapi` | - | The move that is learned. |
-| `method` | `LearnMethod` | yes | `pokeapi` | - | How the move is learned. |
+| `method` | `LearnMethod` | yes | `pkmn` > `pkhex` > `pokeapi` | - | How the move is learned. `dream-world` (from `@pkmn/dex`), `pokewalker` and `alpha` (both from PKHeX) are moves a Pokémon arrives with when it is obtained that way. |
 | `level` | `number` | no | `pokeapi` | - | Level for a level-up row. |
 | `order` | `number` | no | `pokeapi` | - | Order within the same level. |
 | `enhancementLevel` | `number` | no | `pokeapi` | - | Level of mastery or of the plus version, in Legends: Arceus and Legends: Z-A only. |

@@ -174,6 +174,7 @@
       "PKHeX.Core/Legality/Encounters/Data/Gen3/Encounters3XD.cs": "a1f3b83cddc1db09440f617a81f0e1651b291da23a484b7f7547ef9ee650d99b",
       "PKHeX.Core/Moves/MoveInfo8a.cs": "bd4023d0688c6fb9cc1eea1a0256b9adbabbec79e7f7905406c6c7f54311c345",
       "PKHeX.Core/PKM/Interfaces/IGanbaru.cs": "28927c2d63dd38b2c0401b364b61719f2aa0baf256ddcadae2c8981aa183a275",
+      "PKHeX.Core/Resources/legality/wild/Gen4/encounter_walker4.pkl": "efb98c2d1634aad5cc478c097daa890fad6bb2a6fa53218bdcb2639886f0c30a",
       "PKHeX.Core/Resources/byte/personal/personal_ao": "dad0848c30cf8134535de0abf499ae962e888ea8e57e3a07e45d3e1e6b338eab",
       "PKHeX.Core/Resources/byte/personal/personal_b2w2": "6df24e7f00dab32322d9d8f8b3209d30de1c89b0de88277081fe53434211830f",
       "PKHeX.Core/Resources/byte/personal/personal_bdsp": "4e5cbcb1fbe7ffe559ead6555dc02878e0d9b8700ce185998b381cfbb4db7ec3",

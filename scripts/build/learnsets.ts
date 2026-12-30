@@ -24,6 +24,21 @@ export interface LearnsetsInput {
   championsMod?: ChampionsModInput;
   /** Formes that differ from their species' default forme in looks alone and have no rows of their own (`baseLearnset` in the forme kind table). */
   lookFormes?: ReadonlySet<string>;
+  /** Rows of sources other than PokeAPI, added after the battle-only check (`extraLearnsets.ts`). */
+  extraRows?: readonly ExtraRows[];
+}
+
+/** The rows one source gives for one learn method: the moves each forme arrives with. */
+export interface ExtraRows {
+  method: (typeof LEARN_METHODS)[number];
+  versionGroups: readonly string[];
+  rows: ReadonlyMap<string, ReadonlySet<string>>;
+  /** A forme with no learnset in the group: its rows are left out when true, and fail the build otherwise. */
+  skipsNoLearnset?: boolean;
+  /** A borrowing forme's copy must hold exactly the forme's own moves of this method, not just include them. */
+  exact?: boolean;
+  /** Every row's move must be in the forme's learnset in the group by another method. */
+  repeats?: boolean;
 }
 
 export interface LearnsetsResult {
@@ -271,6 +286,40 @@ export function buildLearnsets(input: LearnsetsInput): LearnsetsResult {
     done.add(id);
   };
   for (const id of order) if (!done.has(id)) resolveRows(id);
+
+  const extraRows = input.extraRows ?? [];
+  for (const { method, versionGroups, rows } of extraRows) {
+    for (const [id, moves] of rows) {
+      for (const vg of versionGroups) {
+        const records = kept.get(id)?.get(vg);
+        if (!records) continue;
+        for (const move of moves) {
+          const record: LearnRecord = { move, method, versionGroup: vg };
+          records.set(recordKey(record), record);
+        }
+      }
+    }
+  }
+  // A borrowing forme takes these rows from its copy, so what its own source says must agree with that copy.
+  for (const { method, versionGroups, rows, skipsNoLearnset, exact, repeats } of extraRows) {
+    for (const [id, moves] of [...rows].sort(([a], [b]) => cmp(a, b))) {
+      for (const vg of versionGroups) {
+        const records = [...(effective(id, vg)?.values() ?? [])];
+        if (records.length === 0) {
+          if (!skipsNoLearnset) findings.push(err('learnset-extra-rows', `${id} has ${method} rows and no learnset in ${vg}`));
+          continue;
+        }
+        const held = records.filter(r => r.method === method).map(r => r.move);
+        const missing = [...moves].filter(m => !held.includes(m));
+        const extra = exact ? held.filter(m => !moves.has(m)) : [];
+        if (missing.length + extra.length > 0) findings.push(err('learnset-extra-rows', `${id} in ${vg}: its ${method} rows differ from its borrowed copy (+[${missing.join(', ')}] -[${extra.join(', ')}])`));
+        if (!repeats) continue;
+        for (const move of moves) {
+          if (!records.some(r => r.move === move && r.method !== method)) findings.push(err('learnset-extra-rows', `${id} in ${vg}: ${method} move ${move} is not in the learnset by another method`));
+        }
+      }
+    }
+  }
 
   // Version groups with any rows, and the groups each forme owns or borrows.
   const groups = new Set<string>();

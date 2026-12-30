@@ -20,15 +20,26 @@ type Row = { id: number };
 const FIXTURE_FETCHED_AT = '2026-01-01T00:00:00.000Z';
 
 /**
- * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group
- * and presence check 22 cannot hold on them. Its unit tests (`tests/presence/checks.test.ts`) cover it; a fixture build drops its findings.
+ * The fixtures keep every 40th move's learnset rows (`scripts/trim-fixtures.ts`), so most present formes have no row in a group, and
+ * presence check 22 and the checks that compare the extra learn rows with a learnset cannot hold on them. Their unit tests
+ * (`tests/presence/checks.test.ts`, `tests/build/extraLearnsets.test.ts`) cover them; a fixture build drops their findings.
  */
-export const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => step.name !== 'presence' ? step : {
-  ...step,
-  async run(bag) {
-    const out = await step.run(bag);
-    return { ...out, presenceFindings: (out.presenceFindings as { check: string }[]).filter(f => f.check !== 'presence:22-no-learnset-row') };
-  },
+const TRIMMED_CHECKS: Readonly<Record<string, [output: string, check: string]>> = {
+  presence: ['presenceFindings', 'presence:22-no-learnset-row'],
+  learnsets: ['learnsetFindings', 'learnset-extra-rows'],
+};
+
+export const FIXTURE_STEPS: readonly Step[] = STEPS.map(step => {
+  const trimmed = TRIMMED_CHECKS[step.name];
+  if (!trimmed) return step;
+  const [output, check] = trimmed;
+  return {
+    ...step,
+    async run(bag) {
+      const out = await step.run(bag);
+      return { ...out, [output]: (out[output] as { check: string }[]).filter(f => f.check !== check) };
+    },
+  };
 });
 
 const respond = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });

@@ -120,7 +120,7 @@ export class Pkhex {
     for (const { forme, national, form } of map.entries) this.byForme.set(forme, { national, form });
     for (const entry of map.unread) this.unreadByForme.set(entry.forme, [...(this.unreadByForme.get(entry.forme) ?? []), entry]);
     for (const game of PKHEX_GAMES) this.index.set(game, rowIndex(data.games[game]));
-    this.zaIndex = rowIndex(data.zaBaseExp);
+    this.zaIndex = rowIndex(data.za);
   }
 
   /** The base PP of a Legends: Arceus move by move number, or `undefined` for a move the table does not number or gives no PP (0). */
@@ -132,7 +132,7 @@ export class Pkhex {
   /** The Legends: Z-A base experience at a national number and form, or `undefined` when `personal_za` has no row. */
   zaBaseExperience(national: number, form: number): number | undefined {
     const at = this.zaIndex.get(`${national}:${form}`);
-    return at === undefined ? undefined : this.data.zaBaseExp.rows[at]![this.data.zaBaseExp.fields.indexOf('baseExp')];
+    return at === undefined ? undefined : this.data.za.rows[at]![this.data.za.fields.indexOf('baseExp')];
   }
 
   /** The table of a game. */
@@ -231,6 +231,17 @@ function idOfGender(byte: number, where: string): number {
   const eighths = GENDER_EIGHTHS[byte];
   if (eighths === undefined) throw new Error(`PKHeX ${where}: gender byte ${byte} is not one of the games' ratios`);
   return eighths;
+}
+
+/** The alpha move of each national number and form that Legends: Z-A has and that holds one. */
+export function zaAlphaMoves({ za }: PkhexData): { national: number; form: number; move: number }[] {
+  const [present, alpha] = [za.fields.indexOf('present'), za.fields.indexOf('alphaMove')];
+  return [...rowIndex(za)].flatMap(([key, at]) => {
+    const row = za.rows[at]!;
+    if (!row[present] || !row[alpha]) return [];
+    const [national, form] = key.split(':').map(Number);
+    return [{ national: national!, form: form!, move: row[alpha]! }];
+  });
 }
 
 /** National number and form index to the row that holds it. Form 0 is the species row; later forms follow the table's own pointer. */

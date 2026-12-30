@@ -343,6 +343,35 @@ Some move, type, species and item fields come from Pokémon Showdown's data, rea
 - `habitat` is FireRed and LeafGreen's grouping, so later species have none.
 - The Fling powers filled from PokeAPI were not checked against a game.
 
+## Learn records and legality
+
+Each learn record states one way that a source says a forme gets one move in a version group. pkdex does not judge whether a Pokémon is legal. It does not promise that:
+
+- a move with no record is impossible, because sources have gaps
+- two moves can be had together, such as two egg moves
+- a move survives a transfer to a later game
+- a record was checked in each game of its group, because some sources name only a generation
+
+Moves that come together are recorded only on event distributions and on the Shadow Pokémon of Colosseum and XD. To check a whole team, use `TeamValidator` in `@pkmn/sim`.
+
+The `dream-world`, `pokewalker` and `alpha` methods are moves a Pokémon arrives with when it is obtained that way. It cannot be taught them by that method later.
+
+- Most such rows repeat a move the forme has by another method in the same group. Remove the repeats if you want distinct moves.
+- `dream-world` rows come from `@pkmn/dex`, which names the generation only. They are on both `black-white` and `black-2-white-2`, and the source does not confirm either game by itself.
+- A row is on the forme the source names. An evolved forme does not get its earlier stage's rows, and `includePrevoEggMoves` does not carry them.
+- `pokewalker` rows come from PKHeX. Which four moves, level and gender belong to one Pokéwalker slot is missing.
+- `alpha` rows come from PKHeX and are only in Legends: Z-A. No alpha move was found for Legends: Arceus. That means not found, not that none exists.
+- Battle Bond Greninja and Ash-Greninja have no `alpha` row: the table row of Battle Bond Greninja is not mapped to a forme.
+- The table row of Mega Raichu Y holds no alpha move. It borrows Raichu's learnset, so it shows Raichu's `alpha` row.
+
+There is no `transfer` method. Where a forme has a learnset in `sun-moon` or `ultra-sun-ultra-moon`, also read its own learnsets in the Generation 1 and 2 groups. Where it has one in `sword-shield`, also read its Let's Go learnset. Skip borrowed learnsets and battle-only formes. The result is close to the transfer marks of `@pkmn` and does not prove that a move can be transferred. The differences:
+
+- Marked by `@pkmn`, but not in the shipped older learnset: Dratini with Extreme Speed, Chansey with Celebrate (Virtual Console), starter Pikachu with Pika Papow and starter Eevee with Veevee Volley (Let's Go).
+- In the shipped older learnset, but not marked as Virtual Console: 105 pairs. 94 are Flamethrower, Ice Beam or Thunderbolt. The others are Charm on Bulbasaur, Oddish and Snorlax, Aurora Beam, Barrier and Supersonic on Staryu, Surf on Pikachu, Horn Attack on Piloswine, Conversion 2 on Porygon, Tackle on Porygon2 and Lovely Kiss on Smoochum.
+- 43 of the 173 formes with a Let's Go mark have no learnset in `sword-shield`, so for them the mark describes no game pkdex ships.
+
+`gen9predlc`, `gen9dlc1` and `gen8dlc1` exist in `@pkmn/mods` and were declined: a patched game has one value, its final patch, and these states are simulator reconstructions with no source saying which game patch each one matches.
+
 ## pret disassembly data
 
 Gold, Silver, Crystal, Emerald, FireRed and LeafGreen (and Red and Blue) read the base data of pret's pokered, pokegold, pokecrystal, pokeemerald and pokefirered (no licence file, numbers only: see [ADR 0005](./adr/0005-raw-game-data-sources.md)). The build reads the assembly and C data tables into numbers and keeps no name or text. pokeyellow, pokeruby and pokesapphire are not read, so Yellow and Ruby and Sapphire take PKHeX only, and Red/Green (Japan) and Blue (Japan) have no disassembly at all.
