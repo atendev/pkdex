@@ -1,3 +1,6 @@
+import type { FarmHarvestRow } from './bulbapediaBerries';
+import { BERRY_PAGES_ID, SPECTACULAR_MOVES_ID, type BerryPageExtract, type SpectacularMoveExtract } from './bulbapediaBerryPages';
+import type { SpectacularCombo, SuperContestShowRow } from './bulbapediaContests';
 import { ARCEUS_MOVE_PAGES, type ArceusMovePageRow } from './arceusNumbers';
 import { ACTION_SPEED_PAGE, ARCEUS_MOVES_PAGE, type ActionTimeRow, type ArceusMoveRow } from './arceusStyles';
 import { BDSP_CAVE_TITLES, bdspPageId, type BdspExtract, type BdspRow } from './bdspExtract';
@@ -107,6 +110,32 @@ export class Bulbapedia {
       const id = bdspPageId(title);
       return { id, zone: id.slice('bdsp-'.length), rows: this.page<BdspExtract>(id).rows };
     });
+  }
+
+  berryPages(): BerryPageExtract[] {
+    return this.page<BerryPageExtract[]>(BERRY_PAGES_ID);
+  }
+
+  /** The curry rarity of each Berry, by its name without "Berry". */
+  curryRarities(): Record<string, number> {
+    return this.page('berry-curry');
+  }
+
+  farmHarvests(): FarmHarvestRow[] {
+    return this.page('arceus-farm');
+  }
+
+  superContestShow(): SuperContestShowRow[] {
+    return this.page('super-contest-show');
+  }
+
+  spectacularCombos(): SpectacularCombo[] {
+    return this.page('spectacular-combos');
+  }
+
+  /** The Omega Ruby and Alpha Sapphire contest values, or nothing where the move's page has none. */
+  spectacularMove(moveId: string): SpectacularMoveExtract | undefined {
+    return this.moveRow<SpectacularMoveExtract>(SPECTACULAR_MOVES_ID, moveId);
   }
 
   /** The game text the description pages give, by record id. */

@@ -78,3 +78,28 @@ export function extractSpectacularMove(wikitext: string, where: string): Spectac
   for (const n of [appeal, jam]) if (n !== undefined && !/^\d+$/.test(n)) fail(where, `${JSON.stringify(n)} is not a number of hearts`);
   return { move: move!, type: type!, appeal: Number(appeal), ...(jam === undefined ? {} : { jam: Number(jam) }), text: text! };
 }
+
+/** A lead move and the moves that complete a combination with it, by name. */
+export interface SpectacularCombo {
+  lead: string;
+  follows: string[];
+}
+
+const comboNames = (text: string) => [...text.matchAll(/\{\{contest-combo\|([^|}]+)\|/g)].map(m => m[1]!.trim());
+
+/** The "Contest Spectaculars" lists of the `Contest combination` page. A lead move with several tables gets one row. */
+export function extractSpectacularCombos(wikitext: string, where: string, leads = 52): SpectacularCombo[] {
+  const at = wikitext.search(/^===Contest Spectaculars===/m);
+  if (at < 0) fail(where, 'has no Contest Spectaculars section');
+  const section = wikitext.slice(at).split(/\n==[^=]/)[0]!;
+  const out = new Map<string, Set<string>>();
+  for (const block of section.split('{{contest-combo/head').slice(1)) {
+    const [first, after] = block.split(/!colspan="5"\|Follow Up/);
+    const follows = comboNames(after ?? '');
+    const firsts = comboNames(first!);
+    if (firsts.length === 0 || follows.length === 0) fail(where, 'has a combination table with no lead or no follow-up');
+    for (const lead of firsts) out.set(lead, new Set([...(out.get(lead) ?? []), ...follows]));
+  }
+  if (out.size !== leads) fail(where, `${out.size} lead moves read, not ${leads}`);
+  return [...out].map(([lead, follows]) => ({ lead, follows: [...follows].sort() }));
+}

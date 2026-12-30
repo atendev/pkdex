@@ -6,6 +6,7 @@ import { ACTION_SPEED_PAGE, accuracyCell, ARCEUS_MOVES_PAGE, powerCell, timeCell
 import { SHADOW_MOVES_PAGE, SHADOW_RUSH_PAGE } from './bulbapediaShadow';
 import { SHADOW_POKEMON_PAGE } from './bulbapediaShadowPokemon';
 import { EFFORT_LEVEL_PAGE, EFFORT_VALUES_PAGE, GRIT_PAGE } from './bulbapediaEffort';
+import { BERRY_AND_CONTEST_PAGES } from './bulbapediaBerryPages';
 import { BDSP_PAGES } from './bdspExtract';
 import { MATERIAL_PRICE_PAGES } from './bulbapediaPrices';
 import { DESCRIPTION_PAGES } from './bulbapediaText';
@@ -40,7 +41,7 @@ export interface BulbapediaPage {
 }
 
 /**
- * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page, ticket 122 the Status condition page ticket 126 the Legends: Z-A moves page and ticket 125 the Shadow move page and ticket 128 the List of Shadow Pokémon and ticket 124 the Effort level and Grit pages, ticket 155 the Effort values page and ticket 127 the 88 Brilliant Diamond and Shining Pearl wild pages and ticket 159 the 26 pages of the Legends: Arceus drop materials. A ticket that fills a gap from a page adds the page here with its
+ * The pages the build reads, by id. Ticket 119 left it empty; ticket 121 adds the Legends: Arceus moves page, ticket 122 the Status condition page ticket 126 the Legends: Z-A moves page and ticket 125 the Shadow move page and ticket 128 the List of Shadow Pokémon and ticket 124 the Effort level and Grit pages, ticket 155 the Effort values page and ticket 127 the 88 Brilliant Diamond and Shining Pearl wild pages and ticket 159 the 26 pages of the Legends: Arceus drop materials, and the Berry, farm and contest pages. A ticket that fills a gap from a page adds the page here with its
  * extractor, and a test of the extractor. ADR 0005's 2026-12-14 update lists the pages known to exist.
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
@@ -83,6 +84,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   ...BDSP_PAGES,
   ...MATERIAL_PRICE_PAGES,
   ...DESCRIPTION_PAGES,
+  ...BERRY_AND_CONTEST_PAGES,
 };
 
 /** The move names of the Legends: Arceus move list, in page order. */

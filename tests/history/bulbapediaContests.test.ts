@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { extractSpectacularMove, extractSuperContestShow } from '../../scripts/history/bulbapediaContests';
+import { extractSpectacularCombos, extractSpectacularMove, extractSuperContestShow } from '../../scripts/history/bulbapediaContests';
 
 const SHOW = `====Move Effects====
 {| class="roundy"
@@ -50,4 +50,16 @@ describe('extractSpectacularMove', () => {
   test('a move page without an ORAS block gives nothing', () => {
     expect(extractSpectacularMove('{{MoveInfobox\n|name=Zing Zap\n}}', 'Zing Zap')).toBeUndefined();
   });
+});
+
+test('Spectacular combinations merge the tables of one lead move', () => {
+  const table = (lead: string, follow: string) => `{{contest-combo/head|Cool}}
+{{contest-combo|${lead}|Cool|2|0|x}}
+|-
+!colspan="5"|Follow Up
+{{contest-combo|${follow}|Cool|2|0|x}}
+|}
+`;
+  const page = `===Pokémon Contests===\n${table('Rage', 'Leer')}===Contest Spectaculars===\n${table('Agility', 'Electro Ball')}${table('Agility', 'Baton Pass')}\n==In animation==\n${table('Bite', 'Roar')}`;
+  expect(extractSpectacularCombos(page, 'p', 1)).toEqual([{ lead: 'Agility', follows: ['Baton Pass', 'Electro Ball'] }]);
 });

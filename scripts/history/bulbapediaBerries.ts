@@ -26,6 +26,8 @@ export interface BerryPage {
   /** Sweet, spicy, sour, bitter and fresh. */
   donut?: { flavors: number[]; levelBoost: number; calories: number };
   curryRarity?: number;
+  /** The Legends: Z-A sell price. */
+  zaSellPrice?: number;
 }
 
 const numberOf = (text: string, where: string): number => (/^\d+(\.\d+)?$/.test(text) ? Number(text) : fail(where, `${JSON.stringify(text)} is not a number`));
@@ -74,7 +76,9 @@ export function extractBerryPage(wikitext: string, where: string): BerryPage {
   const donut = za === undefined ? undefined : parts(za).slice(0, 7).map(c => numberOf(c, `${where} donut row`));
   const rarity = /\{\{BerryIngredient\/Curry\|[^}]*\brarity=(\d+)/.exec(wikitext)?.[1];
   const growth = /\{\{BerryGrowth\b([\s\S]*?)\n\}\}/.exec(wikitext)?.[1] ?? /\{\{BerryGrowth\b([^}]*)\}\}/.exec(wikitext)?.[1];
+  const zaSell = /\{\{ItemPrice\|\{\{gameabbrev9\|ZA\}\}\|[^|]*\|\{\{p[Dd]ollar\}\}(\d+)\}\}/.exec(wikitext)?.[1];
   return {
+    ...(zaSell ? { zaSellPrice: Number(zaSell) } : {}),
     ...(growth === undefined ? {} : growthOf(growth, where)),
     flavorRows,
     ...(donut ? { donut: { flavors: donut.slice(0, 5), levelBoost: donut[5]!, calories: donut[6]! } } : {}),
