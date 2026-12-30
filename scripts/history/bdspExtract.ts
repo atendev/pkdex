@@ -112,7 +112,7 @@ export function extractBdsp(wikitext: string, where: string): BdspExtract {
       continue;
     }
     const divider = DIVISION.exec(line.replace(/\{\{\s*(?:TM\|\d+|badge)\|([^|}]*)\}\}/gi, '$1').replace(/\{\{\s*pcolor\s*\|([^|}]*)\|[^}]*\}\}/gi, '$1'));
-    if (divider) { division = toId(unlink(divider[1]!)); continue; }
+    if (divider) { division = toId(unlink(divider[1]!).replace(/^Added after obtaining (?:the )?/i, '')); continue; }
     const entry = ENTRY.exec(line);
     if (!entry) continue;
     if (generation === undefined) fail(where, `a Brilliant Diamond and Shining Pearl row is outside a "${root}" section: ${line.slice(0, 60)}`);

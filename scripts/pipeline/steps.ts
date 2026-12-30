@@ -6,9 +6,9 @@ import { buildRandomBattles } from '../build/randomBattles';
 import { buildSpecial } from '../build/special';
 import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
-import { buildEncounters, CoverageTableSchema, partialVersions } from '@build/encounters';
+import { buildEncounters, CoverageTableSchema, OWN_LOCATIONS, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
-import { AlphaRowsSchema, buildExtraLearnsets } from '@build/extraLearnsets';
+import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
 import { buildMoves } from '@build/moves';
@@ -76,8 +76,6 @@ import { buildWildZones, mergeWildZones } from '../history/wildZones';
 import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { buildPlaceSpawns, buildZoneSpawns } from '../history/spawnRows';
-import { movesByNumber } from '@build/extraLearnsets';
-import { OWN_LOCATIONS } from '../build/encounters';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
@@ -829,7 +827,7 @@ export const STEPS: readonly Step[] = [
         rosters: bag.presence,
         forms: await loadJson('tables/bulbapedia-forms.json'),
         places: built.places,
-        locations: new Map([...OWN_LOCATIONS.map(([id]) => [id, []] as const), ...bag.rawLocations.map(l => [toId(l.name), l.locationareas.map(a => toId(a.name))] as const)]),
+        locations: new Map<string, readonly string[]>([...OWN_LOCATIONS.map(([id]) => [id, []] as const), ...bag.rawLocations.map(l => [toId(l.name), l.locationareas.map(a => toId(a.name))] as const)]),
         paldeaNumbers: locationNumbers.entries.find(e => e.games.includes('scarlet'))?.locations ?? {},
       });
       return { formeWildPlaces: spawns.rows, wildPlaceCounts: spawns.counts, wildPlaceFindings: [...built.findings, ...spawns.findings] };

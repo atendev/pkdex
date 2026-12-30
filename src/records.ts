@@ -2274,15 +2274,62 @@ export interface WildLevel {
   maxLevel: number;
 }
 
-/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens, `grand-underground` for the biome caves of the Grand Underground in Brilliant Diamond and Shining Pearl. */
-export type WildZoneKind = 'wild-zone' | 'mass-outbreak' | 'grand-underground';
+/** What a zone list is: `wild-zone` for the zones Legends: Z-A builds for wild Pokémon to live in, `mass-outbreak` for the areas of Legends: Arceus where a mass outbreak happens, `grand-underground` for the biome caves of the Grand Underground in Brilliant Diamond and Shining Pearl, `pokewalker-course` for the Pokéwalker courses of HeartGold and SoulSilver. */
+export type WildZoneKind = 'wild-zone' | 'mass-outbreak' | 'grand-underground' | 'pokewalker-course';
+
+/** A time of day a spawn is there. */
+export type WildTime = 'morning' | 'day' | 'evening' | 'night';
+
+/** A weather a spawn is there in. */
+export type WildWeather = 'clear' | 'sunny' | 'cloudy' | 'rain' | 'thunderstorm' | 'snow' | 'blizzard' | 'fog';
+
+/** Where in a place a spawn is. */
+export type WildTerrain = 'land' | 'water-surface' | 'underwater' | 'overland' | 'sky' | 'air' | 'shaking-tree' | 'ore-deposit';
+
+/** What has to happen before a Pokéwalker course or a Grand Underground spawn is there. Only the fields that apply are set. */
+export interface Unlock {
+  /**
+   * The Watts a player has to have earned in all for a Pokéwalker course.
+   * @source bulbapedia
+   */
+  watts?: number;
+  /**
+   * The National Pokédex is needed.
+   * @source bulbapedia
+   */
+  nationalDex?: true;
+  /**
+   * The hidden move the player has to be able to use.
+   * @source bulbapedia
+   */
+  move?: MoveId;
+  /**
+   * The badge needed, by its slug, such as `icicle`.
+   * @source bulbapedia
+   */
+  badge?: string;
+  /**
+   * A Pokémon from a game in another language has to be received in a trade.
+   * @source bulbapedia
+   */
+  tradedPokemon?: 'foreign';
+  /**
+   * The Pokémon that has to be moved into the game, by its slug.
+   * @source bulbapedia
+   */
+  transfer?: string;
+  /**
+   * An event download is needed.
+   * @source bulbapedia
+   */
+  eventDownload?: true;
+}
 
 /**
- * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A, comes in a mass outbreak in one area of Legends: Arceus, or appears in one
- * Grand Underground cave of Brilliant Diamond or Shining Pearl. It is not an encounter: there is no method, rate, level or condition, and a zone list names species, so the row
- * belongs to the species' base forme. Only those four games have rows, and a forme with no row is not thereby absent from a zone: a Legends: Z-A or Legends: Arceus list is one
- * site's reading of the game. Only a Grand Underground species list is checked both ways against the game's file, and which cave a species is in is one site's reading too.
- * A row never says the forme is found nowhere else.
+ * A row of `indexes/forme-wild-zones/{formeId}.json`: a forme that lives in one zone of Legends: Z-A, comes in a mass outbreak in one area of Legends: Arceus, appears in one
+ * Grand Underground cave of Brilliant Diamond or Shining Pearl, or is found on one Pokéwalker course of HeartGold or SoulSilver. It is not an encounter: no row has a rate. A cave
+ * has a row for its visible spawns and another, with `rare`, for its rare ones. Only those six games have rows, and a forme with no row is not thereby absent from a zone: the Z-A
+ * and Arceus lists are one site's reading of the game. A row never says the forme is found nowhere else.
  */
 export interface WildZone {
   /**
@@ -2291,8 +2338,8 @@ export interface WildZone {
    */
   version: GameId;
   /**
-   * The forme the list names, which is the base forme of its species.
-   * @source serebii > bulbapedia
+   * The forme the list names: the species' base forme, or the form a spawn table names.
+   * @source serebii > bulbapedia > pkhex
    */
   forme: FormeId;
   /**
@@ -2301,10 +2348,94 @@ export interface WildZone {
    */
   kind: WildZoneKind;
   /**
-   * The zone's ID: `wild-zone-<number>` for Legends: Z-A, the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus, and the cave's ID (such as `spacious-cave`) for the Grand Underground.
+   * The zone's ID: `wild-zone-<number>` for Legends: Z-A, the area's ID (such as `obsidian-fieldlands`) for Legends: Arceus, the cave's ID (such as `spacious-cave`) for the Grand Underground and the course's slug (such as `refreshing-field`) for the Pokéwalker.
    * @source serebii > bulbapedia
    */
   zone: string;
+  /**
+   * The lowest level, with `maxLevel`.
+   * @source bulbapedia > pkhex
+   */
+  minLevel?: number;
+  /**
+   * The highest level.
+   * @source bulbapedia > pkhex
+   */
+  maxLevel?: number;
+  /**
+   * The lowest level of an alpha Pokémon.
+   * @source bulbapedia
+   */
+  alphaMinLevel?: number;
+  /**
+   * The highest level of an alpha Pokémon.
+   * @source bulbapedia
+   */
+  alphaMaxLevel?: number;
+  /**
+   * The spawn is always an alpha Pokémon.
+   * @source bulbapedia
+   */
+  fixedAlpha?: true;
+  /**
+   * The times of day the spawn is there.
+   * @source bulbapedia
+   */
+  times?: WildTime[];
+  /**
+   * The weather the spawn is there in.
+   * @source bulbapedia
+   */
+  weather?: WildWeather[];
+  /**
+   * The one gender of the spawn.
+   * @source bulbapedia > pkhex
+   */
+  gender?: 'M' | 'F';
+  /**
+   * The moves a Pokéwalker Pokémon comes with.
+   * @source pkhex
+   */
+  moves?: MoveId[];
+  /**
+   * The row is a Grand Underground cave's rare spawn.
+   * @source bulbapedia
+   */
+  rare?: true;
+  /**
+   * The percent of the cave's rare spawns this forme is. It is not the chance of meeting the Pokémon.
+   * @source bulbapedia
+   */
+  rareShare?: number;
+  /**
+   * What has to happen first.
+   * @source bulbapedia
+   */
+  unlock?: Unlock;
+}
+
+/** The levels of the Grand Underground's wild Pokémon, the same in every cave: one row of `underground-levels.json`, for a badge count or for after the Elite Four. */
+export interface UndergroundLevel {
+  /**
+   * The badges earned.
+   * @source bulbapedia
+   */
+  badges?: number;
+  /**
+   * The row is for after the Elite Four.
+   * @source bulbapedia
+   */
+  eliteFourDefeated?: true;
+  /**
+   * The lowest level.
+   * @source bulbapedia
+   */
+  minLevel: number;
+  /**
+   * The highest level.
+   * @source bulbapedia
+   */
+  maxLevel: number;
 }
 
 /**
@@ -2367,41 +2498,105 @@ export interface DropTier {
   chance: number;
 }
 
-/** What a place row says: the forme is on the wild list of the place's area pages, is a fixed spawn there, or is one of its wild Tera Pokémon battles. */
-export type WildPlaceKind = 'wild' | 'fixed' | 'tera';
+/** What a place row says: the forme is on the wild list of the place, is a fixed spawn there, is one of its wild Tera Pokémon battles, or comes in a mass outbreak or a space-time distortion there. */
+export type WildPlaceKind = 'wild' | 'fixed' | 'tera' | 'mass-outbreak' | 'distortion';
 
 /**
- * A row of `indexes/forme-wild-places/{formeId}.json`: a forme at one PokeAPI location of Scarlet, Violet, The Teal Mask or The Indigo Disk. PokeAPI has no area for these
- * locations, so the row has a location and no area, and it is not an encounter: there is no method, rate or condition, and a level only for a fixed spawn or a Tera battle.
- * The source lists species, so a row belongs to the species' base forme, or to the form the page names. A Pokémon the map gives to one version only has a row for that game, and
- * any other has a row for both games of the map, so a row does not say the forme is in this version only. A forme with no row is not thereby absent from a place.
+ * A row of `indexes/forme-wild-places/{formeId}.json`: a forme at one location of Scarlet, Violet, The Teal Mask, The Indigo Disk or Legends: Arceus. It is not an encounter: there
+ * is no method or rate. A Pokémon the map gives to one version only has a row for that game, and any other has a row for both games of the map, so a row does not say the forme is
+ * in this version only. A row from a Serebii page alone has no more than a level. A forme with no row is not thereby absent from a place.
  */
 export interface WildPlace {
   /**
    * The game the row is shipped for.
-   * @source serebii
+   * @source serebii > bulbapedia
    */
   version: GameId;
   /**
    * The forme the page names.
-   * @source serebii
+   * @source serebii > bulbapedia > pkhex
    */
   forme: FormeId;
   /**
-   * The PokeAPI location of the area page.
-   * @source serebii > pokeapi
+   * The location of the page.
+   * @source serebii > bulbapedia > pokeapi
    */
   location: LocationId;
   /**
    * What the row is.
-   * @source serebii
+   * @source serebii > bulbapedia > pkhex
    */
   kind: WildPlaceKind;
   /**
-   * The one level of a fixed spawn or a Tera battle. A `wild` row has none: the page gives no level range.
-   * @source serebii
+   * The one level of a fixed spawn or a Tera battle.
+   * @source serebii > bulbapedia > pkhex
    */
   level?: number;
+  /**
+   * The one area of the location, where it has one.
+   * @source pokeapi
+   */
+  area?: LocationAreaId;
+  /**
+   * The appearance of the forme the page names.
+   * @source bulbapedia
+   */
+  appearance?: AppearanceId;
+  /**
+   * The lowest level, with `maxLevel`.
+   * @source bulbapedia
+   */
+  minLevel?: number;
+  /**
+   * The highest level.
+   * @source bulbapedia
+   */
+  maxLevel?: number;
+  /**
+   * The lowest level of an alpha Pokémon.
+   * @source bulbapedia
+   */
+  alphaMinLevel?: number;
+  /**
+   * The highest level of an alpha Pokémon.
+   * @source bulbapedia
+   */
+  alphaMaxLevel?: number;
+  /**
+   * The spawn is always an alpha Pokémon.
+   * @source bulbapedia
+   */
+  fixedAlpha?: true;
+  /**
+   * The times of day the spawn is there.
+   * @source bulbapedia
+   */
+  times?: WildTime[];
+  /**
+   * The weather the spawn is there in.
+   * @source bulbapedia
+   */
+  weather?: WildWeather[];
+  /**
+   * The lowest level after the story.
+   * @source bulbapedia
+   */
+  scaledMinLevel?: number;
+  /**
+   * The highest level after the story.
+   * @source bulbapedia
+   */
+  scaledMaxLevel?: number;
+  /**
+   * Where in the place the spawn is.
+   * @source bulbapedia
+   */
+  terrain?: WildTerrain[];
+  /**
+   * The spawn weight by time of day. A weight is not a percentage.
+   * @source bulbapedia
+   */
+  weights?: Partial<Record<WildTime, number>>;
 }
 
 /** A row of `indexes/forme-encounters/{formeId}.json`. */
@@ -2438,10 +2633,10 @@ export interface Game extends Keyed {
    */
   versionGroup: VersionGroupId;
   /**
-   * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only. A game that has both encounter rows and wild level rows is `present` or `partial` (the status describes its encounter rows) and sets `wildLevels` to `own` or `shared`, the same two cases; then `wildLevels` rows are present for it as well. A game with `wildPlaces` set (Scarlet, Violet and the Teal Mask and Indigo Disk games) also has place rows (`WildPlace`): the forme at a PokeAPI location with no area, from one site's area pages. They are not encounters, whatever `status` says, and the notes say so.
+   * How completely the dataset covers the game's encounters, with cited notes for gaps. `present` and `partial` games have encounter rows from PokeAPI. `none` has no rows. `species-and-levels` has no encounter rows, and its wild levels (`WildLevel`, from PKHeX) list each forme of the game's own wild file with its levels. `species-and-levels-shared` is the same for a game whose file is shared with other games and holds no split between them, so a listed forme may be in another game only. A game that has both encounter rows and wild level rows is `present` or `partial` (the status describes its encounter rows) and sets `wildLevels` to `own` or `shared`, the same two cases; then `wildLevels` rows are present for it as well. A game with `wildZones` set (HeartGold and SoulSilver) has zone rows (`WildZone`) beside its encounter rows, for the Pokéwalker courses. A game with `wildPlaces` set (Scarlet, Violet, the Teal Mask and Indigo Disk games and Legends: Arceus) also has place rows (`WildPlace`): the forme at a location, from area pages and spawn tables. They are not encounters, whatever `status` says, and the notes say so.
    * @source curated:tables/encounter-coverage.json
    */
-  encounterCoverage: { status: EncounterCoverage; wildLevels?: WildLevelFile; wildPlaces?: true; notes?: { note: string; cite: string }[] };
+  encounterCoverage: { status: EncounterCoverage; wildLevels?: WildLevelFile; wildPlaces?: true; wildZones?: true; notes?: { note: string; cite: string }[] };
   /**
    * Whether the dataset holds `heldItems` for the game. `present` means the source lists held items for it. `absent` means the game's version group has no held items. `not-in-sources` means no allowed source lists them, so an empty `heldItems` there is not "holds nothing".
    * @source curated:tables/held-item-coverage.json
@@ -3215,7 +3410,7 @@ export interface EncounterBlock {
   encounters: FormeEncounter[];
   /** Present only for a game with a wild file: `coverage` is `species-and-levels` or `species-and-levels-shared` (then `encounters` is empty), or the game has encounter rows and `Game.encounterCoverage.wildLevels` is set. One row for each forme the game's wild file lists. A row does not say where the forme is found, so it can list a forme that has no encounter row. Read `coverage` before you read a row as "found in this game". */
   wildLevels?: WildLevel[];
-  /** Present with `wildLevels`, and holds rows only for Legends: Arceus (mass outbreak areas), Legends: Z-A (wild zones) and Brilliant Diamond and Shining Pearl (Grand Underground caves). Empty for every other game with `wildLevels`. */
+  /** Present with `wildLevels` or when `Game.encounterCoverage.wildZones` is set. Holds rows only for Legends: Arceus (mass outbreak areas), Legends: Z-A (wild zones), Brilliant Diamond and Shining Pearl (Grand Underground caves) and HeartGold and SoulSilver (Pokéwalker courses). Empty for every other game with `wildLevels`. */
   wildZones?: WildZone[];
   /** Present when `Game.encounterCoverage.wildPlaces` is set: the forme's rows for the game, which are not encounters. Empty for a forme with none. */
   wildPlaces?: WildPlace[];

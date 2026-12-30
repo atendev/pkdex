@@ -8,7 +8,7 @@ import type {
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
-  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter,
+  CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, UndergroundLevel,
 } from './records.js';
 
 export interface CallOptions {
@@ -125,6 +125,11 @@ export interface LearnsetsNamespace {
 export interface CapLearnsetsNamespace extends LearnsetsNamespace {
   /** `undefined` for an unknown forme. An unknown `versionGroup` is `bad-argument`. */
   get(formeId: FormeId, options?: CapLearnsetOptions): Promise<DeepReadonly<Learnset> | undefined>;
+}
+
+export interface LocationsNamespace extends Lookup<Location, LocationRow, LocationId> {
+  /** The levels of the Grand Underground's wild Pokémon by badges earned, the same in every cave. */
+  undergroundLevels(options?: CallOptions): Promise<readonly DeepReadonly<UndergroundLevel>[]>;
 }
 
 export interface EncountersNamespace {
@@ -405,7 +410,7 @@ export interface Dex {
   items: ItemsNamespace;
   abilities: Lookup<Ability, AbilityRow, AbilityId>;
   pokedexes: PokedexesNamespace;
-  locations: Lookup<Location, LocationRow, LocationId>;
+  locations: LocationsNamespace;
   locationAreas: Lookup<LocationArea, LocationAreaRow, LocationAreaId>;
   types: SourcedSet<PokemonType, TypeId>;
   natures: SourcedSet<Nature, NatureId>;

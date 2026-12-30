@@ -42,6 +42,12 @@ LICENSE-DATA:
 - Champions first lineup, tutorial teams and gift Pokémon, and what a character
   asks for in an in-game trade, from Bulbapedia (numbers and join keys), with
   Champions gifts Bulbapedia lacks from one page of Serebii (www.serebii.net).
+- Spawn levels, times, weather, terrain and weights of Paldea, Hisui and Legends:
+  Z-A, the unlock of each Pokéwalker course, and the Grand Underground's level
+  table and rare-spawn shares, from Bulbapedia (CC BY-NC-SA 2.5). Numbers and
+  join keys only.
+- Fixed spawns of Paldea and the level and gender of each Pokéwalker slot, from
+  kwsch/PKHeX (GPL-3.0-or-later). Numbers only.
 - Alpha moves of Legends: Z-A and the moves of the Pokéwalker (move numbers by
   species and forme), read from the personal table and the Pokéwalker file of
   kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.

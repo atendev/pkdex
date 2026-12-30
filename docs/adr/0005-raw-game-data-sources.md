@@ -505,6 +505,13 @@ Both are numbers and ids from files this decision already allows.
 
 This replaces "no other field of that table is read" in the update on Legends: Z-A base experience.
 
+## Update 2026-12-30: spawn tables and Pokéwalker courses
+
+What ships is decided in [ticket 012 of the decision map](../../.plan/maps/restore-omitted-data/tickets/012-places-encounters-prices.md). Numbers and join keys only.
+
+- **Bulbapedia**, through the API: the pages that use `Template:Catch/entry9` (Paldea, Kitakami, Terarium), `entryla` (Hisui) and `entryza` (Z-A wild zones), the fixed encounter table of the "Great Crater of Paldea" page, and the unlock list of the "Pokéwalker" page. The cave pages also give the Grand Underground's level table and the objectives that add spawns.
+- **PKHeX:** the Paldea fixed spawn file (species, form, level, location numbers), and the level and gender bytes of the Pokéwalker slots. This replaces "species and four move numbers" below.
+
 ## Update 2026-12-30: one-time Pokémon and event gifts
 
 What ships is decided in [ticket 012 of the decision map](../../.plan/maps/restore-omitted-data/tickets/012-places-encounters-prices.md). PKHeX is read at commit `cd20cbed02fb817663cd52ee711418a5d4563a4c`, numbers, flags and enum values only, under the limits of the 2026-12-27 update on its encounter tables.

@@ -285,11 +285,11 @@ Serebii's lists add wild held items for six games and a zone record for two ([AD
 
 The 18 biome caves ship as `WildZone` rows of kind `grand-underground` for Brilliant Diamond and Shining Pearl, from the same Bulbapedia pages ([ticket 156](../.plan/maps/all-generations/tickets/156-grand-underground-areas.md), [ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-23-grand-underground-species-ticket-177)): 1,482 rows (738 and 744) for 203 formes. pkdex adds no location or area for them.
 
-- No rate and no level ships. Nearly every visible row's rate reads "Varies", a Rare Spawn percent is a share of the cave's rare spawns, and the pages and PKHeX differ on the lowest level of many species.
-- Visible and rare spawns are one row, so a row does not say which the forme is.
+- No rate ships: nearly every visible row's rate reads "Varies". A rare row's `rareShare` is a share of the cave's rare spawns, not a chance of meeting the Pokémon.
+- Levels are one table for all caves (`dex.locations.undergroundLevels()`), not a field of the rows.
 - The pages do not say which sea a Shellos or Gastrodon is from, and the row is on the species' one forme.
 - Each game's species are the species of PKHeX's underground file, both ways, or the build fails. Which cave a species is in rests on Bulbapedia alone.
-- Story, National Pokédex and statue effects on what appears are not recorded.
+- The objective that adds a visible spawn is `unlock`. What the slots of the game's underground files mean and the size of the statue effects are not recorded.
 
 ## BDSP encounter rows
 
@@ -306,14 +306,15 @@ Brilliant Diamond and Shining Pearl have encounter rows from Bulbapedia's route 
 
 ## Wild place rows
 
-Scarlet, Violet, The Teal Mask and The Indigo Disk have `WildPlace` rows ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-species-by-place-for-scarlet-violet-and-the-dlc-ticket-113), [schema](./schema/wild-place.md)). They are species by place, not encounters, and the games' `encounterCoverage.status` is unchanged.
+Scarlet, Violet, The Teal Mask, The Indigo Disk and Legends: Arceus have `WildPlace` rows ([ADR 0005](./adr/0005-raw-game-data-sources.md#update-2026-12-10-species-by-place-for-scarlet-violet-and-the-dlc-ticket-113), [schema](./schema/wild-place.md)). They are species by place, not encounters, and the games' `encounterCoverage.status` is unchanged.
 
 - 5,827 rows for 554 formes from 75 area pages of Serebii's Pokéarth maps (50 for Paldea, 18 for Kitakami, 7 for the Terarium): 4,589 `wild`, 1,018 `fixed` and 220 `tera`. Scarlet has 1,610 rows, Violet 1,622, The Teal Mask 870 and 873, The Indigo Disk 426 each.
-- A row has a PokeAPI location and no area (PokeAPI has none for these places), and no method, rate, time or condition. Only a `fixed` spawn and a `tera` battle have a level, one level each. A fixed spawn that the page shows at two levels (Kitakami's early and post-game sets) has two rows, and the page does not say which is which.
+- A row has a location and no method, rate or condition. Rows from Serebii alone have a level only for a `fixed` spawn or a `tera` battle. Rows from Bulbapedia spawn tables have level ranges, times, weather, terrain or weights; a weight is not a percentage.
+- Not shipped: the Mega Dimension hyperspace lists (levels only), Saison Canal and other Z-A pages that are not wild zones, gift and mission-only rows, Paldea special rows, herd groups and the Research Station story battles. No encounter rate exists for Legends: Arceus, Z-A or Paldea. A fixed spawn that the page shows at two levels (Kitakami's early and post-game sets) has two rows, and the page does not say which is which.
 - The page does not split a wild list by version. The map's own Scarlet-only and Violet-only layers do, and 19 (Paldea) or 2 (Kitakami and Terarium) national numbers of each version are exclusive there. A Pokémon in no such layer has a row for both games of the map, which may over-state a place where only one version has it.
 - A forme with no row is not thereby absent from a place. The lists are one site's reading of the games. PKHeX's Paldea wild file is the higher tier: 13 formes the pages list as wild at a place and the file lacks (Cacturne, Dragonite, Haxorus, Hippowdon, Magnezone, Malamar, Sandaconda, Snorlax, Spiritomb, Swanna, Toxapex, Tsareena and Vikavolt) have no `wild` row there. The file has no static encounters, so `fixed` and `tera` rows are not checked against it.
 - Cosmetic looks (Deerling and Sawsbuck seasons, Shellos and Gastrodon seas, the Meteor Form colours of Minior, Scatterbug and Spewpa patterns) are one forme in pkdex and give one row. Vivillon's Fancy Pattern has its own forme. It and the Antique, Artisan and Masterpiece teas differ from their species in looks alone, so their learnsets are the species', marked as borrowed.
-- Not read: the seven pages the maps list that have no PokeAPI location (the Great Crater of Paldea, the Zero Gate, Research Stations 1 to 4 and Blueberry Academy). Trainers, items, Gimmighoul and raid dens on the pages are not read.
+- The Great Crater of Paldea, Zero Gate, Research Stations 1 to 4 and Blueberry Academy are locations of pkdex's own with no areas. The Great Crater's list is its page's table of fixed encounters and is incomplete; Zero Gate has no encounters. Trainers, items, Gimmighoul and raid dens on the pages are not read.
 
 ## Old names, bag pockets and presence
 
@@ -430,7 +431,7 @@ The `dream-world`, `pokewalker` and `alpha` methods are moves a Pokémon arrives
 - Most such rows repeat a move the forme has by another method in the same group. Remove the repeats if you want distinct moves.
 - `dream-world` rows come from `@pkmn/dex`, which names the generation only. They are on both `black-white` and `black-2-white-2`, and the source does not confirm either game by itself.
 - A row is on the forme the source names. An evolved forme does not get its earlier stage's rows, and `includePrevoEggMoves` does not carry them.
-- `pokewalker` rows come from PKHeX. Which four moves, level and gender belong to one Pokéwalker slot is missing.
+- `pokewalker` rows come from PKHeX. The four moves, level and gender of one Pokéwalker slot are on the `WildZone` rows of kind `pokewalker-course`.
 - `alpha` rows come from PKHeX and are only in Legends: Z-A. No alpha move was found for Legends: Arceus. That means not found, not that none exists.
 - Battle Bond Greninja and Ash-Greninja have no `alpha` row: the table row of Battle Bond Greninja is not mapped to a forme.
 - The table row of Mega Raichu Y holds no alpha move. It borrows Raichu's learnset, so it shows Raichu's `alpha` row.

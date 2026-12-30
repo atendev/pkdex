@@ -3,7 +3,7 @@ import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, ItemsNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
 import { matchesFilter, validateFilter } from './filters.js';
 import { deepFreeze } from './loader.js';
-import type { Appearance, Forme, Species, SpeciesFile } from './records.js';
+import type { Appearance, Forme, Species, SpeciesFile, UndergroundLevel } from './records.js';
 
 type Row = Record<string, unknown> & { id: string; sourceIds: { showdown?: string; pokeapi?: string } };
 
@@ -204,7 +204,10 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
     items: { ...lookup(core, SPECS.items, byFile(SPECS.items)), heldBy: buildHeldBy(core) } as never,
     abilities: lookup(core, SPECS.abilities, byFile(SPECS.abilities)) as never,
     pokedexes,
-    locations: lookup(core, SPECS.locations, byFile(SPECS.locations)) as never,
+    locations: {
+      ...lookup(core, SPECS.locations, byFile(SPECS.locations)),
+      undergroundLevels: async (options?: CallOptions) => core.shared(options?.signal, 'underground-levels', async () => deepFreeze(await core.loader.need<UndergroundLevel[]>('underground-levels.json'))),
+    } as never,
     locationAreas: lookup(core, SPECS.locationAreas, byFile(SPECS.locationAreas)) as never,
     types: closedSet(core, 'types', 'types.json', true) as never,
     natures: closedSet(core, 'natures', 'natures.json', true) as never,

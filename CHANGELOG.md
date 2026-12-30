@@ -4,6 +4,18 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ## Unreleased
 
+### Breaking (API)
+
+- `WildZoneKind` gains `pokewalker-course` and `WildPlaceKind` gains `mass-outbreak` and `distortion`, so a TypeScript `switch` that covers every kind stops compiling.
+- A Grand Underground cave now has two rows for a forme that is both a visible and a rare spawn (`rare`).
+
+### Added
+
+- Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. Legends: Z-A `wildZones` gain levels, times and weather.
+- Pokéwalker courses (additive): HeartGold and SoulSilver get `wildZones` with level, gender, moves and `unlock`.
+- Grand Underground (additive): `unlock`, `rare` and `rareShare` on the zone rows, and the level table as `dex.locations.undergroundLevels()`.
+- Seven locations of pkdex's own with no areas: the Great Crater of Paldea, Zero Gate, Research Stations 1 to 4 and Blueberry Academy.
+
 - Random-battle sets (additive). `dex.competitive.randomBattles(ruleset, kind)` and `dex.cap.randomBattles` give the pools, factory sets and Draft Factory matchups of Showdown's random formats, read from `data/competitive/random-battles/` and `data/cap/random-battles/`. They are read from the same Showdown commit as the tiers.
 - Stat and battle rules (additive). `dex.statRules` and `dex.battleRules` read `data/stat-rules.json` and `data/battle-rules.json`: the constants of the stat, damage, catch and experience formulas, training items, friendship changes and Plus Move bonuses by version group. `Move.plusMove` gains `heal`, `drain`, `chance` and `critRatio` on 13 moves, and Curse gains an `hpCut` with `userType: 'ghost'`. pkdex ships no calculator.
 - One-time Pokémon and event gifts (additive). `dex.encounters.special(formeId)` reads `data/indexes/forme-special-encounters/`: every gift, Egg, trade and fixed encounter from PKHeX's lists, with the Champions first lineup and tutorial teams. `ShadowPokemon.places` gives where each Shadow Pokémon is snagged, and a forme can now have two rows in one game (Suicune, Murkrow). `Forme.events` gains the gifts PKHeX has and Showdown lacks (their `moves` can be empty), the Champions gifts, and the fields `statPoints`, `startDate` and `endDate`.
