@@ -14,3 +14,6 @@
 | 005 Contests and berries | task | claude-sonnet-5-6 | medium | default | 3 | 4 handoffs, owner let one more run | 27.6M | $8.31 |
 | 006 Conquest | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 8.6M | $3.15 |
 | 010 CAP and special | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 13.0M | $5.02 |
+| 011 Tiers, formats and ratings | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 13.7M | $4.38 |
+| 014 Presence states and old names | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 30.7M | $7.99 |
+| 015 Status conditions | task | claude-sonnet-5-6 | medium | default | 3 | none | 11.2M | $3.79 |
