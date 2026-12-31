@@ -110,13 +110,28 @@ function variants(cell: string, where: string): { text: string; groups?: Version
   }));
 }
 
+const WORD = String.raw`(\[\[[^\[\]]*\]\]|\p{L}+)\{\{sup\/[^{}]*\}\}`;
+const WORDS_BY_VERSION = new RegExp(`${WORD}/${WORD}`, 'gu');
+
+/** A sentence can hold one word per version, each marked: keeps the one that reads `word`. */
+function pickWord(text: string, word: string, where: string): string {
+  let found = false;
+  const picked = text.replace(WORDS_BY_VERSION, (_, ...words: string[]) => {
+    found = true;
+    return words.slice(0, 2).find(w => plain(w, where) === word) ?? fail(where, `no word ${word}`);
+  });
+  return found ? picked : fail(where, `no word ${word}`);
+}
+
 /** The descriptions of a move or item page: its `movedescentry` rows. Spin-off rows name their game with `gameabbrevmd` and are left out. */
 export function extractEntryRows(wikitext: string, where: string, pick: Omit<PageEntry, 'title'> = {}): DescriptionRow[] {
   const entries = templates(wikitext, /\{\{[Mm]ovedescentry\|/g);
   const rows = (pick.row === undefined ? entries : entries.slice(pick.row, pick.row + 1)).flatMap(([codes, ...cell]) => {
     const groups = groupsOf([...codes!.matchAll(/\{\{gameabbrev(?:ss|\d)\|([^{}|]+)\}\}/g)].map(m => m[1]!), where);
     if (groups.length === 0) return [];
-    let text = cell.join('|');
+    // The wiki nests some entries inside the one before. Each is matched on its own, so it is cut from the outer cell.
+    let text = cell.join('|').replace(/\{\{[Mm]ovedescentry\|[\s\S]*\}\}\s*$/, '');
+    if (pick.word !== undefined) text = pickWord(text, pick.word, where);
     if (pick.form !== undefined) {
       const label = `'''${pick.form}''':`;
       const line = text.split(/<br\s*\/?>/).find(part => part.startsWith(label)) ?? fail(where, `no line for ${pick.form}`);
@@ -146,10 +161,11 @@ export function extractAbilityRows(wikitext: string, where: string, form?: strin
 /** An entry of `tables/description-pages.json`: a page title, or a title and which part of a shared page to read. */
 type PageRef = string | PageEntry;
 
-/** `form` picks a labelled line of a shared cell, `row` one of an item page's entries, and `group` replaces the group of the page's code. */
+/** `form` picks a labelled line of a shared cell, `word` one of the words a sentence marks by version, `row` one of an item page's entries, and `group` replaces the group of the page's code. */
 interface PageEntry {
   title: string;
   form?: string;
+  word?: string;
   row?: number;
   group?: VersionGroupId;
 }
@@ -169,7 +185,7 @@ function descriptionPage(kind: DescriptionKind): BulbapediaPage {
   const titles = [...new Set(Object.values(table).map(titleOf))].sort();
   return {
     title: descriptionPageId(kind),
-    version: 2,
+    version: 3,
     gameText: true,
     titles,
     extract: () => [],

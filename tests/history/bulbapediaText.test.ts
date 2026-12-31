@@ -17,6 +17,20 @@ describe('Bulbapedia description templates', () => {
     expect(() => extractEntryRows(page, 'x', { form: 'Level 3' })).toThrow('no line for Level 3');
   });
 
+  test('an entry the wiki nests inside another is read on its own', () => {
+    const page = `{{movedescentry|{{gameabbrev9|SV}}|One.\n{{movedescentry|{{gameabbrevss|CHP}}|Two.}}\n}}`;
+    expect(extractEntryRows(page, 'x')).toEqual([
+      { group: 'scarlet-violet', text: 'One.' },
+      { group: 'champions', text: 'Two.' },
+    ]);
+  });
+
+  test('a word marked by version inside a sentence is picked by the entry', () => {
+    const page = "{{movedescentry|{{gameabbrev7|PE}}|[[Partner (a)|Pikachu]]{{sup/7|P}}/[[Partner (b)|Eevee]]{{sup/7|E}}'s footprints.}}";
+    expect(extractEntryRows(page, 'x', { word: 'Eevee' })).toEqual([{ group: 'lets-go-pikachu-lets-go-eevee', text: "Eevee's footprints." }]);
+    expect(() => extractEntryRows(page, 'x', { word: 'Mew' })).toThrow('no word Mew');
+  });
+
   test('the TM text after the description is left out', () => {
     const page = `{{movedescentry|{{gameabbrev3|E}}|A hit.<br>{{tt|*|TM}}A TM.}}`;
     expect(extractEntryRows(page, 'x')).toEqual([{ group: 'emerald', text: 'A hit.' }]);

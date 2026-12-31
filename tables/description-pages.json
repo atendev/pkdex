@@ -111,6 +111,7 @@
     "double-shock": "Double Shock (move)",
     "double-team": "Double Team (move)",
     "draco-meteor": "Draco Meteor (move)",
+    "dragon-cheer": "Dragon Cheer (move)",
     "dragon-dance": "Dragon Dance (move)",
     "dragon-darts": "Dragon Darts (move)",
     "dragon-rush": "Dragon Rush (move)",
@@ -808,6 +809,7 @@
       "title": "Amazing Butter",
       "group": "mega-dimension"
     },
+    "ampharosite": "Ampharosite",
     "amulet-coin": "Amulet Coin",
     "antidote": "Antidote",
     "apricorn": "Apricorn (item)",
@@ -1065,6 +1067,14 @@
     "latiasite": "Latiasite",
     "latiosite": "Latiosite",
     "laultra-ball": "Ultra Ball",
+    "leaf-letter-eevee": {
+      "title": "Leaf Letter",
+      "word": "Eevee"
+    },
+    "leaf-letter-pikachu": {
+      "title": "Leaf Letter",
+      "word": "Pikachu"
+    },
     "leaf-stone": "Leaf Stone",
     "leek": "Leek",
     "leftovers": "Leftovers",
@@ -1199,6 +1209,8 @@
     "pyroarite": "Pyroarite",
     "quick-claw": "Quick Claw",
     "rage-candy-bar": "Rage Candy Bar",
+    "raichunite-x": "Raichunite X",
+    "raichunite-y": "Raichunite Y",
     "rainbow-wing": "Rainbow Wing",
     "rare-candy": "Rare Candy",
     "rawst-berry": "Rawst Berry",
@@ -1231,8 +1243,10 @@
     "salamencite": "Salamencite",
     "sceptilite": "Sceptilite",
     "scizorite": "Scizorite",
+    "scolipite": "Scolipite",
     "scope-lens": "Scope Lens",
     "scovillainite": "Scovillainite",
+    "scraftinite": "Scraftinite",
     "secret-potion": "Secret Potion",
     "seed-of-mastery": "Seed of Mastery",
     "shalour-sable": "Shalour Sable",
