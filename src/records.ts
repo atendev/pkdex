@@ -7025,7 +7025,7 @@ export interface FacilityTrainer {
    * @source bulbapedia
    */
   battles?: (FacilityRange & { last?: 'only' | 'never' })[];
-  /** The ranks at which the trainer can appear. @source bulbapedia */
+  /** The ranks at which the trainer can appear. 11 is the rank the source writes as `MAX`. @source bulbapedia */
   ranks?: FacilityRange;
   /** The formes a trainer with a Dynamax Band Dynamaxes. @source bulbapedia */
   dynamaxes?: FormeId[];

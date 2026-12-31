@@ -45,6 +45,9 @@ const PRET_SPECIES: Readonly<Record<string, string>> = { nidoran_f: 'nidoran-f',
 /** pret's form numbers of a species whose sets name one, from 1. A form missing here has no forme. */
 const PRET_FORMS: Readonly<Record<string, readonly string[]>> = { wormadam: ['wormadam-sandy', 'wormadam-trash'] };
 
+/** The rank the page writes as `MAX`, above the tenth. */
+const MAX_RANK = 11;
+
 const bare = (name: string) => idOf(name).replaceAll('-', '');
 
 /** The names of a facility's sources, read as the trainer pages' names are. */
@@ -384,8 +387,12 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     const pools = listed(base, base, keyed, { missing: name => missing.push(name) }).flatMap(({ table: tb, lists }) => trainerPools(lists.map(({ trainer, sets }) => {
       const row = need(tb.rows.find(r => cell(tb, r, 'Name') === trainer.name && cell(tb, r, 'Trainer class') !== ''), base, `lost ${trainer.name}`);
       const dynamaxes = cell(tb, row, 'Dynamax Band').split(/,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+|\s*\/\s*/).filter(Boolean).map(name => need(names.species(name), base, `Dynamaxes ${name}`));
-      const [min, max] = [Number(cell(tb, row, 'Min Rank')), Number(cell(tb, row, 'Max Rank'))];
-      return { trainer: { ...trainer, ranks: { min, ...(max > 0 && { max }) }, ...(dynamaxes.length > 0 && { dynamaxes }) }, sets };
+      const rank = (column: string) => {
+        const text = cell(tb, row, column);
+        if (text === 'MAX') return MAX_RANK;
+        return /^\d+$/.test(text) ? Number(text) : fail(base, `has the rank ${text}`);
+      };
+      return { trainer: { ...trainer, ranks: { min: rank('Min Rank'), max: rank('Max Rank') }, ...(dynamaxes.length > 0 && { dynamaxes }) }, sets };
     })));
     findings.push(`sword-shield: no page lists the sets of ${missing.length} trainers: ${missing.join(', ')}`);
     return { sets: record(keyed), pools };
@@ -408,11 +415,72 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     return { sets: record(keyed), pools };
   };
 
+  /** Brilliant Diamond and Shining Pearl's trainers each bring one of their fixed teams; in Master Class Double Battles two trainers bring two Pokémon each. */
+  const bdsp = (): Body => {
+    const base = `${L}Tower Trainers in Pokémon Brilliant Diamond and Shining Pearl`;
+    const doubles = `${base}/Master Class Double Battles`;
+    const sets: Record<string, FacilitySet> = {};
+    const seen = new Map<string, string>();
+    const count = new Map<string, number>();
+    const keyOf = (row: FacilityListRow, where: string) => {
+      const set = setFromRow(row, names, { where });
+      const id = JSON.stringify(set);
+      const known = seen.get(id);
+      if (known) return known;
+      const n = (count.get(set.forme) ?? 0) + 1;
+      count.set(set.forme, n);
+      const key = `${set.forme}-${n}`;
+      seen.set(id, key);
+      sets[key] = set;
+      return key;
+    };
+    const condition = (team: string, where: string): FacilityCondition => {
+      const [, master, type, stage] = /^(Master Class )?(?:(Single|Double) Battles)? ?(?:Set (\d))?:? ?Team \w+$/.exec(team) ?? fail(where, `has the team ${team}`);
+      return {
+        ...(master && { course: 'master-class' }),
+        ...(type && { battleType: type.toLowerCase() as 'single' | 'double' }),
+        ...(stage && { battles: { min: (Number(stage) - 1) * 7 + 1, max: Number(stage) * 7 } }),
+      };
+    };
+    const pairs = new Map<string, FacilityTrainer[]>();
+    for (const tb of tables(doubles)) {
+      for (const row of tb.rows) {
+        // The first row carries the header over it, and a class is written with its sex.
+        const [first, a, second, b] = row.cells.slice(-4).map(text => text.replace('†', '')) as [string, string, string, string];
+        pairs.set(`${a} ${b}`, [{ class: idOf(first.replace(/(?:fe)?male$/, '')), name: a }, { class: idOf(second.replace(/(?:fe)?male$/, '')), name: b }]);
+      }
+    }
+    const pools: FacilityPool[] = [];
+    for (const source of pages.filter(p => p.title.startsWith(`${base}/`) && p.title !== doubles)) {
+      const paired = source.title.startsWith(`${doubles}/`);
+      const groups = Map.groupBy(source.rows, row => JSON.stringify([row.trainers ?? fail(source.title, 'has a team under no trainer'), row.team ?? fail(source.title, 'has a set in no team')]));
+      const teams = new Map<string, FacilityPool & { teams: NonNullable<FacilityPool['teams']> }>();
+      for (const [group, rows] of groups) {
+        const [named, team] = JSON.parse(group) as [string[], string];
+        const where = `${source.title} ${named.join(' and ')} ${team}`;
+        // The page lists one pair the game can never pick: one trainer twice.
+        if (paired && named[0] === named[1]) continue;
+        const trainers = paired
+          ? need(pairs.get(named.join(' ')), where, 'is no pair of the index')
+          : named.map(name => ({ class: idOf(source.title.slice(base.length + 1)), name }));
+        const keys = rows.map(row => keyOf(row, source.title));
+        if (paired && keys.length !== 4) fail(where, `has ${keys.length} Pokémon for two trainers`);
+        const when = condition(team, where);
+        const id = JSON.stringify([trainers, when]);
+        const pool = teams.get(id) ?? { ...(Object.keys(when).length > 0 && { when }), trainers, teams: [] };
+        pool.teams.push(paired ? { sets: keys.slice(0, 2), secondSets: keys.slice(2) } : { sets: keys });
+        teams.set(id, pool);
+      }
+      pools.push(...teams.values());
+    }
+    return { sets, pools };
+  };
+
   // Emerald comes before its tents, which take their trainers' classes from the Frontier's.
   const bodies: [id: string, build: () => Body][] = [
     ['battle-tower-crystal', crystal], ['battle-tower-ruby-sapphire', rubySapphire], ['battle-frontier-emerald', emerald], ['battle-tents-emerald', tents],
     ['battle-tower-diamond-pearl', diamondPearl], ['battle-frontier-platinum-hgss', platinum], ['battle-hall', hall], ['battle-subway', subway], ['battle-maison', maison],
-    ['battle-tree', tree], ['battle-royal-dome', royal], ['battle-tower-sword-shield', swordShield], ['restricted-sparring', restricted], ['eternal-battle-reverie', reverie],
+    ['battle-tower-bdsp', bdsp], ['battle-tree', tree], ['battle-royal-dome', royal], ['battle-tower-sword-shield', swordShield], ['restricted-sparring', restricted], ['eternal-battle-reverie', reverie],
   ];
   const files: FacilityBuild['files'] = [];
   const index: BattleFacilityIndexRow[] = [];

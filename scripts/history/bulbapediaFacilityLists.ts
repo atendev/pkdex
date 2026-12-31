@@ -15,6 +15,8 @@ export interface FacilityListRow {
   /** Empty where the page's item cell is empty. Absent in a layout without the cell. */
   item?: string;
   ability?: string;
+  /** The caption of the team's table. */
+  team?: string;
   moves: string[];
   nature?: string;
   level?: string;
@@ -78,7 +80,9 @@ export function facilityRows(wikitext: string, where: string): FacilityListRow[]
     const headed = anchors.length > 0 ? { under: under.slice(0, -1), trainers: anchors } : { under };
     const six = (from: number) => Array.from({ length: 6 }, (_, i) => number(cells[from + i] ?? '', at));
     if (layout === '8') {
-      return { ...headed, dex, name, ability: plainText(cells[2]!), item: plainText(cells[3]!), moves: moveNames(cells.slice(4, 12)), stats: six(12) as number[] };
+      // A page of one class's teams names each team over its table.
+      const caption = [...text.slice(0, start.index).matchAll(/^!\s*colspan=.?18[^|]*\|(.+)$/gm)].at(-1)?.[1];
+      return { ...headed, ...(caption && { team: plainText(caption) }), dex, name, ability: plainText(cells[2]!), item: plainText(cells[3]!), moves: moveNames(cells.slice(4, 12)), stats: six(12) as number[] };
     }
     if (layout === 'LA') {
       return { ...headed, dex, name, level: plainText(cells[2]!), moves: moveNames(cells.slice(3, 11)), nature: plainText(cells[11]!), effort: six(12) };
