@@ -18,6 +18,10 @@ export interface FacilityListRow {
   moves: string[];
   nature?: string;
   level?: string;
+  /** A wild Pokémon's levels, one for each rule the page states. */
+  levels?: FacilityLevel[];
+  /** The trainers whose sets the heading over the row lists, by the heading's anchors. */
+  trainers?: string[];
   gender?: string;
   /** HP, Attack, Defense, Special Attack, Special Defense and Speed; an empty cell is `null`. */
   evs?: (number | null)[];
@@ -25,18 +29,26 @@ export interface FacilityListRow {
   effort?: (number | null)[];
 }
 
+export interface FacilityLevel {
+  /** The level or range the page shows. */
+  shown: string;
+  /** How far below the player's highest level it is, and the level it never goes under. */
+  below?: { min: number; max: number; floor: number };
+}
+
 const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
 
 /** The text under each heading, with the headings it stands under. */
-export function sections(wikitext: string): { under: string[]; text: string }[] {
+export function sections(wikitext: string): { under: string[]; anchors: string[]; text: string }[] {
   const parts = wikitext.split(/^(={2,6})[ \t]*(.+?)[ \t]*\1[ \t]*$/m);
   const open: { level: number; title: string }[] = [];
-  const out = [{ under: [] as string[], text: parts[0]! }];
+  const out = [{ under: [] as string[], anchors: [] as string[], text: parts[0]! }];
   for (let i = 1; i < parts.length; i += 3) {
     const level = parts[i]!.length;
     while (open.length > 0 && open.at(-1)!.level >= level) open.pop();
-    open.push({ level, title: plainText(parts[i + 1]!) });
-    out.push({ under: open.map(h => h.title), text: parts[i + 2]! });
+    const anchors = [...parts[i + 1]!.matchAll(/\{\{anchor\|([^}|]+)\}\}/g)].map(m => m[1]!.trim());
+    open.push({ level, title: plainText(parts[i + 1]!.replace(/\{\{anchor\|[^}]*\}\}/g, '')) });
+    out.push({ under: open.map(h => h.title), anchors, text: parts[i + 2]! });
   }
   return out;
 }
@@ -52,21 +64,23 @@ const moveNames = (cells: readonly string[]): string[] => cells.filter((_, i) =>
 
 /** The rows of the `lop/facility` tables, in the Generation III to VIII, Brilliant Diamond and Shining Pearl, and Legends: Arceus layouts. */
 export function facilityRows(wikitext: string, where: string): FacilityListRow[] {
-  return sections(wikitext).flatMap(({ under, text }) => [...text.matchAll(/\{\{[Ll]op\/facility(8|LA)?\|/g)].map(start => {
+  return sections(wikitext).flatMap(({ under, anchors, text }) => [...text.matchAll(/\{\{[Ll]op\/facility(8|LA)?\|/g)].map(start => {
     const [args] = templates(text.slice(start.index), /^\{\{[Ll]op\/facility(?:8|LA)?\|/g);
     const cells = args!.filter(a => !/^\s*[\w ]+=/.test(a));
     const layout = start[1];
     const at = `${where} ${JSON.stringify(cells.slice(0, 2).join(' '))}`;
     if (cells.length < 17) fail(at, `${cells.length} cells`);
     const [dex, name] = [cells[0]!.trim(), plainText(cells[1]!)];
+    // A heading that lists trainers is their names over again, and may be long.
+    const headed = anchors.length > 0 ? { under: under.slice(0, -1), trainers: anchors } : { under };
     const six = (from: number) => Array.from({ length: 6 }, (_, i) => number(cells[from + i] ?? '', at));
     if (layout === '8') {
-      return { under, dex, name, ability: plainText(cells[2]!), item: plainText(cells[3]!), moves: moveNames(cells.slice(4, 12)), stats: six(12) as number[] };
+      return { ...headed, dex, name, ability: plainText(cells[2]!), item: plainText(cells[3]!), moves: moveNames(cells.slice(4, 12)), stats: six(12) as number[] };
     }
     if (layout === 'LA') {
-      return { under, dex, name, level: plainText(cells[2]!), moves: moveNames(cells.slice(3, 11)), nature: plainText(cells[11]!), effort: six(12) };
+      return { ...headed, dex, name, level: plainText(cells[2]!), moves: moveNames(cells.slice(3, 11)), nature: plainText(cells[11]!), effort: six(12) };
     }
-    return { under, dex, name, item: plainText(cells[2]!), moves: moveNames(cells.slice(3, 11)), nature: plainText(cells[11]!), evs: six(12) };
+    return { ...headed, dex, name, item: plainText(cells[2]!), moves: moveNames(cells.slice(3, 11)), nature: plainText(cells[11]!), evs: six(12) };
   }));
 }
 
@@ -74,6 +88,15 @@ const named = (args: readonly string[]) => new Map(args.flatMap(arg => {
   const at = arg.indexOf('=');
   return at < 0 ? [] : [[arg.slice(0, at).trim(), arg.slice(at + 1).trim()] as const];
 }));
+
+function wildLevels(cell: string, where: string): FacilityLevel[] {
+  return [...cell.matchAll(/\{\{tt\|([\d-]+)\|([^}]*)\}\}/g)].map(([, shown, why]) => {
+    if (!why!.includes('lower than')) return { shown: shown! };
+    const told = /(?:between (\d+) and (\d+)|(\d+)) lower than .* no lower than (\d+)/.exec(why!) ?? fail(where, `${JSON.stringify(why)} states no level rule`);
+    const [a, b] = [Number(told[1] ?? told[3]), Number(told[2] ?? told[3])];
+    return { shown: shown!, below: { min: Math.min(a, b), max: Math.max(a, b), floor: Number(told[4]) } };
+  });
+}
 
 /** The `{{Pokémon}}` blocks: the Crystal Battle Tower, and the wild Pokémon of the Battle Pyramid and Battle Pike. A level is the page's text, which may name a range. */
 export function facilityBlocks(wikitext: string, where: string): FacilityListRow[] {
@@ -88,20 +111,36 @@ export function facilityBlocks(wikitext: string, where: string): FacilityListRow
     const [held, ability, gender, level] = [get('held'), get('ability'), get('gender'), get('level')];
     return {
       under, dex, name,
+      ...(level !== undefined && (level.includes('{{') ? { levels: wildLevels(level, where) } : { level })),
       ...(held !== undefined && { item: plainText(held) }),
       ...(ability !== undefined && { ability: plainText(ability) }),
       ...(gender !== undefined && { gender }),
-      ...(level !== undefined && { level }),
       moves: [1, 2, 3, 4].flatMap(n => get(`move${n}`) ?? []).map(plainText),
     };
   }));
 }
 
+export interface FacilityApprenticeRow {
+  class: string;
+  name: string;
+  /** The National Pokédex numbers of the Pokémon they may ask about. */
+  dex: string[];
+}
+
+/** The apprentice boxes: a header cell of sprite, class and name, then one `{{MSP/3}}` per Pokémon. */
+export function facilityApprentices(wikitext: string): FacilityApprenticeRow[] {
+  return [...wikitext.matchAll(/^\{\|[\s\S]*?^\|\}/gm)].flatMap(([table]) => {
+    const dex = [...table.matchAll(/\{\{MSP\/3\|(\w+)\|/g)].map(m => m[1]!);
+    const header = /^!.*\]\]<br>([^<\n]+)<br>([^<|\n]+)$/m.exec(table);
+    return dex.length > 0 && header ? [{ class: plainText(header[1]!), name: plainText(header[2]!), dex }] : [];
+  });
+}
+
 export interface FacilityTableRow {
   /** Each cell down to what a reader sees. */
   cells: string[];
-  /** The page each cell's first link names, with its anchor. */
-  links: (string | undefined)[];
+  /** The anchor of each cell's first link, which names the trainer's heading on the page of their sets. */
+  anchors: (string | undefined)[];
 }
 
 export interface FacilityTable {
@@ -123,8 +162,8 @@ export function facilityTables(wikitext: string): FacilityTable[] {
       under,
       columns: Array.from({ length: width }, (_, i) => plainText(header.findLast(row => row[i] !== undefined)?.[i] ?? '')),
       rows: rows.slice(first).filter(row => row.some(cell => plainText(cell) !== '')).map(row => ({
-        cells: row.map(plainText),
-        links: row.map(cell => /\[\[([^\]|]+)/.exec(cell)?.[1]!.trim()),
+        cells: row.map(cell => plainText(cell).replace(/^Capable of Dynamaxing /, '')),
+        anchors: row.map(cell => /\[\[[^\]|#]+#([^\]|]+)/.exec(cell)?.[1]!.trim()),
       })),
     }];
   }));

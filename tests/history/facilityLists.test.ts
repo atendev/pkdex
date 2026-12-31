@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { facilityBlocks, facilityRows, facilityTables } from '../../scripts/history/bulbapediaFacilityLists';
+import { facilityApprentices, facilityBlocks, facilityRows, facilityTables } from '../../scripts/history/bulbapediaFacilityLists';
 
 describe('facility lists', () => {
   test('reads a set with its headings, leaving out named arguments', () => {
@@ -47,6 +47,28 @@ describe('facility trainer tables', () => {
 |-
 |}`);
     expect(table!.columns).toEqual(['#', 'Name', '1-7', '50+']);
-    expect(table!.rows).toEqual([{ cells: ['001', 'Youngster Jim', '✔', ''], links: [undefined, 'List of Trainers/Youngster#Jim', undefined, undefined] }]);
+    expect(table!.rows).toEqual([{ cells: ['001', 'Youngster Jim', '✔', ''], anchors: [undefined, 'Jim', undefined, undefined] }]);
+  });
+});
+
+describe('apprentice boxes', () => {
+  test('reads the class, the name and the numbers', () => {
+    expect(facilityApprentices(`{| class="roundtable"
+! colspan=2 style="x" | [[File:Spr.png]]<br>Bug Catcher<br>Alann
+|-
+| {{MSP/3|127|Pinsir}} || {{p|Pinsir}}
+|}`)).toEqual([{ class: 'Bug Catcher', name: 'Alann', dex: ['127'] }]);
+  });
+});
+
+describe('wild levels and shared headings', () => {
+  test('reads each level with how far below the player it is', () => {
+    const [block] = facilityBlocks("{{Pokémon|ndex=0336|pokemon=Seviper|level = {{tt|30-40|Level 50}}, {{tt|40-90|Open Level, between 20 and 10 lower than the level of the player's highest leveled Pokémon, but no lower than 60}}}}", 'test');
+    expect(block!.levels).toEqual([{ shown: '30-40' }, { shown: '40-90', below: { min: 10, max: 20, floor: 60 } }]);
+  });
+
+  test('names the trainers a heading lists', () => {
+    const [row] = facilityRows('===Abby and Gretel{{anchor|Abby}}{{anchor|Gretel}}===\n{{lop/facility|game=3|267|Beautifly||Gust|Flying|||||||Modest||||255||255}}', 'test');
+    expect(row).toMatchObject({ under: [], trainers: ['Abby', 'Gretel'] });
   });
 });
