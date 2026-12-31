@@ -31,7 +31,20 @@ export const FriendshipRuleSchema = z.object({
 
 export const ActiveAbilitySchema = z.object({ ...versionGroups, ability: Id }).strict();
 
+const benefit = z.object({
+  effect: Id, minPoints: z.number().int().positive(), multiplier: ValueSchema.optional(), chance: z.number().int().positive().optional(),
+  accuracyReduction: z.number().int().positive().optional(), chanceMultiplier: z.number().int().positive().optional(),
+}).strict();
+
+export const AffectionRuleSchema = z.object({
+  ...versionGroups,
+  levels: z.array(z.object({ level: z.number().int().nonnegative(), minPoints: z.number().int().nonnegative() }).strict()).length(6),
+  benefits: z.array(benefit).min(1),
+  disabledIn: z.array(Id).min(1),
+}).strict();
+
 export const BattleRulesSchema = z.object({
+  affection: z.array(AffectionRuleSchema),
   damage: z.array(BattleFactorSchema),
   multipliers: z.array(BattleFactorSchema),
   stages: z.array(BattleFactorSchema),
@@ -52,4 +65,5 @@ export type BattleFactor = z.infer<typeof BattleFactorSchema>;
 export type BallRule = z.infer<typeof BallRuleSchema>;
 export type CooldownRule = z.infer<typeof CooldownRuleSchema>;
 export type FriendshipRule = z.infer<typeof FriendshipRuleSchema>;
+export type AffectionRule = z.infer<typeof AffectionRuleSchema>;
 export type ActiveAbility = z.infer<typeof ActiveAbilitySchema>;

@@ -128,6 +128,9 @@ export function buildLayout(input: LayoutInput): LayoutResult {
   const eateries = get<Rec>('eateries');
   for (const file of sortedKeys(eateries)) put(`eateries/${file}.json`, eateries[file]);
   counts.eateries = Object.keys(eateries).length;
+  const sideFeatures = get<Rec>('sideFeatures');
+  for (const file of sortedKeys(sideFeatures)) put(`side-features/${file}.json`, sideFeatures[file]);
+  counts.sideFeatures = Object.keys(sideFeatures).length;
   for (const name of ['trainers', 'battleFacilities']) for (const [path, value] of (input.get(name) ?? []) as [string, unknown][]) put(path, value);
   put('machines.json', get('machines'));
   put('renames.json', {});

@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, BattleFacility, BattleFacilityIndexRow, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, PokePelago, SideFeatures, BattleFacility, BattleFacilityIndexRow, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
@@ -380,6 +380,8 @@ export interface View {
   effortLevels: Dex['effortLevels'];
   cooking: Dex['cooking'];
   eateries: Dex['eateries'];
+  pelago: Dex['pelago'];
+  refresh: Dex['refresh'];
   /** The rows that name the view's group. */
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
@@ -453,6 +455,13 @@ export interface Dex {
    * game that the file does not name.
    */
   eateries: { get<F extends keyof Eateries>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Eateries[F]>> | undefined> };
+  /** `side-features/poke-pelago.json`, read on the first call. A view of a game without the Poké Pelago gives `undefined`. */
+  pelago: { get(options?: CallOptions): Promise<DeepReadonly<PokePelago> | undefined> };
+  /**
+   * `side-features/{file}.json` of Pokémon Refresh: `pokemon-refresh`, `petting` or `affection-messages`, each read on the first call for it. The last two keep the
+   * rows of Sun, Moon, Ultra Sun and Ultra Moon and the rows that name no game. An unknown name gives `undefined`, and so does a view of a game without Refresh.
+   */
+  refresh: { get<F extends Exclude<keyof SideFeatures, 'poke-pelago'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined> };
   /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
   statRules: { get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined> };
   /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */

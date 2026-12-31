@@ -2546,7 +2546,7 @@ export interface Encounter {
    */
   maxLevel: number;
   /**
-   * Chance of the encounter, in percent: a whole or a half percent, such as 40 or 5.5.
+   * Chance of the encounter, in percent: a whole or a half percent, such as 40 or 5.5. The Poké Pelago's areas have two decimals.
    * @source pokeapi
    */
   rate: number;
@@ -5319,8 +5319,630 @@ export interface ActiveAbility {
   ability: AbilityId;
 }
 
+// Poké Pelago and Pokémon Refresh, `side-features/{file}.json`.
+
+/** An inclusive range. */
+export interface SideFeatureRange {
+  /**
+   * Lowest.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  min: number;
+  /**
+   * Highest.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  max: number;
+}
+
+/** What an island needs and gives in one development phase. */
+export interface PelagoPhase {
+  /**
+   * 1 to 3.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  phase: number;
+  /**
+   * Pokémon the player must have in the PC Boxes. Absent where the phase needs nothing.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  pokemonNeeded?: number;
+  /**
+   * Plain Beans that the step uses up.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  plainBeansNeeded?: number;
+  /**
+   * Berry plots of Isle Aplenny.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  plots?: number;
+  /**
+   * Items an Isle Aphun expedition brings back.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  itemsPerExpedition?: number;
+  /**
+   * Groups that can play on Isle Evelup.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  groups?: number;
+  /**
+   * Experience of one Isle Evelup session with the Level Boost Drink.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  experiencePerSession?: number;
+  /**
+   * Effort values of one Isle Evelup session.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  effortValuesPerSession?: number;
+  /**
+   * Pokémon the Isle Avue baths hold.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  capacity?: number;
+  /**
+   * Hours between two friendship gains in the Isle Avue baths.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  relaxHours?: number;
+}
+
+/** An item an Isle Aphun path can give. */
+export interface AphunPathItem {
+  /**
+   * The item.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  item: ItemId;
+  /**
+   * An order. No source gives percentages.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  rarity: 'very-common' | 'common' | 'rare' | 'very-rare';
+  /**
+   * On the Interesting-Item path, the phase from which the item is found, when later than the path.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  phase?: number;
+  /**
+   * The games that give it. Absent means both pairs.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  versionGroups?: VersionGroupId[];
+}
+
+/** An exploration path of Isle Aphun. */
+export interface AphunPath {
+  /**
+   * pkdex's own ID.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  id: string;
+  /**
+   * The official name.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  name: string;
+  /**
+   * The game's description, where a second source has the same words.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  text?: string;
+  /**
+   * The island phase that opens the path.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  phase: number;
+  /**
+   * The items.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  items: AphunPathItem[];
+}
+
+/** What Mohn says about a Pokémon relaxing on Isle Avue. */
+export interface PelagoMessage {
+  /**
+   * The game's line. `{pokemon}` stands for the name.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  text: string;
+  /**
+   * Lowest friendship it is said at.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  minFriendship?: number;
+  /**
+   * Highest friendship it is said at.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  maxFriendship?: number;
+  /**
+   * Said instead to an overheated Pokémon.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  state?: 'overheated';
+}
+
+/** One island of the Poké Pelago. */
+export interface PelagoIsland {
+  /**
+   * pkdex's own ID.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  id: string;
+  /**
+   * The official name.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  name: string;
+  /**
+   * The three development phases.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  phases: PelagoPhase[];
+  /**
+   * Hours between two selections of visitors.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  visitorHours?: number;
+  /**
+   * Most Poké Beans that lie on the ground.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  beansOnGround?: number;
+  /**
+   * Pokémon from the PC Boxes shown on the island. It depends on the phase; no source says how.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  boxPokemon?: SideFeatureRange;
+  /**
+   * Hours an expedition takes.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  expeditionHours?: number;
+  /**
+   * Minutes of one play session.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  sessionMinutes?: number;
+  /**
+   * Sessions that can be ordered.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  sessions?: SideFeatureRange;
+  /**
+   * Pokémon in one group or bath.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  groupSize?: SideFeatureRange;
+  /**
+   * Friendship gained each relaxation timer.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  friendshipPerTick?: number;
+  /**
+   * Egg cycles an Egg loses each timer.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  eggCyclesPerTick?: number;
+  /**
+   * Hours until a Pokémon overheats.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  overheatAfterHours?: number;
+  /**
+   * Friendship change while overheated.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  overheatedFriendshipPerTick?: number;
+  /**
+   * Hours until it overheats again after being cooled.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  overheatAgainAfterHours?: number;
+  /**
+   * Isle Avue's lines.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  messages?: PelagoMessage[];
+  /**
+   * Isle Aphun's paths.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  paths?: AphunPath[];
+}
+
+/** A visitor of the stage before Akala Island. The games hold it, but the Pelago cannot be visited until later, so nobody can meet it. */
+export interface UnusedVisitor {
+  /**
+   * The game.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  version: GameId;
+  /**
+   * The Pokémon.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  forme: FormeId;
+  /**
+   * Lowest level. The Ultra games' levels are Serebii's.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  minLevel: number;
+  /**
+   * Highest level.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  maxLevel: number;
+  /**
+   * Percent.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  rate: number;
+}
+
+/** `side-features/poke-pelago.json`. Isle Abeens' visitors are in the location areas of `poke-pelago`. */
+export interface PokePelago {
+  /**
+   * The games with the Poké Pelago.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * How many times as fast a filled bean crate makes an island's timer run.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  crateSpeed: number;
+  /**
+   * The reward for finishing every island.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  completionReward: { rainbowBeans: number };
+  /**
+   * The five islands.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  islands: PelagoIsland[];
+  /**
+   * Visitors nobody can meet.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  unusedVisitors: UnusedVisitor[];
+}
+
+/** When an action gives its points. */
+export interface RefreshCondition {
+  /**
+   * Where the Pokémon is petted.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  spot?: 'normal' | 'favored' | 'disfavored';
+  /**
+   * Enjoyment under this.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  enjoymentBelow?: number;
+  /**
+   * Enjoyment of this or more.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  enjoymentFrom?: number;
+  /**
+   * Fewer than this many favored pets in a row.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  inARowBelow?: number;
+  /**
+   * This many favored pets in a row or more.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  inARowFrom?: number;
+  /**
+   * How the Pokémon likes the flavor.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  flavor?: 'disliked' | 'neutral' | 'liked';
+  /**
+   * Whether it has a care condition.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  needsCare?: boolean;
+  /**
+   * About this many steps.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  steps?: number;
+}
+
+/** Points an action of Pokémon Refresh gives. All three stats run from 0 to 255, and 0 means no change is stated. */
+export interface RefreshAction {
+  /**
+   * pkdex's own ID.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  action: string;
+  /**
+   * When it applies.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  when?: RefreshCondition;
+  /**
+   * Change in affection.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  affection: number;
+  /**
+   * Change in fullness.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  fullness: number;
+  /**
+   * Change in enjoyment.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  enjoyment: number;
+  /**
+   * The games with the action. Absent means both pairs.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  versionGroups?: VersionGroupId[];
+}
+
+/** `side-features/pokemon-refresh.json`. Bean values are in `cooking/poke-beans.json`. */
+export interface PokemonRefresh {
+  /**
+   * The games with Pokémon Refresh.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The points by action.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  actions: RefreshAction[];
+  /**
+   * The five care tools.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  careTools: string[];
+}
+
+/** A special effect on a Pokémon's body. */
+export interface PettingEffect {
+  /**
+   * The effect.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  id: string;
+  /**
+   * Whether it stops the player petting.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  stopsPetting: boolean;
+}
+
+/** The effect one forme has. A forme with two effects has two rows. */
+export interface PettingForme {
+  /**
+   * The forme.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  forme: FormeId;
+  /**
+   * An `id` of `effects`.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  effect: string;
+  /**
+   * On the whole body. Otherwise on a part, and which part is not recorded.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  wholeBody?: true;
+}
+
+/** A forme the player can high five. */
+export interface HighFive {
+  /**
+   * The forme.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  forme: FormeId;
+  /**
+   * The games. Absent means no source states them.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  versionGroups?: VersionGroupId[];
+}
+
+/** `side-features/petting.json`, shared by Pokémon-Amie and Pokémon Refresh. A row without `versionGroups` states no games: check that the forme is in the game. */
+export interface Petting {
+  /**
+   * The games with petting.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The effects.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  effects: PettingEffect[];
+  /**
+   * Which formes have them.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  formes: PettingForme[];
+  /**
+   * Formes that can high five.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  highFives: HighFive[];
+  /**
+   * The affection level needed and the seconds, which are approximate, to hold.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  highFiveRules: { minAffection: number; holdSeconds: number };
+  /**
+   * At 0 affection every spot counts as a normal one.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  spotAtZeroAffection: 'normal';
+}
+
+/** A battle line that high affection brings. */
+export interface AffectionMessage {
+  /**
+   * When it is said.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  event: string;
+  /**
+   * Lowest affection level. Absent in games without affection.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  minLevel?: number;
+  /**
+   * Highest affection level.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  maxLevel?: number;
+  /**
+   * Friendship needed in games without affection.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  minFriendship?: number;
+  /**
+   * Opponents against whom the line always appears.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  against?: string[];
+  /**
+   * The game's line. `{pokemon}` and `{trainer}` are placeholders.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  text: string;
+  /**
+   * The games. Absent means no source ties the line to one.
+   * @source curated:scripts/history/bulbapediaPelago.ts
+   */
+  versionGroups?: VersionGroupId[];
+}
+
+/** `side-features/affection-messages.json`. A line ships only where a second source has the same words. */
+export interface AffectionMessages {
+  /**
+   * The games.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The lines.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  messages: AffectionMessage[];
+  /**
+   * The animation at the start of a battle, by affection level.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  animations: { minLevel: number; maxLevel: number; animation: string }[];
+  /**
+   * Percent of battles in which another starting line replaces the waiting line.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  battleStartChance: number;
+}
+
+/** The files of `side-features/`. */
+export interface SideFeatures {
+  /**
+   * `side-features/poke-pelago.json`.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  'poke-pelago'?: PokePelago;
+  /**
+   * `side-features/pokemon-refresh.json`.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  'pokemon-refresh'?: PokemonRefresh;
+  /**
+   * `side-features/petting.json`.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  petting?: Petting;
+  /**
+   * `side-features/affection-messages.json`.
+   * @source curated:scripts/build/sideFeatures.ts
+   */
+  'affection-messages'?: AffectionMessages;
+}
+
+/** A battle benefit of affection. The row with the highest `minPoints` of an effect applies. */
+export interface AffectionBenefit {
+  /**
+   * `experience`, `endure`, `cure-status`, `evade` or `critical-hit`.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  effect: string;
+  /**
+   * Affection needed.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  minPoints: number;
+  /**
+   * Experience multiplier, or a fraction.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  multiplier?: number | [number, number];
+  /**
+   * Percent chance.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  chance?: number;
+  /**
+   * Points taken from the opposing move's accuracy.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  accuracyReduction?: number;
+  /**
+   * Multiplier of the critical hit chance.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  chanceMultiplier?: number;
+}
+
+/** Affection levels and benefits in some games. */
+export interface AffectionRule {
+  /**
+   * The games.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The affection points of each level.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  levels: { level: number; minPoints: number }[];
+  /**
+   * The benefits.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  benefits: AffectionBenefit[];
+  /**
+   * Cases with no affection benefit at all.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  disabledIn: string[];
+}
+
 /** `battle-rules.json`. */
 export interface BattleRules {
+  /**
+   * Affection levels and battle benefits.
+   * @source curated:scripts/build/battleRules.ts
+   */
+  affection: AffectionRule[];
   /**
    * Damage formula constants.
    * @source curated:scripts/build/battleRules.ts

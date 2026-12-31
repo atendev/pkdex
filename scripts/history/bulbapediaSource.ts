@@ -11,6 +11,7 @@ import { BERRY_AND_CONTEST_PAGES } from './bulbapediaBerryPages';
 import { COOKING_PAGES } from './bulbapediaCooking';
 import { CATCH_PAGES } from './catchExtract';
 import { EATERY_PAGES } from './bulbapediaEateries';
+import { PELAGO_PAGES } from './bulbapediaPelago';
 import { TRAINER_PAGES } from './bulbapediaTrainers';
 import { PLACE_PAGES } from './bulbapediaPlaces';
 import { FACILITY_PAGES } from './bulbapediaFacilityPages';
@@ -54,6 +55,7 @@ export interface BulbapediaPage {
  */
 export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   ...GIFT_PAGES,
+  ...PELAGO_PAGES,
   [ARCEUS_MOVES_PAGE]: {
     title: 'List of moves in Pokémon Legends: Arceus',
     version: 3,

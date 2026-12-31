@@ -21,6 +21,7 @@ import { addReversions, addStatusCures } from '@build/statusMoves';
 import { buildContests } from '@build/contests';
 import { buildCooking, checkPkhexDonutBerries } from '@build/cooking';
 import { buildEateries } from '@build/eateries';
+import { buildSideFeatures, pelagoVisitors } from '@build/sideFeatures';
 import { buildAliases } from './aliases';
 import { buildTrainers, trainerContext, type TrainerFacilities } from '@build/trainerBattles';
 import { buildBattleFacilities, facilityNames, type FacilityFileTable } from '@build/battleFacilities';
@@ -543,11 +544,12 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildZoneCounts', 'wildPlaceCounts', 'bdspEncounters', 'catchEncounters'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildZoneCounts', 'wildPlaceCounts', 'bdspEncounters', 'catchEncounters', 'bulbapedia'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
       const built = buildEncounters({
+        pelago: pelagoVisitors(bag.bulbapedia.sideFeatures().pelago.visitors),
         rawLocations: bag.rawLocations,
         rawGames: bag.rawGames,
         formeIds: new Set(Object.keys(bag.formeSnapshots)),
@@ -1216,6 +1218,17 @@ export const STEPS: readonly Step[] = [
         mealPowers: new Set(bag.cooking.sandwiches.powers.map(p => p.id)), pokeblockColors: bag.cooking.pokeblocks.remake.berries,
       });
       return { eateries: built.eateries, eateryFindings: built.findings };
+    },
+  }),
+  step({
+    name: 'side-features',
+    inputs: ['itemSnapshots', 'formeSnapshots', 'bulbapedia', 'rawPelagoChecks'],
+    outputs: ['sideFeatures', 'sideFeatureFindings'],
+    async run(bag) {
+      const built = buildSideFeatures({
+        ...bag.bulbapedia.sideFeatures(), checks: bag.rawPelagoChecks, items: new Set(Object.keys(bag.itemSnapshots)), formes: new Set(Object.keys(bag.formeSnapshots)),
+      });
+      return { sideFeatures: built.sideFeatures, sideFeatureFindings: built.findings };
     },
   }),
   step({

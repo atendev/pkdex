@@ -20,6 +20,7 @@ import type { buildStatusConditions } from '@build/statusConditions';
 import type { buildContests } from '@build/contests';
 import type { buildCooking } from '@build/cooking';
 import type { buildEateries } from '@build/eateries';
+import type { buildSideFeatures } from '@build/sideFeatures';
 import type { buildTrainers } from '@build/trainerBattles';
 import type { buildBattleFacilities } from '@build/battleFacilities';
 import type { buildStatRules } from '@build/statRules';
@@ -95,6 +96,8 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   cookingFindings: ReturnType<typeof buildCooking>['findings'];
   eateries: ReturnType<typeof buildEateries>['eateries'];
   eateryFindings: ReturnType<typeof buildEateries>['findings'];
+  sideFeatures: ReturnType<typeof buildSideFeatures>['sideFeatures'];
+  sideFeatureFindings: ReturnType<typeof buildSideFeatures>['findings'];
   trainers: ReturnType<typeof buildTrainers>['files'];
   trainerFindings: Finding[];
   shops: ReturnType<typeof buildPlaces>['shops'];
