@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [002-loading-and-limits, 007-missing-items, 017-one-time-pokemon, 018-wild-places]
-assets: []
+assets: [../assets/022-trainers-bulbapedia-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-30T20:11:19Z
 ---
@@ -23,35 +23,17 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Done when
 
-- [ ] Every location table and team block is a battle or is listed with a reason.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] Every location table and team block is a battle or is listed with a reason.
+- [x] Tests above, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Branch `wayfinder/restore-omitted-data-build-022d` (the commit holding this note), pushed. Second attempt, 1 round of 5 used. Round 2 is not dispatched.
+Trainer battles ship from Bulbapedia. `dex.trainers` (`get`, `list`, `classes`) reads `data/trainers/{versionGroupId}/index.json` and its numbered parts, and `trainers/classes.json`. A run over saved copies of the listed pages gives 6,450 distinct IDs without their numbers and 11,010 index rows in 24 version groups; the largest file is 749,436 bytes.
 
-**State:** all nine problems of round 1 are answered. Whole suite (2130 pass, 0 fail), `tsc` and `docs:check` pass. No build from live sources has run; the tables come from saved pages.
+- **Tables:** `trainer-pages.json` lists the pages, `trainer-ids.json` fixes the numbers, `trainer-conditions.json` turns notes into conditions, `trainer-conflicts.json` records where two pages differ, and `trainer-facilities.json` names the facilities, `battle-cafe`, `battle-buffet` and `mauville-food-court` included.
+- **The build fails** on a note no table holds, an unrecorded conflict, a battle without a number, and two teams of one battle that hold for the same fight.
+- **Every table and team block** is a battle or is listed with its reason in the build report.
+- **Excluded:** pret and za-textport values (other tickets), Stadium and Battle Revolution teams, and blocks that name no game or an unknown Pokémon, item or condition. Gaps are in `docs/limitations.md`.
+- **Not done:** no build from live sources has run, so `manifests/` still need a fresh-source build before release. That build may name battles that `trainer-ids.json` lacks where a page has changed since the pages were saved.
 
-**Problems, fixed but not re-checked.** Last verdicts: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. GPT skipped (Copilot credits).
-
-1. claude, blocking: rematch rows and blocks are now teams of one battle (`joinRematches`, `readHeadings`, `Rematch` dividers). Haley is one battle per version group.
-2. claude, blocking: the `trainers` step fails on a battle `trainer-ids.json` lacks.
-3. gemini, blocking: `<ref>` text is stripped (`withoutNotes`).
-4. gemini, blocking: `prize` is compared whole, and the schema enforces the currency.
-5. claude, minor, rebut: a corrected Pokémon fails the build, and its entry is corrected in place (table comment).
-6. claude: numbers count per version group, so Zeke's ID has none.
-7. claude: `role: "partner"` comes from headings.
-8. gemini: the `placed` loop updates `kind` and `page`.
-9. gemini: a shadow without a record is listed.
-
-**Also changed, found on the way:** version marks on names narrow the games; a team may state `games`; a cell keeps every note; prizes and levels followed by other text are read; Battle Points and Poké Coupons get their currency; a team whose level is noted ships without a prize.
-
-**Left, in order:** `deslop` on the diff; council round 2 to both seats with the whole work; then resolve the ticket, commit, push, open the pull request.
-
-**Offline check:** `S=/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-6f8b43b3-f128edb558092443/501d73ef-d3b5-4319-90d9-dac7f64c6f80/scratchpad`, then `OUT=$S/code/out bun $S/code/build.ts` (paths point at this worktree) and `python3 -I $S/code/tables.py $S` from the repo root. `$S/code/dup2.ts` lists people who still have several battles.
-
-**Facts:** `docs:check` needs `build:fixtures` and `compile`; then delete `data/` and `dist/` and `git checkout src/generated` before the suite or `api-report`. After a change to the page reader, refresh the trainer pages of `tests/fixtures/pipeline/bulbapedia.json.gz` (`$S/code/fix.ts`).
-
-**Read first:** this ticket, `scripts/build/trainerBattles.ts`, `scripts/build/trainers.ts`, decision tickets 019 and 039, the report asset.
-
-Decisions: in `assets/022-trainers-bulbapedia-report.md`. Declined: Driftveil Charles -2/-4 and Caitlin -5/-6. User answers: approved two guarded shell commands, both done.
+Choices and audit: [report](../assets/022-trainers-bulbapedia-report.md).

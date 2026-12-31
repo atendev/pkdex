@@ -25,10 +25,16 @@ All choices made by the agent (auto mode).
 
 First attempt: five rounds, verdict STOPPED. Rounds 2 to 5 each found real bugs, all fixed. The two round 5 fixes are not re-checked. Seats: claude (opus) rounds 2 to 5, gemini rounds 4 and 5, GPT skipped for quota.
 
-Second attempt, round 1: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. The four blocking and five minor problems are fixed or answered, and not re-checked yet.
+Second attempt, round 1: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. The four blocking and five minor problems were fixed or answered.
+
+Second attempt, round 2: claude (opus) DISAPPROVE 6, gemini APPROVE 8. One blocking problem: 23 battles had two rematch teams that held for the same fight. Fixed, and the build now fails on it. Female forms marked `F` are read, and the page order of a moved battle is kept.
+
+Second attempt, round 3: claude (opus) APPROVE 8, gemini APPROVE 9. Verdict APPROVE. GPT was skipped in every round of the second attempt because Copilot credits were low.
 
 No build from live sources has run. The tables come from an offline run over saved pages.
 
 ## Declined
 
 - Driftveil Charles -2/-4 and Elite Four Caitlin -5/-6 stay separate records: the pages give other game codes, or a different level.
+- Fisherman Wilton's HeartGold and SoulSilver rematches stay separate records: two first fights share his name, and nothing says which one they repeat. `docs/limitations.md` states the rule.
+- Camper Ethan's Ruby and Sapphire rows at Jagged Pass stay apart: the page calls two different teams the third rematch.
