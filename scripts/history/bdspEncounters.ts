@@ -1,11 +1,14 @@
 import type { Finding } from '../pipeline/report';
 import type { Bulbapedia } from './bulbapedia';
 import type { PkhexWildData } from './pkhexWildSource';
+import type { BulbapediaForms } from './spawnRows';
+import type { WildPlace } from '../schema/world';
 
 /** One encounter row for a PokeAPI area, ready for `buildEncounters` (`extraEncounters`, keyed by the area's PokeAPI name). */
 export interface ExtraEncounter {
   version: string;
   forme: string;
+  appearance?: string;
   method: string;
   conditions: string[];
   minLevel: number;
@@ -25,29 +28,38 @@ export interface BdspEncounterInput {
   roster: ReadonlySet<string>;
   /** Every PokeAPI area name. */
   areaNames: ReadonlySet<string>;
+  /** `tables/bulbapedia-forms.json`: the looks a number cell with a form names. */
+  forms: BulbapediaForms;
 }
 
 export interface BdspEncounterResult {
   /** PokeAPI area name to its rows. */
   extra: Record<string, ExtraEncounter[]>;
+  /** Solaceon Ruins' rows: its room labels join to no PokeAPI area, so they are place rows. */
+  places: WildPlace[];
   /** Rows shipped per version. */
   counts: Record<string, number>;
   findings: Finding[];
 }
 
 const GAMES = { bd: 'brilliant-diamond', sp: 'shining-pearl' } as const;
-const METHODS: Readonly<Record<string, { method: string; condition?: string }>> = {
+const METHODS: Readonly<Record<string, { method: string; conditions?: readonly string[] }>> = {
   Grass: { method: 'walk' },
   Cave: { method: 'walk' },
   Surf: { method: 'surf' },
   'Fish Old': { method: 'old-rod' },
   'Fish Good': { method: 'good-rod' },
   'Fish Super': { method: 'super-rod' },
-  'Poké Radar': { method: 'walk', condition: 'radar-on' },
-  Swarm: { method: 'walk', condition: 'swarm-yes' },
+  'Poké Radar': { method: 'walk', conditions: ['radar-on'] },
+  Swarm: { method: 'walk', conditions: ['swarm-yes'] },
+  // The Trophy Garden's daily Pokémon, as PokeAPI writes them for Diamond and Pearl.
+  Backlot: { method: 'walk', conditions: ['backlot-mentioned', 'story-progress-national-dex'] },
   Honey: { method: 'honey-tree' },
   Building: { method: 'walk' },
 };
+const SOLACEON = 'bdsp-solaceon-ruins';
+/** The default looks a row can name: Shellos' and Gastrodon's West Sea, and Unown's A. */
+const DEFAULT_LOOKS: ReadonlySet<string> = new Set(['422:West Sea', '423:West Sea', '201:A']);
 const TIMES = ['time-morning', 'time-day', 'time-night'] as const;
 const FLOOR = /^\d+F$/;
 const HALF_PERCENT = /^(\d{1,2}\.5)%$/;
@@ -77,12 +89,19 @@ const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
  * `bdsp:rows`: every page read has rows and every table entry names a page of the build and PokeAPI areas that exist.
  * `bdsp:left-out`: the rows left out, by reason, among them the rows PKHeX's file has no such species or levels for. A report, since PKHeX is the check and not a source of conflict entries.
  */
-export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, areaNames }: BdspEncounterInput): BdspEncounterResult {
+export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, areaNames, forms }: BdspEncounterInput): BdspEncounterResult {
   const findings: Finding[] = [];
   const error = (message: string) => findings.push({ severity: 'error', check: 'bdsp:rows', message });
   const speciesByNum = new Map(Object.entries(species).map(([id, s]) => [s.num, id] as const));
   const file = (game: keyof typeof GAMES) => new Map(wild.games[game].rows.map(r => [`${r[0]}:${r[1]}`, r] as const));
   const files = { bd: file('bd'), sp: file('sp') };
+  // PKHeX numbers a look as a form, so a row of another look is checked against every form of its species.
+  const speciesLevels = (game: keyof typeof GAMES) => wild.games[game].rows.reduce((out, [num, , min, max]) => {
+    const found = out.get(num);
+    return out.set(num, found === undefined ? [min, max] : [Math.min(found[0], min), Math.max(found[1], max)]);
+  }, new Map<number, [number, number]>());
+  const looks = { bd: speciesLevels('bd'), sp: speciesLevels('sp') };
+  const places: WildPlace[] = [];
   const extra: Record<string, ExtraEncounter[]> = {};
   const counts: Record<string, number> = {};
   const left = new Map<string, number>();
@@ -106,10 +125,18 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       const section = floor ? row.method : row.section;
       const method = METHODS[floor ? 'Cave' : row.method];
       const names = (row.div === undefined ? undefined : table?.[`div:${row.div}`]) ?? table?.[section];
-      if (table === undefined) { leave('page with no area mapping (towns, Solaceon Ruins and the places that only hold gifts)'); continue; }
-      if (names === undefined) { leave('section with no PokeAPI area'); continue; }
+      const solaceon = id === SOLACEON;
+      if (!solaceon && table === undefined) { leave('page with no area mapping (towns and the places that only hold gifts)'); continue; }
+      if (!solaceon && names === undefined) { leave('section with no PokeAPI area'); continue; }
       if (method === undefined) { leave(`method ${row.method}`); continue; }
-      if (row.form !== '') { leave('form row'); continue; }
+      const cell = `${row.dex}${row.form}`;
+      let appearance: string | undefined;
+      if (row.form !== '' && !DEFAULT_LOOKS.has(`${row.dex}:${row.form}`)) {
+        const entry = forms[cell];
+        if (entry === undefined) { error(`${id} has the number cell ${cell}, which tables/bulbapedia-forms.json does not name`); continue; }
+        if (entry === null || entry.appearance === undefined) { leave('form row that is no look'); continue; }
+        appearance = entry.appearance;
+      }
       const honey = kind === 'honey-tree' ? HONEY.trees[row.div ?? ''] : undefined;
       if (kind === 'honey-tree' && honey === undefined) { error(`${id} has a row for ${row.dex} under the list ${JSON.stringify(row.div ?? '')}, which is no tree`); continue; }
       if (honey !== undefined && row.dex === 0) { leave('Honey Tree row for no Pokémon'); continue; }
@@ -131,12 +158,20 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
       if (row.list) lists++;
       for (const game of ['bd', 'sp'] as const) {
         if (row.versions !== 'both' && row.versions !== game) continue;
-        const held = files[game].get(`${num}:0`);
-        if (held === undefined || row.min < held[2] || row.max > held[3]) { leave(`PKHeX's ${GAMES[game]} file has no ${held === undefined ? 'such species' : 'such levels'}`); continue; }
-        for (const area of names) {
+        const slot0 = files[game].get(`${num}:0`);
+        const held: readonly [number, number] | undefined = appearance !== undefined ? looks[game].get(num) : slot0 && [slot0[2], slot0[3]];
+        if (held === undefined || row.min < held[0] || row.max > held[1]) { leave(`PKHeX's ${GAMES[game]} file has no ${held === undefined ? 'such species' : 'such levels'}`); continue; }
+        if (solaceon) {
+          places.push({
+            version: GAMES[game], forme, location: 'solaceon-ruins', kind: 'wild', ...(appearance ? { appearance } : {}),
+            ...(row.div === undefined ? {} : { spot: row.div }), minLevel: row.min, maxLevel: row.max, rate: rates[0]!.rate,
+          });
+          continue;
+        }
+        for (const area of names!) {
           for (const r of rates) {
-            const conditions = [...(method.condition ? [method.condition] : []), ...r.conditions].sort(byString);
-            (extra[area] ??= []).push({ version: GAMES[game], forme, method: method.method, conditions, minLevel: row.min, maxLevel: row.max, rate: r.rate });
+            const conditions = [...(method.conditions ?? []), ...r.conditions].sort(byString);
+            (extra[area] ??= []).push({ version: GAMES[game], forme, ...(appearance ? { appearance } : {}), method: method.method, conditions, minLevel: row.min, maxLevel: row.max, rate: r.rate });
             counts[GAMES[game]] = (counts[GAMES[game]] ?? 0) + 1;
           }
         }
@@ -145,5 +180,5 @@ export function buildBdspEncounters({ bulbapedia, areas, wild, species, roster, 
   }
   for (const [why, n] of [...left].sort(([a], [b]) => byString(a, b))) findings.push({ severity: 'report', check: 'bdsp:left-out', message: `${n} rows left out: ${why}` });
   findings.push({ severity: 'report', check: 'bdsp:rows', message: `${Object.values(counts).reduce((a, b) => a + b, 0)} encounter rows (${Object.entries(counts).map(([g, n]) => `${g} ${n}`).join(', ')}); ${lists} rows had a level list and ship as their lowest to highest level` });
-  return { extra: Object.fromEntries(Object.keys(extra).sort(byString).map(k => [k, extra[k]!])), counts, findings };
+  return { extra: Object.fromEntries(Object.keys(extra).sort(byString).map(k => [k, extra[k]!])), places, counts, findings };
 }

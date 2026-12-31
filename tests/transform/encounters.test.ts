@@ -28,7 +28,7 @@ const coverage: CoverageTable = {
   versions: curated.versions.map(v => {
     const { notes, ...rest } = v;
     if (WILD.has(v.status)) return v;
-    if (!withRows.has(v.version)) return v.status === 'none' ? v : { version: v.version, status: 'none' as const, ...('wildZones' in v ? { wildZones: v.wildZones } : {}), added: v.added };
+    if (!withRows.has(v.version)) return v.status === 'none' ? v : { version: v.version, status: 'none' as const, ...('wildZones' in v ? { wildZones: v.wildZones } : {}), ...('wildPlaces' in v ? { wildPlaces: v.wildPlaces, notes } : {}), added: v.added };
     return v.status === 'none' ? { version: v.version, status: 'present' as const, added: v.added } : { ...rest, ...(notes ? { notes } : {}) } as CoverageTable['versions'][number];
   }),
 };
@@ -165,18 +165,20 @@ describe('encounters', () => {
       expect(by(v).status).toBe('present');
       expect(cites(v)).toEqual(['PokeAPI/pokeapi#1454']);
     }
+    const catchCite = 'Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API';
     for (const v of ['omega-ruby', 'alpha-sapphire']) {
       expect(by(v).status).toBe('partial');
-      expect(cites(v)).toEqual(['PokeAPI/pokeapi#1542', 'PokeAPI/pokeapi#1732']);
+      expect(cites(v)).toEqual([catchCite, 'PokeAPI/pokeapi#1542', 'PokeAPI/pokeapi#1732']);
     }
     const pin = 'kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c';
     expect(by('legends-arceus')).toMatchObject({ status: 'species-and-levels', notes: [{ cite: pin }, { cite: SPAWNS_CITE }, { cite: 'PokeAPI/pokeapi#1017' }] });
     for (const v of ['legends-za', 'mega-dimension']) expect(by(v)).toMatchObject({ status: 'species-and-levels' });
     const bulbapedia = 'Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API';
-    for (const v of ['brilliant-diamond', 'shining-pearl']) expect(by(v)).toMatchObject({ status: 'partial', wildLevels: 'own', notes: [{ cite: bulbapedia }, { cite: pin }] });
+    const solaceon = 'Bulbapedia Solaceon Ruins (CC BY-NC-SA 2.5), read through the MediaWiki API';
+    for (const v of ['brilliant-diamond', 'shining-pearl']) expect(by(v)).toMatchObject({ status: 'partial', wildLevels: 'own', notes: [{ cite: solaceon }, { cite: bulbapedia }, { cite: pin }] });
     for (const v of ['scarlet', 'violet']) expect(by(v)).toMatchObject({ status: 'species-and-levels-shared' });
     for (const v of ['the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet']) expect(by(v)).toMatchObject({ status: 'none' });
-    for (const v of curated.versions.filter(e => WILD.has(e.status))) expect(v.notes?.every(n => n.cite === pin || n.cite === bulbapedia || /^PokeAPI\/pokeapi#\d+$/.test(n.cite) || n.cite === PLACES_CITE || n.cite === SPAWNS_CITE)).toBe(true);
+    for (const v of curated.versions.filter(e => WILD.has(e.status))) expect(v.notes?.every(n => n.cite === pin || n.cite === bulbapedia || /^PokeAPI\/pokeapi#\d+$/.test(n.cite) || n.cite === catchCite || n.cite === solaceon || n.cite === PLACES_CITE || n.cite === SPAWNS_CITE)).toBe(true);
     expect(curated.datasetNotes.map(n => n.cite)).toEqual(['PokeAPI/pokeapi#1451', 'PokeAPI/pokeapi#695']);
     expect(curated.versions.filter(v => v.status === 'partial').map(v => v.version)).toEqual(['omega-ruby', 'alpha-sapphire', 'brilliant-diamond', 'shining-pearl']);
     expect(new Set(curated.versions.map(v => v.version)).size).toBe(curated.versions.length);
@@ -261,9 +263,9 @@ describe('encounters', () => {
     });
 
     describe('a game with place rows', () => {
-      const places = ['legends-arceus', 'scarlet', 'violet', 'the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet'];
+      const places = ['legends-arceus', 'brilliant-diamond', 'shining-pearl', 'scarlet', 'violet', 'the-teal-mask-scarlet', 'the-teal-mask-violet', 'the-indigo-disk-scarlet', 'the-indigo-disk-violet'];
 
-      test('Legends: Arceus and the six Paldea games set wildPlaces, with a note, and keep the status they had', () => {
+      test('Brilliant Diamond, Shining Pearl, Legends: Arceus and the six Paldea games set wildPlaces, with a note, and keep the status they had', () => {
         expect(Object.keys(wildPlaceCounts)).toEqual(places);
         expect(errors(built)).toEqual([]);
         for (const id of places) {

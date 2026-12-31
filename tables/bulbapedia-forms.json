@@ -108,5 +108,21 @@
   "931-White": {"forme": "squawkabilly-white"},
   "931-Yellow": {"forme": "squawkabilly-yellow"},
   "978-Droopy": {"forme": "tatsugiri-droopy"},
-  "978-Stretchy": {"forme": "tatsugiri-stretchy"}
+  "978-Stretchy": {"forme": "tatsugiri-stretchy"},
+  "19A": {"forme": "rattata-alola"},
+  "20A": {"forme": "raticate-alola"},
+  "50A": {"forme": "diglett-alola"},
+  "51A": {"forme": "dugtrio-alola"},
+  "74A": {"forme": "geodude-alola"},
+  "75A": {"forme": "graveler-alola"},
+  "103A": {"forme": "exeggutor-alola"},
+  "550B": {"forme": "basculin-blue-striped"},
+  "669O": {"forme": "flabebe", "appearance": "orange"},
+  "669W": {"forme": "flabebe", "appearance": "white"},
+  "669Y": {"forme": "flabebe", "appearance": "yellow"},
+  "27A": {"forme": "sandshrew-alola"},
+  "52A": {"forme": "meowth-alola"},
+  "88A": {"forme": "grimer-alola"},
+  "669B": {"forme": "flabebe", "appearance": "blue"},
+  "670B": {"forme": "floette", "appearance": "blue"}
 }

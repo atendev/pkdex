@@ -115,6 +115,8 @@ export const WildPlaceSchema = z.object({
   area: Id.optional(),
   appearance: Id.optional(),
   ...spawnShape,
+  rate: z.number().positive().max(100).optional(),
+  spot: Id.optional(),
   scaledMinLevel: Level.optional(),
   scaledMaxLevel: Level.optional(),
   terrain: z.array(z.enum(WILD_TERRAINS)).min(1).optional(),

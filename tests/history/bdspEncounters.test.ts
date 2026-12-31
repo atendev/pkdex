@@ -23,10 +23,48 @@ const input = (rows: BdspRow[], over: Partial<BdspEncounterInput> = {}, pageId =
   species: { starly: { num: 396, formes: ['starly'] }, bidoof: { num: 399, formes: ['bidoof'] }, pidgey: { num: 16, formes: ['pidgey'] } },
   roster: new Set(['starly', 'bidoof', 'pidgey']),
   areaNames: new Set(['sinnoh-route-201-area', 'lost-tower-1f']),
+  forms: { '201F': { forme: 'unown', appearance: 'f' }, '422E': { forme: 'shellos', appearance: 'east' }, '396Q': null },
   ...over,
 });
 
 const leftOut = (r: ReturnType<typeof buildBdspEncounters>) => r.findings.filter(f => f.check === 'bdsp:left-out').map(f => f.message);
+
+const withLooks: Partial<BdspEncounterInput> = {
+  wild: {
+    repo: '', commit: '', files: {},
+    games: { bd: { areas: 1, slots: 1, rows: [[201, 5, 14, 25], [422, 0, 20, 30], [422, 1, 20, 30]] }, sp: { areas: 1, slots: 1, rows: [[201, 0, 14, 25]] } },
+  } as unknown as BdspEncounterInput['wild'],
+  species: { unown: { num: 201, formes: ['unown'] }, shellos: { num: 422, formes: ['shellos'] } },
+  roster: new Set(['unown', 'shellos']),
+};
+
+describe('looks, Solaceon Ruins and the Backlot', () => {
+  test('a form row ships with its appearance, checked against every form of the species, and a default look ships without one', () => {
+    const r = buildBdspEncounters(input([
+      row({ dex: 422, form: 'E', min: 20, max: 30, versions: 'bd' }),
+      row({ dex: 422, form: 'West Sea', min: 20, max: 30, versions: 'bd' }),
+    ], withLooks));
+    expect(r.extra['sinnoh-route-201-area']!.map(e => [e.forme, e.appearance])).toEqual([['shellos', 'east'], ['shellos', undefined]]);
+  });
+
+  test('a form the table does not name is an error', () => {
+    const r = buildBdspEncounters(input([row({ dex: 422, form: 'Z', min: 20, max: 30 })], withLooks));
+    expect(r.findings.filter(f => f.severity === 'error')).toHaveLength(1);
+  });
+
+  test('Solaceon Ruins ships as place rows with the room as the spot', () => {
+    const r = buildBdspEncounters(input([row({ dex: 201, form: 'F', method: 'Cave', min: 14, max: 25, rates: [100], div: 'second-big-room' })], withLooks, 'bdsp-solaceon-ruins'));
+    expect(r.places).toEqual(['brilliant-diamond', 'shining-pearl'].map(version => (
+      { version, forme: 'unown', location: 'solaceon-ruins', kind: 'wild', appearance: 'f', spot: 'second-big-room', minLevel: 14, maxLevel: 25, rate: 100 }
+    )));
+    expect(r.extra).toEqual({});
+  });
+
+  test('a Backlot row ships as PokeAPI writes it for Diamond and Pearl', () => {
+    const r = buildBdspEncounters(input([row({ method: 'Backlot', rates: [5] })]));
+    expect(r.extra['sinnoh-route-201-area']![0]).toMatchObject({ method: 'walk', conditions: ['backlot-mentioned', 'story-progress-national-dex'], rate: 5 });
+  });
+});
 
 describe('buildBdspEncounters', () => {
   test('ships a row for each game that PKHeX supports, with the method and level range', () => {
@@ -75,7 +113,7 @@ describe('buildBdspEncounters', () => {
 
   test('leaves out and counts each row the data cannot back', () => {
     const r = buildBdspEncounters(input([
-      row({ form: 'Alolan' }),
+      row({ form: 'Q' }),
       row({ rates: [] }),
       row({ method: 'Honey Tree' }),
       row({ section: 'Elsewhere' }),
@@ -89,7 +127,7 @@ describe('buildBdspEncounters', () => {
       "1 rows left out: PKHeX's brilliant-diamond file has no such species",
       "1 rows left out: PKHeX's shining-pearl file has no such levels",
       "2 rows left out: PKHeX's shining-pearl file has no such species",
-      '1 rows left out: form row',
+      '1 rows left out: form row that is no look',
       '1 rows left out: method Honey Tree',
       '1 rows left out: rate that is no whole or half percent',
       '1 rows left out: section with no PokeAPI area',
@@ -164,6 +202,7 @@ describe('buildBdspEncounters', () => {
         species: Object.fromEntries(nums.map(n => [`n${n}`, { num: n, formes: [`n${n}`] }])),
         roster: new Set(nums.map(n => `n${n}`)),
         areaNames: new Set(names),
+        forms: {},
       });
       expect(names).toHaveLength(21);
       expect(r.counts).toEqual({ 'brilliant-diamond': 315, 'shining-pearl': 315 });

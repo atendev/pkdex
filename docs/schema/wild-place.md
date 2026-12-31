@@ -28,3 +28,5 @@ Upstream: [PokeAPI](https://github.com/PokeAPI/api-data) (`curated-database`) an
 | `scaledMaxLevel` | `number` | no | `bulbapedia` | - | The highest level after the story. |
 | `terrain` | `WildTerrain[]` | no | `bulbapedia` | - | Where in the place the spawn is. |
 | `weights` | `Partial<Record<WildTime, number>>` | no | `bulbapedia` | - | The spawn weight by time of day. A weight is not a percentage. |
+| `rate` | `number` | no | `bulbapedia` | - | The chance the page gives for the row, in percent, within its spot. |
+| `spot` | `string` | no | `bulbapedia` | - | The room or part of the location the row is in, where it joins to no area. |

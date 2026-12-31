@@ -11,6 +11,7 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 
 ### Added
 
+- Encounter holes (data and additive). Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ultra Moon gain `Encounter` rows from Bulbapedia for the places and spots PokeAPI has none for, checked against PKHeX's wild files by location. Brilliant Diamond and Shining Pearl gain the Backlot rows, `appearance` rows for Shellos, Gastrodon and Unown, and Solaceon Ruins as `wildPlaces` with the new optional `WildPlace.rate` and `spot`.
 - Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. A row can name an `appearance`, such as a Burmy cloak. PKHeX adds fixed spawns and wild Tera battles. Legends: Z-A `wildZones` gain levels, times and weather.
 - Pokéwalker courses (additive): HeartGold and SoulSilver get `wildZones` with level, gender, moves and `unlock`.
 - Grand Underground (additive): `unlock`, `rare` and `rareShare` on the zone rows, and the level table as `dex.locations.undergroundLevels()`.

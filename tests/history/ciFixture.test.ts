@@ -181,4 +181,15 @@ describe('the CI history fixture build', () => {
     }
     expect(renderMarkdown(fixture.result.report)).toContain('## History and presence');
   });
+
+  test('Solaceon Ruins gives 28 place rows in each game, each with a spot and a rate', async () => {
+    const dir = 'indexes/forme-wild-places';
+    const files = (await readdir(join(fixture.out, dir))).filter(f => f.endsWith('.json') && f !== 'index.json');
+    const rows = (await Promise.all(files.map(f => fixture.read<Obj[]>(`${dir}/${f}`)))).flat().filter(r => r.location === 'solaceon-ruins');
+    for (const game of ['brilliant-diamond', 'shining-pearl']) {
+      const held = rows.filter(r => r.version === game);
+      expect(held).toHaveLength(28);
+      expect(held.every(r => typeof r.spot === 'string' && typeof r.rate === 'number')).toBe(true);
+    }
+  });
 });

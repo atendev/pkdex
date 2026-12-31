@@ -52,31 +52,32 @@
     {
       "version": "sun",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "moon",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "ultra-sun",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "ultra-moon",
       "status": "present",
-      "notes": [{ "note": "Shaking-grass encounters are missing.", "cite": "PokeAPI/pokeapi#1454" }],
+      "notes": [{ "note": "PokeAPI lacks some shaking-grass and other ambush encounters. Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against PKHeX by location; a spot PokeAPI covers keeps PokeAPI's rows only. No rustling-grass rows are added. Places split into areas the page does not name, such as Poni Plains and Lush Jungle, and rustling trees are still missing.", "cite": "PokeAPI/pokeapi#1454" }],
       "added": "2026-12-02"
     },
     {
       "version": "omega-ruby",
       "status": "partial",
       "notes": [
+        { "note": "Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing.", "cite": "Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
         { "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.", "cite": "PokeAPI/pokeapi#1542" },
         { "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.", "cite": "PokeAPI/pokeapi#1732" }
       ],
@@ -86,6 +87,7 @@
       "version": "alpha-sapphire",
       "status": "partial",
       "notes": [
+        { "note": "Rows for areas and spots PokeAPI has none for are added from Bulbapedia, checked against the game's wild file by location. The Mirage spots, DexNav hidden Pokemon and places split into areas the page does not name are still missing.", "cite": "Bulbapedia location pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
         { "note": "PokeAPI lists 526 rows against 1.5k to 4k for neighbouring games, and the backfill is still under way upstream. Upstream pull request #1542 adds the surfing and fishing encounters.", "cite": "PokeAPI/pokeapi#1542" },
         { "note": "Upstream pull request #1732 adds the Routes 101 to 110 encounters (2026-11-20). Other areas may still be missing.", "cite": "PokeAPI/pokeapi#1732" }
       ],
@@ -106,8 +108,10 @@
       "version": "brilliant-diamond",
       "status": "partial",
       "wildLevels": "own",
+      "wildPlaces": true,
       "notes": [
-        { "note": "Encounter rows are the walking, cave, surf, fishing, Poké Radar and swarm tables of the Sinnoh route, cave and city pages and the Honey Tree page on Bulbapedia, for the places whose page table maps to PokeAPI's areas; towns that hold only gifts, trades or fossils, Solaceon Ruins (its room labels do not match PokeAPI's floors and chambers) are left out. The Grand Underground's caves have no encounter rows: their species are in wildZones, with no rate or level. Each row's species and levels are checked against the game's wild file (encounter_bd), which is the higher tier. Gifts, trades, eggs, fossils, forms and rows whose rate is no whole or half percent are not included. wildLevels holds the lowest and highest level of each forme in that file. Shining Pearl has its own file.", "cite": "Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
+        { "note": "Place rows, not encounters: wildPlaces lists the Solaceon Ruins rows of Bulbapedia's page, with the room as spot and the page's percent as rate, because the rooms join to no PokeAPI area.", "cite": "Bulbapedia Solaceon Ruins (CC BY-NC-SA 2.5), read through the MediaWiki API" },
+        { "note": "Encounter rows are the walking, cave, surf, fishing, Poké Radar and swarm tables of the Sinnoh route, cave and city pages and the Honey Tree page on Bulbapedia, for the places whose page table maps to PokeAPI's areas; the Trophy Garden's Backlot rows ship with the backlot-mentioned and story-progress-national-dex conditions, and Shellos, Gastrodon and Unown looks as appearance. Towns that hold only gifts, trades or fossils are left out, and Solaceon Ruins ships as place rows. The Grand Underground's caves have no encounter rows: their species are in wildZones, with no rate or level. Each row's species and levels are checked against the game's wild file (encounter_bd), which is the higher tier. Gifts, trades, eggs, fossils and rows whose rate is no whole or half percent are not included. wildLevels holds the lowest and highest level of each forme in that file. Shining Pearl has its own file.", "cite": "Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
         { "note": "The wild file is the check for every encounter row.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
       ],
       "added": "2026-12-05"
@@ -116,8 +120,10 @@
       "version": "shining-pearl",
       "status": "partial",
       "wildLevels": "own",
+      "wildPlaces": true,
       "notes": [
-        { "note": "Encounter rows are the walking, cave, surf, fishing, Poké Radar and swarm tables of the Sinnoh route, cave and city pages and the Honey Tree page on Bulbapedia, for the places whose page table maps to PokeAPI's areas; towns that hold only gifts, trades or fossils, Solaceon Ruins (its room labels do not match PokeAPI's floors and chambers) are left out. The Grand Underground's caves have no encounter rows: their species are in wildZones, with no rate or level. Each row's species and levels are checked against the game's wild file (encounter_sp), which is the higher tier. Gifts, trades, eggs, fossils, forms and rows whose rate is no whole or half percent are not included. wildLevels holds the lowest and highest level of each forme in that file. Brilliant Diamond has its own file.", "cite": "Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
+        { "note": "Place rows, not encounters: wildPlaces lists the Solaceon Ruins rows of Bulbapedia's page, with the room as spot and the page's percent as rate, because the rooms join to no PokeAPI area.", "cite": "Bulbapedia Solaceon Ruins (CC BY-NC-SA 2.5), read through the MediaWiki API" },
+        { "note": "Encounter rows are the walking, cave, surf, fishing, Poké Radar and swarm tables of the Sinnoh route, cave and city pages and the Honey Tree page on Bulbapedia, for the places whose page table maps to PokeAPI's areas; the Trophy Garden's Backlot rows ship with the backlot-mentioned and story-progress-national-dex conditions, and Shellos, Gastrodon and Unown looks as appearance. Towns that hold only gifts, trades or fossils are left out, and Solaceon Ruins ships as place rows. The Grand Underground's caves have no encounter rows: their species are in wildZones, with no rate or level. Each row's species and levels are checked against the game's wild file (encounter_sp), which is the higher tier. Gifts, trades, eggs, fossils and rows whose rate is no whole or half percent are not included. wildLevels holds the lowest and highest level of each forme in that file. Brilliant Diamond has its own file.", "cite": "Bulbapedia Template:Catch/entrybdsp pages (CC BY-NC-SA 2.5), read through the MediaWiki API" },
         { "note": "The wild file is the check for every encounter row.", "cite": "kwsch/PKHeX@cd20cbed02fb817663cd52ee711418a5d4563a4c" }
       ],
       "added": "2026-12-05"

@@ -25,6 +25,7 @@ const places = (serebiiRows: WildPlace[], page = paldeaPage) => buildPlaceSpawns
   bulbapedia: bulbapediaOf({ [PALDEA_SPAWNS_PAGE]: [page], [HISUI_SPAWNS_PAGE]: [] }),
   serebii: { data: { placeVersions: { paldea: { scarlet: [], violet: [] } } } } as unknown as Serebii,
   places: { pikachu: serebiiRows },
+  extraPlaces: [],
   locations: new Map([['poco-path', []]]),
   paldeaNumbers: {},
 });
@@ -53,6 +54,7 @@ describe('fixed spawns of PKHeX', () => {
   const formes = ['mimikyu', 'mimikyu-busted', 'deerling'];
   const fixedRows = (fixed: PkhexWildData['fixed'], serebiiRows: WildPlace[] = []) => {
     const r = buildPlaceSpawns({
+      extraPlaces: [],
       ...shared,
       species: { mimikyu: { num: 778, formes: ['mimikyu', 'mimikyu-busted'] }, deerling: { num: 585, formes: ['deerling'] } },
       rosters: { 'scarlet-violet': { formes: { present: formes, unknown: [] } } } as never,

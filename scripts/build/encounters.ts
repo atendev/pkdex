@@ -52,7 +52,7 @@ export interface EncounterBuildInput {
   /** Game ID → rows of its zone index (`indexes/forme-wild-zones`). */
   wildZoneCounts?: Readonly<Record<string, number>>;
   /** PokeAPI area name → encounter rows from another source (ticket 127: Bulbapedia's Brilliant Diamond and Shining Pearl tables), merged with the area's PokeAPI rows. */
-  extraEncounters?: Readonly<Record<string, readonly { version: string; forme: string; method: string; conditions: readonly string[]; minLevel: number; maxLevel: number; rate: number }[]>>;
+  extraEncounters?: Readonly<Record<string, readonly { version: string; forme: string; appearance?: string; method: string; conditions: readonly string[]; minLevel: number; maxLevel: number; rate: number }[]>>;
 }
 
 export interface EncounterBuildResult {
@@ -212,10 +212,10 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
         if (!gameNames.has(e.version) || !input.formeIds.has(e.forme)) { error('encounter-rows', `area ${area.name}: the extra row of ${e.forme} in ${e.version} names no game or forme`); continue; }
         methods.add(e.method);
         for (const c of e.conditions) conditionSlugs.add(c);
-        const key = JSON.stringify([e.version, e.forme, null, e.method, e.conditions, e.minLevel, e.maxLevel]);
+        const key = JSON.stringify([e.version, e.forme, e.appearance ?? null, e.method, e.conditions, e.minLevel, e.maxLevel]);
         const found = merged.get(key);
         if (found) found.rate += e.rate;
-        else merged.set(key, { version: e.version, forme: e.forme, method: e.method, conditions: [...e.conditions], minLevel: e.minLevel, maxLevel: e.maxLevel, rate: e.rate });
+        else merged.set(key, { version: e.version, forme: e.forme, ...(e.appearance ? { appearance: e.appearance } : {}), method: e.method, conditions: [...e.conditions], minLevel: e.minLevel, maxLevel: e.maxLevel, rate: e.rate });
       }
 
       const order = new Map(rawGames.map((g, i) => [g.name, i]));

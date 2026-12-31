@@ -20,7 +20,10 @@ export type PkhexWildGame = (typeof PKHEX_WILD_GAMES)[number];
 /** The Grand Underground files of Brilliant Diamond and Shining Pearl, read only for the species they name (ADR 0005). Their levels and tables have no stated meaning. */
 const PKHEX_UNDERGROUND_GAMES = ['bd', 'sp'] as const;
 export type PkhexUndergroundGame = (typeof PKHEX_UNDERGROUND_GAMES)[number];
-type PkhexWildFile = PkhexWildGame | `${PkhexUndergroundGame}Underground`;
+/** The files of Generations 6 and 7, read by place, only to check the rows that fill PokeAPI's encounter holes. */
+export const PKHEX_SLOT_GAMES = ['x', 'y', 'or', 'as', 'sn', 'mn', 'us', 'um'] as const;
+export type PkhexSlotGame = (typeof PKHEX_SLOT_GAMES)[number];
+type PkhexWildFile = PkhexWildGame | `${PkhexUndergroundGame}Underground` | PkhexSlotGame;
 
 interface Layout {
   file: string;
@@ -54,14 +57,22 @@ const LAYOUTS: Readonly<Record<PkhexWildFile, Layout>> = {
   sv: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_wild_paldea.pkl`, tag: 'sv', offsetWidth: 4, slotSize: 8, species: 1025 },
   za: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_za.pkl`, tag: 'za', offsetWidth: 2, slotSize: 8, species: 1025 },
   hyperspace: { file: `${PKHEX_WILD_DIR}/Gen9/encounter_hyperspace_za.pkl`, tag: 'za', offsetWidth: 2, slotSize: 8, species: 1025 },
+  x: { file: `${PKHEX_WILD_DIR}/Gen6/encounter_x.pkl`, tag: 'xy', offsetWidth: 4, slotSize: 4, species: 721 },
+  y: { file: `${PKHEX_WILD_DIR}/Gen6/encounter_y.pkl`, tag: 'xy', offsetWidth: 4, slotSize: 4, species: 721 },
+  or: { file: `${PKHEX_WILD_DIR}/Gen6/encounter_or.pkl`, tag: 'ao', offsetWidth: 4, slotSize: 4, species: 721 },
+  as: { file: `${PKHEX_WILD_DIR}/Gen6/encounter_as.pkl`, tag: 'ao', offsetWidth: 4, slotSize: 4, species: 721 },
+  sn: { file: `${PKHEX_WILD_DIR}/Gen7/encounter_sn.pkl`, tag: 'sm', offsetWidth: 4, slotSize: 4, species: 807 },
+  mn: { file: `${PKHEX_WILD_DIR}/Gen7/encounter_mn.pkl`, tag: 'sm', offsetWidth: 4, slotSize: 4, species: 807 },
+  us: { file: `${PKHEX_WILD_DIR}/Gen7/encounter_us.pkl`, tag: 'uu', offsetWidth: 4, slotSize: 4, species: 807 },
+  um: { file: `${PKHEX_WILD_DIR}/Gen7/encounter_um.pkl`, tag: 'uu', offsetWidth: 4, slotSize: 4, species: 807 },
 };
 
 export const PKHEX_FIXED_FILE = `${PKHEX_WILD_DIR}/Gen9/encounter_fixed_paldea.pkl`;
 
 /** The only files read: one binary file per game, the two underground files and the licence. No text file is read, so no game text ships (spec 6). */
 export const pkhexWildFile = (game: PkhexWildFile): string => LAYOUTS[game].file;
-export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), ...PKHEX_UNDERGROUND_GAMES.map(game => pkhexWildFile(`${game}Underground`)), PKHEX_FIXED_FILE, PKHEX_LICENSE_FILE];
-const PKHEX_WILD_DIR_KEY = `fixed_paldea+tera ${PKHEX_WILD_DIR}/Gen*/encounter_{la,bd,sp,bd_underground,sp_underground,wild_paldea,za,hyperspace_za}.pkl`;
+export const PKHEX_WILD_FILES: readonly string[] = [...PKHEX_WILD_GAMES.map(pkhexWildFile), ...PKHEX_UNDERGROUND_GAMES.map(game => pkhexWildFile(`${game}Underground`)), PKHEX_FIXED_FILE, ...PKHEX_SLOT_GAMES.map(pkhexWildFile), PKHEX_LICENSE_FILE];
+const PKHEX_WILD_DIR_KEY = `fixed_paldea+tera ${PKHEX_WILD_DIR}/Gen*/encounter_{la,bd,sp,bd_underground,sp_underground,wild_paldea,za,hyperspace_za,x,y,or,as,sn,mn,us,um}.pkl`;
 
 /** One game's file, decoded. Every `[species, form, minLevel, maxLevel]` row is one (species, form) pair with the lowest minimum and the highest maximum over all its slots. */
 export interface PkhexWildTable {
@@ -82,6 +93,8 @@ export interface PkhexWildData {
   games: Record<PkhexWildGame, PkhexWildTable>;
   /** The national numbers each game's underground file names, ascending. */
   underground: Record<PkhexUndergroundGame, number[]>;
+  /** The Generation 6 and 7 files by place: location number, species, form and level range, one row for each pair at a location. */
+  slots: Record<PkhexSlotGame, [location: number, species: number, form: number, minLevel: number, maxLevel: number][]>;
   /** The fixed spawns of Scarlet and Violet: species, form, level, the location numbers, up to four, and whether it is a wild Tera battle. */
   fixed: [species: number, form: number, level: number, locations: number[], tera: boolean][];
 }
@@ -175,6 +188,29 @@ export function decodeWild(game: PkhexWildFile, bytes: Uint8Array): PkhexWildTab
   return { areas: areas.length, slots, rows: [...pairs.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]) };
 }
 
+/** The pairs of each location of a Generation 6 or 7 file, sorted. An area starts with its location number. */
+export function decodeSlots(game: PkhexSlotGame, bytes: Uint8Array): PkhexWildData['slots'][PkhexSlotGame] {
+  const { slotSize, species: highest } = LAYOUTS[game];
+  const pairs = new Map<string, [number, number, number, number, number]>();
+  areasOf(game, bytes).forEach((area, index) => {
+    const body = slotsOf(game, index, area);
+    const location = area[0]! | (area[1]! << 8);
+    for (let at = 0; at < body.length; at += slotSize) {
+      const word = body[at]! | (body[at + 1]! << 8);
+      const [species, form, min, max] = [word & 0x3ff, word >> 11, body[at + 2]!, body[at + 3]!];
+      const where = `${game} area ${index} slot ${at / slotSize}`;
+      // Species 0 is an unused slot of a fixed-size list.
+      if (species === 0) continue;
+      if (species > highest) fail(where, `names species ${species}, outside 1 to ${highest}`);
+      if (min < 1 || max > 100 || min > max) fail(where, `has levels ${min} to ${max}`);
+      const key = `${location}:${species}:${form}`;
+      const row = pairs.get(key);
+      if (row) { row[3] = Math.min(row[3], min); row[4] = Math.max(row[4], max); } else pairs.set(key, [location, species, form, min, max]);
+    }
+  });
+  return [...pairs.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+}
+
 /** Reads the files into the extract. */
 export function extractPkhexWild(files: Readonly<Record<string, Uint8Array>>, commit: string): PkhexWildData {
   for (const file of PKHEX_WILD_FILES) if (files[file] === undefined) fail(file, 'is missing');
@@ -188,6 +224,7 @@ export function extractPkhexWild(files: Readonly<Record<string, Uint8Array>>, co
       return [game, [...new Set(rows.map(r => r[0]))]];
     })) as Record<PkhexUndergroundGame, number[]>,
     fixed: decodeFixed(files[PKHEX_FIXED_FILE]!),
+    slots: Object.fromEntries(PKHEX_SLOT_GAMES.map(game => [game, decodeSlots(game, files[pkhexWildFile(game)]!)])) as PkhexWildData['slots'],
   };
 }
 

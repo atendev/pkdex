@@ -79,6 +79,7 @@ import { buildDrops } from '../history/drops';
 import { buildWildPlaces } from '../history/wildPlaces';
 import { buildPlaceSpawns, buildZoneSpawns } from '../history/spawnRows';
 import { checkSerebii, checkSerebiiChampions, checkSerebiiChampionsAbilities, checkSerebiiCrit, checkSerebiiHeld, Serebii, SerebiiNamesSchema } from '../history/serebii';
+import { buildCatchEncounters } from '../history/catchEncounters';
 import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
 import { hyperBerryPrices, materialPrices } from '../history/bulbapediaPrices';
@@ -500,7 +501,7 @@ export const STEPS: readonly Step[] = [
   step({
     name: 'bdsp-encounters',
     inputs: ['bulbapedia', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
-    outputs: ['bdspEncounters', 'bdspEncounterCounts', 'bdspEncounterFindings'],
+    outputs: ['bdspEncounters', 'bdspPlaces', 'bdspEncounterCounts', 'bdspEncounterFindings'],
     async run(bag) {
       const built = buildBdspEncounters({
         bulbapedia: bag.bulbapedia,
@@ -508,14 +509,33 @@ export const STEPS: readonly Step[] = [
         wild: bag.rawPkhexWild,
         species: bag.speciesSnapshots,
         roster: new Set(bag.presence['brilliant-diamond-shining-pearl']?.formes?.present ?? []),
+        forms: await loadJson('tables/bulbapedia-forms.json'),
         areaNames: new Set(bag.rawLocations.flatMap(l => l.locationareas.map(a => a.name))),
       });
-      return { bdspEncounters: built.extra, bdspEncounterCounts: built.counts, bdspEncounterFindings: built.findings };
+      return { bdspEncounters: built.extra, bdspPlaces: built.places, bdspEncounterCounts: built.counts, bdspEncounterFindings: built.findings };
+    },
+  }),
+  step({
+    name: 'catch-encounters',
+    inputs: ['bulbapedia', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
+    outputs: ['catchEncounters', 'catchEncounterFindings'],
+    async run(bag) {
+      const groups = { 'x-y': ['x', 'y'], 'omega-ruby-alpha-sapphire': ['omega-ruby', 'alpha-sapphire'], 'sun-moon': ['sun', 'moon'], 'ultra-sun-ultra-moon': ['ultra-sun', 'ultra-moon'] };
+      const built = buildCatchEncounters({
+        pages: bag.bulbapedia.catchPages(),
+        rawLocations: bag.rawLocations,
+        wild: bag.rawPkhexWild,
+        locationNumbers: await loadPkhexLocations(bag.rawLocations),
+        species: bag.speciesSnapshots,
+        rosters: Object.fromEntries(Object.entries(groups).flatMap(([group, games]) => games.map(game => [game, new Set(bag.presence[group]?.formes?.present ?? [])] as const))),
+        forms: await loadJson('tables/bulbapedia-forms.json'),
+      });
+      return { catchEncounters: built.extra, catchEncounterFindings: built.findings };
     },
   }),
   step({
     name: 'encounters',
-    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildZoneCounts', 'wildPlaceCounts', 'bdspEncounters'],
+    inputs: ['rawLocations', 'rawGames', 'formeSnapshots', 'heldItemCoverage', 'wildLevelCounts', 'wildZoneCounts', 'wildPlaceCounts', 'bdspEncounters', 'catchEncounters'],
     outputs: ['games', 'locations', 'locationAreas', 'formeEncounters', 'encounterVocabulary', 'encounterFindings', 'countExtras', 'reviewOnChange'],
     async run(bag) {
       const coverage = CoverageTableSchema.parse(await loadJson('tables/encounter-coverage.json'));
@@ -529,7 +549,9 @@ export const STEPS: readonly Step[] = [
         wildLevelCounts: bag.wildLevelCounts,
         wildPlaceCounts: bag.wildPlaceCounts,
         wildZoneCounts: bag.wildZoneCounts,
-        extraEncounters: bag.bdspEncounters,
+        // The two sources fill different games, so an area's lists are joined.
+        extraEncounters: Object.fromEntries([...new Set([...Object.keys(bag.bdspEncounters), ...Object.keys(bag.catchEncounters)])]
+          .map(area => [area, [...(bag.bdspEncounters[area] ?? []), ...(bag.catchEncounters[area] ?? [])]])),
       });
       return {
         games: built.games,
@@ -806,7 +828,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'wild-places',
-    inputs: ['serebii', 'bulbapedia', 'pkhex', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence'],
+    inputs: ['serebii', 'bulbapedia', 'pkhex', 'rawPkhexWild', 'rawLocations', 'speciesSnapshots', 'presence', 'bdspPlaces'],
     outputs: ['formeWildPlaces', 'wildPlaceCounts', 'wildPlaceFindings'],
     async run(bag) {
       const conflicts = await loadHistoryConflicts(repoFile('exceptions').pathname);
@@ -828,6 +850,7 @@ export const STEPS: readonly Step[] = [
         rosters: bag.presence,
         forms: await loadJson('tables/bulbapedia-forms.json'),
         places: built.places,
+        extraPlaces: bag.bdspPlaces,
         locations: new Map<string, readonly string[]>([...OWN_LOCATIONS.map(([id]) => [id, []] as const), ...bag.rawLocations.map(l => [toId(l.name), l.locationareas.map(a => toId(a.name))] as const)]),
         paldeaNumbers: (await loadPkhexLocations(bag.rawLocations)).scarlet!,
       });
