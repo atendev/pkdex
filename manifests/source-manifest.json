@@ -485,6 +485,18 @@
       }
     }
   },
+  "pretFacilities": {
+    "repos": {
+      "pokecrystal": "cd787f948bdf0d9b3ecf63912e98511fe5c96d66",
+      "pokeruby": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
+      "pokeemerald": "d2e25d26edb99e4341377c8c42af1c41e452a635",
+      "pokediamond": "b623abef1b4dfe204ca50aab42447ac00c134290",
+      "pokeplatinum": "458f65910f3e7a7dc0b3aca3b28c2086ca1b5b96",
+      "pokeheartgold": "8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa"
+    },
+    "retrieved": "2026-12-31",
+    "sha256": "b750ea0e1cbae07035373ded3d7c9747129bbd3ba8092ff850276345a8aad088"
+  },
   "almars": {
     "site": "https://almarsguides.com",
     "retrieved": "2026-12-10",
@@ -1380,6 +1392,11 @@
       "tier": "game-data",
       "updates": "frozen",
       "basis": "Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games' own."
+    },
+    "pretFacilities": {
+      "tier": "game-data",
+      "updates": "frozen",
+      "basis": "pret's battle facility tables at the commits of ADR 0005's 2026-12-27 update, read to check Bulbapedia's sets and for two Battle Tents."
     },
     "almars": {
       "tier": "community-compiled",

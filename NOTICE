@@ -154,6 +154,10 @@ LICENSE-DATA:
   The trainer battles under `trainers/` hold class and character names, numbers
   and join keys from the trainer tables and team blocks of the Bulbapedia pages
   listed in tables/trainer-pages.json.
+  The files under `battle-facilities/` hold names, numbers and join keys from the
+  Bulbapedia pages listed in tables/facility-pages.json, and sets, trainer lists
+  and wild Pokémon from pret's tables (tables/battle-facilities.json records
+  where the two differ).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

@@ -3,14 +3,15 @@
  * pret checks them where it has the same pool, and supplies the Verdanturf and Fallarbor Battle Tent sets.
  */
 
-import type { BattleFacility, BattleFacilityIndexRow, FacilityCondition, FacilityIvs, FacilityPool, FacilitySet, FacilityTrainer } from '../../src/records';
+import type { BattleFacility, BattleFacilityIndexRow, FacilityCondition, FacilityIvs, FacilityPool, FacilitySet, FacilityTeam, FacilityTrainer } from '../../src/records';
 import type { FacilityListRow, FacilityTable, FacilityTableRow } from '../history/bulbapediaFacilityLists';
 import type { FacilityPage } from '../history/bulbapediaFacilityPages';
 import type { PretSet, PretTrainer } from '../history/pretFacilities';
 import type { PretFacilityData } from '../history/pretFacilitiesSource';
 import { checkAgainstPret, joiner, keySets, PRET_STATS, setFromRow, trainerPools, type FacilityNames, type ListReading, type TrainerList } from './battleFacilitySets';
 import { streakRanges, trainerLists, type ClassPage } from './battleFacilityTrainers';
-import { idOf, type TrainerContext } from './trainers';
+import { idOf } from './trainers';
+import type { TrainerContext } from './trainerBattles';
 
 export interface FacilityFileTable {
   files: Record<string, {
@@ -458,7 +459,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     for (const source of pages.filter(p => p.title.startsWith(`${base}/`) && p.title !== doubles)) {
       const paired = source.title.startsWith(`${doubles}/`);
       const groups = Map.groupBy(source.rows, row => JSON.stringify([row.trainers ?? fail(source.title, 'has a team under no trainer'), row.team ?? fail(source.title, 'has a set in no team')]));
-      const teams = new Map<string, FacilityPool & { teams: NonNullable<FacilityPool['teams']> }>();
+      const teams = new Map<string, FacilityPool & { teams: FacilityTeam[] }>();
       for (const [group, rows] of groups) {
         const [named, team] = JSON.parse(group) as [string[], string];
         const where = `${source.title} ${named.join(' and ')} ${team}`;
@@ -471,7 +472,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
         if (paired && keys.length !== 4) fail(where, `has ${keys.length} Pokémon for two trainers`);
         const when = condition(team, where);
         const id = JSON.stringify([trainers, when]);
-        const pool = teams.get(id) ?? { ...(Object.keys(when).length > 0 && { when }), trainers, teams: [] };
+        const pool: FacilityPool & { teams: FacilityTeam[] } = teams.get(id) ?? { ...(Object.keys(when).length > 0 && { when }), trainers, teams: [] };
         pool.teams.push(paired ? { sets: keys.slice(0, 2), secondSets: keys.slice(2) } : { sets: keys });
         teams.set(id, pool);
       }

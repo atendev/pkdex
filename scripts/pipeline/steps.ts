@@ -1262,7 +1262,7 @@ export const STEPS: readonly Step[] = [
     async run(bag) {
       const forms = await loadJson('tables/facility-forms.json');
       const context = trainerContext({
-        notes: {}, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
+        notes: { notes: {}, ignored: [], unstated: [], headings: {} }, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
         species: bag.speciesSnapshots,
         items: new Set(Object.keys(bag.itemSnapshots)),
         moves: new Set(Object.keys(bag.moveSnapshots)),

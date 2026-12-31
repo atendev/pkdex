@@ -13,6 +13,15 @@ describe.skipIf(!hasData)('real build', () => {
     expect(meta.dataVersion).toMatch(/\d/);
     expect(typeof meta.schemaVersion).toBe('number');
   });
+  test('all 15 battle facility files ship, and the index is generated from them', async () => {
+    const rows = await dex.battleFacilities.list();
+    expect(rows).toHaveLength(15);
+    for (const row of rows) {
+      const file = await dex.battleFacilities.get(row.id);
+      expect(Object.keys(file!.sets)).toHaveLength(row.sets);
+      expect(file!.usedBy).toEqual(row.usedBy);
+    }
+  });
   test('a learnset defaults to the newest group that has data', async () => {
     const learnset = await dex.learnsets.get('pikachu');
     expect(learnset?.versionGroup).toBe('scarlet-violet');

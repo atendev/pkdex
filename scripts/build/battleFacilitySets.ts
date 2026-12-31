@@ -145,8 +145,8 @@ export function checkAgainstPret(sets: readonly (readonly [string, FacilitySet])
     const differs = (field: 'heldItem' | 'nature', ours: string | null | undefined, theirs: string | null) => {
       if (ours === theirs) return;
       // A page with no cell states nothing, so pret's "no item" fills it.
-      if (ours === undefined && theirs === null) {
-        set[field] = theirs as null;
+      if (field === 'heldItem' && ours === undefined && theirs === null) {
+        set.heldItem = null;
         return;
       }
       const conflict = `${where} ${key} ${field}: ${ours} on the page, ${theirs} in pret`;
