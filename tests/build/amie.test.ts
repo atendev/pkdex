@@ -3,13 +3,14 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { buildAmie } from '../../scripts/build/amie';
 import { petFoods } from '../../scripts/build/petFoods';
+import { toId } from '../../scripts/ids/toId';
 import type { AmieChecks } from '../../scripts/history/amieChecksSource';
 import { Bulbapedia } from '../../scripts/history/bulbapedia';
 
 const fixture = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(`tests/fixtures/pipeline/${name}.json.gz`)).toString('utf-8')) as T;
 const pages = new Bulbapedia(fixture('bulbapedia')).amie();
 const checks = fixture<AmieChecks>('amieChecks');
-const bagItems: ReadonlySet<string> = new Set(['razz-berry', 'bluk-berry', 'pinap-berry', 'wepear-berry', 'magost-berry', 'durin-berry', 'nomel-berry']);
+const bagItems: ReadonlySet<string> = new Set(fixture<{ name: string }[]>('items').map(item => toId(item.name)));
 const puffs: ReadonlySet<string> = new Set(petFoods(name => name, name => name)['poke-puffs'].puffs);
 const input = { ...pages, checks, items: bagItems, puffs };
 const { amie, findings } = buildAmie(input);

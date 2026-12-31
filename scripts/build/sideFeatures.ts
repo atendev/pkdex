@@ -221,6 +221,6 @@ export function buildSideFeatures(input: SideFeatureInput): { sideFeatures: Side
   known('item', paths.flatMap(p => p.items.map(i => i.item)), input.items);
   known('forme', [...effects, ...highFives, ...unusedVisitors].map(r => r.forme), input.formes);
 
-  const messagesOf = [...excluded.map(message => `left out: ${message}`), ...amie.findings.map(message => `kept Bulbapedia's spelling: ${message}`)];
-  return { sideFeatures, findings: messagesOf.map(message => ({ severity: 'report', check: 'second-source-text', message })) };
+  const lines = [...excluded.map(message => `left out: ${message}`), ...amie.findings.map(message => `Pokémon-Amie: ${message}`)];
+  return { sideFeatures, findings: lines.map(message => ({ severity: 'report', check: 'second-source-text', message })) };
 }

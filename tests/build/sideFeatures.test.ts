@@ -52,7 +52,7 @@ describe('the second source', () => {
   test('a line it does not have is left out and listed', () => {
     const built = build({ ...checks, paths: [], statements: [] });
     const { sideFeatures } = built;
-    const findings = built.findings.filter(f => !f.message.startsWith('kept Bulbapedia'));
+    const findings = built.findings.filter(f => !f.message.startsWith('Pokémon-Amie: '));
     const avue = sideFeatures['poke-pelago'].islands.find(i => i.id === 'isle-avue')!;
     const aphun = sideFeatures['poke-pelago'].islands.find(i => i.id === 'isle-aphun')!;
     expect(avue.messages).toEqual([]);

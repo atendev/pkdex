@@ -144,6 +144,7 @@ test('dex.amie reads its file and the shared petting file, and keeps the rows of
   expect((await dex.amie.get('pokemon-amie'))?.actions.map(r => r.action)).toEqual(['talk', 'contest']);
   expect((await dex.amie.get('petting'))?.highFives.map(r => r.forme as string)).toEqual(['pikachu', 'ralts', 'latias']);
   expect(fixture.reads.filter(path => path.startsWith('side-features/'))).toEqual(['side-features/pokemon-amie.json', 'side-features/petting.json']);
+  expect((await dex.amie.get('affection-messages'))?.messages).toEqual([{ id: 'any' }] as never);
   const xy = await dex.at('x-y');
   expect((await xy.amie.get('pokemon-amie'))?.actions.map(r => r.action)).toEqual(['talk']);
   expect((await xy.amie.get('petting'))?.highFives.map(r => r.forme as string)).toEqual(['pikachu']);
