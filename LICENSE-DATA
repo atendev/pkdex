@@ -1163,6 +1163,16 @@ repository's README.md, pinned in the build and recorded in the source manifest:
   pokefirered  ce6406d8c2eaf46d543c8a2606de0c3cb1951982  README ab59004406fa7c682aed5f7d034e527ac9b9c8cf4a0257920b1340bc25e99f3d
   pokeplatinum e57ce1b02786345c7f8f21adde44befb5820a96d  README bc566a8fe093c14d9a5b0fffa7f5c22a7917250926e8c51425297c09b5e57001
 
+The trainer battles under trainers/ also take numbers from the trainer tables of
+ten pret disassemblies: items used, AI flags, the double battle flag, IVs or DVs,
+held items, levels and moves. No name and no dialogue is taken. No licence file
+covers the data in any of them (checked 2026-12-27; licence files elsewhere cover
+build tools only). The build pins one commit of each and records it, with a hash
+of the files read, in manifests/source-manifest.json. The repositories are
+pokered, pokeyellow, pokegold, pokecrystal, pokeruby, pokeemerald, pokefirered,
+pokediamond, pokeplatinum and pokeheartgold. Legends: Z-A's trainer teams under
+trainers/ come from projectpokemon/za-textport, under the MIT licence above.
+
 ================================================================
 Almar's Guides (almarsguides.com): Colosseum and XD lists
 No licence

@@ -700,7 +700,7 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 
 `dex.trainers` holds what Bulbapedia's location tables and team blocks state.
 
-- Location tables give no moves, abilities, IVs, AI flags or used items, so most ordinary trainers have none. `area`, `dynamax`, `gigantamax` and `alpha` are not filled yet. `multi` is set only where a table says Multi Battle, and `role` only where a heading says partner.
+- Location tables give no moves, abilities, IVs, AI flags or used items. In Generations 1 to 4 and Legends: Z-A some come from the games' tables; elsewhere most ordinary trainers have none. `area`, `dynamax`, `gigantamax` and `alpha` are not filled yet. `multi` is set only where a table says Multi Battle, and `role` only where a heading says partner.
 - A battle type is stated only where a page notes it.
 - A table or block that names no game, names a Pokémon, move or item pkdex cannot join, or depends on a condition pkdex cannot express is left out. A value noted with such a condition is dropped. The build report lists each one by page.
 - A table marked with only a generation number takes its games from its heading, else from the region of its location. Where neither says, it is listed and does not ship.
@@ -712,3 +712,8 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - A value noted for a condition that a team does not have is left off that team.
 - Where two tables of one battle disagree, the page named for the trainer ships, else a team block, else the first table (`tables/trainer-conflicts.json`).
 - Stadium, Stadium 2 and Battle Revolution teams, random facility pools and trainer dialogue do not ship.
+- A pret row adds values only where it joins one Bulbapedia team on game, class, species and levels. About 1,190 rows join none or more than one, so they add nothing. The build report lists them.
+- Red, Blue and Yellow have no used items and no AI flags. Diamond and Pearl have no AI flags. A Red, Blue or Yellow Pokémon with no listed moves is not marked `defaultMoves`.
+- Legends: Z-A has no IVs, natures or abilities from the game's table, and the flag that makes a trainer Mega Evolve their last Pokémon is not read. A Vivillon, Flabébé or Furfrou there ships as the base forme.
+- 3,394 Legends: Z-A table rows join no Bulbapedia team, so their battles have no name and no place.
+- `Game.trainerCoverage` is a checked-in table (`tables/trainer-coverage.json`). `present` means the game's own trainer table is read, not that every field is filled.

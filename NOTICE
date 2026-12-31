@@ -154,6 +154,16 @@ LICENSE-DATA:
   The trainer battles under `trainers/` hold class and character names, numbers
   and join keys from the trainer tables and team blocks of the Bulbapedia pages
   listed in tables/trainer-pages.json.
+- Trainer teams of Generations 1 to 4 (used items, AI flags, the double battle
+  flag, IVs or DVs, held items, levels and moves), read from the trainer tables
+  of the pret disassemblies pokered, pokeyellow, pokegold, pokecrystal,
+  pokeruby, pokeemerald, pokefirered, pokediamond, pokeplatinum and
+  pokeheartgold. Copyright (c) the pret contributors. None of them has a licence
+  file for this data, so there is no grant. Only numbers are used. No pret code
+  or file is redistributed, and no name or dialogue is taken.
+- Legends: Z-A trainer teams (numbers, flags and the game's own row IDs), read
+  from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. No trainer name
+  is taken.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
