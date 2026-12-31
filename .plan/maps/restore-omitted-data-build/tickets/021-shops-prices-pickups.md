@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [002-loading-and-limits, 007-missing-items, 017-one-time-pokemon, 018-wild-places, 019-encounter-holes, 020-raids-outbreaks]
-assets: []
+assets: [021-shops-prices-pickups-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-31T04:42:38Z
 ---
@@ -23,34 +23,25 @@ Implements: [Places, encounters and prices to add](../../restore-omitted-data/ti
 
 ## Done when
 
-- [ ] `dex.shops` and `dex.items.pickups` answer, and the measured size is in the ticket.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] `dex.shops` and `dex.items.pickups` answer, and the measured size is in the ticket.
+- [x] Tests above, type check and `bun run docs:check` pass
 
 ## Size
 
-Built from Bulbapedia pages saved on 2026-12-27 against a recent item and location index, as compact-indented JSON.
+Measured on 2026-12-31 from a build of the data after tickets 018 to 021.
 
-| Kind | Rows | Files | Raw | gzip, one stream |
-| --- | --- | --- | --- | --- |
-| `shops/` | 649 shops | 650 | 0.97 MB | 42 kB |
-| `indexes/item-pickups/` | 16,557 rows | about 836 | 1.6 MB | 97 kB |
+| What | Files | Raw | gzip, one stream |
+| --- | --- | --- | --- |
+| All of `data/` | 18,309 | 107.6 MB | 9.14 MB |
+| `shops/` | 651 | 0.72 MB | 55 kB |
+| `indexes/item-pickups/` | 836 | 1.18 MB | 97 kB |
 
-No file passes 54 kB. The whole package after tickets 018 to 021 is not measured: a full build fails on `catch-hauoli-city` before it writes (see the handoff).
+`npm pack --dry-run` gives 11.3 MB packed and 108.2 MB unpacked, 18,381 files. `manifest.json` (2.4 MB) is the one data file over 1 MB, and the size checks raised no error.
 
-## Handoff
+The build needed three workarounds in a scratch copy, none committed, for failures in older steps: the prose check on two live Bulbapedia pages (`catch-hauoli-city`, `trainers-3`), 10 trainer battles that `tables/trainer-ids.json` does not number, and six golden records.
 
-Branch `t3/ship-shops-prices-items-ground`, the `wip:` commit that adds this section.
+## Answer
 
-Done: extractor, build, pipeline step, price fills and DLC fill, `dex.shops`, `dex.items.pickups`, schema, tests, docs, `CHANGELOG`, `NOTICE`, `LICENSE-DATA`, limitations, ADR 0005. `bun test tests` (2166 pass), `typecheck` and `docs:check` passed.
+`Shop` and `ItemPickup` ship through `dex.shops` and `dex.items.pickups`, with 650 shops and 16,533 pickup rows, 159 Victory Point and 15 Colorful Screw lines. Shop prices fill `Item.price` where no other source has a buy price, a DLC takes its base game's price where its own shops give none, and pret's number wins where a shop table differs. `manifests/` still need a fresh-source build.
 
-Left, in order:
-1. Run `deslop` on the diff against `cf2cac97`.
-2. Run `council-audit` (no round run yet).
-3. Fix findings, finish the report's audit section, replace this section with `## Answer`.
-
-Notes for the auditor and the report:
-- A live build stops at `catch-hauoli-city` (a section heading over 40 characters on the current page). That is older code this ticket does not touch; it belongs to ticket 034.
-- The ticket's size is partial, as above.
-- Saved pages: `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-ed5bbb35-c3f4283f7845461c/4cbaef06-903d-4984-a377-c7acb862e2df/scratchpad/bp/pages.json`.
-
-Read first: `assets/021-shops-prices-pickups-report.md`, `scripts/build/places.ts`, `scripts/history/bulbapediaPlaces.ts`.
+Choices, audit and what was not checked: [report](../assets/021-shops-prices-pickups-report.md).
