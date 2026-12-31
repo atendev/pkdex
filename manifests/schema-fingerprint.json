@@ -5,8 +5,54 @@
     "NOTICE",
     "abilities/*.json",
     "abilities/index.json",
+    "aliases.json",
+    "battle-rules.json",
+    "cap/*.json",
+    "cap/abilities/*.json",
+    "cap/abilities/index.json",
+    "cap/evolution-chains/*.json",
+    "cap/formes/index.json",
+    "cap/indexes/forme-species.json",
+    "cap/indexes/species-chain.json",
+    "cap/items/*.json",
+    "cap/items/index.json",
+    "cap/learnsets/*.json",
+    "cap/moves/*.json",
+    "cap/moves/index.json",
+    "cap/random-battles/8/*.json",
+    "cap/random-battles/9/*.json",
+    "cap/species/*.json",
+    "cap/species/index.json",
+    "competitive/ability-ratings.json",
+    "competitive/formats.json",
+    "competitive/random-battles/1/*.json",
+    "competitive/random-battles/2/*.json",
+    "competitive/random-battles/3/*.json",
+    "competitive/random-battles/4/*.json",
+    "competitive/random-battles/5/*.json",
+    "competitive/random-battles/6/*.json",
+    "competitive/random-battles/7/*.json",
+    "competitive/random-battles/8/*.json",
+    "competitive/random-battles/9/*.json",
+    "competitive/random-battles/9/draft-factory/*.json",
+    "competitive/random-battles/9/draft-factory/index.json",
+    "competitive/random-battles/champions/*.json",
+    "competitive/random-battles/gen7letsgo/*.json",
+    "competitive/random-battles/gen8bdsp/*.json",
+    "competitive/tiers/*.json",
+    "conquest/abilities.json",
+    "conquest/episodes.json",
+    "conquest/kingdoms.json",
+    "conquest/moves.json",
+    "conquest/skills.json",
+    "conquest/species/*.json",
+    "conquest/species/index.json",
+    "conquest/warriors/*.json",
+    "conquest/warriors/index.json",
     "contests.json",
+    "cooking/*.json",
     "drop-tiers.json",
+    "eateries/*.json",
     "effort-levels.json",
     "evolution-chains/*.json",
     "evolution-chains/index.json",
@@ -16,6 +62,9 @@
     "generations.json",
     "indexes/forme-drops/*.json",
     "indexes/forme-encounters/*.json",
+    "indexes/forme-event-outbreaks/*.json",
+    "indexes/forme-raids/*.json",
+    "indexes/forme-special-encounters/*.json",
     "indexes/forme-species.json",
     "indexes/forme-wild-levels/*.json",
     "indexes/forme-wild-places/*.json",
@@ -43,11 +92,66 @@
     "pokedexes/index.json",
     "presence/*.json",
     "renames.json",
+    "special/*.json",
+    "special/index.json",
     "species/*.json",
     "species/index.json",
     "sprites/*.json",
+    "stat-rules.json",
     "status-conditions.json",
+    "trainers/*.json",
+    "trainers/black-2-white-2/*.json",
+    "trainers/black-2-white-2/index.json",
+    "trainers/black-white/*.json",
+    "trainers/black-white/index.json",
+    "trainers/brilliant-diamond-shining-pearl/*.json",
+    "trainers/brilliant-diamond-shining-pearl/index.json",
+    "trainers/colosseum/*.json",
+    "trainers/colosseum/index.json",
+    "trainers/crystal/*.json",
+    "trainers/crystal/index.json",
+    "trainers/diamond-pearl/*.json",
+    "trainers/diamond-pearl/index.json",
+    "trainers/emerald/*.json",
+    "trainers/emerald/index.json",
+    "trainers/firered-leafgreen/*.json",
+    "trainers/firered-leafgreen/index.json",
+    "trainers/gold-silver/*.json",
+    "trainers/gold-silver/index.json",
+    "trainers/heartgold-soulsilver/*.json",
+    "trainers/heartgold-soulsilver/index.json",
+    "trainers/legends-arceus/*.json",
+    "trainers/legends-arceus/index.json",
+    "trainers/legends-za/*.json",
+    "trainers/legends-za/index.json",
+    "trainers/lets-go-pikachu-lets-go-eevee/*.json",
+    "trainers/lets-go-pikachu-lets-go-eevee/index.json",
+    "trainers/mega-dimension/*.json",
+    "trainers/mega-dimension/index.json",
+    "trainers/omega-ruby-alpha-sapphire/*.json",
+    "trainers/omega-ruby-alpha-sapphire/index.json",
+    "trainers/platinum/*.json",
+    "trainers/platinum/index.json",
+    "trainers/red-blue/*.json",
+    "trainers/red-blue/index.json",
+    "trainers/ruby-sapphire/*.json",
+    "trainers/ruby-sapphire/index.json",
+    "trainers/scarlet-violet/*.json",
+    "trainers/scarlet-violet/index.json",
+    "trainers/sun-moon/*.json",
+    "trainers/sun-moon/index.json",
+    "trainers/sword-shield/*.json",
+    "trainers/sword-shield/index.json",
+    "trainers/ultra-sun-ultra-moon/*.json",
+    "trainers/ultra-sun-ultra-moon/index.json",
+    "trainers/x-y/*.json",
+    "trainers/x-y/index.json",
+    "trainers/xd/*.json",
+    "trainers/xd/index.json",
+    "trainers/yellow/*.json",
+    "trainers/yellow/index.json",
     "types.json",
+    "underground-levels.json",
     "version-groups.json"
   ],
   "entities": {
@@ -239,6 +343,58 @@
       "when": {
         "type": "string[]",
         "optional": true
+      }
+    },
+    "BattleFacility": {
+      "apprenticeMoves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "apprentices": {
+        "type": "FacilityApprentice[]",
+        "optional": true
+      },
+      "coverage": {
+        "type": "'partial' | 'present'",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "ivs": {
+        "type": "FacilityIvs[]",
+        "optional": true
+      },
+      "pools": {
+        "type": "FacilityPool[]",
+        "optional": false
+      },
+      "sets": {
+        "type": "Record<string, FacilitySet>",
+        "optional": false
+      },
+      "usedBy": {
+        "type": "FacilityUse[]",
+        "optional": false
+      }
+    },
+    "BattleFacilityIndexRow": {
+      "coverage": {
+        "type": "'partial' | 'present'",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "sets": {
+        "type": "number",
+        "optional": false
+      },
+      "usedBy": {
+        "type": "FacilityUse[]",
+        "optional": false
       }
     },
     "BattleFactor": {
@@ -1551,6 +1707,252 @@
         "optional": false
       }
     },
+    "FacilityApprentice": {
+      "class": {
+        "type": "string",
+        "optional": false
+      },
+      "formes": {
+        "type": "FormeId<string>[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "number": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "FacilityCondition": {
+      "after": {
+        "type": "string",
+        "optional": true
+      },
+      "battleType": {
+        "type": "'single' | 'double' | 'triple' | 'rotation' | 'multi'",
+        "optional": true
+      },
+      "battles": {
+        "type": "FacilityRange",
+        "optional": true
+      },
+      "before": {
+        "type": "string",
+        "optional": true
+      },
+      "course": {
+        "type": "string",
+        "optional": true
+      },
+      "facility": {
+        "type": "string",
+        "optional": true
+      },
+      "floors": {
+        "type": "FacilityRange",
+        "optional": true
+      },
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": true
+      },
+      "group": {
+        "type": "number",
+        "optional": true
+      },
+      "level": {
+        "type": "number | 'open'",
+        "optional": true
+      },
+      "ranks": {
+        "type": "FacilityRange",
+        "optional": true
+      },
+      "round": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "FacilityIvs": {
+      "battles": {
+        "type": "FacilityRange",
+        "optional": true
+      },
+      "facility": {
+        "type": "string",
+        "optional": true
+      },
+      "ivs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": false
+      },
+      "ranks": {
+        "type": "FacilityRange",
+        "optional": true
+      },
+      "streakOf": {
+        "type": "string",
+        "optional": true
+      },
+      "trainers": {
+        "type": "FacilityRange",
+        "optional": true
+      }
+    },
+    "FacilityPool": {
+      "rates": {
+        "type": "number[]",
+        "optional": true
+      },
+      "rental": {
+        "type": "true",
+        "optional": true
+      },
+      "sets": {
+        "type": "string[]",
+        "optional": true
+      },
+      "teams": {
+        "type": "FacilityTeam[]",
+        "optional": true
+      },
+      "trainers": {
+        "type": "FacilityTrainer[]",
+        "optional": true
+      },
+      "when": {
+        "type": "FacilityCondition",
+        "optional": true
+      },
+      "wild": {
+        "type": "true",
+        "optional": true
+      }
+    },
+    "FacilityRange": {
+      "max": {
+        "type": "number",
+        "optional": true
+      },
+      "min": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "FacilitySet": {
+      "ability": {
+        "type": "AbilityId<string>",
+        "optional": true
+      },
+      "appearance": {
+        "type": "AppearanceId<string>",
+        "optional": true
+      },
+      "dvs": {
+        "type": "Partial<Record<'hp' | 'atk' | 'def' | 'spe' | 'special', number>>",
+        "optional": true
+      },
+      "effortLevels": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "evs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "gender": {
+        "type": "'M' | 'F'",
+        "optional": true
+      },
+      "heldItem": {
+        "type": "ItemId<string> | null",
+        "optional": true
+      },
+      "level": {
+        "type": "number | { min: number; max: number }",
+        "optional": true
+      },
+      "levelBelow": {
+        "type": "{ min: number; max: number; floor: number }",
+        "optional": true
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": false
+      },
+      "nature": {
+        "type": "NatureId<string>",
+        "optional": true
+      },
+      "statExperience": {
+        "type": "Partial<Record<'hp' | 'atk' | 'def' | 'spe' | 'special', number>>",
+        "optional": true
+      },
+      "stats": {
+        "type": "Record<Stat, number>",
+        "optional": true
+      },
+      "unusedNature": {
+        "type": "NatureId<string>",
+        "optional": true
+      }
+    },
+    "FacilityTeam": {
+      "secondSets": {
+        "type": "string[]",
+        "optional": true
+      },
+      "sets": {
+        "type": "string[]",
+        "optional": false
+      }
+    },
+    "FacilityTrainer": {
+      "battles": {
+        "type": "(FacilityRange & { last?: 'only' | 'never' })[]",
+        "optional": true
+      },
+      "class": {
+        "type": "string",
+        "optional": true
+      },
+      "dynamaxes": {
+        "type": "FormeId<string>[]",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": true
+      },
+      "number": {
+        "type": "number",
+        "optional": true
+      },
+      "ranks": {
+        "type": "FacilityRange",
+        "optional": true
+      }
+    },
+    "FacilityUse": {
+      "course": {
+        "type": "string",
+        "optional": true
+      },
+      "facility": {
+        "type": "string",
+        "optional": false
+      },
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": false
+      }
+    },
     "FactoryForme": {
       "megaOnly": {
         "type": "true",
@@ -2108,6 +2510,10 @@
         "type": "SourceIds",
         "optional": false
       },
+      "trainerCoverage": {
+        "type": "{ status: 'none' | 'partial' | 'present' }",
+        "optional": false
+      },
       "versionGroup": {
         "type": "VersionGroupId<string>",
         "optional": false
@@ -2253,6 +2659,28 @@
       "zMoveBase": {
         "type": "MoveId<string>",
         "optional": true
+      }
+    },
+    "ItemPickup": {
+      "count": {
+        "type": "number",
+        "optional": true
+      },
+      "game": {
+        "type": "GameId<string>",
+        "optional": false
+      },
+      "hidden": {
+        "type": "true",
+        "optional": true
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": false
       }
     },
     "Juice": {
@@ -3995,6 +4423,80 @@
         "optional": false
       }
     },
+    "Shop": {
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": true
+      },
+      "stock": {
+        "type": "ShopStock[]",
+        "optional": false
+      }
+    },
+    "ShopCondition": {
+      "badges": {
+        "type": "number",
+        "optional": true
+      },
+      "gameVersion": {
+        "type": "string",
+        "optional": true
+      },
+      "nationalDex": {
+        "type": "true",
+        "optional": true
+      },
+      "other": {
+        "type": "true",
+        "optional": true
+      },
+      "postgame": {
+        "type": "true",
+        "optional": true
+      },
+      "trials": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "ShopStock": {
+      "condition": {
+        "type": "ShopCondition",
+        "optional": true
+      },
+      "currency": {
+        "type": "'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon'",
+        "optional": false
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "limit": {
+        "type": "number",
+        "optional": true
+      },
+      "price": {
+        "type": "number",
+        "optional": false
+      },
+      "quantity": {
+        "type": "number",
+        "optional": true
+      }
+    },
     "SimulatorEncounter": {
       "abilities": {
         "type": "AbilityId<string>[]",
@@ -4730,8 +5232,20 @@
         "type": "AppearanceId<string>",
         "optional": true
       },
+      "defaultMoves": {
+        "type": "true",
+        "optional": true
+      },
+      "dvs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
       "dynamax": {
         "type": "true",
+        "optional": true
+      },
+      "evs": {
+        "type": "Partial<(Record<Stat, number>)>",
         "optional": true
       },
       "forme": {
@@ -4750,11 +5264,19 @@
         "type": "ItemId<string>",
         "optional": true
       },
+      "ivs": {
+        "type": "Partial<(Record<Stat, number>)>",
+        "optional": true
+      },
       "level": {
         "type": "number",
         "optional": true
       },
       "moves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "plusMoves": {
         "type": "MoveId<string>[]",
         "optional": true
       },
@@ -4782,6 +5304,10 @@
       }
     },
     "TrainerTeam": {
+      "aiFlags": {
+        "type": "string[]",
+        "optional": true
+      },
       "battleType": {
         "type": "'single' | 'double' | 'triple' | 'rotation' | 'sky' | 'inverse'",
         "optional": true
@@ -4790,12 +5316,36 @@
         "type": "GameId<string>[]",
         "optional": true
       },
+      "items": {
+        "type": "ItemId<string>[]",
+        "optional": true
+      },
+      "megaEvolves": {
+        "type": "true",
+        "optional": true
+      },
       "members": {
         "type": "TrainerPokemon[]",
         "optional": false
       },
+      "pools": {
+        "type": "string[]",
+        "optional": true
+      },
       "prize": {
         "type": "TrainerPrize",
+        "optional": true
+      },
+      "prizeRate": {
+        "type": "number",
+        "optional": true
+      },
+      "royaleRank": {
+        "type": "number",
+        "optional": true
+      },
+      "sourceIds": {
+        "type": "string[]",
         "optional": true
       },
       "when": {
