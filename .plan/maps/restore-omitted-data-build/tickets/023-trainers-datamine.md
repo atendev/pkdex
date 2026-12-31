@@ -28,20 +28,20 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Handoff
 
-Branch t3/fill-trainer-teams-pret-za-textport, work at 79fd1f42. Type check and the three trainer test files pass.
+Branch t3/fill-trainer-teams-pret-za-textport-2. Work is committed up to the commit before this note.
 
-**Done:** sources `scripts/history/{pretTrainersSource,zaTrainersSource}.ts`, joins `scripts/build/{trainerValues,zaTrainers}.ts`, step wiring, schema, records, `tests/build/trainerValues.test.ts`. All ten pret decoders read the pinned repos.
+**Done:** the full live build passes (`bun run build`, then `--offline`). Type check and `bun run docs:check` pass. `bun test tests` passes without `data/`. pret class and alias tables, conflicts, Z-A formes, suffix table, `Game.trainerCoverage` with `tables/trainer-coverage.json`, fixtures, API report, schema pages.
+
+**Fixed on the way (put in CHANGELOG or the report):** pokeruby move lists were cut to one move; trainer move aliases were empty (the step now runs after the history steps); page titles over 40 characters and one long catch-page heading failed the live build.
+
+**Size (2026-12-31):** unpacked 108,681,156 bytes, tarball 11,155,040, 16,895 files. `data/trainers` is 9.9 MB. Under all limits. Write this in the ticket's answer.
 
 **Left, in order:**
-1. Full `bun run build` (this worktree's `.cache/` is partly filled; Bulbapedia fetching is slow). It will fail until 2 and 3 are done.
-2. Fill `tables/pret-trainers.json`: class constants per repo to Bulbapedia class slugs (derive from species+level matches), plus move/item/species aliases.
-3. Record `pret|…` conflicts in `tables/trainer-conflicts.json`; map missing Z-A held items; check moves' `num` is unique.
-4. Check Z-A joins and `Sex` 1/2 against joined blocks. Add the suffix-to-condition table only for suffixes a joined block proves; else list as a gap.
-5. Fixtures and trust map for the two new adapters (`bun test tests` fails on them now; compare with the base commit).
-6. `Game.trainerCoverage`: none; present for games with za-textport; else partial.
-7. Docs: CHANGELOG, NOTICE, LICENSE-DATA, limitations (IVs/AI gaps: Gen 1 AI, items and moves; Z-A IVs, natures, abilities, LastHandMega), ADR 0005 pins, schema page, `bun run docs:check`. Measure package size before and after; write it here.
-8. deslop, council-audit, report, resolve.
+1. Docs: CHANGELOG, NOTICE, LICENSE-DATA, docs/limitations.md, ADR 0005 pins, then `bun run docs:check`. Gaps to list: Gen 1 items and AI; Z-A IVs, natures, abilities, LastHandMega; Vivillon, Flabébé and Furfrou looks of Z-A trainers; 3,394 Z-A rows without name or place; unjoined pret rows (see the build report).
+2. deslop, council-audit, assets/023-trainers-datamine-report.md, resolve.
 
-**Decisions (auto):** join after numbering; a pret row fitting more battles than there are alike rows "joins two things"; Z-A IVs not shipped (conversion unconfirmed); Gen 1 gets no `defaultMoves`; Z-A pool = `dim_rank` ID without its number.
+**With `data/` present, 2 tests fail:** `tests/client/pack.test.ts` (`special` is missing from `INDEXED_TYPES`, from ticket 010) and `tests/client/real.test.ts` sprite URL (cause not checked; neither was run on the base commit). A live build also differs from 8 golden records, because goldens follow the fixtures.
 
-Saved Bulbapedia pages for offline checks: `~/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-105fa852-a74772fdc8974d41/*/scratchpad/wiki/pages.json`. No council round has run.
+**Decisions (auto):** join after numbering; a pret row fitting more battles than there are alike rows "joins two things"; Z-A IVs not shipped; Gen 1 gets no `defaultMoves`; Z-A pool is the `dim_rank` ID without its number; `name:` keys join bosses whose page states no class; Pokémon of one species and level pair by moves; Z-A cosmetic forms ship as the base forme; an ID suffix applies only where a joined team bears it out; coverage is a curated table.
+
+No council round has run.
