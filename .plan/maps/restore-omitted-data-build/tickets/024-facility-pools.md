@@ -27,20 +27,25 @@ Implements: [How battle facility pools ship](../../restore-omitted-data/tickets/
 
 ## Handoff
 
-Branch `t3/facility-pools-auto-mode-2` (tip = the commit holding this note). Stay on it or cut a new one from it.
+Branch `t3/facility-pools-auto-mode-3` (tip = the commit holding this note). Stay on it or cut a new one from it.
 
-Done: record types, `dex.battleFacilities`, schema, set rules; pret adapter (`pretFacilitiesSource.ts`); Bulbapedia extracts (`bulbapediaFacilityPages.ts`, `tables/facility-pages.json`, 0 prose problems); trainer join (`battleFacilityTrainers.ts`); `tables/facility-forms.json` (merge over `bulbapedia-forms.json` for facilities only: adding them there fails 8 gate tests). All sets read; trainers join for Subway, Maison, Tree, Royal, Frontier IV, Diamond and Pearl.
+Done: the whole build. All 15 files and the index build in the pipeline; 2179 tests passed with `data/` absent, the new real-build test passed against a fixture build, typecheck and `docs:check` pass; docs, CHANGELOG, NOTICE, LICENSE-DATA, limitations, api report and source manifest are written.
 
 Left, in order:
-1. Join gaps: RS joins within its Level 50 or 100 section (anchors `Name50`/`Name100`); Emerald Gyarados page writes Frustration, pret Return (record a correction); Sword and Shield trainers with no page sets need `missing` (partial coverage). Names need `aliases.json` moves.
-2. Register `FACILITY_PAGES` in `BULBAPEDIA_PAGES`, add `Bulbapedia.facilityPages()`, and fixtures (`tests/history/bulbapedia.test.ts` filters ids).
-3. Per-file assembly, IVs, `index.json`, pipeline step using pret adapter (Crystal, Tents, Pyramid, Pike, apprentices, BDSP teams, Hall, Reverie, Restricted, Agency, HGSS trainer lists), layout, stepData, `checks/schema`.
-4. Api report, docs, CHANGELOG, NOTICE, LICENSE-DATA, limitations; deslop; council.
+1. Deslop: run once, no changes needed so far.
+2. Council (0 of 5 rounds used; usage was OK, 42% of the 5-hour window). Review diff: `git diff cf2cac97 HEAD -- . ':!api' ':!tests/fixtures' ':!docs/schema' ':!tables/facility-pages.json'` (about 2,800 lines).
+3. Resolve the ticket, write `assets/024-facility-pools-report.md`, delete this section, commit, push, return `DONE` with a Decisions line.
 
-Scripts and fetched pages (gitignored): `.cache/facility-research/` in worktree `t3-0522ba90-2e82ff5eb8653d7a`; run `bun .cache/facility-research/join.ts`.
+Decisions made in auto mode, for the report and the council:
+- Platinum, HeartGold and SoulSilver share one pool list. By name, Platinum's pret lists equal the page's (296 of 300; 4 are two shared names), and HeartGold's equal by number (300). Ticket 029 expected 93 lists to split by game; the council should check this.
+- 61 Diamond and Pearl trainer lists differ from pret's; pret's ship, recorded in `tables/battle-facilities.json`.
+- `MAX` rank is written as 11.
+- Special Tree trainers and BDSP Master Class bosses are left to trainer battles; the BDSP pair "Edmund and Edmund" is left out (the page says it cannot be picked).
+- No Emerald Factory IVs, so no `streakOf` row: no page or pinned pret file states them.
+- IVs ship only where a page states them (see limitations).
+- Added 4 BDSP Master Class Double pages to `tables/facility-pages.json`.
+- The Bulbapedia fixture grew from 0.2 MB to 2 MB.
 
-Full suite: run `tests/gate` alone too; it is slow under load.
+No declined problems. No open council problems. User answers: one shell guard hold, Run it.
 
-Read first: decision ticket 029, `battleFacilityTrainers.ts`, `bulbapediaFacilityPages.ts`.
-
-No council round yet (0 of 5). User answers: one shell guard hold, Run it. No declined problems.
+Read first: decision ticket 029, `scripts/build/battleFacilities.ts`, `tables/battle-facilities.json`.
