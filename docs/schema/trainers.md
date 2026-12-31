@@ -6,7 +6,7 @@ A trainer battle, one record of `trainers/{versionGroupId}/{part}.json`. `index.
 
 Read it through `dex.trainers`: `list(versionGroup)` gives the index rows and `get(versionGroup, id)` one battle. A field that is absent is one no source states. Gaps are in [limitations](../limitations.md#trainer-battles).
 
-Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
+Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules read through its API, no prose) (`community-compiled`) and [za-textport](https://github.com/projectpokemon/za-textport) (numbers from Legends: Z-A's tables) (`game-data`) and [pret](https://github.com/pret) disassemblies (numbers from the games' base data) (`game-data`). The last term in parentheses is the source's trust tier, see [ADR 0006](../adr/0006-source-trust-tiers.md). Source values name the upstream; `derived` fields follow a stated rule and `curated:` fields come from a checked-in table.
 
 ## Fields
 
@@ -48,6 +48,13 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `games` | `GameId[]` | no | `bulbapedia` | - | The games that use this team, where not every game of the battle does. |
 | `battleType` | `TrainerBattleType` | no | `bulbapedia` | - | The format. Absent where no source states it, which does not mean `single`. |
 | `prize` | `TrainerPrize` | no | `bulbapedia` | - | What the player wins. Absent where the source gives none, and for a partner. |
+| `items` | `ItemId[]` | no | `pret` | - | The items the trainer uses in battle, repeated where they have more than one. |
+| `aiFlags` | `string[]` | no | `pret` | - | How the game's AI chooses, as short names of the flags the game sets. |
+| `megaEvolves` | `true` | no | `za-textport` | - | Set where the trainer Mega Evolves a Pokémon. Never `false`. |
+| `sourceIds` | `string[]` | no | `za-textport` | - | The game's own IDs for this team, in Legends: Z-A. |
+| `royaleRank` | `number` | no | `za-textport` | - | The Royale rank number, in Legends: Z-A. |
+| `prizeRate` | `number` | no | `za-textport` | - | The game's raw money rate, in Legends: Z-A. |
+| `pools` | `string[]` | no | `za-textport` | - | The Hyperspace pools that draw this team. |
 | `members` | `TrainerPokemon[]` | yes | `bulbapedia` | - | The team in the source's order, which is not promised to be the order sent out. |
 
 ## TrainerTeamCondition
@@ -87,6 +94,11 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `teraType` | `TypeId` | no | `bulbapedia` | - | The Tera Type, in Scarlet and Violet. |
 | `dynamax` | `true` | no | `bulbapedia` | - | Set where it can Dynamax. Never `false`. |
 | `gigantamax` | `true` | no | `bulbapedia` | - | Set where it is Gigantamax. Never `false`. |
+| `ivs` | `Partial<StatTable>` | no | `pret` | - | Its individual values, 0 to 31. Absent where no table with a confirmed conversion states them. |
+| `dvs` | `Partial<StatTable>` | no | `pret` | - | Its determinant values in Generations 1 and 2, 0 to 15. The Special value stands for both special stats, and the HP value follows from the others. |
+| `evs` | `Partial<StatTable>` | no | `za-textport` | - | Its effort values, in Legends: Z-A. |
+| `plusMoves` | `MoveId[]` | no | `za-textport` | - | The moves it uses as Plus Moves. |
+| `defaultMoves` | `true` | no | `pret` | - | Set where the game picks the moves from the level, and no source lists them. Never `false`. |
 | `shadow` | `true` | no | `bulbapedia` | - | Set on a Shadow Pokémon. Never `false`. |
 | `shiny` | `true` | no | `bulbapedia` | - | Set where it is shiny. Never `false`. |
 | `alpha` | `true` | no | `bulbapedia` | - | Set where it is an Alpha. Never `false`. |

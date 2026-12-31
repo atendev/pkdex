@@ -133,6 +133,9 @@
     },
     "heldItemCoverage": {
       "status": "present"
+    },
+    "trainerCoverage": {
+      "status": "partial"
     }
   },
   "legends-arceus": {
@@ -162,6 +165,9 @@
     },
     "heldItemCoverage": {
       "status": "absent"
+    },
+    "trainerCoverage": {
+      "status": "partial"
     }
   }
 }

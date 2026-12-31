@@ -4,6 +4,8 @@ import type { BulbapediaForms } from '../history/spawnRows';
 import type { TrainerBlock, TrainerMonRow, TrainerPage, TrainerRow, Value } from '../history/bulbapediaTrainers';
 import { markedGames, readCaption, readGames, readHeadings, readNote, statesPartner, type NoteReading, type NoteTable } from '../history/trainerConditions';
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerPrize, TrainerTeam, TrainerTeamCondition } from '../../src/records';
+import { joinPret, type PretJoinInput } from './trainerValues';
+import { joinZa, type ZaTrainerInput } from './zaTrainers';
 import { idOf, numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
 
 /** The joins from a page's words to pkdex ids. Each gives nothing for a name it does not know. */
@@ -522,6 +524,8 @@ export interface TrainersInput {
   isShadow(forme: string, game: string): boolean;
   /** The version group of each game. */
   versionGroup(game: string): string;
+  pret: Omit<PretJoinInput, 'recorded'>;
+  za: ZaTrainerInput;
 }
 
 /** A table or team block that is no battle, or a condition that cost a value, with how often its page has it. */
@@ -539,9 +543,17 @@ export interface Trainers {
   /** The battles the ID table does not hold, as the entries it needs. */
   unnumbered: string[];
   leftovers: TrainerLeftover[];
+  /** The pret rows that are not shipped. */
+  unjoined: ReturnType<typeof joinPret>['unjoined'];
+  /** The Z-A rows that ship without a name or place. */
+  unnamed: string[];
+  /** The Z-A ID endings that are not applied. */
+  unproven: string[];
+  /** The games that have a battle. */
+  games: string[];
 }
 
-export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup, facilityClasses = {} }: TrainersInput): Trainers {
+export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup, facilityClasses = {}, pret, za }: TrainersInput): Trainers {
   const found: FoundBattle[] = [];
   const classes: Record<string, string> = {};
   const left = new Map<string, TrainerLeftover>();
@@ -570,7 +582,10 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
   const merged = mergeBattles(found, recorded);
   const untold = merged.find(b => b.trainers.some(t => t.teams.some((team, i) => t.teams.slice(i + 1).some(other => overlap(team, other)))));
   if (untold) throw new Error(`Trainers: teams that no condition tells apart, ${untold.location ?? untold.facility} ${untold.trainers.map(t => t.name ?? t.class).join('+')}`);
-  const { battles, table, added } = numberBattles(merged, ids, versionGroup);
+  const { battles: numbered, table, added } = numberBattles(merged, ids, versionGroup);
+  // After the numbers, so that a value of pret's never renumbers a battle.
+  const { battles: withPret, unjoined } = joinPret(numbered, { ...pret, recorded });
+  const { battles, unnamed, unproven } = joinZa(withPret, za);
   const groups = Map.groupBy(battles.flatMap(battle => [...new Set(battle.games.map(versionGroup))].map(group => ({ group, battle }))), one => one.group);
   return {
     files: [
@@ -581,6 +596,10 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
     ids: table,
     unnumbered: added,
     leftovers: [...left.values()],
+    unjoined,
+    unnamed,
+    unproven,
+    games: [...new Set<string>(battles.flatMap(battle => battle.games))],
   };
 }
 

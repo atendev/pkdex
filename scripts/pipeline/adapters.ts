@@ -8,6 +8,8 @@ import { pkhexWildAdapter } from '../history/pkhexWildSource';
 import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
 import { pretAdapter } from '../history/pretSource';
 import { pretFacilitiesAdapter } from '../history/pretFacilitiesSource';
+import { pretTrainersAdapter } from '../history/pretTrainersSource';
+import { zaTrainersAdapter } from '../history/zaTrainersSource';
 import { serebiiGiftsAdapter } from '../history/serebiiGiftsSource';
 import { cookingChecksAdapter } from '../history/cookingChecksSource';
 import { eateryChecksAdapter } from '../history/eateryChecksSource';
@@ -35,6 +37,8 @@ export const ADAPTERS = {
   pokeapiCsv: pokeapiCsvAdapter,
   pret: pretAdapter,
   pretFacilities: pretFacilitiesAdapter,
+  pretTrainers: pretTrainersAdapter,
+  zaTrainers: zaTrainersAdapter,
   almars: almarsAdapter,
   serebii: serebiiAdapter,
   serebiiGifts: serebiiGiftsAdapter,

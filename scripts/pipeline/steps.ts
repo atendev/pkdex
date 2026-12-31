@@ -8,6 +8,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, OWN_LOCATIONS, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
+import { zaFormes, type ZaTrainerInput } from '@build/zaTrainers';
 import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
@@ -23,7 +24,7 @@ import { buildEateries } from '@build/eateries';
 import { buildAliases } from './aliases';
 import { buildTrainers, trainerContext, type TrainerFacilities } from '@build/trainerBattles';
 import { buildBattleFacilities, facilityNames, type FacilityFileTable } from '@build/battleFacilities';
-import type { TrainerIds } from '@build/trainers';
+import type { TrainerCoverageTable, TrainerIds } from '@build/trainers';
 import { buildPlaces, type PlaceTables } from '@build/places';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
@@ -553,6 +554,7 @@ export const STEPS: readonly Step[] = [
         crosswalk: await loadRepoCrosswalk(),
         coverage,
         heldItemCoverage: bag.heldItemCoverage,
+        trainerCoverage: await loadJson('tables/trainer-coverage.json'),
         wildLevelCounts: bag.wildLevelCounts,
         wildPlaceCounts: bag.wildPlaceCounts,
         wildZoneCounts: bag.wildZoneCounts,
@@ -1246,16 +1248,55 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'items-history',
+    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
+    outputs: ['items'],
+    async run(bag) {
+      const redactions = await loadRepoRedactions();
+      return { items: attach(addFlavorText({
+        kind: 'item', records: addNameHistory('item', buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, redactions), bag.bulbapedia.entities('item'), bag.versionGroups, bag.presence),
+        rows: bag.rawItemFlavorText, bulbapedia: bag.bulbapedia.descriptions('item'), groups: bag.versionGroups, presence: bag.presence, redactions,
+      }), 'berry', bag.berries) };
+    },
+  }),
+  step({
     name: 'trainers',
-    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'bulbapedia', 'facilityClasses'],
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'moves', 'abilities', 'items', 'bulbapedia', 'rawPretTrainers', 'rawZaTrainers', 'facilityClasses'],
     outputs: ['trainers', 'trainerFindings'],
     async run(bag) {
       const conflicts = new Set((await loadJson('tables/trainer-conflicts.json')).conflicts as string[]);
       const groupOf = new Map(Object.entries(bag.versionGroups).flatMap(([id, g]) => g.versions.map(game => [game as string, id] as const)));
       const facilities = await loadJson('tables/trainer-facilities.json');
       const shadows = new Set(Object.entries(bag.formeSnapshots).flatMap(([id, forme]) => (forme.shadowPokemon ?? []).map(({ game }) => `${id} ${game}`)));
+      const items = new Set(Object.keys(bag.itemSnapshots));
+      const moves = new Set(Object.keys(bag.moveSnapshots));
+      const zaForms = FormeMapSchema.parse(await loadJson('tables/za-textport-formes.json')).entries;
+      const zaItems = ZaItemMapSchema.parse(await loadJson('tables/za-textport-items.json'));
+      const moveOf = new Map(Object.entries(bag.moveSnapshots).map(([id, m]) => [m.num, id]));
+      const formeOf = zaFormes(zaForms, AlphaRowsSchema.parse(await loadJson('tables/za-alpha-rows.json')).appearances);
+      const itemOf = new Map(zaItems.entries.map(e => [e.id, e.item]));
+      const required = <K>(map: ReadonlyMap<K, string>, key: K, what: string): string => {
+        const found = map.get(key);
+        if (!found) throw new Error(`trainers: za-textport ${what} ${String(key)} has no pkdex id`);
+        return found;
+      };
       const built = buildTrainers({
         facilityClasses: bag.facilityClasses,
+        za: {
+          data: bag.rawZaTrainers,
+          forme: (national, form) => required(formeOf, `${national}:${form}`, 'forme'),
+          move: num => required(moveOf, num, 'move'),
+          item: num => required(itemOf, num, 'item'),
+          ...(await loadJson('tables/za-trainer-suffixes.json') as Pick<ZaTrainerInput, 'suffixes' | 'partner'>),
+        },
+        pret: {
+          data: bag.rawPretTrainers,
+          table: await loadJson('tables/pret-trainers.json'),
+          numberOf: forme => bag.speciesSnapshots[bag.formeSnapshots[forme]!.species]!.num,
+          species: bag.speciesSnapshots,
+          moves,
+          items,
+        },
         pages: bag.bulbapedia.trainerPages(),
         context: trainerContext({
           notes: await loadJson('tables/trainer-conditions.json'),
@@ -1264,12 +1305,12 @@ export const STEPS: readonly Step[] = [
           pagePlaces: facilities.places as Record<string, string>,
           forms: await loadJson('tables/bulbapedia-forms.json'),
           species: bag.speciesSnapshots,
-          items: new Set(Object.keys(bag.itemSnapshots)),
-          moves: new Set(Object.keys(bag.moveSnapshots)),
+          items,
+          moves,
           abilities: new Set(Object.keys(bag.abilitySnapshots)),
           types: new Set(Object.keys(bag.typeSnapshots)),
           locations: bag.locations,
-          aliases: buildAliases({ moves: bag.moveSnapshots, abilities: bag.abilitySnapshots, items: bag.itemSnapshots }, {}),
+          aliases: buildAliases({ moves: bag.moves, abilities: bag.abilities, items: bag.items }, {}),
         }),
         ids: (await loadJson('tables/trainer-ids.json')).ids as TrainerIds,
         recorded: key => conflicts.has(key),
@@ -1280,10 +1321,19 @@ export const STEPS: readonly Step[] = [
           return group;
         },
       });
+      const covered = await loadJson('tables/trainer-coverage.json') as TrainerCoverageTable;
+      const listed = new Set([...covered.present, ...covered.partial]);
+      const unlisted = new Set(built.games.filter(game => !listed.has(game)));
+      if (unlisted.size > 0) throw new Error(`trainers: tables/trainer-coverage.json does not list ${[...unlisted].join(', ')}`);
       if (built.unnumbered.length > 0) throw new Error(`trainers: tables/trainer-ids.json does not number ${built.unnumbered.length} battles, such as ${built.unnumbered.slice(0, 10).join(', ')}`);
       return {
         trainers: built.files,
-        trainerFindings: built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),
+        trainerFindings: [
+          ...built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),
+          { severity: 'report' as const, check: 'za-unnamed-trainers', message: `${built.unnamed.length} Z-A rows have no Bulbapedia team, so they ship without a name or place` },
+          ...built.unproven.map(suffix => ({ severity: 'report' as const, check: 'za-unproven-suffixes', message: `no joined team bears out the trainer ID ending ${suffix}` })),
+          ...[...Map.groupBy(built.unjoined, row => `${row.repo} ${row.class}: ${row.reason}`)].map(([what, rows]) => ({ severity: 'report' as const, check: 'pret-trainer-rows', message: `${what}: ${rows.map(r => r.id).join(', ')}` })),
+        ],
       };
     },
   }),
@@ -1308,18 +1358,6 @@ export const STEPS: readonly Step[] = [
         shopPrices: built.prices,
         placeFindings: Object.entries(built.leftovers).map(([message, count]) => ({ severity: 'report' as const, check: 'place-leftovers', message: `${message} (${count})` })),
       };
-    },
-  }),
-  step({
-    name: 'items-history',
-    inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
-    outputs: ['items'],
-    async run(bag) {
-      const redactions = await loadRepoRedactions();
-      return { items: attach(addFlavorText({
-        kind: 'item', records: addNameHistory('item', buildItemHistory(bag.itemSnapshots, bag.versionGroups, bag.presence, bag.moveSnapshots, bag.history.item!, redactions), bag.bulbapedia.entities('item'), bag.versionGroups, bag.presence),
-        rows: bag.rawItemFlavorText, bulbapedia: bag.bulbapedia.descriptions('item'), groups: bag.versionGroups, presence: bag.presence, redactions,
-      }), 'berry', bag.berries) };
     },
   }),
 ];

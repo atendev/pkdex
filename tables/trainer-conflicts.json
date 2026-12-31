@@ -119,6 +119,16 @@
     "unova-pokemon-league|Shauntal|moves",
     "unova-route-5|Cheren|prize",
     "viridian-city|Blue|prize",
-    "wayward-cave|Mira|gender"
+    "wayward-cave|Mira|gender",
+    "pret|mt-moon|Silver|moves",
+    "pret|team-rocket-hq|Grunt|moves",
+    "pret|hearthome-city|Barry|moves",
+    "pret|pastoria-city|Barry|moves",
+    "pret|pewter-city|Brock|moves",
+    "pret|celadon-city|Erika|moves",
+    "pret|fuchsia-city|Janine|moves",
+    "pret|no-place|Petrel|moves",
+    "pret|johto-route-44|Wilton|moves",
+    "pret|celestic-town|Cyrus|moves"
   ]
 }

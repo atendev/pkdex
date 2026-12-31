@@ -233,6 +233,7 @@ export const GameSchema = z.object({
   versionGroup: Id,
   encounterCoverage: z.object({ status: Coverage, wildLevels: z.enum(WILD_LEVEL_FILES).optional(), wildPlaces: z.literal(true).optional(), wildZones: z.literal(true).optional(), notes: CoverageNotes.optional() }).strict(),
   heldItemCoverage: z.object({ status: z.enum(HELD_ITEM_COVERAGE), notes: CoverageNotes.optional() }).strict(),
+  trainerCoverage: z.object({ status: z.enum(['none', 'partial', 'present']) }).strict(),
 }).strict();
 
 export const MECHANIC_STATES = {

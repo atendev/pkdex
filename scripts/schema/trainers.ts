@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Id } from './primitives.ts';
+import { Id, Stats } from './primitives.ts';
 
 const count = z.number().int().positive();
 const flag = z.literal(true);
@@ -38,6 +38,11 @@ const pokemon = z.object({
   teraType: Id.optional(),
   dynamax: flag.optional(),
   gigantamax: flag.optional(),
+  ivs: Stats.partial().optional(),
+  dvs: Stats.partial().optional(),
+  evs: Stats.partial().optional(),
+  plusMoves: z.array(Id).min(1).optional(),
+  defaultMoves: flag.optional(),
   shadow: flag.optional(),
   shiny: flag.optional(),
   alpha: flag.optional(),
@@ -51,6 +56,13 @@ const team = z.object({
     amount: z.number().int().nonnegative(),
     currency: z.enum(['pokedollar', 'coin', 'battle-point', 'watt', 'league-point', 'blueberry-point', 'colorful-screw', 'victory-point', 'poke-coupon']).optional(),
   }).strict().refine(prize => (prize.amount === 0) === (prize.currency === undefined), 'a prize has a currency, and an amount of 0 has none').optional(),
+  items: z.array(Id).min(1).optional(),
+  aiFlags: z.array(Id).min(1).optional(),
+  megaEvolves: flag.optional(),
+  sourceIds: z.array(text).min(1).optional(),
+  royaleRank: count.optional(),
+  prizeRate: count.optional(),
+  pools: z.array(Id).min(1).optional(),
   members: z.array(pokemon).min(1),
 }).strict();
 

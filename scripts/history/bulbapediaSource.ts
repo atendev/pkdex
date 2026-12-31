@@ -272,14 +272,16 @@ export function robotsRules(robots: string): { disallowed: string[]; crawlDelay:
  * Strings in an extract that look like prose, for the rule "numbers and rules only" (ADR 0005, 2026-12-14). A join key is a short name, so a string over 40 characters, with a
  * sentence break, or with wiki or HTML markup is reported. This is a guard against a careless extractor, not a proof that nothing is copied.
  */
-export function proseProblems(value: unknown, path = 'extract'): string[] {
+export function proseProblems(value: unknown, path = 'extract', titles: ReadonlySet<string> = new Set()): string[] {
   if (typeof value === 'string') {
+    // A title the build asked for is a join key, however long.
+    if (titles.has(value)) return [];
     if (value.length > 40) return [`${path} is a string of ${value.length} characters`];
     if (/[.!?] |\[\[|\{\{|<[a-z/]/i.test(value)) return [`${path} holds a sentence or markup`];
     return [];
   }
-  if (Array.isArray(value)) return value.flatMap((v, i) => proseProblems(v, `${path}[${i}]`));
-  if (value !== null && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => proseProblems(v, `${path}.${k}`));
+  if (Array.isArray(value)) return value.flatMap((v, i) => proseProblems(v, `${path}[${i}]`, titles));
+  if (value !== null && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => proseProblems(v, `${path}.${k}`, titles));
   return [];
 }
 
@@ -377,7 +379,7 @@ export async function readPage(
       extract = page.extractMembers!(revisions.map((r, i) => ({ ...r, title: titles[i]! })));
     } else extract = page.extract(wikitext, id);
   }
-  const problems = page.gameText ? [] : proseProblems(extract);
+  const problems = page.gameText ? [] : proseProblems(extract, 'extract', new Set(page.titles));
   if (problems.length > 0) fail(id, `the extract is not numbers and join keys: ${problems.slice(0, 3).join('; ')}`);
   return { revision, extract };
 }

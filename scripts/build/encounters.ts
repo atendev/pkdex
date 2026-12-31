@@ -1,3 +1,4 @@
+import type { TrainerCoverageTable } from './trainers';
 import { z } from 'zod';
 import { resolveRow, type Crosswalk } from '../ids/crosswalk.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
@@ -45,6 +46,7 @@ export interface EncounterBuildInput {
   coverage: CoverageTable;
   /** Game ID → held item coverage, from the held-items step. */
   heldItemCoverage: Readonly<Record<string, Game['heldItemCoverage']>>;
+  trainerCoverage?: TrainerCoverageTable;
   /** Game ID → rows of its wild level index (`indexes/forme-wild-levels`), from the wild step. A game with none is left out. */
   wildLevelCounts?: Readonly<Record<string, number>>;
   /** Game ID → rows of its place index (`indexes/forme-wild-places`), from the wild places step. A game with none is left out. */
@@ -145,6 +147,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       versionGroup: g.versiongroup.name,
       encounterCoverage: { status, ...(wildLevels !== undefined ? { wildLevels } : {}), ...(placesCurated && places > 0 ? { wildPlaces: true as const } : {}), ...(zonesCurated ? { wildZones: true as const } : {}), ...(notes.length > 0 ? { notes } : {}) },
       heldItemCoverage,
+      trainerCoverage: { status: input.trainerCoverage?.present.includes(g.name) ? 'present' : input.trainerCoverage?.partial.includes(g.name) ? 'partial' : 'none' },
     };
   }
 
