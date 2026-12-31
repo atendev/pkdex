@@ -28,6 +28,7 @@ import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
 import { checkPretBerries, checkPretContests } from '../history/pretContests';
+import { PRET_TABLES } from '../history/pretSource';
 import yieldCorrections from '../../tables/berry-yield-corrections.json';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
@@ -89,7 +90,7 @@ import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
 import { hyperBerryPrices, materialPrices } from '../history/bulbapediaPrices';
 import { buildShadowPokemon } from '../build/shadowPokemon';
-import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
+import { AbilityMapSchema as PretAbilityMapSchema, checkPret, PRET_GROUP, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { PKMN_MODS } from '../history/mods';
 import { createVerdict } from '../presence/sources';
 import type { ModLearnsetTable } from '@build/championsMod';
@@ -1257,7 +1258,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'places',
-    inputs: ['itemSnapshots', 'locations', 'versionGroupSnapshots', 'bulbapedia', 'zaTextport'],
+    inputs: ['itemSnapshots', 'locations', 'versionGroupSnapshots', 'bulbapedia', 'zaTextport', 'rawPret'],
     outputs: ['shops', 'itemPickups', 'shopPrices', 'placeFindings'],
     async run(bag) {
       const built = buildPlaces({
@@ -1268,6 +1269,7 @@ export const STEPS: readonly Step[] = [
         aliases: buildAliases({ moves: {}, abilities: {}, items: bag.itemSnapshots }, {}).items ?? {},
         versionGroups: bag.versionGroupSnapshots,
         screws: bag.zaTextport.colorfulScrews(),
+        pret: Object.fromEntries(PRET_TABLES.map(table => [PRET_GROUP[table].group, bag.rawPret.prices[table]])),
       });
       return {
         shops: built.shops,

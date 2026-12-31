@@ -36,6 +36,10 @@ describe('settlePrices', () => {
     expect(settled([price('xd', 1200, 600)], [], fills)).toMatchObject({ source: 'pokeapi' });
   });
 
+  test('a fill gives the buy price a PokeAPI row lacks', () => {
+    expect(settled([price('xd', null, 600)], [], { xd: { 'ultra-ball': { buy: 1200 } } })).toEqual({ value: { buy: 1200, sell: 600 }, source: 'bulbapedia' });
+  });
+
   test('an item nothing prices has no entry', () => {
     expect(settle([price('xd', 1200, null)], [table(null)]).values).toEqual({});
   });

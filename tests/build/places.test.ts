@@ -21,12 +21,13 @@ const page = (title: string, wikitext: string): TitledPlacePage => ({ title, ...
 
 const input = (pages: TitledPlacePage[], screws: Record<string, number> = {}): PlaceInput => ({
   pages,
-  tables: { places: {}, dlc: {}, regions: {} },
+  tables: { titles: ['Mt. Moon'], places: {}, dlc: {}, regions: { 'Mt. Moon': 'paldea' } },
   locations: { 'los-platos': { name: 'Los Platos', region: 'paldea' }, 'lumiose-city': { name: 'Lumiose City', region: 'kalos' } },
   items: new Set(['potion', 'great-ball', 'ultra-ball', 'ether', 'tm47', 'red-canari-plush-lv-1']),
   aliases: {},
   versionGroups: { 'scarlet-violet': { generation: 9, versions: ['scarlet', 'violet'] }, 'legends-za': { generation: 9, versions: ['legends-za'] } },
   screws,
+  pret: {},
 });
 
 describe('shops', () => {
@@ -48,6 +49,47 @@ describe('shops', () => {
     expect(built.prices).toEqual({ 'scarlet-violet': { potion: { buy: 200 }, 'great-ball': { buy: 600 } } });
     const other = WIKITEXT.replace('|Potion|200|', '|Potion|300|');
     expect(buildPlaces(input([page('Los Platos', WIKITEXT), page('Los Platos East', other)])).prices['scarlet-violet']).toEqual({ 'great-ball': { buy: 600 } });
+  });
+});
+
+describe('notes, gifts and recipes', () => {
+  test('a condition named for one game holds in that game alone', () => {
+    const wikitext = `{{shop|Cashier}}\n{{shopitem|Potion|200|7=SV|note=<br><small>{{gameabbrev9|SV}}: 1 {{color2|000|Badge}}</small>}}\n{{shopfooter}}\n`;
+    expect(readShopNote('<br><small>{{gameabbrev5|BW}}: 10 {{color2|000|Badges}}</small>')).toEqual({ gameConditions: { black: { badges: 10 }, white: { badges: 10 } } });
+    expect(readShopNote('<small>{{gameabbrev6|XY}}: 1 badge, {{gameabbrev6|ORAS}}: after the Pokédex</small>').gameConditions)
+      .toEqual({ x: { badges: 1 }, y: { badges: 1 }, 'omega-ruby': { other: true }, 'alpha-sapphire': { other: true } });
+    const line = extractPlacePage(wikitext).shops[0]!.lines[0]!;
+    const shops = Object.values(buildPlaces(input([page('Los Platos', wikitext), ])).shops);
+    expect(line.gameConditions).toEqual({ scarlet: { badges: 1 }, violet: { badges: 1 } });
+    expect(shops.map(s => [s.games, s.stock[0]!.condition])).toEqual([[['scarlet', 'violet'], { badges: 1 }]]);
+  });
+
+  test('games that sell different lines get their own shop', () => {
+    const table = { lines: [{ item: 'Potion', price: 200, currency: 'pokedollar' as const, gameConditions: { scarlet: { badges: 1 } } }], games: ['scarlet', 'violet'] };
+    const shops = Object.values(buildPlaces(input([{ ...page('Los Platos', ''), shops: [table] }])).shops);
+    expect(shops.map(s => [s.games, s.stock[0]!.condition])).toEqual([[['scarlet'], { badges: 1 }], [['violet'], undefined]]);
+  });
+
+  test.each([
+    'Entrance; from Drayton after defeating Kieran', 'First floor, from a Scientist', 'Held by Rocky, an Onix the player can obtain in a trade',
+    'Random prize for a win streak of 42 or more', '1F; obtained from a Sailor',
+  ])('%s is no ground row', description => {
+    expect(extractPlacePage(`{{itemlist|Potion|${description}|Sc=yes}}`).items).toEqual([]);
+  });
+
+  test.each(['North from the entrance', 'On a cliff accessible from B1F', 'Behind the house, west of the path from Route 4'])('%s is a ground row', description => {
+    expect(extractPlacePage(`{{itemlist|Potion|${description}|Sc=yes}}`).items).toHaveLength(1);
+  });
+
+  test('a randomly hidden item is hidden, and a recipe line names its recipe', () => {
+    expect(extractPlacePage(`{{itemlist|Potion|Under the tree ''(randomly hidden)''|Sc=yes}}`).items[0]!.hidden).toBe(true);
+    expect(extractPlacePage(`{{shop|Recipes}}\n{{shopitem|Recipe|1,000|display=Remedy}}\n{{shopfooter}}\n`).shops[0]!.lines[0]!.item).toBe('Recipe Remedy');
+  });
+
+  test('a price pret holds wins, and a title keeps its space', () => {
+    const built = buildPlaces({ ...input([page('Mt.Moon', WIKITEXT)]), pret: { 'scarlet-violet': { greatball: 500 } } });
+    expect(built.prices['scarlet-violet']).toEqual({ potion: { buy: 200 }, 'great-ball': { buy: 500 } });
+    expect(Object.values(built.shops)[0]).toMatchObject({ id: 'mt-moon-1', name: 'Mt. Moon, Cashier' });
   });
 });
 

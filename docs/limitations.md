@@ -717,10 +717,11 @@ Both come from Bulbapedia's shop tables and item lists, so they hold what the pa
 
 - A shop table whose page does not say which games it is in is left out.
 - Stock that is not a pkdex item, such as clothes and furniture, is left out.
-- Prices in Merit Points, Pokémiles, Pokéathlon points, Mega Shards, Berry Powder, volcanic ash and the Ramanas Park slates have no `currency` and are left out.
+- Prices in Merit Points, Pokémiles, Pokéathlon points, Mega Shards, Berry Powder, volcanic ash and the Ramanas Park slates have no `currency` and are left out. No shop table read has a price in League Points or Grand Underground spheres.
 - A shop note that is not a badge or trial count, an update, the National Pokédex or the end of the story is kept only as `condition.other`.
 - Item pickups leave out gifts, purchases, rewards and Berry trees, which the build tells apart by the words of the row, so a few rows may be on the wrong side. Rows that list several items of which one appears are left out.
 - A page that is no pkdex location gives no pickup rows. That includes Bulbapedia's item subpages for the large areas of Legends: Arceus.
 - Where shops of one version group show different Pokédollar prices for an item, the shops ship and the item gets no price from them.
+- pret checks the Pokédollar prices of Red, Blue, Gold, Silver, Crystal, Emerald, FireRed and LeafGreen, and wins where a shop table differs. The shop's own `stock` keeps the page's number. No pret table is read for Yellow, Ruby, Sapphire, Colosseum, XD or Generation 4.
 - Item price tables of item pages are not read, so an item no shop table lists keeps `no-source`.
 - There is no `limit` on any line: no source was read for it.

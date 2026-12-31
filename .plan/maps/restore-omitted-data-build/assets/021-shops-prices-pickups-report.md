@@ -17,6 +17,10 @@ Auto mode. Every choice below was made by the agent. None reopens ticket 012.
 | Colorful Screw shop | wait for a Bulbapedia table; build from za-textport | za-textport, as Bulbapedia has no table. A price a page does list must match |
 | Item page price tables | read; leave | not read; only shop tables price items. Listed as a gap |
 
+| pret price check | leave out; read the item tables | read, as ticket 012 asks. It changes `Item.price` only, not the shop's own line |
+| A note that names a game | drop the note; apply it to the whole table; apply it to that game | that game alone, so games with different lines get their own shop |
+| A PokeAPI row with a sell price and no buy price | keep without buy; fill from the shop | filled |
+
 ## Not verified
 
 - The extractor was written against pages saved on 2026-12-27, not a fresh read.

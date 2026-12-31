@@ -93,3 +93,28 @@ test('a browser bundle that imports pkdex pulls in no data JSON', async () => {
   expect(built.success).toBe(true);
   expect(json).toEqual([]);
 });
+
+test('dex.shops and items.pickups read their files on the first call, and a view keeps the rows of its games', async () => {
+  const shop = { id: 'los-platos-1', games: ['scarlet'], stock: [{ item: 'potion', price: 200, currency: 'pokedollar' }] };
+  const other = { id: 'kanto-1', games: ['red'] };
+  const rows = [{ game: 'scarlet', location: 'los-platos', item: 'potion' }, { game: 'red', location: 'kanto-route-1', item: 'potion' }];
+  const reader = fixtureReader({ edit: files => {
+    const groups = files['version-groups.json'] as Record<string, object>;
+    groups['scarlet-violet'] = { ...groups['scarlet-violet'], versions: ['scarlet', 'violet'] };
+    files['shops/index.json'] = [{ id: shop.id, games: shop.games }, other];
+    files['shops/los-platos-1.json'] = shop;
+    files['items/index.json'] = [{ id: 'potion', name: 'Potion' }];
+    files['indexes/item-pickups/potion.json'] = rows;
+  } });
+  const dex = createDex({ dataSource: reader });
+  const view = await dex.at('scarlet-violet');
+  expect((await dex.shops.list()).map(s => s.id)).toEqual([shop.id, other.id]);
+  expect((await view.shops.list()).map(s => s.id)).toEqual([shop.id]);
+  expect(await view.shops.get(shop.id)).toEqual(shop as never);
+  expect(await dex.shops.get('index')).toBeUndefined();
+  expect(await view.shops.get('index')).toBeUndefined();
+  expect(await dex.shops.get('nothing')).toBeUndefined();
+  expect(await dex.items.pickups('potion' as never)).toEqual(rows as never);
+  expect(await view.items.pickups('potion' as never)).toEqual([rows[0]] as never);
+  expect(await dex.items.pickups('nothing' as never)).toBeUndefined();
+});

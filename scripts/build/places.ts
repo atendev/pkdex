@@ -16,7 +16,7 @@ export interface PlaceTables {
 
 export interface PlaceInput {
   pages: readonly TitledPlacePage[];
-  tables: Pick<PlaceTables, 'places' | 'dlc' | 'regions'>;
+  tables: Pick<PlaceTables, 'titles' | 'places' | 'dlc' | 'regions'>;
   locations: Readonly<Record<string, { name: string; region?: string }>>;
   items: ReadonlySet<string>;
   /** `data/aliases.json`: an older item name's id to the current one. */
@@ -24,6 +24,8 @@ export interface PlaceInput {
   versionGroups: Readonly<Record<string, { generation: number; versions: readonly string[]; region?: string }>>;
   /** The Colorful Screw prices of za-textport, by item id. */
   screws: Readonly<Record<string, number>>;
+  /** pret's Pokédollar prices, by version group and an item name in lower case without punctuation. They win over a shop table's. */
+  pret: Readonly<Record<string, Readonly<Record<string, number>>>>;
 }
 
 export interface BuiltPlaces {
@@ -56,7 +58,7 @@ const bare = (name: string) => idOf(name).replaceAll('-', '');
 
 export const COLORFUL_SCREW_SHOP = 'racine-construction-colorful-screw-exchange';
 
-export function buildPlaces({ pages, tables, locations, items, aliases, versionGroups, screws }: PlaceInput): BuiltPlaces {
+export function buildPlaces({ pages, tables, locations, items, aliases, versionGroups, screws, pret }: PlaceInput): BuiltPlaces {
   const byBare = new Map([...Object.entries(aliases).map(([from, to]) => [bare(from), to] as const), ...[...items].map(id => [bare(id), id] as const)]);
   const item = (name: string): string | undefined => {
     const machine = /^(TM|HM|TR)0*(\d+)$/.exec(name);
@@ -70,6 +72,8 @@ export function buildPlaces({ pages, tables, locations, items, aliases, versionG
   const location = (name: string) => find(name) ?? find(name.replace(/^(.+) \((\w+)\)$/, '$2 $1'));
   const groupOf = new Map(Object.entries(versionGroups).flatMap(([id, g]) => g.versions.map(game => [game, id] as const)));
 
+  // A page is stored without the space after a full stop, which would read as prose.
+  const spaced = new Map(tables.titles.map(title => [title.replace(/([.!?]) /g, '$1'), title]));
   const leftovers: Record<string, number> = {};
   const skip = (why: string, count = 1) => { leftovers[why] = (leftovers[why] ?? 0) + count; };
   const shops: Record<string, Shop> = {};
@@ -101,30 +105,38 @@ export function buildPlaces({ pages, tables, locations, items, aliases, versionG
       || /\b(Kanto|Johto|Hoenn|Orre|Sinnoh|Unova|Kalos|Alola|Galar|Hisui|Paldea)\b/.exec(page.title)?.[1]!.toLowerCase();
     const dlc = tables.dlc[page.title];
 
+    const title = spaced.get(page.title) ?? page.title;
     let ordinal = 0;
     for (const table of page.shops) {
-      const byGames = new Map<string, { games: string[]; stock: ShopStock[] }>();
+      const byGame = new Map<string, ShopStock[]>();
       for (const line of table.lines) {
         const id = item(line.item);
         if (id === undefined) { skip('shop line of something that is not a pkdex item'); continue; }
         const games = shopGames(line, table, region, at);
         if (games.length === 0) { skip('shop line whose games the page does not say'); continue; }
-        const stock: ShopStock = {
-          item: id as ShopStock['item'], price: line.price, currency: line.currency,
-          ...(line.quantity && { quantity: line.quantity }),
-          ...(line.condition && { condition: line.condition }),
-        };
-        const entry = byGames.get(games.join()) ?? byGames.set(games.join(), { games, stock: [] }).get(games.join())!;
-        if (!entry.stock.some(other => JSON.stringify(other) === JSON.stringify(stock))) entry.stock.push(stock);
-        if (line.currency === 'pokedollar' && !line.condition?.other && !line.quantity) {
-          for (const game of games) price(dlc ?? groupOf.get(game)!, id, line.price);
+        for (const game of games) {
+          const condition = line.gameConditions?.[game] ?? line.condition;
+          const stock: ShopStock = {
+            item: id as ShopStock['item'], price: line.price, currency: line.currency,
+            ...(line.quantity && { quantity: line.quantity }),
+            ...(condition && { condition }),
+          };
+          const held = byGame.get(game) ?? byGame.set(game, []).get(game)!;
+          if (!held.some(other => JSON.stringify(other) === JSON.stringify(stock))) held.push(stock);
+          if (line.currency === 'pokedollar' && !condition?.other && !line.quantity) price(dlc ?? groupOf.get(game)!, id, line.price);
         }
       }
-      for (const { games, stock } of byGames.values()) {
-        const shop = `${idOf(page.title)}-${++ordinal}`;
+      // Games that sell the same lines share one shop.
+      const byStock = new Map<string, { games: string[]; stock: ShopStock[] }>();
+      for (const [game, stock] of byGame) {
+        const same = JSON.stringify(stock);
+        (byStock.get(same) ?? byStock.set(same, { games: [], stock }).get(same)!).games.push(game);
+      }
+      for (const { games, stock } of byStock.values()) {
+        const shop = `${idOf(title)}-${++ordinal}`;
         // A table named only for its generation says nothing the games do not.
         const counter = table.name?.replace(/\(?\bGenerations? [IVX]+\b\)?/, '').trim();
-        const name = [titled ? undefined : page.title, counter].filter(Boolean).join(', ');
+        const name = [titled ? undefined : title, counter].filter(Boolean).join(', ');
         shops[shop] = { id: shop, games: games as Shop['games'], ...(at && { location: at as Shop['location'] }), ...(name && { name }), stock };
       }
     }
@@ -153,8 +165,11 @@ export function buildPlaces({ pages, tables, locations, items, aliases, versionG
   const prices: BuiltPlaces['prices'] = {};
   for (const [group, byItem] of seen) {
     for (const [id, values] of byItem) {
-      if (values.size === 1) (prices[group] ??= {})[id] = { buy: [...values][0]! };
-      else skip('price left out because shops of one version group differ');
+      if (values.size > 1) { skip('price left out because shops of one version group differ'); continue; }
+      const shown = [...values][0]!;
+      const own = pret[group]?.[bare(id)];
+      if (own !== undefined && own !== shown) skip('shop price replaced by the one pret holds');
+      (prices[group] ??= {})[id] = { buy: own ?? shown };
     }
   }
   return { shops, pickups, prices, leftovers };

@@ -150,6 +150,10 @@ describe('the committed extract', () => {
     expect(fixture.tables.gold.rows).toEqual(fixture.tables.crystal.rows);
   });
 
+  test('holds the price of an item by its constant name', () => {
+    for (const prices of Object.values(fixture.prices)) expect(prices).toMatchObject({ pokeball: 200, potion: 300, tm01: 3000 });
+  });
+
   test('extractPret fails when a repository is missing a file', () => {
     expect(() => extractPret({ pokered: {}, pokegold: {}, pokecrystal: {}, pokeemerald: {}, pokefirered: {}, pokeplatinum: {} })).toThrow('README.md');
   });

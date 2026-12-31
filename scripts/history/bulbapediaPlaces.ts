@@ -3,7 +3,7 @@ import type { ShopCondition, ShopCurrency } from '../schema/shops';
 import type { BulbapediaPage } from './bulbapediaSource';
 import { splitArguments, templates } from './wikiTemplates';
 
-/** One stock line of a shop table. `games` is set only where the line's own note names games. */
+/** One stock line of a shop table. `games` is set only where the line's own note names games, `gameConditions` where the note gives some games a condition of their own. */
 export interface ShopLine {
   item: string;
   price: number;
@@ -11,6 +11,7 @@ export interface ShopLine {
   quantity?: number;
   condition?: ShopCondition;
   games?: string[];
+  gameConditions?: Record<string, ShopCondition>;
 }
 
 /** One shop table. `games` and `generations` are what its headings and sprite arguments name. */
@@ -102,35 +103,58 @@ export function headingScope(headings: readonly string[]): { games?: string[]; g
   return generations.length > 0 ? { generations } : {};
 }
 
-/** What a line's note says: games, a quantity, or a condition. A note that is none of these is kept only as the fact that there is one. */
-export function readShopNote(note: string): Pick<ShopLine, 'games' | 'condition' | 'quantity'> {
+/** The words of a note without their markup. */
+const words = (note: string): string => note
+  .replace(/\{\{(?:[^{}|]*\|)*([^{}|]*)\}\}/g, '$1')
+  .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+  .replace(/<[^>]*>|&nbsp;/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+function readCondition(text: string): ShopCondition {
+  const counted = /^(?:After )?(\d+) (badge|trial)s?$/i.exec(text);
+  if (counted) return counted[2]!.toLowerCase() === 'badge' ? { badges: Number(counted[1]) } : { trials: Number(counted[1]) };
+  const version = /^(?:Added in )?Ver(?:\.|sion) (\d+\.\d+\.\d+)$/.exec(text);
+  if (version) return { gameVersion: version[1]! };
+  if (/^Nat(?:\.|ional) (Poké)?Dex$/i.test(text)) return { nationalDex: true };
+  if (/^Post-?game$/i.test(text)) return { postgame: true };
+  return { other: true };
+}
+
+/**
+ * What a line's note says: games, a quantity, or a condition. A note that is none of these is kept only as the fact that there is one.
+ * "BW: 1 Badge" is a condition of Black and White alone, and leaves the line unconditional in the table's other games.
+ */
+export function readShopNote(note: string): Pick<ShopLine, 'games' | 'condition' | 'gameConditions' | 'quantity'> {
+  const [lead = '', ...parts] = note.split(/\{\{gameabbrev\d\|([^{}|]+)\}\}\s*:/);
+  if (parts.length > 0 && words(lead).replace(/[,;]/g, '') === '' && parts.every((part, i) => i % 2 === 1 || part in SHORT_GAMES)) {
+    const gameConditions: Record<string, ShopCondition> = {};
+    for (let i = 0; i < parts.length; i += 2) {
+      const condition = readCondition(words(parts[i + 1]!).replace(/[,;]$/, '').trim());
+      for (const game of SHORT_GAMES[parts[i]!]!) gameConditions[game] = condition;
+    }
+    return { gameConditions };
+  }
   const games: string[] = [];
-  let text = note
-    .replace(/\{\{sup\/\d\|([^{}|]+)\}\}/g, (_, code: string) => { games.push(...(SHORT_GAMES[code] ?? [])); return ' '; })
-    .replace(/\{\{(?:[^{}|]*\|)*([^{}|]*)\}\}/g, '$1')
-    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
-    .replace(/<[^>]*>|&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let text = words(note.replace(/\{\{sup\/\d\|([^{}|]+)\}\}/g, (_, code: string) => { games.push(...(SHORT_GAMES[code] ?? [])); return ' '; }));
   const out: Pick<ShopLine, 'games' | 'condition' | 'quantity'> = games.length > 0 ? { games } : {};
   const quantity = /×\s?(\d+)/.exec(text);
   if (quantity) {
     out.quantity = Number(quantity[1]);
     text = text.replace(quantity[0], '').trim();
   }
-  if (text === '') return out;
-  const counted = /^(?:After )?(\d) (badge|trial)s?$/i.exec(text);
-  const version = /^(?:Added in )?Ver(?:\.|sion) (\d+\.\d+\.\d+)$/.exec(text);
-  if (counted) out.condition = counted[2]!.toLowerCase() === 'badge' ? { badges: Number(counted[1]) } : { trials: Number(counted[1]) };
-  else if (version) out.condition = { gameVersion: version[1]! };
-  else if (/^Nat(?:\.|ional) (Poké)?Dex$/i.test(text)) out.condition = { nationalDex: true };
-  else if (/^Post-?game$/i.test(text)) out.condition = { postgame: true };
-  else out.condition = { other: true };
+  if (text !== '') out.condition = readCondition(text);
   return out;
 }
 
+/** What follows "from" where it says which way, not who. */
+const DIRECTION = String.raw`(?:(?:the )?(?:far |very )?(?:north|south|east|west|top|bottom|left|right|upper|lower|middle|cent|front|back|rear|side|inside|outside|entrance|exit|above|below|other)\w*|Route \d|B?\d+F\b)`;
+
+/** A description that says who hands the item over: "Entrance; from Drayton", "from a Scientist", "held by traded Togepi", "Random prize". */
+const GIFT = new RegExp(String.raw`(?:^|[;,:] *|\* *)from (?!${DIRECTION})|\bfrom (?:a |an |the )?(?:male |female )?(?:[A-Z]\w+ )?(?:Scientist|Ranger|Trainer|Breeder|Grunt|Hiker|Backpacker|man|woman|boy|[Gg]irl|Maid)\b`, 'i');
+
 /** A description of a row that is handed over, bought, won or grown, and so is not an item on the ground. */
-const NOT_ON_THE_GROUND = /^(from|obtained|received?|reward|bought|sometimes|given|prize|after|trade|talk|randomly|once|upon|when|if the player|by (talking|trading|showing))\b|\b(gives?|given|gifts?|rewards?|receiv\w*|bought|purchas\w*|sold|in exchange|as a prize|berry (tree|patch|pile|field|crop)s?)\b/i;
+const NOT_ON_THE_GROUND = /^(from|obtained|received?|reward|bought|sometimes|given|prize|after|trade|talk|randomly|once|upon|when|if the player|upgraded|by (talking|trading|showing))\b|\b(held by|prize|win streak|souvenir|buyable|(obtained|retrieved) from)\b|\b(gives?|given|gifts?|rewards?|receiv\w*|bought|purchas\w*|sold|in exchange|as a prize|berry (tree|patch|pile|field|crop)s?)\b/i;
 
 const NAME_SUFFIX = / (I{1,3}|IV|V|VI|VII|VIII|IX|BDSP|SV|ZA|LA|LGPE|PE|SwSh|SM|USUM|XY|ORAS|BW|HGSS|DPPt|DP|Pt|FRLG|RSE|E)$/;
 
@@ -187,7 +211,8 @@ export function extractPlacePage(wikitext: string): PlacePage {
         else positional.push(argument);
       }
       const [rawName = '', rawPrice = '', rawCurrency = ''] = positional;
-      const item = key(rawName.replace(/ \(item\)$/i, ''));
+      // A recipe's line is named only "Recipe", and its `display` says of what.
+      const item = key(rawName === 'Recipe' && named.has('display') ? `Recipe ${named.get('display')}` : rawName.replace(/ \(item\)$/i, ''));
       const price = /^\d{1,3}(,?\d{3})*$/.test(rawPrice) ? Number(rawPrice.replaceAll(',', '')) : undefined;
       const currency = CURRENCIES[rawCurrency];
       if (item === undefined || price === undefined) { skip('shop line without a plain item and price'); continue; }
@@ -195,7 +220,7 @@ export function extractPlacePage(wikitext: string): PlacePage {
       const note = readShopNote(named.get('note') ?? '');
       const sprite = SHORT_GAMES[named.get('7') ?? ''];
       if (sprite && !table.games) table.games = sprite;
-      table.lines.push({ item, price, currency, ...(added && !note.condition && { condition: { gameVersion: added } }), ...note });
+      table.lines.push({ item, price, currency, ...note, ...(added && { condition: { gameVersion: added, ...note.condition } }) });
     }
     if (line.includes('{{shopfooter')) table = undefined;
   }
@@ -217,11 +242,11 @@ export function extractPlacePage(wikitext: string): PlacePage {
       const [sprite = '', description = ''] = positional;
       const item = rowItem(sprite, display);
       const plain = description.replace(/\{\{(?:[^{}|]*\|)*([^{}|]*)\}\}/g, '$1').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').trim();
-      if (NOT_ON_THE_GROUND.test(plain)) { skip('gift, purchase, reward or berry tree'); continue; }
+      if (NOT_ON_THE_GROUND.test(plain) || GIFT.test(plain)) { skip('gift, purchase, reward or berry tree'); continue; }
       if (item === undefined) { skip('row without an item'); continue; }
       if (games.length === 0) { skip('row without a game'); continue; }
       const count = /×\s?(\d+)/.exec(display ?? '')?.[1];
-      page.items.push({ item, games, ...(/\(hidden\)|''hidden''/i.test(plain) && { hidden: true as const }), ...(count && { count: Number(count) }) });
+      page.items.push({ item, games, ...(/\([^()]*\bhidden\b[^()]*\)|''hidden''/i.test(plain) && { hidden: true as const }), ...(count && { count: Number(count) }) });
     }
   }
   return page;

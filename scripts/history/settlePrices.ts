@@ -71,6 +71,8 @@ export function settlePrices({ items, rows, sources, fills }: PriceSources, grou
 function priceOf(row: RawItemPrice | undefined, table: number | null | undefined, tableName: Source | undefined, fill: Price | undefined): Settled | undefined {
   const buy = table === undefined ? row?.purchase_price ?? undefined : table ?? undefined;
   if (row) {
+    // PokeAPI has a sell price for many items it has no buy price for.
+    if (buy === undefined && table === undefined && fill?.buy !== undefined) return { value: { buy: fill.buy, sell: row.sell_price! }, source: 'bulbapedia' };
     const value: Price = { ...(buy !== undefined ? { buy } : {}), sell: row.sell_price! };
     return table != null ? { value, source: tableName! } : { value, source: 'pokeapi', own: true };
   }

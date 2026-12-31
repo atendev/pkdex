@@ -8,7 +8,7 @@ export function buildShopLookup(core: Core, scope?: readonly string[]): Dex['sho
   const seen = (shop: { games: readonly string[] }) => !scope || shop.games.some(game => scope.includes(game));
   return {
     get: async (shopId, options) => {
-      if (!/^[a-z0-9-]+$/.test(shopId)) return undefined;
+      if (!/^[a-z0-9-]+$/.test(shopId) || shopId === 'index') return undefined;
       const shop = await core.loader.maybe<Shop>(`shops/${shopId}.json`, options?.signal);
       return (shop && seen(shop) ? deepFreeze(shop) : undefined) as never;
     },
