@@ -3,6 +3,7 @@
  * them only where a second source has the same words. Where a branch stands and the pages' own writing are not taken.
  */
 import type { BulbapediaPage, BulbapediaRevision } from './bulbapediaSource';
+import { extractBuffet, extractCafeRewards, extractFoodCourtRewards } from './bulbapediaEateryRewards';
 import { sectionTables, wikiRows } from './wikiTable';
 
 export interface MealPowerRow { power: string; type?: string; level?: number }
@@ -161,4 +162,8 @@ export const EATERY_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   'juice-berries': { title: 'Juice Shoppe', version: 1, extract: extractJuiceBerries },
   'alola-cafes': { title: 'Pokémon Center Café', version: 1, extract: extractAlolaCafes },
   'alola-cafe-items': many(CAFE_ITEM_TITLES, extractCafeItems),
+  'battle-cafe': { title: 'Battle Café', version: 1, extract: extractCafeRewards },
+  // Game text: the dish names and the lines the game shows.
+  'battle-buffet': { title: 'Battle Buffet', version: 1, extract: extractBuffet, gameText: true },
+  'mauville-food-court': { title: 'Mauville Food Court', version: 1, extract: extractFoodCourtRewards },
 };

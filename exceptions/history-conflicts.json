@@ -5322,6 +5322,16 @@
       "key": "eatery:sushi-high-roller-lumiose:access:x-y",
       "reason": "Bulbapedia gives the Champion and 90 style, and Serebii's X and Y restaurants page names the Looker quest instead of style. Ticket 037 takes Bulbapedia's.",
       "added": "2026-12-30"
+    },
+    {
+      "key": "eatery:battle-cafe:rewards.motostoke.expcandym:sword-shield",
+      "reason": "Serebii adds Exp. Candy M in Motostoke, and Bulbapedia limits it to Hammerlocke and Wyndon. Ticket 039 takes Bulbapedia's.",
+      "added": "2026-12-31"
+    },
+    {
+      "key": "eatery:battle-cafe:rewards.wyndon.expcandyxl:sword-shield",
+      "reason": "Serebii adds Exp. Candy XL in Wyndon. Bulbapedia's Exp. Candy page says XL comes only from 5-star raids. Ticket 039 takes Bulbapedia's.",
+      "added": "2026-12-31"
     }
   ]
 }

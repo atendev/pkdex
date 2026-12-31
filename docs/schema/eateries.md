@@ -8,6 +8,10 @@ Read a file through `dex.eateries.get(file)`. None of this food is an `Item` or 
 
 A dish's `text` is the game's own description and ships only where Serebii has the same words. A branch count is the number of a place's branches. The Trainer teams of the restaurant battles are Trainer records, not part of these files.
 
+`battle-cafe`, `battle-buffet` and `mauville-food-court` hold the rewards for winning those battles. An `odds` marker says a choice is random and its odds are unknown. Their Trainers are in `dex.trainers` with the `facility` `battle-cafe`, `battle-buffet` or `mauville-food-court`; the Trainer a buffet dish gets is picked from those records.
+
+A buffet score is the sum of servings times the cover's `multiplier`. A player who has not entered the food court since the Rain Badge must enter once before the Mauville Ramen Bowl opens.
+
 The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada is a bag item and is a shop row, not a row here.
 
 `effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).
@@ -21,6 +25,9 @@ The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada i
 | `'lumiose-restaurants'` | `LumioseRestaurants` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | `eateries/lumiose-restaurants.json`. |
 | `'juice-shoppe'` | `JuiceShoppe` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | `eateries/juice-shoppe.json`. |
 | `'alola-food'` | `AlolaFood` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | `eateries/alola-food.json`. |
+| `'battle-cafe'` | `BattleCafe` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | `eateries/battle-cafe.json`. |
+| `'battle-buffet'` | `BattleBuffet` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | `eateries/battle-buffet.json`. |
+| `'mauville-food-court'` | `MauvilleFoodCourt` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | `eateries/mauville-food-court.json`. |
 
 ## PaldeaMeals
 
@@ -68,6 +75,44 @@ The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada i
 | `cafes` | `{ location: LocationId; drinks: string[] }[]` | yes | [`curated:scripts/history/bulbapediaEateries.ts`](../../scripts/history/bulbapediaEateries.ts) | - | The drinks each café sells. |
 | `dailyBonus` | `{ versionGroups: VersionGroupId[] \| Missing; days: { day: string; item: ItemId }[] }` | yes | [`curated:scripts/history/bulbapediaEateries.ts`](../../scripts/history/bulbapediaEateries.ts) | - | What the first drink of each day of the week gives. |
 | `beanRewards` | `{ versionGroups: VersionGroupId[] \| Missing; rewards: { beansFed: number; item: ItemId }[] }` | yes | [`curated:scripts/history/bulbapediaEateries.ts`](../../scripts/history/bulbapediaEateries.ts) | - | What feeding that many Poké Beans in total gives. |
+
+## BattleCafe
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `versionGroups` | `VersionGroupId[]` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The version groups the file holds for. |
+| `locations` | `LocationId[]` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The towns with a café. |
+| `winsPerDay` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Wins a day that give an item, at each café on its own. |
+| `retryAfterLoss` | `boolean` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Whether a lost battle can be fought again the same day. |
+| `rewards` | `BattleCafeReward[]` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | A win gives one of these. |
+| `odds` | `Missing` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The odds of each item, which no source gives. |
+
+## BattleBuffet
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `versionGroups` | `VersionGroupId[]` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The version groups the file holds for. |
+| `location` | `LocationId` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Where the buffet is. |
+| `fee` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The price of a meal in Pokédollars. |
+| `turns` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Battle turns a meal allows in total. |
+| `mealsPerDay` | `{ versionGroups: VersionGroupId[]; count: number \| null }[]` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Meals a day by version group. `null` means no limit. |
+| `itemsPerDay` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Items a day. |
+| `covers` | `BuffetCover[]` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The covers. |
+| `dishes` | `BuffetDish[]` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The dishes. |
+| `servings` | `BuffetServings[]` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The servings lines. |
+| `line` | `BuffetLine` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The buffet line. |
+| `rewards` | `BuffetReward[]` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The score tiers, highest first. |
+| `queen` | `BuffetQueen` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The buffet queen. |
+
+## MauvilleFoodCourt
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `versionGroups` | `VersionGroupId[]` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The version groups the file holds for. |
+| `location` | `LocationId` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The city, as the court has no location ID. |
+| `timesPerDay` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Times a day each meal can be ordered. |
+| `healsAfterBattle` | `boolean` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Whether the party is healed after each battle. |
+| `meals` | `FoodCourtMeal[]` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The meals. |
 
 ## Eatery
 
@@ -122,6 +167,83 @@ The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada i
 | `locations` | `LocationId[]` | yes | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | The towns whose shop sells it. |
 | `schedule` | `{ daysOnSale: number; daysOffSale: number; startsAt: 'off-sale' }` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | When it is on sale. The days off sale run from the end of the sale week. |
 
+## BattleCafeReward
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `item` | `ItemId` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The item. |
+| `locations` | `LocationId[]` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The towns whose café gives it. Without this, all three do. |
+
+## BuffetCover
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `id` | `string` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The color. |
+| `multiplier` | `number` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | What one serving adds to the score. |
+| `depletion` | `{ servings: number; everyTurns: number }` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | An untaken dish loses `servings` servings every `everyTurns` battle turns. |
+
+## BuffetDish
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `id` | `string` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | pkdex’s ID. |
+| `name` | `string \| Missing` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The game’s name, or a marker with Bulbapedia’s spelling where no second source has it. |
+| `cover` | `string` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The `id` of its cover. |
+
+## BuffetServings
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `count` | `number` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | Servings left. |
+| `text` | `string` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The line the game shows, where a second source has it. |
+
+## BuffetLine
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `startingDishes` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Dishes set out at the start. |
+| `startingServings` | `{ min: number; max: number; odds: Missing }` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Servings of a starting dish. |
+| `newDishServings` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Servings of a later dish. |
+| `takenPlaceRefills` | `'after-next-dish-taken'` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | A taken dish’s place is filled after the player takes their next dish. |
+| `emptyDishRefills` | `'at-once'` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | A dish that runs out is replaced at once. |
+| `depletionOrder` | `'left-to-right'` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | A dish is worked out in full, its replacements included, before the next one to its right. |
+| `queueFixedAt` | `'payment'` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | When the order of new dishes is set. |
+| `hintWhenNextCoverIs` | `string` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | A man says when the next dish has this cover. |
+| `dishOdds` | `Missing` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The odds of each dish appearing. |
+| `trainerPerDish` | `{ pick: 'random'; when: 'dish-appears'; odds: Missing }` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | A Trainer of `dex.trainers` watches each dish. |
+
+## BuffetReward
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `minScore` | `number` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The score is the sum of servings times the cover’s `multiplier`. This tier starts here. |
+| `item` | `ItemId` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The item. |
+| `text` | `string` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The waitress’s line, where a second source has it. |
+| `queenText` | `string` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The line while the buffet queen is present, where a second source has it. |
+
+## BuffetQueen
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `condition` | `{ champion: boolean; mealsEaten: number }` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | When she appears. |
+| `fee` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The meal’s price while she is there. |
+| `givesItem` | `boolean` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Whether the meal gives an item. |
+| `winScore` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The score that beats her. |
+| `leavesWhenBeaten` | `boolean` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | Whether she stops coming once beaten. |
+
+## FoodCourtMeal
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `id` | `string` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | pkdex’s ID. |
+| `name` | `string \| Missing` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The game’s name. |
+| `price` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The price in Pokédollars. |
+| `turns` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The turns to aim for. |
+| `trainers` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The Trainers to beat. |
+| `battleType` | `'single' \| 'double' \| 'triple'` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The battle type. |
+| `condition` | `{ badge?: string; story?: string }` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | What unlocks the meal: a badge, or a completed story episode. |
+| `rewards` | `{ exactTurns: FoodCourtPrize[]; allTrainersBeaten: FoodCourtPrize[] }` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | `exactTurns` for finishing in exactly `turns` turns. `allTrainersBeaten` as well when every Trainer is also beaten, one turn each. |
+
 ## EateryDish
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
@@ -161,6 +283,16 @@ The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada i
 | `condition` | `{ sideMission: number }` | yes | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | The side mission that opens it. |
 | `opponentsAtOnce` | `number` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | How many opponents battle at once. |
 | `countsForMablesResearch` | `boolean` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | Whether it counts for Mable's Research. |
+
+## FoodCourtPrize
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `item` | `ItemId` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The item. |
+| `oneOf` | `ItemId[]` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The items it is picked from. |
+| `count` | `number` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | How many. |
+| `games` | `GameId[]` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The games that give it, where not both. |
+| `odds` | `Missing` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The odds of each of `oneOf`. |
 
 ## EateryMealPower
 

@@ -449,7 +449,7 @@ export interface Dex {
    */
   cooking: { get<F extends keyof Cooking>(food: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Cooking[F]>> | undefined> };
   /**
-   * `eateries/{file}.json`: `paldea-meals`, `lumiose-cafes`, `lumiose-restaurants`, `juice-shoppe` or `alola-food`, each read on the first call for it. An unknown name gives `undefined`, and so does a view of a
+   * `eateries/{file}.json`: `paldea-meals`, `lumiose-cafes`, `lumiose-restaurants`, `juice-shoppe`, `alola-food`, `battle-cafe`, `battle-buffet` or `mauville-food-court`, each read on the first call for it. An unknown name gives `undefined`, and so does a view of a
    * game that the file does not name.
    */
   eateries: { get<F extends keyof Eateries>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Eateries[F]>> | undefined> };

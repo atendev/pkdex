@@ -7,6 +7,7 @@
  * 4671809, Juice Shoppe 4664396, Malasada 4690937.
  */
 import { toId } from '../ids/toId.ts';
+import { buildEateryRewards, type EateryRewardInput } from './eateryRewards.ts';
 import { checkSecondSource, comparable } from './lib/secondSource.ts';
 import type { AlolaCafeExtract, CafeItemRow, CafeRow, JuiceBerryRow, PaldeaDishRow, PaldeaEateryRow } from '../history/bulbapediaEateries.ts';
 import type { EateryChecks, SerebiiMeal } from '../history/eateryChecksSource.ts';
@@ -102,7 +103,7 @@ const EXPECTED = { eateries: 19, dishes: 87, cafes: 17, cafeRows: 126, juiceBerr
 
 type Ids = Pick<ReadonlySet<string>, 'has'>;
 
-export interface EateryInput {
+export interface EateryInput extends EateryRewardInput {
   items: Ids;
   /** Every location ID, pkdex's own included. */
   locations: Ids;
@@ -241,7 +242,11 @@ export function buildEateries(input: EateryInput): { eateries: EateryFiles; find
   const days = input.alola.dailyBonus.map(b => ({ day: b.day, item: item(b.item) }));
   const rewards = input.alola.beanRewards.map(r => ({ beansFed: r.beansFed, item: item(r.item) }));
 
+  const rewardFiles = buildEateryRewards(input);
+  findings.push(...rewardFiles.findings);
+
   const files: EateryFiles = {
+    ...rewardFiles.files,
     'paldea-meals': { versionGroups: SV, eateries },
     'lumiose-cafes': { versionGroups: ['legends-za'], effect: { healsParty: true, raisesFriendshipOf: 'lead', friendship: marker('no-source') }, cafes },
     'lumiose-restaurants': {

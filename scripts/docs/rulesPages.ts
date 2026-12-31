@@ -58,6 +58,8 @@ export function eateriesIntro(): string[] {
   return [
     'Read a file through `dex.eateries.get(file)`. None of this food is an `Item` or a `Shop` record, because it is used up where it is bought. Prices are Pokédollars unless `currency` says otherwise.', '',
     'A dish\'s `text` is the game\'s own description and ships only where Serebii has the same words. A branch count is the number of a place\'s branches. The Trainer teams of the restaurant battles are Trainer records, not part of these files.', '',
+    '`battle-cafe`, `battle-buffet` and `mauville-food-court` hold the rewards for winning those battles. An `odds` marker says a choice is random and its odds are unknown. Their Trainers are in `dex.trainers` with the `facility` `battle-cafe`, `battle-buffet` or `mauville-food-court`; the Trainer a buffet dish gets is picked from those records.', '',
+    'A buffet score is the sum of servings times the cover\'s `multiplier`. A player who has not entered the food court since the Rain Badge must enter once before the Mauville Ramen Bowl opens.', '',
     'The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada is a bag item and is a shop row, not a row here.', '',
   ];
 }

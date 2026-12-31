@@ -14,7 +14,7 @@ const everything = { has: () => true };
 const input = (over: Partial<EateryInput> = {}): EateryInput => ({
   items: everything, locations: everything, types: everything, mealPowers: everything, pokeblockColors: [{ item: 'cheri-berry', color: 'blue' }],
   paldea: extracts['paldea-eateries'], cafes: extracts['za-cafes'], juiceBerries: extracts['juice-berries'], alola: extracts['alola-cafes'],
-  cafeItems: extracts['alola-cafe-items'], checks, excused: () => true, ...over,
+  cafeItems: extracts['alola-cafe-items'], cafeRewards: extracts['battle-cafe'], buffet: extracts['battle-buffet'], foodCourt: extracts['mauville-food-court'], checks, excused: () => true, ...over,
 });
 
 describe('the eatery build', () => {
@@ -60,5 +60,61 @@ describe('the eatery build', () => {
 
   test('a difference from Serebii must be recorded', () => {
     expect(() => buildEateries(input({ excused: key => !key.includes('cafe-gallant') }))).toThrow(`eatery:${toId('Café Gallant')}:price.sparklingwater:legends-za`);
+  });
+});
+
+describe('the battle reward files', () => {
+  const { eateries, findings } = buildEateries(input());
+  const cafe = eateries['battle-cafe'];
+  const buffet = eateries['battle-buffet'];
+  const court = eateries['mauville-food-court'];
+
+  test('ship 23 café rewards, 21 per town', () => {
+    expect(cafe.rewards).toHaveLength(23);
+    for (const town of cafe.locations) expect(cafe.rewards.filter(r => !r.locations || r.locations.includes(town))).toHaveLength(21);
+  });
+
+  test('ship 9 dishes, 3 covers, 5 serving lines, 4 reward tiers and 3 meals', () => {
+    expect(buffet.dishes).toHaveLength(9);
+    expect(buffet.covers).toHaveLength(3);
+    expect(buffet.servings.map(s => s.count)).toEqual([1, 2, 3, 4, 5]);
+    expect(buffet.rewards.map(r => r.minScore)).toEqual([50, 35, 25, 0]);
+    expect(court.meals.map(m => m.id)).toEqual(['village-sub-combo', 'magnemite-croquette', 'mauville-ramen-bowl']);
+  });
+
+  test('give every random choice an odds marker that never says the odds are equal', () => {
+    const berry = court.meals[0]!.rewards.allTrainersBeaten[0]!;
+    const odds = [cafe.odds, buffet.line.startingServings.odds, buffet.line.dishOdds, buffet.line.trainerPerDish.odds, 'odds' in berry ? berry.odds : undefined];
+    for (const o of odds) expect(o).toEqual({ missing: 'no-source', note: 'random, odds unknown' });
+  });
+
+  test('keep the page\'s prizes, games and conditions', () => {
+    const ramen = court.meals[2]!;
+    expect(ramen.condition).toEqual({ story: 'delta-episode' });
+    expect(ramen.rewards).toEqual({
+      exactTurns: [{ item: 'big-nugget', count: 2 }],
+      allTrainersBeaten: [{ item: 'deep-sea-tooth', count: 1, games: ['omega-ruby'] }, { item: 'deep-sea-scale', count: 1, games: ['alpha-sapphire'] }],
+    });
+  });
+
+  test('leave out a buffet name or line that Serebii lacks, and keep one it has', () => {
+    expect(buffet.dishes[0]!.name).toMatchObject({ missing: 'no-source', note: expect.stringContaining('Chansey omelette') });
+    expect(buffet.servings[0]).not.toHaveProperty('text');
+    expect(findings.find(f => f.check === 'second-source-text' && f.message.startsWith('battle-buffet'))!.message).toContain('Chansey omelette');
+    const has = buildEateries(input({ checks: { ...checks, buffet: `${checks.buffet} chansey omelette` } }));
+    expect(has.eateries['battle-buffet'].dishes[0]!.name).toBe('Chansey omelette');
+  });
+
+  test('hold no trainer teams', () => {
+    expect(JSON.stringify([cafe, buffet, court])).not.toMatch(/"(team|pokemon|moves)"/);
+  });
+
+  test('need each difference from Serebii recorded', () => {
+    expect(() => buildEateries(input({ excused: key => !key.includes('expcandyxl') }))).toThrow('eatery:battle-cafe:rewards.wyndon.expcandyxl:sword-shield');
+  });
+
+  test('a reward or a dish too few fails the build', () => {
+    expect(() => buildEateries(input({ cafeRewards: extracts['battle-cafe'].slice(1) }))).toThrow('22 cafeRewards');
+    expect(() => buildEateries(input({ buffet: { ...extracts['battle-buffet'], dishes: extracts['battle-buffet'].dishes.slice(1) } }))).toThrow('8 dishes');
   });
 });

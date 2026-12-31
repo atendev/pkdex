@@ -536,7 +536,7 @@ export interface Dex {
         get<F extends keyof Cooking>(food: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<Cooking[F]>> | undefined>;
     };
     /**
-     * `eateries/{file}.json`: `paldea-meals`, `lumiose-cafes`, `lumiose-restaurants`, `juice-shoppe` or `alola-food`, each read on the first call for it. An unknown name gives `undefined`, and so does a view of a
+     * `eateries/{file}.json`: `paldea-meals`, `lumiose-cafes`, `lumiose-restaurants`, `juice-shoppe`, `alola-food`, `battle-cafe`, `battle-buffet` or `mauville-food-court`, each read on the first call for it. An unknown name gives `undefined`, and so does a view of a
      * game that the file does not name.
      */
     eateries: {
@@ -845,9 +845,9 @@ export {};
 
 // ===== generated/encounters.d.ts =====
 /** Encounter method slugs in the data tree, verbatim from PokeAPI. */
-export type EncounterMethod = "berry-trees" | "bridge-spots" | "bubbling-spots" | "cave-spots" | "ceiling-ambush" | "chase-water" | "colosseum-bonus-disc-jpn" | "colosseum-bonus-disc-us" | "dark-grass" | "devon-scope" | "dynamax-adventure" | "feebas-tile-fishing" | "gift" | "gift-egg" | "good-rod" | "grass-spots" | "ground-ambush" | "headbutt" | "headbutt-high" | "headbutt-low" | "headbutt-normal" | "hidden-grotto" | "honey-tree" | "horde" | "island-scan" | "max-raid" | "npc-trade" | "old-rod" | "overworld" | "overworld-dirt" | "overworld-flying" | "overworld-flying-special" | "overworld-special" | "overworld-water" | "overworld-water-special" | "pokeflute" | "pokemon-channel-pal" | "pokemon-ranger" | "pokespot" | "purple-flowers" | "red-flowers" | "roaming-grass" | "roaming-water" | "rock-smash" | "rough-terrain" | "rustling-bush-ambush" | "seaweed" | "sky-ambush" | "snag" | "snag-rematch" | "sos" | "sos-from-bubbling-spot" | "squirt-bottle" | "static" | "super-rod" | "super-rod-spots" | "surf" | "surf-spots" | "trash-can-ambush" | "wailmer-pail" | "walk" | "wanderer" | "wanderer-water" | "yellow-flowers";
+export type EncounterMethod = "berry-trees" | "bridge-spots" | "bubbling-spots" | "cave-spots" | "colosseum-bonus-disc-jpn" | "dark-grass" | "devon-scope" | "gift" | "gift-egg" | "good-rod" | "grass-spots" | "headbutt" | "headbutt-low" | "honey-tree" | "horde" | "island-scan" | "max-raid" | "npc-trade" | "old-rod" | "overworld" | "overworld-water" | "pokemon-ranger" | "purple-flowers" | "roaming-grass" | "roaming-water" | "rock-smash" | "rough-terrain" | "snag" | "snag-rematch" | "sos" | "static" | "super-rod" | "surf" | "wailmer-pail" | "walk" | "wanderer" | "yellow-flowers";
 /** Encounter condition slugs in the data tree, verbatim from PokeAPI except honey-tree-munchlax, which pkdex adds. */
-export type EncounterCondition = "alolan-diglett-found-10" | "alolan-diglett-found-100" | "alolan-diglett-found-150" | "alolan-diglett-found-20" | "alolan-diglett-found-30" | "alolan-diglett-found-40" | "alolan-diglett-found-5" | "alolan-diglett-found-50" | "alolan-diglett-found-75" | "backlot-mentioned" | "backlot-not-mentioned" | "berry-tree-type-blue" | "berry-tree-type-green" | "berry-tree-type-pink" | "berry-tree-type-purple" | "berry-tree-type-red" | "berry-tree-type-yellow" | "bug-catching-contest-no" | "bug-catching-contest-yes" | "coins-100" | "coins-1000" | "coins-120" | "coins-1200" | "coins-150" | "coins-1500" | "coins-180" | "coins-200" | "coins-2100" | "coins-2222" | "coins-230" | "coins-2500" | "coins-2680" | "coins-2800" | "coins-2880" | "coins-3333" | "coins-4600" | "coins-500" | "coins-5400" | "coins-5500" | "coins-5555" | "coins-620" | "coins-6500" | "coins-6666" | "coins-700" | "coins-750" | "coins-800" | "coins-8300" | "coins-8888" | "coins-9999" | "defeated-ghetsis" | "first-party-pokemon-high-friendship" | "friend-safari-slot-1" | "friend-safari-slot-2" | "friend-safari-slot-3" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-15-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-4-of-32" | "great-marsh-daily-slot-5-of-32" | "great-marsh-daily-slot-none" | "headbutt-tree-common" | "headbutt-tree-rare" | "headbutt-tree-secret" | "honey-tree-group-a" | "honey-tree-group-b" | "honey-tree-group-c" | "honey-tree-munchlax" | "item-adamant-orb" | "item-armor-fossil" | "item-claw-fossil" | "item-clear-bell" | "item-cover-fossil" | "item-dark-stone" | "item-dome-fossil" | "item-fossilized-bird" | "item-fossilized-dino" | "item-fossilized-drake" | "item-fossilized-fish" | "item-helix-fossil" | "item-ice-key" | "item-iron-key" | "item-light-stone" | "item-lunar-wing" | "item-lustrous-orb" | "item-odd-keystone" | "item-old-amber" | "item-plume-fossil" | "item-reins-of-unity" | "item-root-fossil" | "item-skull-fossil" | "item-tidal-bell" | "johto-safari-blocks-forest-min-10" | "johto-safari-blocks-forest-min-14" | "johto-safari-blocks-forest-min-15" | "johto-safari-blocks-forest-min-18" | "johto-safari-blocks-forest-min-20" | "johto-safari-blocks-forest-min-28" | "johto-safari-blocks-forest-min-3" | "johto-safari-blocks-forest-min-35" | "johto-safari-blocks-forest-min-4" | "johto-safari-blocks-forest-min-42" | "johto-safari-blocks-forest-min-49" | "johto-safari-blocks-forest-min-5" | "johto-safari-blocks-forest-min-56" | "johto-safari-blocks-forest-min-8" | "johto-safari-blocks-inactive" | "johto-safari-blocks-peak-min-10" | "johto-safari-blocks-peak-min-15" | "johto-safari-blocks-peak-min-21" | "johto-safari-blocks-peak-min-24" | "johto-safari-blocks-peak-min-28" | "johto-safari-blocks-peak-min-3" | "johto-safari-blocks-peak-min-35" | "johto-safari-blocks-peak-min-4" | "johto-safari-blocks-peak-min-42" | "johto-safari-blocks-peak-min-49" | "johto-safari-blocks-peak-min-5" | "johto-safari-blocks-peak-min-56" | "johto-safari-blocks-peak-min-6" | "johto-safari-blocks-peak-min-63" | "johto-safari-blocks-peak-min-8" | "johto-safari-blocks-plains-min-10" | "johto-safari-blocks-plains-min-12" | "johto-safari-blocks-plains-min-14" | "johto-safari-blocks-plains-min-15" | "johto-safari-blocks-plains-min-2" | "johto-safari-blocks-plains-min-24" | "johto-safari-blocks-plains-min-28" | "johto-safari-blocks-plains-min-3" | "johto-safari-blocks-plains-min-35" | "johto-safari-blocks-plains-min-4" | "johto-safari-blocks-plains-min-49" | "johto-safari-blocks-plains-min-5" | "johto-safari-blocks-plains-min-6" | "johto-safari-blocks-water-min-10" | "johto-safari-blocks-water-min-12" | "johto-safari-blocks-water-min-13" | "johto-safari-blocks-water-min-14" | "johto-safari-blocks-water-min-15" | "johto-safari-blocks-water-min-16" | "johto-safari-blocks-water-min-18" | "johto-safari-blocks-water-min-2" | "johto-safari-blocks-water-min-20" | "johto-safari-blocks-water-min-24" | "johto-safari-blocks-water-min-28" | "johto-safari-blocks-water-min-3" | "johto-safari-blocks-water-min-35" | "johto-safari-blocks-water-min-4" | "johto-safari-blocks-water-min-42" | "johto-safari-blocks-water-min-49" | "johto-safari-blocks-water-min-5" | "johto-safari-blocks-water-min-6" | "johto-safari-blocks-water-min-7" | "johto-safari-blocks-water-min-8" | "johto-safari-blocks-water-min-9" | "max-den-rarity-common" | "max-den-rarity-rare" | "max-den-rarity-special" | "max-den-rating-1-star" | "max-den-rating-2-star" | "max-den-rating-3-star" | "max-den-rating-4-star" | "max-den-rating-5-star" | "other-captured-all-ultra-beasts" | "other-captured-reshiram-or-zekrom" | "other-castform-in-party" | "other-caught-articuno" | "other-caught-moltres" | "other-caught-zapdos" | "other-choose-regidrago-pattern" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-correct-password" | "other-dialga-or-palkia-in-party" | "other-dialga-palkia-in-party" | "other-eat-curry-with-cobalion-terrakion-virizion" | "other-event-arceus-in-party" | "other-find-50-cavern-footprints" | "other-find-50-grassland-footprints" | "other-find-50-iron-will-footprints" | "other-found-11-times-roaming" | "other-giratina-not-caught-in-distortion-world" | "other-groudon-kyogre-in-party" | "other-grow-iceroot-carrot" | "other-grow-shaderoot-carrot" | "other-level-100-pokemon-in-party" | "other-nicknamed-cold-item-regice-regirock-registeel3" | "other-raikou-entei-in-party" | "other-received-kanto-starter" | "other-regirock-regice-registeel-in-party" | "other-regirock-regice-registeel-regieleki-regidrago-in-party" | "other-reshiram-zekrom-in-party" | "other-scan-qr-code" | "other-snorlax-11-beat-league" | "other-talk-to-cynthias-grandmother" | "other-talked-to-32-people" | "other-talked-to-32-people-underground" | "other-tornadus-thundurus-in-party" | "other-uxie-mesprit-azelf-in-party" | "other-virtual-console" | "other-witness-galarian-bird-fight" | "radar-off" | "radar-on" | "radio-hoenn" | "radio-off" | "radio-sinnoh" | "save-data-from-lets-go-eevee" | "save-data-from-lets-go-pikachu" | "season-autumn" | "season-spring" | "season-summer" | "season-winter" | "slot2-emerald" | "slot2-firered" | "slot2-leafgreen" | "slot2-none" | "slot2-ruby" | "slot2-sapphire" | "special-encounter-couldnt-capture-before" | "starter-bulbasaur" | "starter-charmander" | "starter-chespin" | "starter-fennekin" | "starter-froakie" | "starter-grookey" | "starter-scorbunny" | "starter-sobble" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-olivias-trial" | "story-progress-beat-red" | "story-progress-beat-team-galactic-iron-island" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-all-shadow-pokemon" | "story-progress-catch-five-ultra-beasts" | "story-progress-cure-eldritch-nightmares" | "story-progress-defeat-jupiter" | "story-progress-defeat-mars" | "story-progress-defeated-groudon-or-kyogre" | "story-progress-finished-looker-sidequest" | "story-progress-hall-of-fame" | "story-progress-juniper-cave-of-being" | "story-progress-master-dojo-complete-first-trial" | "story-progress-master-dojo-complete-third-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-quake-badge" | "story-progress-receive-tm-from-claire" | "story-progress-returned-machine-part" | "story-progress-save-village-from-glastrier-spectrier" | "story-progress-vermilion-copycat" | "story-progress-zephyr-badge" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-20-00-to-21-59" | "time-21-00-to-03-59" | "time-day" | "time-minute-00-to-19" | "time-minute-20-to-39" | "time-minute-40-to-59" | "time-morning" | "time-night" | "trade-abra" | "trade-any-pokemon" | "trade-bagon" | "trade-bellossom" | "trade-bellsprout" | "trade-boldore" | "trade-bonsly" | "trade-buizel" | "trade-bunnelby" | "trade-chansey" | "trade-cinccino" | "trade-clefairy" | "trade-corsola-galar" | "trade-cottonee" | "trade-cubone" | "trade-darumaka-galar" | "trade-ditto" | "trade-dragonair" | "trade-drowzee" | "trade-dugtrio" | "trade-emolga" | "trade-excadrill" | "trade-exeggutor" | "trade-farfetchd-galar" | "trade-finneon" | "trade-forretress" | "trade-frosmoth" | "trade-gloom" | "trade-golduck" | "trade-growlithe" | "trade-haunter" | "trade-hippowdon" | "trade-kangaskhan" | "trade-krabby" | "trade-lickitung" | "trade-machop" | "trade-mantine" | "trade-maractus" | "trade-marowak" | "trade-medicham" | "trade-meowth-galar" | "trade-minccino" | "trade-mr-mime-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-nidorina" | "trade-nidorino" | "trade-obstagoon" | "trade-petilil" | "trade-pikachu" | "trade-poliwhirl" | "trade-ponyta" | "trade-ponyta-galar" | "trade-raichu" | "trade-ralts" | "trade-skitty" | "trade-slakoth" | "trade-slowbro" | "trade-spearow" | "trade-stunfisk-galar" | "trade-surskit" | "trade-tangela" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-venonat" | "trade-volbeat" | "trade-weezing-galar" | "trade-wooper" | "trade-yamask-galar" | "trade-zigzagoon-galar" | "trash-can-type-daily" | "trash-can-type-thursday" | "trash-can-type-tuesday" | "tv-option-blue" | "tv-option-red" | "weather-fog" | "weather-intense-sun" | "weather-normal" | "weather-overcast" | "weather-raining" | "weather-sandstorm" | "weather-snowing" | "weather-snowstorm" | "weather-thunderstorm" | "weekday-friday" | "weekday-monday" | "weekday-saturday" | "weekday-sunday" | "weekday-thursday" | "weekday-tuesday" | "weekday-wednesday";
+export type EncounterCondition = "alolan-diglett-found-5" | "backlot-mentioned" | "berry-tree-type-red" | "bug-catching-contest-no" | "coins-150" | "friend-safari-slot-1" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-5-of-32" | "headbutt-tree-common" | "honey-tree-group-a" | "honey-tree-munchlax" | "item-adamant-orb" | "item-helix-fossil" | "item-reins-of-unity" | "item-root-fossil" | "johto-safari-blocks-inactive" | "max-den-rarity-special" | "max-den-rating-1-star" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-event-arceus-in-party" | "other-found-11-times-roaming" | "other-level-100-pokemon-in-party" | "other-received-kanto-starter" | "other-reshiram-zekrom-in-party" | "other-talk-to-cynthias-grandmother" | "other-uxie-mesprit-azelf-in-party" | "other-witness-galarian-bird-fight" | "radar-on" | "save-data-from-lets-go-pikachu" | "season-spring" | "season-winter" | "starter-chespin" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-red" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-five-ultra-beasts" | "story-progress-hall-of-fame" | "story-progress-master-dojo-complete-first-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-save-village-from-glastrier-spectrier" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-day" | "time-minute-00-to-19" | "time-morning" | "time-night" | "trade-cubone" | "trade-dugtrio" | "trade-excadrill" | "trade-frosmoth" | "trade-gloom" | "trade-haunter" | "trade-maractus" | "trade-medicham" | "trade-meowth-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-obstagoon" | "trade-pikachu" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-volbeat" | "trade-yamask-galar" | "tv-option-red" | "weather-normal";
 
 // ===== generated/sprite-vocabulary.d.ts =====
 /** `<set>/<variant>` → `<folder>/<extension>` below the sprite base. */
@@ -7031,6 +7031,390 @@ export interface AlolaFood {
         }[];
     };
 }
+/** One item a Battle Café may give for a win. */
+export interface BattleCafeReward {
+    /**
+     * The item.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    item: ItemId;
+    /**
+     * The towns whose café gives it. Without this, all three do.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    locations?: LocationId[];
+}
+/** `eateries/battle-cafe.json`. */
+export interface BattleCafe {
+    /**
+     * The version groups the file holds for.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The towns with a café.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    locations: LocationId[];
+    /**
+     * Wins a day that give an item, at each café on its own.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    winsPerDay: number;
+    /**
+     * Whether a lost battle can be fought again the same day.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    retryAfterLoss: boolean;
+    /**
+     * A win gives one of these.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    rewards: BattleCafeReward[];
+    /**
+     * The odds of each item, which no source gives.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    odds: Missing;
+}
+/** A cover color of a Battle Buffet dish. */
+export interface BuffetCover {
+    /**
+     * The color.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    id: string;
+    /**
+     * What one serving adds to the score.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    multiplier: number;
+    /**
+     * An untaken dish loses `servings` servings every `everyTurns` battle turns.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    depletion: {
+        servings: number;
+        everyTurns: number;
+    };
+}
+/** A Battle Buffet dish. */
+export interface BuffetDish {
+    /**
+     * pkdex’s ID.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    id: string;
+    /**
+     * The game’s name, or a marker with Bulbapedia’s spelling where no second source has it.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    name: string | Missing;
+    /**
+     * The `id` of its cover.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    cover: string;
+}
+/** How much of a dish is left. */
+export interface BuffetServings {
+    /**
+     * Servings left.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    count: number;
+    /**
+     * The line the game shows, where a second source has it.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    text?: string;
+}
+/** How the buffet line works. */
+export interface BuffetLine {
+    /**
+     * Dishes set out at the start.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    startingDishes: number;
+    /**
+     * Servings of a starting dish.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    startingServings: {
+        min: number;
+        max: number;
+        odds: Missing;
+    };
+    /**
+     * Servings of a later dish.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    newDishServings: number;
+    /**
+     * A taken dish’s place is filled after the player takes their next dish.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    takenPlaceRefills: 'after-next-dish-taken';
+    /**
+     * A dish that runs out is replaced at once.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    emptyDishRefills: 'at-once';
+    /**
+     * A dish is worked out in full, its replacements included, before the next one to its right.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    depletionOrder: 'left-to-right';
+    /**
+     * When the order of new dishes is set.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    queueFixedAt: 'payment';
+    /**
+     * A man says when the next dish has this cover.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    hintWhenNextCoverIs: string;
+    /**
+     * The odds of each dish appearing.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    dishOdds: Missing;
+    /**
+     * A Trainer of `dex.trainers` watches each dish.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    trainerPerDish: {
+        pick: 'random';
+        when: 'dish-appears';
+        odds: Missing;
+    };
+}
+/** The item the waitress gives for a score. */
+export interface BuffetReward {
+    /**
+     * The score is the sum of servings times the cover’s `multiplier`. This tier starts here.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    minScore: number;
+    /**
+     * The item.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    item: ItemId;
+    /**
+     * The waitress’s line, where a second source has it.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    text?: string;
+    /**
+     * The line while the buffet queen is present, where a second source has it.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    queenText?: string;
+}
+/** The buffet queen’s challenge. */
+export interface BuffetQueen {
+    /**
+     * When she appears.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    condition: {
+        champion: boolean;
+        mealsEaten: number;
+    };
+    /**
+     * The meal’s price while she is there.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    fee: number;
+    /**
+     * Whether the meal gives an item.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    givesItem: boolean;
+    /**
+     * The score that beats her.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    winScore: number;
+    /**
+     * Whether she stops coming once beaten.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    leavesWhenBeaten: boolean;
+}
+/** `eateries/battle-buffet.json`. */
+export interface BattleBuffet {
+    /**
+     * The version groups the file holds for.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * Where the buffet is.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    location: LocationId;
+    /**
+     * The price of a meal in Pokédollars.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    fee: number;
+    /**
+     * Battle turns a meal allows in total.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    turns: number;
+    /**
+     * Meals a day by version group. `null` means no limit.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    mealsPerDay: {
+        versionGroups: VersionGroupId[];
+        count: number | null;
+    }[];
+    /**
+     * Items a day.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    itemsPerDay: number;
+    /**
+     * The covers.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    covers: BuffetCover[];
+    /**
+     * The dishes.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    dishes: BuffetDish[];
+    /**
+     * The servings lines.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    servings: BuffetServings[];
+    /**
+     * The buffet line.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    line: BuffetLine;
+    /**
+     * The score tiers, highest first.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    rewards: BuffetReward[];
+    /**
+     * The buffet queen.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    queen: BuffetQueen;
+}
+/** One prize of a food court meal: an `item`, or a random one of `oneOf`. */
+export interface FoodCourtPrize {
+    /**
+     * The item.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    item?: ItemId;
+    /**
+     * The items it is picked from.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    oneOf?: ItemId[];
+    /**
+     * How many.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    count: number;
+    /**
+     * The games that give it, where not both.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    games?: GameId[];
+    /**
+     * The odds of each of `oneOf`.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    odds?: Missing;
+}
+/** A meal of the Mauville Food Court. */
+export interface FoodCourtMeal {
+    /**
+     * pkdex’s ID.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    id: string;
+    /**
+     * The game’s name.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    name: string | Missing;
+    /**
+     * The price in Pokédollars.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    price: number;
+    /**
+     * The turns to aim for.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    turns: number;
+    /**
+     * The Trainers to beat.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    trainers: number;
+    /**
+     * The battle type.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    battleType: 'single' | 'double' | 'triple';
+    /**
+     * What unlocks the meal: a badge, or a completed story episode.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    condition?: {
+        badge?: string;
+        story?: string;
+    };
+    /**
+     * `exactTurns` for finishing in exactly `turns` turns. `allTrainersBeaten` as well when every Trainer is also beaten, one turn each.
+     * @source curated:scripts/history/bulbapediaEateryRewards.ts
+     */
+    rewards: {
+        exactTurns: FoodCourtPrize[];
+        allTrainersBeaten: FoodCourtPrize[];
+    };
+}
+/** `eateries/mauville-food-court.json`. */
+export interface MauvilleFoodCourt {
+    /**
+     * The version groups the file holds for.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The city, as the court has no location ID.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    location: LocationId;
+    /**
+     * Times a day each meal can be ordered.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    timesPerDay: number;
+    /**
+     * Whether the party is healed after each battle.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    healsAfterBattle: boolean;
+    /**
+     * The meals.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    meals: FoodCourtMeal[];
+}
 /** The files of `eateries/`. */
 export interface Eateries {
     /**
@@ -7058,6 +7442,21 @@ export interface Eateries {
      * @source curated:scripts/build/eateries.ts
      */
     'alola-food'?: AlolaFood;
+    /**
+     * `eateries/battle-cafe.json`.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    'battle-cafe'?: BattleCafe;
+    /**
+     * `eateries/battle-buffet.json`.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    'battle-buffet'?: BattleBuffet;
+    /**
+     * `eateries/mauville-food-court.json`.
+     * @source curated:scripts/build/eateryRewards.ts
+     */
+    'mauville-food-court'?: MauvilleFoodCourt;
 }
 /** A flavor of food. `salty` is a flavor of Scarlet and Violet's sandwiches only, and `spicy` is what their pages call Hot. */
 export type CookingFlavor = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour' | 'fresh' | 'salty';
