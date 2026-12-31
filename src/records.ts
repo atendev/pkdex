@@ -6717,6 +6717,31 @@ export interface TrainerPokemon {
    */
   gigantamax?: true;
   /**
+   * Its individual values, 0 to 31. Absent where no table with a confirmed conversion states them.
+   * @source pret
+   */
+  ivs?: Partial<StatTable>;
+  /**
+   * Its determinant values in Generations 1 and 2, 0 to 15. The Special value stands for both special stats, and the HP value follows from the others.
+   * @source pret
+   */
+  dvs?: Partial<StatTable>;
+  /**
+   * Its effort values, in Legends: Z-A.
+   * @source za-textport
+   */
+  evs?: Partial<StatTable>;
+  /**
+   * The moves it uses as Plus Moves.
+   * @source za-textport
+   */
+  plusMoves?: MoveId[];
+  /**
+   * Set where the game picks the moves from the level, and no source lists them. Never `false`.
+   * @source pret
+   */
+  defaultMoves?: true;
+  /**
    * Set on a Shadow Pokémon. Never `false`.
    * @source bulbapedia
    */
@@ -6755,6 +6780,41 @@ export interface TrainerTeam {
    * @source bulbapedia
    */
   prize?: TrainerPrize;
+  /**
+   * The items the trainer uses in battle, repeated where they have more than one.
+   * @source pret
+   */
+  items?: ItemId[];
+  /**
+   * How the game's AI chooses, as short names of the flags the game sets.
+   * @source pret
+   */
+  aiFlags?: string[];
+  /**
+   * Set where the trainer Mega Evolves a Pokémon. Never `false`.
+   * @source za-textport
+   */
+  megaEvolves?: true;
+  /**
+   * The game's own IDs for this team, in Legends: Z-A.
+   * @source za-textport
+   */
+  sourceIds?: string[];
+  /**
+   * The Royale rank number, in Legends: Z-A.
+   * @source za-textport
+   */
+  royaleRank?: number;
+  /**
+   * The game's raw money rate, in Legends: Z-A.
+   * @source za-textport
+   */
+  prizeRate?: number;
+  /**
+   * The Hyperspace pools that draw this team.
+   * @source za-textport
+   */
+  pools?: string[];
   /**
    * The team in the source's order, which is not promised to be the order sent out.
    * @source bulbapedia
