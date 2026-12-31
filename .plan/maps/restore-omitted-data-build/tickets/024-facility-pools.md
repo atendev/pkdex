@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [002-loading-and-limits, 007-missing-items, 022-trainers-bulbapedia]
-assets: []
+assets: [../assets/024-facility-pools-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2026-12-31T04:42:38Z
 ---
@@ -22,5 +22,9 @@ Implements: [How battle facility pools ship](../../restore-omitted-data/tickets/
 
 ## Done when
 
-- [ ] All 15 files ship and the index is generated from them.
-- [ ] Tests above, type check and `bun run docs:check` pass
+- [x] All 15 files ship and the index is generated from them.
+- [x] Tests above, type check and `bun run docs:check` pass
+
+## Answer
+
+`dex.battleFacilities` reads 15 files and their index, built from Bulbapedia and checked against pret, which also supplies the Verdanturf and Fallarbor Battle Tents and the Battle Factory's IVs. Decisions were made in auto mode and are in the [report](../assets/024-facility-pools-report.md). Gaps are in `docs/limitations.md`. `manifests/` still need a fresh-source build.

@@ -1,3 +1,9 @@
+// ===== battleFacilities.d.ts =====
+import type { Core } from './core.js';
+import type { Dex } from './dex.js';
+/** `dex.battleFacilities`. A view limits the answers to the files a facility of its games draws from. */
+export declare function buildBattleFacilityLookup(core: Core, games?: readonly string[]): Dex['battleFacilities'];
+
 // ===== client.d.ts =====
 import type { Dex } from './dex.js';
 import { type DexOptions } from './options.js';
@@ -52,7 +58,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, BattleFacility, BattleFacilityIndexRow, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -465,6 +471,7 @@ export interface View {
     battleRules: Dex['battleRules'];
     trainers: Dex['trainers'];
     shops: Dex['shops'];
+    battleFacilities: Dex['battleFacilities'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -555,6 +562,14 @@ export interface Dex {
      * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
      * A version group without trainers, and a view of another version group, gives `[]` or `undefined`.
      */
+    /**
+     * `battle-facilities/{id}.json`: the Pokémon sets a battle facility draws from and who draws from which, read on the first call. `list` gives the index rows and
+     * `get` one file. An unknown ID gives `undefined`, and so does a view of a game no facility of the file is in.
+     */
+    battleFacilities: {
+        get(id: string, options?: CallOptions): Promise<DeepReadonly<BattleFacility> | undefined>;
+        list(options?: CallOptions): Promise<DeepReadonly<BattleFacilityIndexRow>[]>;
+    };
     trainers: {
         get(versionGroup: VersionGroupId, id: string, options?: CallOptions): Promise<DeepReadonly<TrainerBattle> | undefined>;
         list(versionGroup: VersionGroupId, options?: CallOptions): Promise<DeepReadonly<TrainerBattleIndexRow>[]>;
@@ -697,7 +712,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -8388,6 +8403,251 @@ export interface TrainerBattleIndexRow {
      * @source derived
      */
     part: number;
+}
+/** A range of numbers, both ends included. Without `max` it has no upper end. */
+export interface FacilityRange {
+    /**
+     * The first number.
+     * @source bulbapedia
+     */
+    min: number;
+    /**
+     * The last number.
+     * @source bulbapedia
+     */
+    max?: number;
+}
+/** A battle facility or course that draws from a pool file. */
+export interface FacilityUse {
+    /**
+     * The facility.
+     * @source derived
+     */
+    facility: string;
+    /**
+     * The games that have it.
+     * @source bulbapedia
+     */
+    games: GameId[];
+    /**
+     * The course, where only one draws from the file.
+     * @source bulbapedia
+     */
+    course?: string;
+}
+/** The values of Generation 2, which has one Special value for Special Attack and Special Defense. */
+export type FacilitySpecialStats = Partial<Record<'hp' | 'atk' | 'def' | 'spe' | 'special', number>>;
+/** One Pokémon a battle facility can field. A field that is absent is one no source states. */
+export interface FacilitySet {
+    /**
+     * The forme.
+     * @source bulbapedia
+     */
+    forme: FormeId;
+    /**
+     * The appearance, where it is not the default one.
+     * @source bulbapedia
+     */
+    appearance?: AppearanceId;
+    /**
+     * The level, or the range it is picked from.
+     * @source pret
+     */
+    level?: number | {
+        min: number;
+        max: number;
+    };
+    /**
+     * The gender.
+     * @source bulbapedia
+     */
+    gender?: 'M' | 'F';
+    /**
+     * The ability.
+     * @source bulbapedia
+     */
+    ability?: AbilityId;
+    /**
+     * The held item. `null` means the source says it holds nothing.
+     * @source bulbapedia
+     */
+    heldItem?: ItemId | null;
+    /**
+     * The moves, in the source's order.
+     * @source bulbapedia
+     */
+    moves: MoveId[];
+    /**
+     * The nature.
+     * @source bulbapedia
+     */
+    nature?: NatureId;
+    /**
+     * The nature the game stores and then does not use, in Diamond and Pearl.
+     * @source bulbapedia
+     */
+    unusedNature?: NatureId;
+    /**
+     * The DVs of Generation 2.
+     * @source pret
+     */
+    dvs?: FacilitySpecialStats;
+    /**
+     * EVs. A stat left out is 0.
+     * @source bulbapedia
+     */
+    evs?: Partial<StatTable>;
+    /**
+     * The stat experience of Generation 2.
+     * @source pret
+     */
+    statExperience?: FacilitySpecialStats;
+    /**
+     * The finished stats, where the source gives these in place of EVs.
+     * @source bulbapedia
+     */
+    stats?: StatTable;
+    /**
+     * The effort levels of Legends: Arceus. A stat left out is 0.
+     * @source bulbapedia
+     */
+    effortLevels?: Partial<StatTable>;
+    /**
+     * For an Open Level wild Pokémon: how far below the player's highest level it is, and the level it never goes under.
+     * @source pret
+     */
+    levelBelow?: {
+        min: number;
+        max: number;
+        floor: number;
+    };
+}
+/** What must hold for a pool to be used. Every key present must hold together. */
+export interface FacilityCondition {
+    /** The facility. @source derived */
+    facility?: string;
+    /** The games. @source bulbapedia */
+    games?: GameId[];
+    /** The course or named rank. @source bulbapedia */
+    course?: string;
+    /** The kind of battle. @source bulbapedia */
+    battleType?: 'single' | 'double' | 'triple' | 'rotation' | 'multi';
+    /** The level rule. @source bulbapedia */
+    level?: number | 'open';
+    /** The level group, or the Battle Pike's list by win streak in rooms: 1 up to 280, 2 up to 560, 3 up to 840, 4 above. @source bulbapedia */
+    group?: number;
+    /** The battle numbers of a win streak. @source bulbapedia */
+    battles?: FacilityRange;
+    /** The ranks. @source bulbapedia */
+    ranks?: FacilityRange;
+    /** The round. @source bulbapedia */
+    round?: number;
+    /** The floors of a round. @source bulbapedia */
+    floors?: FacilityRange;
+    /** Only before this story point. @source bulbapedia */
+    before?: string;
+    /** Only after this story point. @source bulbapedia */
+    after?: string;
+}
+/** A trainer who draws from a pool. */
+export interface FacilityTrainer {
+    /** The source's number for the trainer. @source bulbapedia */
+    number?: number;
+    /** The class, an ID of `trainers/classes.json`. @source bulbapedia */
+    class?: string;
+    /** The name. @source bulbapedia */
+    name?: string;
+    /**
+     * The battle numbers of a win streak at which the trainer can appear. `last: 'only'` means only as the last battle of a round, `'never'` means never then.
+     * @source bulbapedia
+     */
+    battles?: (FacilityRange & {
+        last?: 'only' | 'never';
+    })[];
+    /** The ranks at which the trainer can appear. 11 is the rank the source writes as `MAX`. @source bulbapedia */
+    ranks?: FacilityRange;
+    /** The formes a trainer with a Dynamax Band Dynamaxes. @source bulbapedia */
+    dynamaxes?: FormeId[];
+}
+/** One fixed team, or the two of a pair of trainers, as keys of the file's sets. */
+export interface FacilityTeam {
+    /** The team's sets. @source bulbapedia */
+    sets: string[];
+    /** The second trainer's sets. @source bulbapedia */
+    secondSets?: string[];
+}
+/** The sets, or whole teams, that trainers or a stage draw from, or that a player may rent. */
+export interface FacilityPool {
+    /** When the pool is used. @source bulbapedia */
+    when?: FacilityCondition;
+    /** The trainers who draw from it. @source bulbapedia */
+    trainers?: FacilityTrainer[];
+    /** The sets are offered to the player. @source bulbapedia */
+    rental?: true;
+    /** The sets are wild Pokémon, which cannot be caught. @source bulbapedia */
+    wild?: true;
+    /** The percent chance of each entry of `sets`, in the same order. @source bulbapedia */
+    rates?: number[];
+    /** Keys of the file's sets. A repeated key is a repeated slot. Absent where the pool has `teams`. @source bulbapedia */
+    sets?: string[];
+    /** Whole teams, one of which is brought at random. @source bulbapedia */
+    teams?: FacilityTeam[];
+}
+/** The IVs every opponent's Pokémon has, by trainer number, rank or battle number. */
+export interface FacilityIvs {
+    /** The facility. @source derived */
+    facility?: string;
+    /** The trainer numbers. @source bulbapedia */
+    trainers?: FacilityRange;
+    /** The ranks. @source bulbapedia */
+    ranks?: FacilityRange;
+    /** The battle numbers. Emerald's Battle Factory goes by round of seven, and a row of one battle is its round's last trainer. @source pret */
+    battles?: FacilityRange;
+    /** The facility whose win streak the game counts, where it is another one. @source pret */
+    streakOf?: string;
+    /** The IVs by stat. @source bulbapedia */
+    ivs: Partial<StatTable>;
+}
+/** A Pokémon an apprentice of Emerald may ask about. */
+export interface FacilityApprentice {
+    /** The source's number. @source bulbapedia */
+    number: number;
+    /** The class. @source bulbapedia */
+    class: string;
+    /** The name. @source bulbapedia */
+    name: string;
+    /** The formes the apprentice may ask about. @source bulbapedia */
+    formes: FormeId[];
+}
+/** One battle facility pool file. */
+export interface BattleFacility {
+    /** The file's ID. @source derived */
+    id: string;
+    /** Every facility that draws from the file. @source derived */
+    usedBy: FacilityUse[];
+    /** `partial` where some of the facility's sets or trainers are not known. @source derived */
+    coverage: 'partial' | 'present';
+    /** The sets by key. A key links only inside this file and may change between releases. @source derived */
+    sets: Record<string, FacilitySet>;
+    /** Who draws from which sets. @source bulbapedia */
+    pools: FacilityPool[];
+    /** The opponents' IVs. @source bulbapedia */
+    ivs?: FacilityIvs[];
+    /** Emerald's apprentices. @source bulbapedia */
+    apprentices?: FacilityApprentice[];
+    /** The moves an apprentice may ask about. @source pret */
+    apprenticeMoves?: MoveId[];
+}
+/** One row of the battle facility index. */
+export interface BattleFacilityIndexRow {
+    /** The file's ID. @source derived */
+    id: string;
+    /** Every facility that draws from the file. @source derived */
+    usedBy: FacilityUse[];
+    /** How many sets the file has. @source derived */
+    sets: number;
+    /** `partial` where some of the facility's sets or trainers are not known. @source derived */
+    coverage: 'partial' | 'present';
 }
 export {};
 

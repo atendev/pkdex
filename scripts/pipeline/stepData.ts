@@ -21,6 +21,7 @@ import type { buildContests } from '@build/contests';
 import type { buildCooking } from '@build/cooking';
 import type { buildEateries } from '@build/eateries';
 import type { buildTrainers } from '@build/trainerBattles';
+import type { buildBattleFacilities } from '@build/battleFacilities';
 import type { buildStatRules } from '@build/statRules';
 import type { buildBattleRules } from '@build/battleRules';
 import type { buildBerries, buildFarmHarvests } from '@build/berries';
@@ -100,6 +101,9 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   itemPickups: ReturnType<typeof buildPlaces>['pickups'];
   shopPrices: ReturnType<typeof buildPlaces>['prices'];
   placeFindings: Finding[];
+  battleFacilities: ReturnType<typeof buildBattleFacilities>['files'];
+  facilityClasses: ReturnType<typeof buildBattleFacilities>['classes'];
+  battleFacilityFindings: Finding[];
   berries: ReturnType<typeof buildBerries>;
   farmHarvests: ReturnType<typeof buildFarmHarvests>;
   statRules: ReturnType<typeof buildStatRules>;

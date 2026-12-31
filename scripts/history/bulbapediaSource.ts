@@ -13,6 +13,7 @@ import { CATCH_PAGES } from './catchExtract';
 import { EATERY_PAGES } from './bulbapediaEateries';
 import { TRAINER_PAGES } from './bulbapediaTrainers';
 import { PLACE_PAGES } from './bulbapediaPlaces';
+import { FACILITY_PAGES } from './bulbapediaFacilityPages';
 import { BDSP_PAGES } from './bdspExtract';
 import { MATERIAL_PRICE_PAGES } from './bulbapediaPrices';
 import { DESCRIPTION_PAGES } from './bulbapediaText';
@@ -99,6 +100,7 @@ export const BULBAPEDIA_PAGES: Readonly<Record<string, BulbapediaPage>> = {
   ...EATERY_PAGES,
   ...TRAINER_PAGES,
   ...PLACE_PAGES,
+  ...FACILITY_PAGES,
 };
 
 /** The move names of the Legends: Arceus move list, in page order. */

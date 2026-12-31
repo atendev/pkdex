@@ -159,6 +159,11 @@ LICENSE-DATA:
   buy prices filled from shop tables hold item names, numbers and join keys from
   the pages listed in tables/place-pages.json. No description or note is taken.
   The Colorful Screw prices are from za-textport.
+
+  The files under `battle-facilities/` hold names, numbers and join keys from the
+  Bulbapedia pages listed in tables/facility-pages.json, and sets, trainer lists
+  and wild Pokémon from pret's tables (tables/battle-facilities.json records
+  where the two differ).
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

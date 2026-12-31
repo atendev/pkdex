@@ -37,6 +37,7 @@ export const SOURCE_TRUST = {
   pokeapiCsv: { tier: 'curated-database', updates: 'frozen', basis: 'PokeAPI\'s Conquest tables, read from the repository\'s CSV files at a pinned commit.' },
   xdCode: { tier: 'game-data', updates: 'frozen', basis: 'JSON exports of Pokémon XD\'s move and species tables, read from the game\'s files by the project\'s own tool.' },
   pret: { tier: 'game-data', updates: 'frozen', basis: 'Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games\' own.' },
+  pretFacilities: { tier: 'game-data', updates: 'frozen', basis: 'pret\'s battle facility tables at the commits of ADR 0005\'s 2026-12-27 update, read to check Bulbapedia\'s sets and for two Battle Tents.' },
   almars: { tier: 'community-compiled', updates: 'manual', basis: 'Lists one site compiled from the games\' data for Colosseum and XD, checked here against the games\' own tables and ROM-derived prices.' },
   serebii: { tier: 'community-compiled', updates: 'manual', basis: 'One site\'s lists of Arceus and Champions moves, wild held items, zone and area species and Champions abilities, checked against PKHeX, rosters or the mod.' },
   cookingChecks: { tier: 'community-compiled', updates: 'manual', basis: 'Serebii\'s recipe, curry and donut pages and PKHeX\'s donut Berry table, read to check the cooking data and for the donut power budgets.' },

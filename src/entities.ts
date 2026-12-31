@@ -1,4 +1,5 @@
 import { badArgument, PkdexError } from './errors.js';
+import { buildBattleFacilityLookup } from './battleFacilities.js';
 import { buildTrainerLookup } from './trainers.js';
 import { buildPickups, buildShopLookup } from './places.js';
 import type { Core } from './core.js';
@@ -162,7 +163,7 @@ export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespa
   };
 }
 
-export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
+export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
   const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
@@ -242,6 +243,7 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
     battleRules: { get: async options => closedFile(core, 'battle-rules.json', options?.signal) as never },
     trainers: buildTrainerLookup(core),
     shops: buildShopLookup(core),
+    battleFacilities: buildBattleFacilityLookup(core),
   };
 }
 

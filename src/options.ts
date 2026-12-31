@@ -62,6 +62,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   eateries: { get: [1] },
   statRules: { get: [0] },
   battleRules: { get: [0] },
+  battleFacilities: { get: [1], list: [0] },
   trainers: { get: [2], list: [1], classes: [0] },
   shops: { get: [1], list: [0] },
   special: LOOKUP,

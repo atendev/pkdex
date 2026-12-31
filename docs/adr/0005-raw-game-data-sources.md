@@ -423,14 +423,17 @@ Decided in auto mode for [ticket 029](../../.plan/maps/restore-omitted-data/tick
 | --- | --- |
 | pokecrystal `cd787f9` | `data/battle_tower/{parties,classes}.asm` |
 | pokeruby `5784633` | `src/data/battle_tower/` |
-| pokeemerald `d2e25d2` | `src/data/battle_frontier/` (its Trainer Hill file holds fixed teams, which the trainer table update covers), and the wild Pokémon in `src/battle_pike.c` |
+| pokeemerald `d2e25d2` | `src/data/battle_frontier/` (its Trainer Hill file holds fixed teams, which the trainer table update covers), the wild Pokémon in `src/battle_pike.c`, the Battle Factory's IV table in `src/battle_factory.c`, and the high-tier mark in `include/constants/battle_frontier_mons.h` |
 | pokediamond `b623abe` | `files/battle/b_tower/{btdpm,btdtr}` (binary) |
-| pokeplatinum `458f659` | `res/trainers/frontier/`, `res/prebuilt/battle/b_pl_stage/pl_bsdpm.narc` (binary) |
+| pokeplatinum `458f659` | `res/trainers/frontier/`, `res/prebuilt/battle/b_pl_stage/pl_bsdpm.narc` (binary), and the lists that number species, moves, items and natures in `generated/`, which also name the numbers of the two repositories below and above |
 | pokeheartgold `8b64f1e` | `files/a/2/0/{2,3,4}` (binary) |
 
 - **Taken:** species, moves, items, natures, EV flags, IVs, DVs, stat experience, form numbers, levels, ability numbers, trainer and class numbers, which trainer draws from which sets, and Emerald's table of moves an apprentice may ask about. Code may be read to learn how the game turns a value into the real one, such as EV flags into EVs. No code is kept.
 - **Not taken:** trainer names and speech. Names and classes come from Bulbapedia. pret's class number may only pick a class Bulbapedia already names, through a checked-in table.
 - **Whole sets:** Bulbapedia goes first. Where it has no list, as for two of Emerald's Battle Tents, a pret table supplies the sets and the trainers by itself. This differs from the trainer table update, where a pret row must join a Bulbapedia team, because here nothing exists to join.
+- **The EV rule's code**, read on 2026-12-31 and not fetched by the build: `CreateMonWithEVSpread` in pokeruby (`src/pokemon_1.c`) and pokeemerald (`src/pokemon.c`), pokediamond's `ov06_02244878`, pokeplatinum's `src/battle_tower_trainers.c` and pokeheartgold's `ov80_02229F6C`, at the commits above. Generation 3 stores 510 shared out in one byte, so one trained stat gets 254; Generation 4 caps it at 255.
+- **Platinum's trainer files** are joined to Bulbapedia's trainers by the name in the file name, which ships from Bulbapedia only.
+
 
 ## Update 2026-12-27: PKHeX's donut Berry table
 

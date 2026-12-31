@@ -1,0 +1,150 @@
+{
+  "comment": "What no facility page's tables state in a form the build reads: the facilities that draw from each file, its coverage, and the IVs, which the pages of the trainers write as prose (Restricted Sparring's on its list page; each step is `[min, max, value]`, the value standing in every stat, and `every` is one value for the whole file). `corrections` are page cells the game's code contradicts. `tentClasses` joins pret's class of a Battle Tent trainer to a class Bulbapedia names, where the Frontier trainers do not. `conflicts` are the recorded differences between a page and pret, whose value pret's wins.",
+  "files": {
+    "battle-tower-crystal": {"usedBy": [{"facility": "battle-tower", "games": ["crystal"]}], "coverage": "present"},
+    "battle-tower-ruby-sapphire": {"usedBy": [{"facility": "battle-tower", "games": ["ruby", "sapphire"]}], "coverage": "present"},
+    "battle-frontier-emerald": {
+      "usedBy": [
+        {"facility": "battle-tower", "games": ["emerald"]},
+        {"facility": "battle-dome", "games": ["emerald"]},
+        {"facility": "battle-palace", "games": ["emerald"]},
+        {"facility": "battle-arena", "games": ["emerald"]},
+        {"facility": "battle-factory", "games": ["emerald"]},
+        {"facility": "battle-pike", "games": ["emerald"]},
+        {"facility": "battle-pyramid", "games": ["emerald"]}
+      ],
+      "coverage": "present",
+      "ivs": [
+        {
+          "facilities": ["battle-tower", "battle-dome", "battle-palace", "battle-arena", "battle-pike", "battle-pyramid"],
+          "by": "trainers",
+          "steps": [[1, 100, 3], [101, 120, 6], [121, 140, 9], [141, 160, 12], [161, 180, 15], [181, 200, 18], [201, 220, 21], [221, 300, 31]]
+        }
+      ]
+    },
+    "battle-tents-emerald": {
+      "usedBy": [
+        {"facility": "slateport-battle-tent", "games": ["emerald"]},
+        {"facility": "verdanturf-battle-tent", "games": ["emerald"]},
+        {"facility": "fallarbor-battle-tent", "games": ["emerald"]}
+      ],
+      "coverage": "present"
+    },
+    "battle-tower-diamond-pearl": {
+      "usedBy": [{"facility": "battle-tower", "games": ["diamond", "pearl"]}],
+      "coverage": "present",
+      "ivs": [{"by": "trainers", "steps": [[1, 100, 0], [101, 120, 4], [121, 140, 8], [141, 160, 12], [161, 180, 16], [181, 200, 16], [221, 300, 31]]}]
+    },
+    "battle-frontier-platinum-hgss": {
+      "usedBy": [
+        {"facility": "battle-tower", "games": ["platinum", "heartgold", "soulsilver"]},
+        {"facility": "battle-factory", "games": ["platinum", "heartgold", "soulsilver"]},
+        {"facility": "battle-castle", "games": ["platinum", "heartgold", "soulsilver"]},
+        {"facility": "battle-arcade", "games": ["platinum", "heartgold", "soulsilver"]}
+      ],
+      "coverage": "present",
+      "ivs": [
+        {
+          "facilities": ["battle-tower", "battle-castle", "battle-arcade"],
+          "by": "trainers",
+          "steps": [[1, 100, 3], [101, 120, 6], [121, 140, 9], [141, 160, 12], [161, 180, 15], [181, 200, 18], [201, 220, 21], [221, 300, 31]]
+        },
+        {
+          "facilities": ["battle-factory"],
+          "by": "trainers",
+          "steps": [[1, 100, 0], [101, 120, 4], [121, 140, 8], [141, 160, 12], [161, 180, 16], [181, 200, 20], [201, 220, 24], [221, 300, 31]]
+        }
+      ]
+    },
+    "battle-hall": {
+      "usedBy": [{"facility": "battle-hall", "games": ["platinum", "heartgold", "soulsilver"]}],
+      "coverage": "present",
+      "ivs": [{"by": "ranks", "steps": [[1, 1, 8], [2, 2, 10], [3, 3, 12], [4, 4, 14], [5, 5, 16], [6, 6, 18], [7, 7, 20], [8, 8, 22], [9, 9, 24], [10, 10, 26]]}]
+    },
+    "battle-subway": {
+      "usedBy": [
+        {"facility": "battle-subway", "games": ["black", "white", "black-2", "white-2"]},
+        {"facility": "rental-master-tournament", "games": ["black-2", "white-2"], "course": "super"}
+      ],
+      "coverage": "present"
+    },
+    "battle-maison": {
+      "usedBy": [{"facility": "battle-maison", "games": ["x", "y", "omega-ruby", "alpha-sapphire"]}],
+      "coverage": "present",
+      "ivs": [{"by": "trainers", "steps": [[1, 50, 3], [51, 70, 7], [71, 90, 11], [91, 110, 15], [111, 160, 19], [161, 180, 23], [181, 200, 27], [201, 300, 31]]}]
+    },
+    "battle-tree": {
+      "usedBy": [{"facility": "battle-tree", "games": ["sun", "moon", "ultra-sun", "ultra-moon"]}, {"facility": "battle-agency", "games": ["sun", "moon", "ultra-sun", "ultra-moon"]}],
+      "coverage": "present"
+    },
+    "battle-royal-dome": {"usedBy": [{"facility": "battle-royal-dome", "games": ["sun", "moon", "ultra-sun", "ultra-moon"]}], "coverage": "present"},
+    "battle-tower-sword-shield": {"usedBy": [{"facility": "battle-tower", "games": ["sword", "shield"]}], "coverage": "partial"},
+    "restricted-sparring": {"usedBy": [{"facility": "restricted-sparring", "games": ["sword", "shield"]}], "coverage": "present", "ivs": [{"every": 15}]},
+    "battle-tower-bdsp": {"usedBy": [{"facility": "battle-tower", "games": ["brilliant-diamond", "shining-pearl"]}], "coverage": "present"},
+    "eternal-battle-reverie": {"usedBy": [{"facility": "eternal-battle-reverie", "games": ["legends-arceus"]}], "coverage": "present"}
+  },
+  "corrections": [{"page": "List of Battle Frontier Pokémon in Generation III", "dex": "130", "from": "Frustration", "to": "Return"}],
+  "conflicts": [
+    "diamond-pearl trainer 19: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 20: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 21: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 22: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 23: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 24: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 31: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 32: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 33: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 34: page only dunsparce-1; pret only luxio-1",
+    "diamond-pearl trainer 35: page only dunsparce-1; pret only luxio-1",
+    "diamond-pearl trainer 36: page only dunsparce-1; pret only luxio-1",
+    "diamond-pearl trainer 37: page only -; pret only cubone-1",
+    "diamond-pearl trainer 38: page only -; pret only cubone-1",
+    "diamond-pearl trainer 39: page only -; pret only cubone-1",
+    "diamond-pearl trainer 40: page only -; pret only cubone-1",
+    "diamond-pearl trainer 41: page only -; pret only cubone-1",
+    "diamond-pearl trainer 42: page only -; pret only cubone-1",
+    "diamond-pearl trainer 43: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 44: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 45: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 46: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 47: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 48: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 67: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 68: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 69: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 73: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 74: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 78: page only chatot-1; pret only machoke-1",
+    "diamond-pearl trainer 79: page only chatot-1; pret only machoke-1",
+    "diamond-pearl trainer 80: page only chatot-1; pret only machoke-1",
+    "diamond-pearl trainer 81: page only chatot-1; pret only machoke-1",
+    "diamond-pearl trainer 82: page only dunsparce-1; pret only luxio-1",
+    "diamond-pearl trainer 83: page only dunsparce-1; pret only luxio-1",
+    "diamond-pearl trainer 84: page only dunsparce-1; pret only luxio-1",
+    "diamond-pearl trainer 86: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 87: page only chatot-1; pret only machoke-1",
+    "diamond-pearl trainer 88: page only chatot-1; pret only machoke-1",
+    "diamond-pearl trainer 89: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 machoke-1",
+    "diamond-pearl trainer 90: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 machoke-1",
+    "diamond-pearl trainer 91: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 machoke-1",
+    "diamond-pearl trainer 92: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 93: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 94: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
+    "diamond-pearl trainer 95: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 96: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 97: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 98: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 99: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 100: page only dunsparce-1 castform-1; pret only luxio-1 kadabra-1",
+    "diamond-pearl trainer 101: page only luxio-1 kadabra-1 machoke-1; pret only chatot-1 dunsparce-1 castform-1",
+    "diamond-pearl trainer 102: page only luxio-1 kadabra-1 machoke-1; pret only chatot-1 dunsparce-1 castform-1",
+    "diamond-pearl trainer 103: page only luxio-1 kadabra-1 machoke-1; pret only chatot-1 dunsparce-1 castform-1",
+    "diamond-pearl trainer 104: page only luxio-1 kadabra-1 machoke-1; pret only chatot-1 dunsparce-1 castform-1",
+    "diamond-pearl trainer 137: page only chatot-1; pret only chatot-2 dunsparce-2 castform-2",
+    "diamond-pearl trainer 138: page only chatot-1; pret only chatot-2 dunsparce-2 castform-2",
+    "diamond-pearl trainer 139: page only -; pret only chatot-2 dunsparce-2 castform-2",
+    "diamond-pearl trainer 140: page only -; pret only chatot-2 dunsparce-2 castform-2",
+    "diamond-pearl trainer 293: page only -; pret only chatot-2 dunsparce-2 castform-2",
+    "diamond-pearl trainer 295: page only -; pret only chatot-2 dunsparce-2 castform-2"
+  ]
+}

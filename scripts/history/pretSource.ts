@@ -449,17 +449,16 @@ async function walk(dir: string, base = ''): Promise<string[]> {
   return out;
 }
 
-/** Blobless depth-1 fetch of the pinned commit, a sparse checkout of the paths read (one batch of blobs), and the files read into memory. */
-async function cloneRepo(repo: PretRepo): Promise<Record<string, Uint8Array>> {
-  const pin = PRET_PINS[repo];
-  const dir = await mkdtemp(join(tmpdir(), `pkdex-pret-${repo}-`));
+/** Blobless depth-1 fetch of one commit, a sparse checkout of `paths` (one batch of blobs), and the files read into memory. */
+export async function sparseClone(url: string, commit: string, paths: readonly string[]): Promise<Record<string, Uint8Array>> {
+  const dir = await mkdtemp(join(tmpdir(), 'pkdex-pret-'));
   try {
     const git = async (...args: string[]) => (await execFileAsync('git', ['-C', dir, ...args], { maxBuffer: 256 * 1024 * 1024 })).stdout;
     await git('init', '--quiet');
-    await git('remote', 'add', 'origin', pin.url);
-    await git('sparse-checkout', 'set', '--no-cone', ...PRET_PATHS[repo]);
-    await git('fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', pin.commit);
-    await git('checkout', '--quiet', '--detach', pin.commit);
+    await git('remote', 'add', 'origin', url);
+    await git('sparse-checkout', 'set', '--no-cone', ...paths);
+    await git('fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', commit);
+    await git('checkout', '--quiet', '--detach', commit);
     const out: Record<string, Uint8Array> = {};
     for (const rel of await walk(dir)) out[rel] = await readFile(join(dir, rel));
     return out;
@@ -469,7 +468,7 @@ async function cloneRepo(repo: PretRepo): Promise<Record<string, Uint8Array>> {
 }
 
 export async function clonePret(): Promise<PretData> {
-  const files = Object.fromEntries(await Promise.all(PRET_REPOS.map(async repo => [repo, await cloneRepo(repo)] as const))) as Record<PretRepo, Record<string, Uint8Array>>;
+  const files = Object.fromEntries(await Promise.all(PRET_REPOS.map(async repo => [repo, await sparseClone(PRET_PINS[repo].url, PRET_PINS[repo].commit, PRET_PATHS[repo])] as const))) as Record<PretRepo, Record<string, Uint8Array>>;
   return extractPret(files);
 }
 
