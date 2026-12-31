@@ -27,19 +27,20 @@ Implements: [How battle facility pools ship](../../restore-omitted-data/tickets/
 
 ## Handoff
 
-Branch `t3/facility-pools-auto-mode`, code at a92c294d. Stay on it.
+Branch `t3/facility-pools-auto-mode-2` (tip = the commit holding this note). Stay on it or cut a new one from it.
 
-Done, with tests and type check: record types, `dex.battleFacilities`, schema, readers for Bulbapedia set lists and trainer tables, pret readers, and the rules in `scripts/build/battleFacilitySets.ts` (join, 252 to 255, high-tier pools). Counts match ticket 025.
+Done: record types, `dex.battleFacilities`, schema, set rules; pret adapter (`pretFacilitiesSource.ts`); Bulbapedia extracts (`bulbapediaFacilityPages.ts`, `tables/facility-pages.json`, 0 prose problems); trainer join (`battleFacilityTrainers.ts`); `tables/facility-forms.json` (merge over `bulbapedia-forms.json` for facilities only: adding them there fails 8 gate tests). All sets read; trainers join for Subway, Maison, Tree, Royal, Frontier IV, Diamond and Pearl.
 
 Left, in order:
-1. Finish fetching pages (about 290): `D=/home/aten/.t3/worktrees/pkdex/t3-43a4d07d-13fd85cc5bac1e99/.cache/facility-research; python3 -I $D/scripts/fetch.py $D/bp $D/subs2.txt`, in the background.
-2. `tables/facility-pages.json` and `FACILITY_PAGES` entries, like `TRAINER_PAGES`. Extracts keep strings under 40 characters, so split the Sword and Shield Dynamax cell. Apprentice (`{{MSP/3`) has no reader yet.
-3. pret adapter with ADR 0005's pins (clones in $D/pret). High-tier mark is `FRONTIER_MONS_HIGH_TIER`.
-4. Per-file assembly, `index.json`, pipeline step, layout, stepData, `checks/schema`. Names: `trainerContext` (strip leading zeros; add suffixes such as `157H` to `bulbapedia-forms.json`).
-5. Fixtures, api report, docs, CHANGELOG, NOTICE, LICENSE-DATA, limitations; deslop; council.
+1. Join gaps: RS joins within its Level 50 or 100 section (anchors `Name50`/`Name100`); Emerald Gyarados page writes Frustration, pret Return (record a correction); Sword and Shield trainers with no page sets need `missing` (partial coverage). Names need `aliases.json` moves.
+2. Register `FACILITY_PAGES` in `BULBAPEDIA_PAGES`, add `Bulbapedia.facilityPages()`, and fixtures (`tests/history/bulbapedia.test.ts` filters ids).
+3. Per-file assembly, IVs, `index.json`, pipeline step using pret adapter (Crystal, Tents, Pyramid, Pike, apprentices, BDSP teams, Hall, Reverie, Restricted, Agency, HGSS trainer lists), layout, stepData, `checks/schema`.
+4. Api report, docs, CHANGELOG, NOTICE, LICENSE-DATA, limitations; deslop; council.
 
-Traps: Frontier III subpages already write 255. `Battle Pike` page: use `facilityBlocks` only. Maison Super is its own page. Battle Tent uses `lop/facility`. `(X)` titles redirect to `in Pokémon X`.
+Scripts and fetched pages (gitignored): `.cache/facility-research/` in worktree `t3-0522ba90-2e82ff5eb8653d7a`; run `bun .cache/facility-research/join.ts`.
 
-Read first: the decision ticket 029, `battleFacilitySets.ts`, `bulbapediaFacilityLists.ts`, `pretFacilities.ts`.
+Full suite: run `tests/gate` alone too; it is slow under load.
 
-No council round yet (0 of 5). No user questions or declined problems.
+Read first: decision ticket 029, `battleFacilityTrainers.ts`, `bulbapediaFacilityPages.ts`.
+
+No council round yet (0 of 5). User answers: one shell guard hold, Run it. No declined problems.
