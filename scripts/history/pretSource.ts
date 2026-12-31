@@ -62,6 +62,8 @@ export interface PretTable {
 export interface PretData extends PretContestData {
   repos: Record<PretRepo, { url: string; commit: string; readmeSha256: string; /** SHA-256 over the names and hashes of the files read, sorted. */ filesSha256: string }>;
   tables: Record<PretTableName, PretTable>;
+  /** The Pokédollar price of every item that has one, by the item's constant name in lower case without underscores. */
+  prices: Record<PretTableName, Record<string, number>>;
   /** The engine's constant for a new Pokémon's friendship in Generation 2. Every species holds it: the base data has no friendship byte. */
   baseHappiness: { gold: number; crystal: number };
   /** The two rolls of the wild held item rule, as the engine's compare values: the chance of holding nothing, and the chance of the second item among those that hold one, both in percent. */
@@ -336,6 +338,44 @@ export function decodeGen3(files: PretFiles, name: 'e' | 'fr'): PretTable {
   return table;
 }
 
+const priced = (rows: Iterable<readonly [string, number]>, where: string): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const [name, price] of rows) if (price > 0) out[name.toLowerCase().replaceAll('_', '')] = price;
+  return Object.keys(out).length > 0 ? out : fail(where, 'holds no price');
+};
+
+/** Red and Blue: the price list in item order, each line named by its item, and the TM prices in thousands. */
+export function decodeGen1Prices(files: PretFiles): Record<string, number> {
+  const rows = (path: string, line: RegExp, unit: number) => [...files.text(path).matchAll(line)].map(m => [m[2]!, Number(m[1]) * unit] as const);
+  return priced([
+    ...rows('data/items/prices.asm', /^\s*bcd3 (\d+)\s*; (\w+)$/gm, 1),
+    ...rows('data/items/tm_prices.asm', /^\s*nybble (\d+)\s*; (TM\d+)$/gm, 1000),
+  ], 'pokered data/items/prices.asm');
+}
+
+/** Gold, Silver and Crystal: each item's attributes follow a comment naming it. A price written in hexadecimal marks an item that is never sold. */
+export function decodeGen2Prices(files: PretFiles, name: 'gold' | 'crystal'): Record<string, number> {
+  const path = 'data/items/attributes.asm';
+  return priced([...files.text(path).matchAll(/^; (\w+)\n\s*item_attribute (\d+),/gm)].map(m => [m[1]!, Number(m[2])] as const), `${PRET_REPO_OF[name]} ${path}`);
+}
+
+/** Emerald: the item array, keyed by item constant. */
+export function decodeEmeraldPrices(files: PretFiles): Record<string, number> {
+  const parts = files.text('src/data/items.h').split(/\.itemId\s*=\s*ITEM_(\w+),/);
+  const rows: [string, number][] = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const price = /\.price\s*=\s*(\d+),/.exec(parts[i + 1]!);
+    if (price) rows.push([parts[i]!, Number(price[1])]);
+  }
+  return priced(rows, 'pokeemerald src/data/items.h');
+}
+
+/** FireRed: the item list as JSON. */
+export function decodeFireRedPrices(files: PretFiles): Record<string, number> {
+  const { items } = JSON.parse(files.text('src/data/items.json')) as { items: { itemId: string; price: number }[] };
+  return priced(items.map(item => [item.itemId.replace(/^ITEM_/, ''), item.price] as const), 'pokefirered src/data/items.json');
+}
+
 /** The two rolls of the wild held item rule, read as the compare values of the engine's code. */
 export function decodeWildItemRule(core: string, where: string): { none: number; second: number } {
   const start = core.indexOf(".WildItem:");
@@ -376,6 +416,13 @@ export function extractPret(files: Readonly<Record<PretRepo, Readonly<Record<str
     contests: { e: decodeEmeraldContests(readers.pokeemerald.text('src/data/contest_moves.h'), moveNumbers), pt: platinum.contests },
     repos: Object.fromEntries(PRET_REPOS.map(repo => [repo, { url: PRET_PINS[repo].url, commit: pins[repo].commit, readmeSha256: readme[repo], filesSha256: readers[repo].digest() }])) as PretData['repos'],
     tables,
+    prices: {
+      rb: decodeGen1Prices(readers.pokered),
+      gold: decodeGen2Prices(readers.pokegold, 'gold'),
+      crystal: decodeGen2Prices(readers.pokecrystal, 'crystal'),
+      e: decodeEmeraldPrices(readers.pokeemerald),
+      fr: decodeFireRedPrices(readers.pokefirered),
+    },
     baseHappiness,
     wildItemRule,
   };
@@ -383,11 +430,11 @@ export function extractPret(files: Readonly<Record<PretRepo, Readonly<Record<str
 
 /** The directories and files each repository's sparse checkout reads. Nothing outside them is fetched. */
 export const PRET_PATHS: Readonly<Record<PretRepo, readonly string[]>> = {
-  pokered: ['/README.md', '/constants/pokedex_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/'],
-  pokegold: ['/README.md', '/constants/pokemon_constants.asm', '/constants/item_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/engine/battle/core.asm'],
-  pokecrystal: ['/README.md', '/constants/pokemon_constants.asm', '/constants/item_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/engine/battle/core.asm'],
-  pokeemerald: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h', '/include/constants/moves.h', '/src/berry.c', '/src/data/contest_moves.h'],
-  pokefirered: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h'],
+  pokered: ['/README.md', '/constants/pokedex_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/data/items/prices.asm', '/data/items/tm_prices.asm'],
+  pokegold: ['/README.md', '/constants/pokemon_constants.asm', '/constants/item_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/engine/battle/core.asm', '/data/items/attributes.asm'],
+  pokecrystal: ['/README.md', '/constants/pokemon_constants.asm', '/constants/item_constants.asm', '/constants/type_constants.asm', '/constants/pokemon_data_constants.asm', '/data/pokemon/base_stats.asm', '/data/pokemon/base_stats/', '/engine/battle/core.asm', '/data/items/attributes.asm'],
+  pokeemerald: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h', '/include/constants/moves.h', '/src/berry.c', '/src/data/contest_moves.h', '/src/data/items.h'],
+  pokefirered: ['/README.md', '/include/constants/species.h', '/include/constants/pokedex.h', '/include/constants/items.h', '/include/constants/abilities.h', '/include/constants/pokemon.h', '/src/data/pokemon/species_info.h', '/src/data/items.json'],
   pokeplatinum: ['/README.md', '/res/items/data/*_berry.json', '/res/moves/*/data.json', '/generated/moves.txt'],
 };
 
@@ -426,7 +473,7 @@ export async function clonePret(): Promise<PretData> {
   return extractPret(files);
 }
 
-const CACHE_KEY = `git sparse ${PRET_REPOS.map(repo => `${repo}@${PRET_PINS[repo].commit}`).join(' ')}`;
+const CACHE_KEY = `git sparse ${PRET_REPOS.map(repo => `${repo}@${PRET_PINS[repo].commit}`).join(' ')} prices`;
 
 export async function fetchPretSource(deps: PretDeps): Promise<{ value: PretData; fetchedAt: string }> {
   const entry = await deps.cache.get('pret', 'extract', CACHE_KEY, null, async () => JSON.stringify(await (deps.fetchPret ?? clonePret)()));

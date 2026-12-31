@@ -52,7 +52,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -195,6 +195,11 @@ export interface ItemHolder {
 export interface ItemsNamespace extends Lookup<Item, ItemRow, ItemId> {
     /** The wild holders of an item. On a view, only in the view's games. `[]` for none, `undefined` for an unknown item. */
     heldBy(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemHolder>[] | undefined>;
+    /**
+     * Where the item lies on the ground, by game and location. Gifts, purchases and berry trees are not rows, and a game without rows may still have the item lying somewhere.
+     * On a view, only in the view's games. `[]` for none, `undefined` for an unknown item.
+     */
+    pickups(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemPickup>[] | undefined>;
 }
 export interface LearnsetsNamespace {
     /** `undefined` for an unknown forme. */
@@ -437,7 +442,7 @@ export interface View {
     /** `heldItems` holds the rows of the view's games, or a missing marker where no game lists held items. */
     formes: ViewFormesNamespace;
     moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
-    items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy'>;
+    items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy' | 'pickups'>;
     abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
     types: ViewClosedSet<PokemonType, TypeId>;
     natures: ViewClosedSet<Nature, NatureId>;
@@ -459,6 +464,7 @@ export interface View {
     statRules: Dex['statRules'];
     battleRules: Dex['battleRules'];
     trainers: Dex['trainers'];
+    shops: Dex['shops'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -536,6 +542,14 @@ export interface Dex {
     /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
     battleRules: {
         get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined>;
+    };
+    /**
+     * `shops/`: what the shops of each game sell, read on the first call. `list` gives each shop without its stock and `get` one shop. A shop table lists what Bulbapedia's
+     * page does, so a game without a shop here may still have one. A view gives the shops of its games.
+     */
+    shops: {
+        get(shopId: string, options?: CallOptions): Promise<DeepReadonly<Shop> | undefined>;
+        list(options?: CallOptions): Promise<readonly DeepReadonly<ShopIndexRow>[]>;
     };
     /**
      * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
@@ -683,7 +697,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -986,6 +1000,13 @@ export declare function splitFolder<Row extends {
     get(id: string, signal?: AbortSignal): Promise<Rec | undefined>;
 };
 
+// ===== places.d.ts =====
+import type { Core } from './core.js';
+import type { Dex, ItemsNamespace } from './dex.js';
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildShopLookup(core: Core, scope?: readonly string[]): Dex['shops'];
+export declare function buildPickups(core: Core, scope?: readonly string[]): ItemsNamespace['pickups'];
+
 // ===== records.d.ts =====
 import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
 import type { Missing } from './missing.js';
@@ -1224,6 +1245,132 @@ export interface SpecialEncounter {
     titan?: true;
 }
 export type RaidKind = 'tera' | 'tera-event' | 'tera-seven-star' | 'max-raid' | 'max-raid-event' | 'crystal-den' | 'dynamax-adventure';
+/** What a shop takes. `pokedollar` is Pokémon money, `coin` Game Corner coins, `poke-coupon` Colosseum's Poké Coupons. */
+export type ShopCurrency = 'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon';
+/** When a shop sells a line. `other` says the page adds a condition that is not one of these; its words are not shipped. */
+export interface ShopCondition {
+    /**
+     * Gym badges needed.
+     * @source bulbapedia
+     */
+    badges?: number;
+    /**
+     * Island trials passed, in Alola.
+     * @source bulbapedia
+     */
+    trials?: number;
+    /**
+     * The game update that added the line.
+     * @source bulbapedia
+     */
+    gameVersion?: string;
+    /**
+     * Needs the National Pokédex.
+     * @source bulbapedia
+     */
+    nationalDex?: true;
+    /**
+     * Sold after the story.
+     * @source bulbapedia
+     */
+    postgame?: true;
+    /**
+     * The page adds a condition not listed here.
+     * @source bulbapedia
+     */
+    other?: true;
+}
+/** One thing a shop sells. */
+export interface ShopStock {
+    /**
+     * The item.
+     * @source bulbapedia
+     */
+    item: ItemId;
+    /**
+     * The price in `currency`.
+     * @source bulbapedia
+     */
+    price: number;
+    /**
+     * What it takes.
+     * @source bulbapedia
+     */
+    currency: ShopCurrency;
+    /**
+     * How many one purchase gives, where it is more than one.
+     * @source bulbapedia
+     */
+    quantity?: number;
+    /**
+     * How many the shop sells in all, where a source says.
+     * @source bulbapedia
+     */
+    limit?: number;
+    /**
+     * When the line is sold.
+     * @source bulbapedia
+     */
+    condition?: ShopCondition;
+}
+/** `shops/{shopId}.json`: one shop table of one place. IDs can change between releases. */
+export interface Shop {
+    /**
+     * The page's name and the table's place on it.
+     * @source bulbapedia
+     */
+    id: string;
+    /**
+     * The games whose shop it is. A game covers its DLC.
+     * @source bulbapedia
+     */
+    games: GameId[];
+    /**
+     * The location the shop is in. Absent for a shop that is in no pkdex location.
+     * @source bulbapedia
+     */
+    location?: LocationId;
+    /**
+     * The counter or building, where the page names one.
+     * @source bulbapedia
+     */
+    name?: string;
+    /**
+     * What it sells. The Colorful Screw prices are from za-textport.
+     * @source bulbapedia
+     */
+    stock: ShopStock[];
+}
+/** A row of `shops/index.json`: a shop without its stock. */
+export type ShopIndexRow = Omit<Shop, 'stock'>;
+/** A row of `indexes/item-pickups/{itemId}.json`: an item lying at a location in one game. Gifts, purchases and berry trees are not rows. */
+export interface ItemPickup {
+    /**
+     * The game.
+     * @source bulbapedia
+     */
+    game: GameId;
+    /**
+     * Where it lies.
+     * @source bulbapedia
+     */
+    location: LocationId;
+    /**
+     * The item.
+     * @source bulbapedia
+     */
+    item: ItemId;
+    /**
+     * How many lie there, where more than one.
+     * @source bulbapedia
+     */
+    count?: number;
+    /**
+     * Set for an item that cannot be seen.
+     * @source bulbapedia
+     */
+    hidden?: true;
+}
 /**
  * A row of `indexes/forme-raids/{formeId}.json`: one Pokémon a group battle can offer in one game. A row says nothing about when an event ran. Rows of kind `max-raid` and
  * `dynamax-adventure` overlap the `max-raid` and `dynamax-adventure` rows of the encounters, so do not add them up.
@@ -8359,6 +8506,7 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
     };
     items: {
         heldBy: (itemId: import("./records.js").ItemId, options?: CallOptions) => Promise<readonly import("./records.js").DeepReadonly<import("./dex.js").ItemHolder>[] | undefined>;
+        pickups: (itemId: import("./records.js").ItemId, options?: CallOptions) => Promise<readonly import("./records.js").DeepReadonly<import("./records.js").ItemPickup>[] | undefined>;
         get: (id: string, options?: CallOptions) => Promise<{
             presence: "present" | "unknown" | "absent" | "future";
             unobtainable?: true;

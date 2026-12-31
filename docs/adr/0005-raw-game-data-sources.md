@@ -572,3 +572,9 @@ The wild tables of X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ul
 ## Update 2026-12-30: trainer battles
 
 [Ticket 019 of the decision map](../../.plan/maps/restore-omitted-data/tickets/019-trainer-records.md) decides what ships. The trainer tables and team blocks of the Bulbapedia pages listed in `tables/trainer-pages.json` give class and character names, numbers and join keys, through the MediaWiki API. No page text is kept.
+
+## Update 2026-12-30: shops and items on the ground
+
+Shop tables and item lists are read from the Bulbapedia pages in `tables/place-pages.json`, names, numbers and join keys only. Row descriptions are read to tell a ground item from a gift and whether it is hidden, and are not kept. za-textport's `PriceColorfulScrew` is read, and is the stock of the Colorful Screw exchange where no page lists it.
+
+The item price tables of pokered, pokegold, pokecrystal, pokeemerald and pokefirered are read as a check, and pret's number ships where it differs from a shop table's. They price only the items a shop sells, so they fill nothing by themselves (see the [ticket 110](../../.plan/maps/all-generations/tickets/110-pret-item-prices.md) reasons above).

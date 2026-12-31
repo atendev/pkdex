@@ -1,5 +1,6 @@
 import { isId, type Core } from './core.js';
 import { buildTrainerLookup } from './trainers.js';
+import { buildShopLookup } from './places.js';
 import type { CallOptions, Dex, GameQuery, View } from './dex.js';
 import { buildDrops } from './drops.js';
 import { buildEncounters } from './encounters.js';
@@ -77,7 +78,7 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, eateries, statRules, battleRules, trainers: buildTrainerLookup(core, { group: group.id, games }),
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, eateries, statRules, battleRules, trainers: buildTrainerLookup(core, { group: group.id, games }), shops: buildShopLookup(core, games),
         learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,

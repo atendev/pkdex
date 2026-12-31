@@ -89,6 +89,8 @@ export interface ZaItemRow {
   price: number;
   /** The price in Mega Shards, a different currency. Not a Pokédollar price. */
   megaShard: number;
+  /** The price at the Colorful Screw exchange. 0 means the item is not exchanged there. */
+  colorfulScrew: number;
   /** 0-based TM number for a TM, -1 for any other item. */
   machine: number;
 }
@@ -211,6 +213,7 @@ export function extractZaTextport(files: Readonly<Record<string, string>>, commi
       id: int(row.Id, `${where}.Id`, 1),
       price: int(row.Price, `${where}.Price`, 0, 9_999_999),
       megaShard: int(row.PriceMegaShard, `${where}.PriceMegaShard`, 0, 9_999_999),
+      colorfulScrew: int(row.PriceColorfulScrew, `${where}.PriceColorfulScrew`, 0, 9_999_999),
       machine: int(row.MachineIndex, `${where}.MachineIndex`, -1, 999),
     });
   }
@@ -269,7 +272,7 @@ export async function cloneZaTextport(): Promise<ZaTextportData> {
 }
 
 export async function fetchZaTextportSource(deps: ZaTextportDeps): Promise<{ value: ZaTextportData; fetchedAt: string }> {
-  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v5`, null, async () =>
+  const entry = await deps.cache.get('zatextport', 'extract', `git show ${ZA_TEXTPORT_REPO_URL} ${ZA_TEXTPORT_COMMIT} ${ZA_TEXTPORT_FILES.join(' ')} v6`, null, async () =>
     JSON.stringify(await (deps.fetchZaTextport ?? cloneZaTextport)()),
   );
   const value = JSON.parse(entry.body) as ZaTextportData;

@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
@@ -113,6 +113,11 @@ export interface ItemHolder {
 export interface ItemsNamespace extends Lookup<Item, ItemRow, ItemId> {
   /** The wild holders of an item. On a view, only in the view's games. `[]` for none, `undefined` for an unknown item. */
   heldBy(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemHolder>[] | undefined>;
+  /**
+   * Where the item lies on the ground, by game and location. Gifts, purchases and berry trees are not rows, and a game without rows may still have the item lying somewhere.
+   * On a view, only in the view's games. `[]` for none, `undefined` for an unknown item.
+   */
+  pickups(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemPickup>[] | undefined>;
 }
 
 export interface LearnsetsNamespace {
@@ -357,7 +362,7 @@ export interface View {
   /** `heldItems` holds the rows of the view's games, or a missing marker where no game lists held items. */
   formes: ViewFormesNamespace;
   moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
-  items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy'>;
+  items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy' | 'pickups'>;
   abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
   types: ViewClosedSet<PokemonType, TypeId>;
   natures: ViewClosedSet<Nature, NatureId>;
@@ -379,6 +384,7 @@ export interface View {
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
   trainers: Dex['trainers'];
+  shops: Dex['shops'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;
@@ -450,6 +456,14 @@ export interface Dex {
   statRules: { get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined> };
   /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
   battleRules: { get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined> };
+  /**
+   * `shops/`: what the shops of each game sell, read on the first call. `list` gives each shop without its stock and `get` one shop. A shop table lists what Bulbapedia's
+   * page does, so a game without a shop here may still have one. A view gives the shops of its games.
+   */
+  shops: {
+    get(shopId: string, options?: CallOptions): Promise<DeepReadonly<Shop> | undefined>;
+    list(options?: CallOptions): Promise<readonly DeepReadonly<ShopIndexRow>[]>;
+  };
   /**
    * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
    * A version group without trainers, and a view of another version group, gives `[]` or `undefined`.

@@ -23,10 +23,12 @@ import { buildEateries } from '@build/eateries';
 import { buildAliases } from './aliases';
 import { buildTrainers, trainerContext, type TrainerFacilities } from '@build/trainerBattles';
 import type { TrainerIds } from '@build/trainers';
+import { buildPlaces, type PlaceTables } from '@build/places';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
 import { checkPretBerries, checkPretContests } from '../history/pretContests';
+import { PRET_TABLES } from '../history/pretSource';
 import yieldCorrections from '../../tables/berry-yield-corrections.json';
 import { buildTypes } from '@build/types';
 import { buildPokedexes, CoverageTableSchema as PokedexCoverageTableSchema } from '@build/pokedex';
@@ -60,7 +62,7 @@ import { championsModPp, pkmnMoveEffects } from '../history/settleMoves';
 import { buildAbilityHistory } from '../history/abilityOverlays';
 import { addNameHistory } from '../history/nameOverlays';
 import { buildItemHistory } from '../history/itemOverlays';
-import type { BuySource } from '../history/settlePrices';
+import type { BuySource, PriceSources } from '../history/settlePrices';
 import { buildFormeHistory } from '../history/formeOverlays';
 import { abilitiesMechanics, checkMechanics, mechanicStates, MechanicsTableSchema } from '../checks/mechanics';
 import { checkChampionsLearnsets, checkReleaseOrder } from '../checks/presence';
@@ -88,7 +90,7 @@ import { buildBdspEncounters } from '../history/bdspEncounters';
 import { Bulbapedia } from '../history/bulbapedia';
 import { hyperBerryPrices, materialPrices } from '../history/bulbapediaPrices';
 import { buildShadowPokemon } from '../build/shadowPokemon';
-import { AbilityMapSchema as PretAbilityMapSchema, checkPret, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
+import { AbilityMapSchema as PretAbilityMapSchema, checkPret, PRET_GROUP, FormeMapSchema as PretFormeMapSchema, ItemMapSchema as PretItemMapSchema, Pret } from '../history/pret';
 import { PKMN_MODS } from '../history/mods';
 import { createVerdict } from '../presence/sources';
 import type { ModLearnsetTable } from '@build/championsMod';
@@ -996,7 +998,7 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'history',
-    inputs: ['rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'almars', 'pret', 'serebii', 'bulbapedia', 'itemSnapshots', 'rawItemPrices'],
+    inputs: ['shopPrices', 'rawGames', 'rawSpecies', 'rawMoveValues', 'rawMoveChanges', 'rawPokemonTraits', 'rawStatPast', 'rawTypePast', 'rawAbilityPast', 'rawEfficacy', 'rawEfficacyPast', 'rawShowdownMod', 'zaTextport', 'pkhex', 'xdCode', 'presence', 'mechanicsTable', 'moveSnapshots', 'formeSnapshots', 'speciesSnapshots', 'typeSnapshots', 'abilitySnapshots', 'presenceComparisons', 'shadowComparisons', 'pretComparisons', 'almars', 'pret', 'serebii', 'bulbapedia', 'itemSnapshots', 'rawItemPrices'],
     outputs: ['history', 'historySnapshot', 'historyGranularity', 'historyFindings', 'arceusVetoes'],
     async run(bag) {
       const devices = new SimulatorDevices(DeviceTableSchema.parse(await loadJson('tables/simulator-devices.json')).entries);
@@ -1035,7 +1037,7 @@ export const STEPS: readonly Step[] = [
         unreleasedHidden: await loadExceptions('unreleased-hidden', repoFile('exceptions').pathname),
         devices,
         targets,
-        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: { ...materialPrices(bag.bulbapedia), ...hyperBerryPrices(bag.bulbapedia.berryPages()) } },
+        prices: { items: bag.itemSnapshots, rows: bag.rawItemPrices, sources: buyPriceSources(bag.zaTextport, bag.almars), fills: priceFills(bag.shopPrices, materialPrices(bag.bulbapedia), hyperBerryPrices(bag.bulbapedia.berryPages())) },
       });
       const findings = [
         ...checkConflictEntries(conflicts, new Set(historyGroups(games).keys())),
@@ -1255,6 +1257,29 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'places',
+    inputs: ['itemSnapshots', 'locations', 'versionGroupSnapshots', 'bulbapedia', 'zaTextport', 'rawPret'],
+    outputs: ['shops', 'itemPickups', 'shopPrices', 'placeFindings'],
+    async run(bag) {
+      const built = buildPlaces({
+        pages: bag.bulbapedia.placePages(),
+        tables: await loadJson('tables/place-pages.json') as PlaceTables,
+        locations: bag.locations,
+        items: new Set(Object.keys(bag.itemSnapshots)),
+        aliases: buildAliases({ moves: {}, abilities: {}, items: bag.itemSnapshots }, {}).items ?? {},
+        versionGroups: bag.versionGroupSnapshots,
+        screws: bag.zaTextport.colorfulScrews(),
+        pret: Object.fromEntries(PRET_TABLES.map(table => [PRET_GROUP[table].group, bag.rawPret.prices[table]])),
+      });
+      return {
+        shops: built.shops,
+        itemPickups: built.pickups,
+        shopPrices: built.prices,
+        placeFindings: Object.entries(built.leftovers).map(([message, count]) => ({ severity: 'report' as const, check: 'place-leftovers', message: `${message} (${count})` })),
+      };
+    },
+  }),
+  step({
     name: 'items-history',
     inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
     outputs: ['items'],
@@ -1271,6 +1296,13 @@ export const STEPS: readonly Step[] = [
 /** Gives each record that `values` names the field `key`. */
 function attach<R, K extends string, V>(records: Record<string, R>, key: K, values: Readonly<Record<string, V>>): Record<string, R & { [P in K]?: V }> {
   return Object.fromEntries(Object.entries(records).map(([id, record]) => [id, values[id] ? { ...record, [key]: values[id] } : record])) as Record<string, R & { [P in K]?: V }>;
+}
+
+/** The prices no other source gives, by version group and item id: the shops', then the material and Hyper Berry pages'. */
+function priceFills(...fills: PriceSources['fills'][]): PriceSources['fills'] {
+  const out: Record<string, PriceSources['fills'][string]> = {};
+  for (const fill of fills) for (const [group, prices] of Object.entries(fill)) out[group] = { ...out[group], ...prices };
+  return out;
 }
 
 /** The raw tables that price items, each for the version groups it describes. */
@@ -1301,6 +1333,8 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   formeWildPlaces: 'forme-wild-places.json',
   undergroundLevels: 'underground-levels.json',
   formeSpecialEncounters: 'forme-special-encounters.json',
+  shops: 'shops.json',
+  itemPickups: 'item-pickups.json',
   formeRaids: 'forme-raids.json',
   formeEventOutbreaks: 'forme-event-outbreaks.json',
   formeDrops: 'forme-drops.json',

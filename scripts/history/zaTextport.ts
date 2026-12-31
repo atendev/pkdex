@@ -161,6 +161,11 @@ export class ZaTextport {
     return row === undefined ? undefined : row.price > 0 ? row.price : null;
   }
 
+  /** The price of every item of the Colorful Screw exchange, by item id. */
+  colorfulScrews(): Record<string, number> {
+    return Object.fromEntries([...this.itemRows].flatMap(([id, row]) => (row.colorfulScrew > 0 ? [[id, row.colorfulScrew] as const] : [])));
+  }
+
   /** The number of every move with a row, in order. */
   moveNumbers(): number[] {
     return [...this.moveRows.keys()];

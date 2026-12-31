@@ -36,7 +36,21 @@ describe('settlePrices', () => {
     expect(settled([price('xd', 1200, 600)], [], fills)).toMatchObject({ source: 'pokeapi' });
   });
 
+  test('a fill gives the buy price a PokeAPI row lacks', () => {
+    expect(settled([price('xd', null, 600)], [], { xd: { 'ultra-ball': { buy: 1200 } } })).toEqual({ value: { buy: 1200, sell: 600 }, source: 'bulbapedia' });
+  });
+
   test('an item nothing prices has no entry', () => {
     expect(settle([price('xd', 1200, null)], [table(null)]).values).toEqual({});
+  });
+});
+
+describe('a DLC group', () => {
+  const dlc = (rows: RawItemPrice[], fills = {}) => settlePrices({ items, rows, sources: [], fills }, ['sword-shield', 'the-isle-of-armor']).values['ultra-ball']!['the-isle-of-armor']?.price;
+
+  test('takes its base game\'s price, and a price of its own shop first', () => {
+    const base = [price('sword-shield', 800, 400)];
+    expect(dlc(base)).toMatchObject({ value: { buy: 800, sell: 400 } });
+    expect(dlc(base, { 'the-isle-of-armor': { 'ultra-ball': { buy: 700 } } })).toMatchObject({ value: { buy: 700 } });
   });
 });
