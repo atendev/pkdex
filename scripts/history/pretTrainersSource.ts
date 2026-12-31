@@ -196,9 +196,9 @@ const gen3Ai = (text: string, where: string): string[] => {
   return trimmed.split('|').map(t => GEN3_AI_NAMES[bare(t, 'AI_SCRIPT')] ?? fail(where, `unknown AI flag ${t}`));
 };
 
-/** `{...}` blocks and their fields, one level of braces inside. */
+/** `{...}` blocks and their fields, one level of braces inside. pokeruby lists a member's moves without braces. */
 const initializers = (text: string): Map<string, string>[] =>
-  [...text.matchAll(/\{((?:[^{}]|\{[^{}]*\})*)\}/g)].map(m => new Map([...m[1]!.matchAll(/\.(\w+)\s*=\s*(\{[^{}]*\}|[^,\n]+)/g)].map(f => [f[1]!, f[2]!.trim()])));
+  [...text.matchAll(/\{((?:[^{}]|\{[^{}]*\})*)\}/g)].map(m => new Map([...m[1]!.matchAll(/\.(\w+)\s*=\s*(\{[^{}]*\}|MOVE_\w+(?:[ \t]*,[ \t]*MOVE_\w+)*|[^,\n]+)/g)].map(f => [f[1]!, f[2]!.trim()])));
 
 const list = (text: string | undefined): string[] => (text ?? '').replace(/^\{|\}$/g, '').split(',').map(s => s.trim()).filter(Boolean);
 
@@ -319,7 +319,7 @@ export async function clonePretTrainers(): Promise<PretTrainerData> {
   return Object.fromEntries(await Promise.all(PRET_TRAINER_REPOS.map(async repo => [repo, await cloneRepo(repo)] as const))) as PretTrainerData;
 }
 
-const CACHE_KEY = `git sparse ${PRET_TRAINER_REPOS.map(repo => `${repo}@${PRET_TRAINER_PINS[repo]}`).join(' ')} v1`;
+const CACHE_KEY = `git sparse ${PRET_TRAINER_REPOS.map(repo => `${repo}@${PRET_TRAINER_PINS[repo]}`).join(' ')} v2`;
 
 export async function fetchPretTrainers(deps: { cache: SourceCache; fetch?: () => Promise<PretTrainerData> }): Promise<{ value: PretTrainerData; fetchedAt: string }> {
   const entry = await deps.cache.get('prettrainers', 'extract', CACHE_KEY, null, async () => JSON.stringify(await (deps.fetch ?? clonePretTrainers)()));

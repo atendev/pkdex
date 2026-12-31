@@ -2828,6 +2828,11 @@ export interface Game extends Keyed {
    * @source curated:tables/held-item-coverage.json
    */
   heldItemCoverage: { status: HeldItemCoverage; notes?: { note: string; cite: string }[] };
+  /**
+   * How much of the game's trainer battles `dex.trainers` holds. `present` means the game's own trainer table is read. `partial` means battles can be missing or lack values. `none` means the dataset has no battle for the game.
+   * @source curated:tables/trainer-coverage.json
+   */
+  trainerCoverage: { status: 'none' | 'partial' | 'present' };
 }
 
 /** How far the sources reach for one kind of entity in a version group. Entities a source does not reach read `unknown`. */

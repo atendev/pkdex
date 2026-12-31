@@ -3,14 +3,14 @@
     "@pkmn/data": "0.11.2",
     "@pkmn/dex": "0.11.2",
     "@pkmn/dex-types": "0.11.2",
-    "@pkmn/mods": "0.11.2",
+    "@pkmn/mods": "0.11.3",
     "@pkmn/sets": "8.0.0",
     "@pkmn/sim": "0.11.2",
     "@pkmn/streams": "1.1.0",
     "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "meta": {
       "hash": "8ad646541e6b13fd4a51734ea7444bfd4da224be",
       "deployDate": "1797135913"
@@ -202,11 +202,143 @@
       "scripts.ts": "af15b3edab448225161ebe4ccc0425059daaeeea8e63f22785ef015a86c4fa6a"
     }
   },
-  "showdownCompetitive": null,
+  "showdownCompetitive": {
+    "repo": "https://github.com/smogon/pokemon-showdown.git",
+    "commit": "3d04c821e98f0eb57591433cd517e0a25963319e",
+    "asOf": "2026-12-24",
+    "fetched": "2026-12-31",
+    "files": {
+      "config/formats.ts": "dd1b545984acfd34bd2a09e096c0165073fe0bd2a247d0723bdc8a5a9411c51b",
+      "data/abilities.ts": "f254a559224412c9a46fccb6ee4d18afe31ead87245e8a474552b23a982bf0c3",
+      "data/formats-data.ts": "52064150ad8a91cc228777733f1c136a4e572e492316e004695739c21ad7d0c0",
+      "data/mods/champions/formats-data.ts": "2bea6dacdd053681002c12d147b56be1394e3f4ea3e33f96f6c4de684fabb5bf",
+      "data/mods/champions/scripts.ts": "9271e6fdbbc66adeb6c0ae3e449b0b6e2542f50ddb97c3f6389059abc6d373ae",
+      "data/mods/championsregmb/formats-data.ts": "c8157a2d0c8e12ba17977166da58fe717f49624159d8b7387c17f00ba2ddec59",
+      "data/mods/championsregmb/scripts.ts": "efebc59baa78aa99cf6d98d7bf572b8141abbff804d1f9f6d17b77de479b0919",
+      "data/mods/gen1/formats-data.ts": "e8ad36b59f853e7dccfd61b1bd15ad0baa72fb374f18255737198057fea8227b",
+      "data/mods/gen1/pokedex.ts": "ac05fc45df4674aaf4e4fdf70dbc468f6448680c47de85934feba85640548853",
+      "data/mods/gen1/scripts.ts": "e3bf6154d05e21a19a3a31339176d969a387b36a76aeedfac0f6eb2f191734d8",
+      "data/mods/gen1stadium/formats-data.ts": "be19859d65a7900b9c8b9ff4b104f2a3fb93a3c1897b6345c5bc10cd1451d2ef",
+      "data/mods/gen1stadium/scripts.ts": "5d7f65fccc5088734e90cd0d382ebfa12dc44c168470c075a925c6ba6c750a0b",
+      "data/mods/gen2/formats-data.ts": "8d5a96441c0c3d841a4dc1ba9cc8b85ec98bc5b2e7fd1db226c8ef18510aa0d0",
+      "data/mods/gen2/pokedex.ts": "93b42665a92f2e2916cd99661cc0343b7d54388d141b41969e194c18f7e10717",
+      "data/mods/gen2/scripts.ts": "b0c7683c840668d687d0ef8c4954db832932a82e18d6abf5564366498379ec4a",
+      "data/mods/gen3/abilities.ts": "6a68e72cb72a8880ce1ebbdb52e68b67e6dba376d163dd5af85acef509b50905",
+      "data/mods/gen3/formats-data.ts": "314873af8fb062623d7cf3f19334448fb30e265cc42a18908ef0d4b6385622d6",
+      "data/mods/gen3/scripts.ts": "be9767c5923bade43397f50b7a1d81155bb5a501aae3aeb607fddaf79db4e3ae",
+      "data/mods/gen3frlg/formats-data.ts": "1ae665be6b188854fa63f3c5bd7b80de37dd55d2c070370a47a79f5e40479f6a",
+      "data/mods/gen3frlg/scripts.ts": "e20d4063f7502392a583a09a0c4e1cb5f8e139f46a85dd7eb4c2d79b8e6eb1a1",
+      "data/mods/gen3rs/formats-data.ts": "248a3ee79f120b6bd18f883cf0cf108882a09143bcef69857c2b6cf98c1e3bba",
+      "data/mods/gen3rs/scripts.ts": "e20d4063f7502392a583a09a0c4e1cb5f8e139f46a85dd7eb4c2d79b8e6eb1a1",
+      "data/mods/gen4/abilities.ts": "37fdc098f17319b5292e942d98df29b7890e3243b96d7c7332050602180031a8",
+      "data/mods/gen4/formats-data.ts": "e15a234e996dc818a571ed13770b68c99e2b8710cf46a3592f95065fd89a04b7",
+      "data/mods/gen4/pokedex.ts": "8ee17d63fed6f5255e7ec531032e237a2a539782e013dbe013fc845a86d3d2d6",
+      "data/mods/gen4/scripts.ts": "733563db852d6f9c3828c6e12579853f232a9cf54d6e2e460655a9a8935732fe",
+      "data/mods/gen4pt/formats-data.ts": "538a7ca37297ae454f78719a2472acc2c181fc685da17d760eba2bc6e3083d6d",
+      "data/mods/gen4pt/scripts.ts": "57dfa54ce3d04d3ca1b94f73ab2719036f8d6688c69073cd18dd6076a30af7b1",
+      "data/mods/gen5/abilities.ts": "b0fa8dac88cbbde30d38eb7b8128af37baded1063f4dbec742061c0aee9059bb",
+      "data/mods/gen5/formats-data.ts": "3d565f603d95735f464bfebdf83b18f772fb5e6070b6abdeaf295bbbb3d330bc",
+      "data/mods/gen5/pokedex.ts": "ab262749c0ee90268aee92343a186597765daadb12373796aaebe0ab98d48b6f",
+      "data/mods/gen5/scripts.ts": "09274fa360b0c7bff0696d246291b3d9104f7696581d8bdc89bea0365c153905",
+      "data/mods/gen5bw1/formats-data.ts": "07f7dc3aa15bb6ecbeb0de93e0074953783d9090f146cfb5ef65a909b02a8ec0",
+      "data/mods/gen5bw1/pokedex.ts": "a9412b0363cbddae117cce06caa60f1998ecfdee310ad97037d25a29b546b072",
+      "data/mods/gen5bw1/scripts.ts": "6e04306991e023f76fc05bce8b866ead2be409cfc2589b2f0e3110ed5e52a4fb",
+      "data/mods/gen6/abilities.ts": "01dd91f133cf9ee0215b3a8b04a3418d26c0f9a380781fb4966e5d7f2808e5f9",
+      "data/mods/gen6/formats-data.ts": "8b4f2bed68fd6ae4de3d819020b785707dd73fbc0924f84ec980fd5280a00ba4",
+      "data/mods/gen6/pokedex.ts": "cf692e61ba60a9affd69e97f12b04b8b6a2d74103bd0ef0df6194bf2c0a19ce5",
+      "data/mods/gen6/scripts.ts": "4e791ab23b2771b9d7e9b6cd0bde3c5e88d9c5d392e8b6a6022fef2de1cb41c6",
+      "data/mods/gen6xy/formats-data.ts": "5ea2e70496c49b8c2f85c3f162c69e56305b92c5e3b42f781318c11dd4a374c4",
+      "data/mods/gen6xy/pokedex.ts": "a96757e62c6641cb5c80a8f878fef129544a16a9feb310491c7133959fdb4838",
+      "data/mods/gen6xy/scripts.ts": "c9ad62dcb68680f1bd9dc292a7c73cd211ded3580998cdfd5fa14a24a252b68b",
+      "data/mods/gen7/abilities.ts": "9f9928a6477e78f95dcc6c0bdca686f812cbe4571c034080d4c9ab2136b9e776",
+      "data/mods/gen7/formats-data.ts": "df62913eb6568ed6ac1e244bef3cf515aeef3c2dacf5e56cadb4df63bf6d83c9",
+      "data/mods/gen7/pokedex.ts": "243644f150123187c6941ae89a92f1be3d0ea7e128f22e759d5924b334ce529e",
+      "data/mods/gen7/scripts.ts": "94b6607d717e61492ab7e8ccf79e1d0580273c41939351e2fda975b6d7cc5f68",
+      "data/mods/gen7letsgo/formats-data.ts": "8ff393488117dc23f0331767012a85b4e026ac09a212abf5138eea524dd1d2fa",
+      "data/mods/gen7letsgo/pokedex.ts": "2ee388fba8680281c221621cf25878d366b3540af6341391ef11d8c3d6828616",
+      "data/mods/gen7letsgo/scripts.ts": "b420dae2416a13728e006c57ed37e1f2d314bbf52af1b5307a6af06e843b085b",
+      "data/mods/gen7sm/formats-data.ts": "f0fb93a3ed66280b09c35b0cf071e0ddb598a5906b24ac7c994654da9d90120a",
+      "data/mods/gen7sm/pokedex.ts": "daa40abd922e31c14fcb4b1e938154b51ad3e72a03860a4f8919245055e6f24f",
+      "data/mods/gen7sm/scripts.ts": "983467bf7a32b972c0c6297722fc299071cc96829a23c3739aecb644959b88b4",
+      "data/mods/gen8/abilities.ts": "da491e974abbc07c10267cd7ddd6713fea035be415c3d1e69c916d44b9f2ad51",
+      "data/mods/gen8/formats-data.ts": "fc25ea3c53b76548007679ef0c00af06f6cb06c8a1eecbda727b570b25356acb",
+      "data/mods/gen8/pokedex.ts": "ef0511011bb28806053e9993f6f466d011933054e7a2ed46c0c8ee2f0771c3a6",
+      "data/mods/gen8/scripts.ts": "485d3e8f42af1ec4e1703f3f953ec21f2adf6e2395eebc26906009135dc0dd99",
+      "data/mods/gen8bdsp/formats-data.ts": "fe8efd71c50851983e47992e746b09302575d29b3f9075b8afeaa0e4b876dc85",
+      "data/mods/gen8bdsp/pokedex.ts": "01c5fc272227100963b5e6c3e65130d69bc63d423a258676d7738640d0ee105a",
+      "data/mods/gen8bdsp/scripts.ts": "cd2df1a0f81b39cf22735a402d8ba633292e2c892c357706e31c5ceeb65a4565",
+      "data/mods/gen8dlc1/formats-data.ts": "8402ca25f5ef64e8595aea0e245e483eb64fb73a92a13e61b4fe75284afc84ff",
+      "data/mods/gen8dlc1/pokedex.ts": "4a6018f2b4f88fde2288c954d6090739dfa74d8943c655f1a8a432d636e9a338",
+      "data/mods/gen8dlc1/scripts.ts": "f80df3982008a3b29957ad137f20927ec19b966256cf1e4183b864d95c68b221",
+      "data/mods/gen9dlc1/formats-data.ts": "85415d582e8d61c0647169b6ce91cd8ae452dc14d83a12e0bc9b16898acd32c0",
+      "data/mods/gen9dlc1/pokedex.ts": "d60106e824c67a635c61de3a98db04d78e7101a8e684637ef88402955b288af9",
+      "data/mods/gen9dlc1/scripts.ts": "f25c7aa166ca23ef4540d5c1eab1934d863a97645f8617b5c0753e30ec8643e1",
+      "data/mods/gen9predlc/formats-data.ts": "612265636ef661dd65beab2244e39db3783b7afd362624aec86c142b96fa3318",
+      "data/mods/gen9predlc/pokedex.ts": "047c9967fdd6fdab3bcfa972a6e6b26edaeb3f8256a2647f8569627cfce670b3",
+      "data/mods/gen9predlc/scripts.ts": "a541ddf9b5a028725f8620e8c870024494fb6aae3395e50b578cec6e2d298594",
+      "data/random-battles/champions/doubles-sets.json": "72bba6245ffa647d2f094139c83dd727270ed7a90ad617f58a8a19bae138f4fa",
+      "data/random-battles/champions/rrr-sets.json": "65b55e59fcc2abe94f4b07539f5d15db4c3349f2c095417252edbbbd31539b9b",
+      "data/random-battles/champions/sets.json": "4b4fefd1569f5c0bcd246f35dd619e338642f0a2a6b2041e66bee3c94fc783aa",
+      "data/random-battles/gen1/data.json": "d6143d159e9484cc93babaedf15c80b3e3ddc973aff61fc4f1dbb2c3b2826fe0",
+      "data/random-battles/gen2/sets.json": "287c1859856644aef9cc527f0bc0fa1a22fc1aeadc50b81bec8a4b18701f4fbc",
+      "data/random-battles/gen3/sets.json": "cffa624ce30795754307b805a81ca65736c3de1416cd96dc6ff1c02c1cbfaa19",
+      "data/random-battles/gen4/sets.json": "ba083ee190302cd325d96b3db58935db106d73a7938cd5afc52588ffc6303f21",
+      "data/random-battles/gen5/sets.json": "215dde288e3f3a9db47059b70c2f59554d9897bdd233b0e0290876428aafea3a",
+      "data/random-battles/gen6/factory-sets.json": "bcb69ded4c797e77fa07bdbd7a2d93c002dbd4d212a582dddc7715219ec3fd43",
+      "data/random-battles/gen6/sets.json": "cda78efcb4063acaaded37af1ef20f2004d07dffd30102b4f05a0162acfda446",
+      "data/random-battles/gen7/bss-factory-sets.json": "7d4b010f47856cea4a6eb718e1d4770442e68582a126e6f4ea3332c1cc32b76c",
+      "data/random-battles/gen7/factory-sets.json": "8b8c38c2a48c1aa592c6fe116fe74f5c0d38ac57c0e0cd21fc2d3bed4c7e82e2",
+      "data/random-battles/gen7/sets.json": "d905342c0e61136d82b79fd8a4f59cf18a17998a91a9cceac47a994117e7f8cf",
+      "data/random-battles/gen7letsgo/data.json": "27479de12954230ff2c7f466cd4d193aeb641c58f29ee330451ba646b03f4aa0",
+      "data/random-battles/gen8/bss-factory-sets.json": "4d5b9c3d808b3f4912076db65c537268c1c4d0af2aed39545ecc86f9b273cb4e",
+      "data/random-battles/gen8/cap-1v1-sets.json": "2ec40da162cf613220241e622074de658a7894864d8a448793c9b6f08bc10f85",
+      "data/random-battles/gen8/factory-sets.json": "6527054c42f8b7cc2955ad2112df480e19ccd8d2e2cf13edf7b3e5b1bc7e8f9a",
+      "data/random-battles/gen8/sets.json": "8254444ea4063294b32e9aa666245d60e573fd470d4c9ed31815eac92b6dc047",
+      "data/random-battles/gen8bdsp/data.json": "e8448ef3edb43b83c482fe99a6153b1bd3b939475622fe0b969ce550def95fb5",
+      "data/random-battles/gen9/1v1-factory-sets.json": "9d8e8b671591ab6bb3f139ba41d0348d5566509f0aaf34b00ec28c3b0882bbd3",
+      "data/random-battles/gen9/bss-factory-sets.json": "2a64f212df1bc9ea1cbb75878bc92c812e0b76fc50441efa31a21167cca64d58",
+      "data/random-battles/gen9/doubles-sets.json": "7c4ccc98b0a4f155c54efc06d71c5109d11e6cf184c95e5421dee766e38785fe",
+      "data/random-battles/gen9/draft-factory-matchups.json": "ff921f92d12dc48421f91199b7d5d1907786d24186562658e013e5a8994313ab",
+      "data/random-battles/gen9/factory-sets.json": "301fe3c3c532d402aeb37ba930029dde513af0a0487fb76e9d842664f283b7d7",
+      "data/random-battles/gen9/sets.json": "365f8ff22fa6befd1afce7456309ceeb555601ff235933827d3d9691eba3fe49",
+      "data/random-battles/gen9baby/sets.json": "d2403642518aeb562e02fa3b025e2f37cf03373eff953b70d3ce87b41b0755b4",
+      "data/random-battles/gen9cap/sets.json": "d3537ac85ec65d1ef79b9c99f6f4608585369b8ab6f398d2d8b9a79e0a3fc644",
+      "data/random-battles/gen9ffa/sets.json": "72cfc9e99b5b3a23fe73ef7f94bfc53e0887b1946b8d62ae1561991e527aa875",
+      "data/rulesets.ts": "a9a92a0fef49cc77b57ce490de8d343a11afcf3bde43860ccc31b3905ebda5bb"
+    },
+    "tierMods": [
+      "champions",
+      "championsregmb",
+      "gen1",
+      "gen1stadium",
+      "gen2",
+      "gen3",
+      "gen3frlg",
+      "gen3rs",
+      "gen4",
+      "gen4pt",
+      "gen5",
+      "gen5bw1",
+      "gen6",
+      "gen6xy",
+      "gen7",
+      "gen7letsgo",
+      "gen7sm",
+      "gen8",
+      "gen8bdsp",
+      "gen8dlc1",
+      "gen8legends",
+      "gen9dlc1",
+      "gen9halloween",
+      "gen9legends",
+      "gen9predlc",
+      "gen9touhoumons"
+    ]
+  },
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -223,7 +355,7 @@
   "pkhex": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -264,18 +396,27 @@
   "pkhexWild": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
       "sha256": "ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2"
     },
     "files": {
+      "PKHeX.Core/Resources/legality/wild/Gen6/encounter_as.pkl": "76435b4e70befeefe3de53e5802731347290f2a5e22c48d8a2a144d702178dd9",
+      "PKHeX.Core/Resources/legality/wild/Gen6/encounter_or.pkl": "2de26987041c94c0e6723e7b7a7093c6d2f3f93283d8a2e51610077873b33fbc",
+      "PKHeX.Core/Resources/legality/wild/Gen6/encounter_x.pkl": "a11d8b246144c2aa32b904f0c5db17eff7183b785e5906d597ab6ca8056cc518",
+      "PKHeX.Core/Resources/legality/wild/Gen6/encounter_y.pkl": "1c835a3177865126c5220c3c07a9728be84549768aafa7cd3f04718398374ff5",
+      "PKHeX.Core/Resources/legality/wild/Gen7/encounter_mn.pkl": "21bd12790078fb6558a0c0edf0ec6cefcd577401c031955aee3c1649428f5331",
+      "PKHeX.Core/Resources/legality/wild/Gen7/encounter_sn.pkl": "fc1a6cf784db065391ac520ff767e0093fdf12433de41062c62f86aef650fb0a",
+      "PKHeX.Core/Resources/legality/wild/Gen7/encounter_um.pkl": "84e2fdb639fcacd0943d6799d666f226680ca5018d1eadda263f42ba3ef02a12",
+      "PKHeX.Core/Resources/legality/wild/Gen7/encounter_us.pkl": "801370ea612ddc0bd81fd6ac2ac8e2f5f44333086a9593c9bfc1937ccb713f40",
       "PKHeX.Core/Resources/legality/wild/Gen8/encounter_bd.pkl": "4fbb5138ff5aa26d0516d6a6dc10d4e3a544f566bf2c86387a2f36b287d615d0",
       "PKHeX.Core/Resources/legality/wild/Gen8/encounter_bd_underground.pkl": "395765916bde8fdf9a843a03ebaa2dd56df285920f86f2a126d05baaf6724ab0",
       "PKHeX.Core/Resources/legality/wild/Gen8/encounter_la.pkl": "e39f106cadafef463322ab3dc17dafec91684d981a1187cbc307a249af7d36a4",
       "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sp.pkl": "eb505102bfb6e26f361a7b6d0723ff82b4566b5f50ab2c26e99b62e837193abb",
       "PKHeX.Core/Resources/legality/wild/Gen8/encounter_sp_underground.pkl": "f23a620e310da8f4275ec6848d93d681fedd66ed97c8c4fad3f79596c593a164",
+      "PKHeX.Core/Resources/legality/wild/Gen9/encounter_fixed_paldea.pkl": "ab94f889b346e5dd4b6278846c8502d9b48afdc23dc7aaacdf57c6a42a93c45e",
       "PKHeX.Core/Resources/legality/wild/Gen9/encounter_hyperspace_za.pkl": "5a456effe2a40a338da6a84b2f3381caede5685f1a34a1c6d741aa39aa1ca693",
       "PKHeX.Core/Resources/legality/wild/Gen9/encounter_wild_paldea.pkl": "66f765e1249fd0ac8cbaf97be90905347f6ff4581368cf65ad5b8cd81c2aa831",
       "PKHeX.Core/Resources/legality/wild/Gen9/encounter_za.pkl": "38299970bf032893bff8b09f8f230a5b682ccbb8e57ef25ba281baabc8efdd2b"
@@ -284,7 +425,7 @@
   "pkhexSpecial": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -327,7 +468,7 @@
   "pkhexRaids": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -355,7 +496,7 @@
   "pkhexEvent": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -402,7 +543,7 @@
   "pokeapiCsv": {
     "repo": "https://github.com/PokeAPI/pokeapi.git",
     "commit": "acf7a9d3a061c6865648e8dc6ce970ae664962fc",
-    "fetched": "2026-12-30",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "BSD-3-Clause",
       "file": "LICENSE.md",
@@ -447,10 +588,10 @@
     }
   },
   "pret": {
-    "fetched": "2026-12-10",
+    "fetched": "2026-12-31",
     "license": {
       "spdx": "none",
-      "note": "No licence file in any of the five repositories at the pins. Only numeric facts are read."
+      "note": "No licence file in any of the six repositories at the pins. Only numeric facts are read."
     },
     "repos": {
       "pokecrystal": {
@@ -463,7 +604,7 @@
         "repo": "https://github.com/pret/pokeemerald.git",
         "commit": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
         "readmeSha256": "5ed60cb1aaa9ec6f7c01bea7f166a8208d287799d566dec550d2ed5d067426dd",
-        "filesSha256": "a6bdd82632a253ba6c73aaf8543196eac788638ff49a40e97fd12c6e077c282a"
+        "filesSha256": "3730cd4a135e17307341acab89e2705e81433ce04c79f2e4f2c4f87360cb3c32"
       },
       "pokefirered": {
         "repo": "https://github.com/pret/pokefirered.git",
@@ -477,12 +618,91 @@
         "readmeSha256": "3eea4c3d473423751b7b173cacef300fe1b418fbd8572e1d2a097d7447aafaf2",
         "filesSha256": "53d510d631ba80542620bd167b77836f32844c85588d53fd2adad428da678d98"
       },
+      "pokeplatinum": {
+        "repo": "https://github.com/pret/pokeplatinum.git",
+        "commit": "e57ce1b02786345c7f8f21adde44befb5820a96d",
+        "readmeSha256": "bc566a8fe093c14d9a5b0fffa7f5c22a7917250926e8c51425297c09b5e57001",
+        "filesSha256": "b18f39ff19def410e40f3e9f43cc0392dfd7c3f1b0cf44995e2689c47f16d435"
+      },
       "pokered": {
         "repo": "https://github.com/pret/pokered.git",
         "commit": "1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7",
         "readmeSha256": "84a3c89fc54d7e5bedf8f2c8b61a6c4a9efccde611de2235f626dc43c347d243",
         "filesSha256": "81b25589d562eaa28563be43e417c650fd53e767c434b70842681105e19037eb"
       }
+    }
+  },
+  "pretTrainers": {
+    "fetched": "2026-12-31",
+    "license": {
+      "spdx": "none",
+      "note": "No licence file in the root of any of the ten repositories at the pins. Only numeric facts and join keys are read."
+    },
+    "repos": {
+      "pokecrystal": {
+        "repo": "https://github.com/pret/pokecrystal.git",
+        "commit": "cd787f948bdf0d9b3ecf63912e98511fe5c96d66",
+        "filesSha256": "f08cc376c60db179867fa85af8020f84e12f346e36dd647ec47341b66c07898d"
+      },
+      "pokediamond": {
+        "repo": "https://github.com/pret/pokediamond.git",
+        "commit": "b623abef1b4dfe204ca50aab42447ac00c134290",
+        "filesSha256": "367683802d8284ff5f254a45cdeaa820249ffa26cfd5e9a2efbab97ba5707ee8"
+      },
+      "pokeemerald": {
+        "repo": "https://github.com/pret/pokeemerald.git",
+        "commit": "d2e25d26edb99e4341377c8c42af1c41e452a635",
+        "filesSha256": "0b3a7da74bf340a7bca03e971306287d52af7a5edf64ea74447062ef265636da"
+      },
+      "pokefirered": {
+        "repo": "https://github.com/pret/pokefirered.git",
+        "commit": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+        "filesSha256": "e7108c70eb29a80ae420337a94a35d4f29cc536f0bfee5df891ae81ccd6b32c4"
+      },
+      "pokegold": {
+        "repo": "https://github.com/pret/pokegold.git",
+        "commit": "d82abcc4064b6b6718eb6f6cd9b837217815adc3",
+        "filesSha256": "52726235b30a4dabce4b1345e1dd749e0f4993753478a636f19427dcb891e4be"
+      },
+      "pokeheartgold": {
+        "repo": "https://github.com/pret/pokeheartgold.git",
+        "commit": "8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa",
+        "filesSha256": "f1df482496d8fbb3c670a3ff6680a49a7fbc16b12260b1833c9cbe50c9030b9b"
+      },
+      "pokeplatinum": {
+        "repo": "https://github.com/pret/pokeplatinum.git",
+        "commit": "e57ce1b02786345c7f8f21adde44befb5820a96d",
+        "filesSha256": "31e6700e2c85d5a6488704be141d710e1a9bcd1028d47ed662e630827663705d"
+      },
+      "pokered": {
+        "repo": "https://github.com/pret/pokered.git",
+        "commit": "fb444ff0ae97dd6f020243b053e8ac42eb5878a5",
+        "filesSha256": "4162d184e89ffad63a276a059bf9d9a400e935f6f8f1040638e378a129ccc65d"
+      },
+      "pokeruby": {
+        "repo": "https://github.com/pret/pokeruby.git",
+        "commit": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
+        "filesSha256": "af06579d2279d8688d20455bc717df7c87340b76e05d68442c7021567f60d439"
+      },
+      "pokeyellow": {
+        "repo": "https://github.com/pret/pokeyellow.git",
+        "commit": "30b5c7d30456ec4af493b3a4b5d1bb870472b1fa",
+        "filesSha256": "73f5aba5aebd8599ba80add0fadd105adbbab7020509ac63615dc289c796b68f"
+      }
+    }
+  },
+  "zaTrainers": {
+    "repo": "https://github.com/projectpokemon/za-textport.git",
+    "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
+    "fetched": "2026-12-31",
+    "license": {
+      "spdx": "MIT",
+      "file": "LICENSE",
+      "sha256": "fa9752faf13f9b30cccf71d0a80e4e897ace013d1653ca61a6e5d04c9ba96cf7"
+    },
+    "files": {
+      "Raw/personal_array.json": "55a2416a41f993380e65e575421c4f3d7b235b681f9f1ea33ccb643165c347fa",
+      "Raw/trdata_array.json": "a8a4ef35cb23341e9c63f2bcc08a4f19e0c61b7ea419f906741a834107a1af70"
     }
   },
   "almars": {
@@ -570,7 +790,7 @@
   "serebiiGifts": {
     "site": "https://www.serebii.net",
     "path": "/pokemonchampions/giftpokemon.shtml",
-    "retrieved": "2026-12-30",
+    "retrieved": "2026-12-31",
     "sha256": "4d8c7522c5ba4a2017b6979097497f9dc9bc9fcde04b2d46bcf1d20537f7d658"
   },
   "cookingChecks": {
@@ -586,7 +806,7 @@
       "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
       "file": "PKHeX.Core/Saves/Substructures/Gen9/ZA/DonutPocket9a.cs"
     },
-    "retrieved": "2026-12-30",
+    "retrieved": "2026-12-31",
     "sha256": {
       "sandwichTexts": "9ad83df16618cfc8b496ec98d78c246f4574e18a59d61ef3148b1f77a1757a68",
       "curryTexts": "ff220ffe49932ac3da6bc4c44b527059d09245738d67b89f35330f9e0dd6f39c",
@@ -602,7 +822,7 @@
         "/legendsz-a/cafes.shtml"
       ]
     },
-    "retrieved": "2026-12-30",
+    "retrieved": "2026-12-31",
     "sha256": {
       "meals": "742655df5ca8e39fbb601dee8eff19b699ad20b2207ef9c5d298e29e86a17721",
       "cafes": "3c6442dee59ba2d17a73c2a476f0dea661125499021e1172107c94bb3ae06494"
@@ -611,7 +831,7 @@
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
-    "retrieved": "2026-12-30",
+    "retrieved": "2026-12-31",
     "license": {
       "spdx": "CC-BY-NC-SA-2.5",
       "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
@@ -627,6 +847,16 @@
         "revision": 4614232,
         "sha256": "2e386accf7542e831b8bb6bdddc8528cdb62ff4738ccfc8aab70a99dd51ccd2f"
       },
+      "alola-cafe-items": {
+        "title": "Sweet Heart",
+        "revision": 4694873,
+        "sha256": "4b427f1676be7b1671b8dbdc09a637c100107929502aeeb2088ee8d353818d35"
+      },
+      "alola-cafes": {
+        "title": "Pokémon Center Café",
+        "revision": 4608794,
+        "sha256": "abaf806ed06df0c098efe4ec4331aa440010c2ef714ae1a8c0bbf1d0b521ad46"
+      },
       "arceus-farm": {
         "title": "Jubilife Village",
         "revision": 4673670,
@@ -640,12 +870,12 @@
       "bdsp-big-bluff-cavern": {
         "title": "Big Bluff Cavern",
         "revision": 4668215,
-        "sha256": "f1377be81561264f6aa453714288a4a6856d995dfd1146eba5ec4d7640beca71"
+        "sha256": "01a837ba06351c5c4611238888be9fb5649b66b98e98f87f9cb7eb37ebade6b4"
       },
       "bdsp-bogsunk-cavern": {
         "title": "Bogsunk Cavern",
         "revision": 4668217,
-        "sha256": "4536d6191ada852733aa2ca86c9437d1c8e83a51f3a2bb34d167668c7bfa2f31"
+        "sha256": "a8e503dc8af348a8c15c3e77ac621cd0c975d6e06bb96d8e154a24660bb35a91"
       },
       "bdsp-canalave-city": {
         "title": "Canalave City",
@@ -660,7 +890,7 @@
       "bdsp-dazzling-cave": {
         "title": "Dazzling Cave",
         "revision": 4668225,
-        "sha256": "d844ccc46ab7bbcabb7dbbdc286369ee66cbd8d00f2eb42330e6b1d76753ff5d"
+        "sha256": "15b2b3adabd5c4904d83858eda96d5326356ad00f6717485ae7610f2d26751f5"
       },
       "bdsp-eterna-city": {
         "title": "Eterna City",
@@ -685,7 +915,7 @@
       "bdsp-fountainspring-cave": {
         "title": "Fountainspring Cave",
         "revision": 4666439,
-        "sha256": "332771d001eff25d059b3ffbd28955cd7d02b5c869f3354352379a2ad16f0a5b"
+        "sha256": "43d18eb3f6c93e373e70d7825b3e1168efbce669c599ccaa6c4b2d5a2da20650"
       },
       "bdsp-fuego-ironworks": {
         "title": "Fuego Ironworks",
@@ -695,12 +925,12 @@
       "bdsp-glacial-cavern": {
         "title": "Glacial Cavern",
         "revision": 4668219,
-        "sha256": "1ad0f50efcda5c64963bbe0b22d674cd1154c85662fe64a4679321ac63a57e54"
+        "sha256": "0e09bd99bd66386046e970d252fb3c735aed83fcc0d21a68204f89b708fde04a"
       },
       "bdsp-grassland-cave": {
         "title": "Grassland Cave",
         "revision": 4668201,
-        "sha256": "ecf4adc35911f42c759cd277857596e57af505f382ad308d6da1a34fcdab9bb1"
+        "sha256": "6f78c5a146e12becf8a0be5ec20f4d85d1d6f05fe3fa2ab715b0e0b3564a810c"
       },
       "bdsp-great-marsh": {
         "title": "Great Marsh",
@@ -720,7 +950,7 @@
       "bdsp-icy-cave": {
         "title": "Icy Cave",
         "revision": 4668203,
-        "sha256": "a7358da8d7b88fd891af0562c6dcffb9a9185d3ea35009a1e05da7ce4be210e6"
+        "sha256": "f75c13898b1d9d3de451af4f697c7fea1d24ebfbb486be7ad199899c0d2bc3ce"
       },
       "bdsp-iron-island": {
         "title": "Iron Island",
@@ -805,17 +1035,17 @@
       "bdsp-riverbank-cave": {
         "title": "Riverbank Cave",
         "revision": 4668207,
-        "sha256": "7c14f14e7386584d626a46cac1e97a1363d0bb19ed7c6844bb80b89823dad047"
+        "sha256": "e95799811e3c459bfc49cf2caadf7ac996ef82b62a160acbe9d0f16ae70e730a"
       },
       "bdsp-rocky-cave": {
         "title": "Rocky Cave",
         "revision": 4668209,
-        "sha256": "d39fb84b6c9ac74f599b4d28befa0e1b60c604f560600cad0c8438aa3fb12a9f"
+        "sha256": "96329b61105fc6f3d362a6262fbbe3a8fcea5b771b6298bdcedcb6fd2dec0ed6"
       },
       "bdsp-sandsear-cave": {
         "title": "Sandsear Cave",
         "revision": 4668210,
-        "sha256": "fb9689192358af079c5a0b9b27af91b69bfe40a2d03a72040ad6a7f2ceb4a7ad"
+        "sha256": "9b6dd1a25891c6728aec0baa805229ac8a45c06498fdba045c5a89defdfb3b12"
       },
       "bdsp-sendoff-spring": {
         "title": "Sendoff Spring",
@@ -985,17 +1215,17 @@
       "bdsp-solaceon-ruins": {
         "title": "Solaceon Ruins",
         "revision": 4663867,
-        "sha256": "dfc176b54a374f35c3b69a010f654b953c63bd9bc5fc95fd5d833a5d88eda8de"
+        "sha256": "ad4ec2530e93853690843fbeb4aca79c5143466b4f04c10ce154622df0a5cf0a"
       },
       "bdsp-spacious-cave": {
         "title": "Spacious Cave",
         "revision": 4666428,
-        "sha256": "77192dc20a6150451f454573ff7bfe6bf8d6cf7e68b090afed3b377f5bad53ae"
+        "sha256": "88a89dcc6f22f1d01602e774a46c0c1845f5923e4ba7fd79247a34e99f02dec3"
       },
       "bdsp-stargleam-cavern": {
         "title": "Stargleam Cavern",
         "revision": 4668226,
-        "sha256": "d844ccc46ab7bbcabb7dbbdc286369ee66cbd8d00f2eb42330e6b1d76753ff5d"
+        "sha256": "15b2b3adabd5c4904d83858eda96d5326356ad00f6717485ae7610f2d26751f5"
       },
       "bdsp-stark-mountain": {
         "title": "Stark Mountain",
@@ -1005,12 +1235,12 @@
       "bdsp-still-water-cavern": {
         "title": "Still-Water Cavern",
         "revision": 4668220,
-        "sha256": "7c14f14e7386584d626a46cac1e97a1363d0bb19ed7c6844bb80b89823dad047"
+        "sha256": "e95799811e3c459bfc49cf2caadf7ac996ef82b62a160acbe9d0f16ae70e730a"
       },
       "bdsp-sunlit-cavern": {
         "title": "Sunlit Cavern",
         "revision": 4668221,
-        "sha256": "5be6bd6cb8b7a726549ed5d1ee17d4cda95b9b5db0b44f0541365a1f94fb7cbb"
+        "sha256": "688d374be16ad3cd2c02b12ef75fd9766578f4b5351b70c5caa57687e4329ef7"
       },
       "bdsp-sunyshore-city": {
         "title": "Sunyshore City",
@@ -1020,7 +1250,7 @@
       "bdsp-swampy-cave": {
         "title": "Swampy Cave",
         "revision": 4668212,
-        "sha256": "4536d6191ada852733aa2ca86c9437d1c8e83a51f3a2bb34d167668c7bfa2f31"
+        "sha256": "a8e503dc8af348a8c15c3e77ac621cd0c975d6e06bb96d8e154a24660bb35a91"
       },
       "bdsp-trophy-garden": {
         "title": "Trophy Garden",
@@ -1040,7 +1270,7 @@
       "bdsp-typhlo-cavern": {
         "title": "Typhlo Cavern",
         "revision": 4668223,
-        "sha256": "ece1f0f0fccf2152898f5b56fbcfcfa1040605fd3bedff35ea6394c151b7c30d"
+        "sha256": "73e7f2294cbffff47105dc125f0fae68b526467cccf29990724657292548352d"
       },
       "bdsp-valley-windworks": {
         "title": "Valley Windworks",
@@ -1060,7 +1290,7 @@
       "bdsp-volcanic-cave": {
         "title": "Volcanic Cave",
         "revision": 4668213,
-        "sha256": "dfbd08d080ebbf636abb555af5da99cab447922a00886fa69c8519e47a915afc"
+        "sha256": "7c6ecd5665bd1d4b952ff38623edf062a47da57ec15518e8a9cac0d068469df6"
       },
       "bdsp-wayward-cave": {
         "title": "Wayward Cave",
@@ -1070,7 +1300,7 @@
       "bdsp-whiteout-cave": {
         "title": "Whiteout Cave",
         "revision": 4668214,
-        "sha256": "66e0ae1fb14399fe54eccd8de664f7166ae3a32ce9e00b01e02e48bc4a689f90"
+        "sha256": "2beb40af938b00ce799ebd7a3e6d443ff545f75dd278326b996525907e256c40"
       },
       "berry-curry": {
         "title": "Berry",
@@ -1082,10 +1312,1175 @@
         "revision": 4696000,
         "sha256": "8a3b4d41a41a1c02c34485f8c98ae0e662b8b40da58e15511592aa71fde2e564"
       },
+      "catch-aether-house": {
+        "title": "Aether House",
+        "revision": 4668405,
+        "sha256": "97a6ef072d48c9443d76a355735a6ab57221a446ae5a1de50171d4ff784f26d3"
+      },
+      "catch-aether-paradise": {
+        "title": "Aether Paradise",
+        "revision": 4676372,
+        "sha256": "bcca96e16325adc955e487add5477a00e746eed4355ec4c361708e636b485959"
+      },
+      "catch-akala-outskirts": {
+        "title": "Akala Outskirts",
+        "revision": 4678740,
+        "sha256": "01ac940612f266e677e4a12ab59025a7eb2c7724e455e48154a765527544081b"
+      },
+      "catch-alola-route-1": {
+        "title": "Alola Route 1",
+        "revision": 4668578,
+        "sha256": "4a58f891c2a3cb1296dd505e76871b064192a21d5ec6116db490084dc5fdc18e"
+      },
+      "catch-alola-route-10": {
+        "title": "Alola Route 10",
+        "revision": 4245410,
+        "sha256": "be1b3307d373ef2cae9b065545a84173dfc56893353ab6f95ec52b5308a568ae"
+      },
+      "catch-alola-route-11": {
+        "title": "Alola Route 11",
+        "revision": 4668394,
+        "sha256": "aa5e69fc6d0db27640ffb8211893e85de766ce4dfef6fc41b3c15cc05ed34ccf"
+      },
+      "catch-alola-route-12": {
+        "title": "Alola Route 12",
+        "revision": 4245440,
+        "sha256": "77c3059172b964bb088def32fa49802cdcb7987a601bb3771c96bafdff985d55"
+      },
+      "catch-alola-route-13": {
+        "title": "Alola Route 13",
+        "revision": 4389091,
+        "sha256": "72f5696a8ff6f5a9f6aa13f46f40f891857ea7ef20f1f5fbdc60acefaee000b8"
+      },
+      "catch-alola-route-14": {
+        "title": "Alola Route 14",
+        "revision": 4624587,
+        "sha256": "6bee60ddf69e2847e92f1f388f805cbb4864cfdb4a366967ae9e38ec4c10d92d"
+      },
+      "catch-alola-route-15": {
+        "title": "Alola Route 15",
+        "revision": 4384808,
+        "sha256": "2dbdac9531406c23976bc402ba20e41469852f3aee649df9a8f64500891894cf"
+      },
+      "catch-alola-route-16": {
+        "title": "Alola Route 16",
+        "revision": 4624588,
+        "sha256": "7daab1663b41805657846f1602efbe53519c2e4ccb47b890c902f068b9d80e2e"
+      },
+      "catch-alola-route-17": {
+        "title": "Alola Route 17",
+        "revision": 4384809,
+        "sha256": "a5f8bf8e55b0b5d6ab8d61ac5de670c79020faf90ca60427ca15db87f106315d"
+      },
+      "catch-alola-route-2": {
+        "title": "Alola Route 2",
+        "revision": 4690845,
+        "sha256": "1ca73e8f7729108d2e57ae0b3cb095aae91c2b7e6b07afce0c16a1c25ce371f9"
+      },
+      "catch-alola-route-3": {
+        "title": "Alola Route 3",
+        "revision": 4594298,
+        "sha256": "cd7d0212341b3e23b0051b67ee0903c5122e61f9702feef94006aaf9d38757da"
+      },
+      "catch-alola-route-4": {
+        "title": "Alola Route 4",
+        "revision": 4690846,
+        "sha256": "57309ab4b4b1e14cc9af75e0e2ea5c673e7d2af381233da15acfc43936d5df04"
+      },
+      "catch-alola-route-5": {
+        "title": "Alola Route 5",
+        "revision": 4381684,
+        "sha256": "9812f3f68d6a8d23d3c831cb1c340d876eed83aaeee0291429715ad37bc501eb"
+      },
+      "catch-alola-route-6": {
+        "title": "Alola Route 6",
+        "revision": 4229010,
+        "sha256": "0d319819e6bda779b20a81b5c87546c807943313b56857fe7320916c61231af8"
+      },
+      "catch-alola-route-7": {
+        "title": "Alola Route 7",
+        "revision": 4690848,
+        "sha256": "d5461935861594bb45ffa6ddcf8be1eebfe9df0da2001c70cc15e4fca6680abd"
+      },
+      "catch-alola-route-8": {
+        "title": "Alola Route 8",
+        "revision": 4684094,
+        "sha256": "0fa3380d4325b99a5ce92bbec73d19659f26514a7780282ed8c7a09631ff8316"
+      },
+      "catch-alola-route-9": {
+        "title": "Alola Route 9",
+        "revision": 4355446,
+        "sha256": "e9563e6419e8f74b3c066f402f354a00989620516b2c57b7d0582775ce7e6ccf"
+      },
+      "catch-ambrette-town": {
+        "title": "Ambrette Town",
+        "revision": 4692510,
+        "sha256": "d6ad698f76d9fe7eeadc86d409675cdc4d7a9c9a65fd4024f45bc63456dc557a"
+      },
+      "catch-ancient-poni-path": {
+        "title": "Ancient Poni Path",
+        "revision": 4665893,
+        "sha256": "6e3fff378a5d553ae5c96f5e4bcf310a4823ce2088892acd995a642508d2a598"
+      },
+      "catch-aquacorde-town": {
+        "title": "Aquacorde Town",
+        "revision": 4692394,
+        "sha256": "ef983d0db8bf282cd2d986ba72b94cf04ead6954e7af8fe166a626ae6c7f949c"
+      },
+      "catch-azure-bay": {
+        "title": "Azure Bay",
+        "revision": 4664609,
+        "sha256": "b0047ff012956dffb27fbc3f8a7778ac3cdef0be8b22cfcf5daeed53968fd834"
+      },
+      "catch-battle-resort": {
+        "title": "Battle Resort",
+        "revision": 4663567,
+        "sha256": "6d4f20a571611833b55bdb64c6f542b0b00b2d2aba95231cd14db1b06ee5b344"
+      },
+      "catch-berry-fields-kalos": {
+        "title": "Berry fields (Kalos)",
+        "revision": 4664604,
+        "sha256": "7933cda0dd628b1270452f7a9098a8c6b9890fe6a5743490bc82bfb05985684f"
+      },
+      "catch-blush-mountain": {
+        "title": "Blush Mountain",
+        "revision": 4665881,
+        "sha256": "86a18a7b11d1d1ed911ad3b14c1c68dd483b349f75473ef47a6e855e965895c9"
+      },
+      "catch-brooklet-hill": {
+        "title": "Brooklet Hill",
+        "revision": 4665851,
+        "sha256": "a96e2ea979ba2d04ac284cc4acf82b24a9f8b776fb2674c8115d92d0d22db4eb"
+      },
+      "catch-cafe-soleil": {
+        "title": "Café Soleil",
+        "revision": 4664133,
+        "sha256": "fbe59d025b3534611451c79b64c330e16054a57e67f039e254e621eca9fe8b95"
+      },
+      "catch-camphrier-town": {
+        "title": "Camphrier Town",
+        "revision": 4692357,
+        "sha256": "2252aa8585383aef22ea45a584dd8a5d4e34c4a515433b7df6769038d4510f65"
+      },
+      "catch-cave-of-origin": {
+        "title": "Cave of Origin",
+        "revision": 4684621,
+        "sha256": "f7f1aafe4c3e2e0ca4b04ca0be28c12aa2dc6904df729f1de664cf9d8b7a8882"
+      },
+      "catch-connecting-cave": {
+        "title": "Connecting Cave",
+        "revision": 4664605,
+        "sha256": "3c635a451ca48aeae77450a557c8d81f5d7dd3da87f3ba5dec9df28924b005ea"
+      },
+      "catch-contest-hall": {
+        "title": "Contest Hall",
+        "revision": 4695047,
+        "sha256": "1633902c6cbba5e7770dbed172df754a25078bb76efe1f23474edc87f1a47655"
+      },
+      "catch-coumarine-city": {
+        "title": "Coumarine City",
+        "revision": 4692384,
+        "sha256": "56caf5fbadcdae26c3a01ab6e18eb67d16be9d1c9415b1a3f2fd8c46606e306d"
+      },
+      "catch-couriway-town": {
+        "title": "Couriway Town",
+        "revision": 4692415,
+        "sha256": "b3706877945997681d432034b71218bc04a1cf6c65ec35a5358e00985ece5c72"
+      },
+      "catch-cyllage-city": {
+        "title": "Cyllage City",
+        "revision": 4692466,
+        "sha256": "259bbc014d139d0cc39825425e803a117e28757a385e9ff76b6a2fa4e41f7a35"
+      },
+      "catch-devon-corporation": {
+        "title": "Devon Corporation",
+        "revision": 4692347,
+        "sha256": "e395079c27f9770f024e266967e5751ab479380db36f46914503313ee8a25acd"
+      },
+      "catch-dewford-town": {
+        "title": "Dewford Town",
+        "revision": 4692486,
+        "sha256": "0dd572d3c499aa6dbe6c297d153307fb96c45435c4b2118c0c743806a5fad8e8"
+      },
+      "catch-digletts-tunnel": {
+        "title": "Diglett's Tunnel",
+        "revision": 4665871,
+        "sha256": "f3852712a164edd77eaad16d6c063bbcaf8b932c296d6a17ac0ff33ed9839c62"
+      },
+      "catch-dividing-peak-tunnel": {
+        "title": "Dividing Peak Tunnel",
+        "revision": 4665996,
+        "sha256": "310a73b8bfc3354b80ce291d89f6961239438d08ed69cf89023b43e0479026c0"
+      },
+      "catch-ever-grande-city": {
+        "title": "Ever Grande City",
+        "revision": 4692451,
+        "sha256": "192297e26e9310424ab8832aca829ab89059d9c2f532edc2c6298ffeabf0d21a"
+      },
+      "catch-exeggutor-island": {
+        "title": "Exeggutor Island",
+        "revision": 4685516,
+        "sha256": "87e556c3999e477fe1ccc1d1bbc73f20fd00cc2a0bb180aa475e981fe98ee5bc"
+      },
+      "catch-fallarbor-town": {
+        "title": "Fallarbor Town",
+        "revision": 4692431,
+        "sha256": "1633902c6cbba5e7770dbed172df754a25078bb76efe1f23474edc87f1a47655"
+      },
+      "catch-fiery-path": {
+        "title": "Fiery Path",
+        "revision": 4663551,
+        "sha256": "078a37695e0e1df2f0f5fe7889d04438068065a172e8d6b361e3b4890972b49d"
+      },
+      "catch-fortree-city": {
+        "title": "Fortree City",
+        "revision": 4692478,
+        "sha256": "9c5e6497d6844765f4ed770ede5a113557f9f972070b778662f9a13e316f7d4b"
+      },
+      "catch-friend-safari": {
+        "title": "Friend Safari",
+        "revision": 4664622,
+        "sha256": "b5023bd6b9ca38b27215e5b20482bd06cfde124480de5c39de61b70cbbaedeb9"
+      },
+      "catch-frost-cavern": {
+        "title": "Frost Cavern",
+        "revision": 4664614,
+        "sha256": "172b0acfc47028c5ee1d34efb5a4ad5a1fd607eb5e3f9dd6969be435cb144e13"
+      },
+      "catch-geosenge-town": {
+        "title": "Geosenge Town",
+        "revision": 4692459,
+        "sha256": "3e00e8c7dc26a3889dfb6f7367e5fd5d218dcd691e7a752d3c0491ce5e972eb4"
+      },
+      "catch-glittering-cave": {
+        "title": "Glittering Cave",
+        "revision": 4664606,
+        "sha256": "7d2093a33ae1c992247327aff529515d2d5c7a1d23c32e4f00f01e9263b197f6"
+      },
+      "catch-granite-cave": {
+        "title": "Granite Cave",
+        "revision": 4663540,
+        "sha256": "5abdf3f12c2825769aecedb98ccc0c39d6a55958bafd3b999dcb225da4af10c0"
+      },
+      "catch-haina-desert": {
+        "title": "Haina Desert",
+        "revision": 4671599,
+        "sha256": "b8e8db362280af84fb9531f3a4d4b1b5010f2c7473f9998268d9606d49a228e2"
+      },
+      "catch-hano-beach": {
+        "title": "Hano Beach",
+        "revision": 4665877,
+        "sha256": "48df9e117ada68e807d6d79fc55855d44fe11cd82a5fefc2744cd51c42addb92"
+      },
+      "catch-hauoli-cemetery": {
+        "title": "Hau'oli Cemetery",
+        "revision": 4665861,
+        "sha256": "b9bc8e2e2c086250a665319800e381f3b85618ab886d5e43a669ebc68719edcf"
+      },
+      "catch-hauoli-city": {
+        "title": "Hau'oli City",
+        "revision": 4695086,
+        "sha256": "8952472fb4e20a6d8981e7fed643c3657ab60aed81df39feaa0de0f16c921474"
+      },
+      "catch-heahea-beach": {
+        "title": "Heahea Beach",
+        "revision": 4665952,
+        "sha256": "084d9f5495602db18e22ffa4647e4369d4f996661bb4b7f18e6ba0a6057a766e"
+      },
+      "catch-heahea-city": {
+        "title": "Heahea City",
+        "revision": 4567171,
+        "sha256": "e33d11255211bcb3f23a92315b88a67b82115bc43fea9c0d5bf95d86d4c21791"
+      },
+      "catch-hoenn-route-101": {
+        "title": "Hoenn Route 101",
+        "revision": 4648245,
+        "sha256": "fe4992c495afc2c563392e482f257ad9f0ef853632dc0d0f0c5e49f42eeee77d"
+      },
+      "catch-hoenn-route-102": {
+        "title": "Hoenn Route 102",
+        "revision": 4613208,
+        "sha256": "232dff6c0ac332c5123b8f8bfc1b41fa0ab6bc3a7955781434ff3e305b481b9d"
+      },
+      "catch-hoenn-route-103": {
+        "title": "Hoenn Route 103",
+        "revision": 4690794,
+        "sha256": "371e891bdd3e7ea30683f3b4756e7dab9bef3d266b0c063833d5971bb5573f25"
+      },
+      "catch-hoenn-route-104": {
+        "title": "Hoenn Route 104",
+        "revision": 4653759,
+        "sha256": "8f451e787ad64bdde18b6c579f4fce6827b988163d723a69be925d7855ad22ea"
+      },
+      "catch-hoenn-route-105": {
+        "title": "Hoenn Route 105",
+        "revision": 4676439,
+        "sha256": "c6332ff106460846e2598020c2ccefb26f607003b164868264f8c0611b2cbf54"
+      },
+      "catch-hoenn-route-106": {
+        "title": "Hoenn Route 106",
+        "revision": 4612124,
+        "sha256": "c6332ff106460846e2598020c2ccefb26f607003b164868264f8c0611b2cbf54"
+      },
+      "catch-hoenn-route-107": {
+        "title": "Hoenn Route 107",
+        "revision": 4226919,
+        "sha256": "76eefda45c353466f5675f7a8cbbad7d342315df23d1e47308aac52c8f5a5020"
+      },
+      "catch-hoenn-route-108": {
+        "title": "Hoenn Route 108",
+        "revision": 4690796,
+        "sha256": "c6332ff106460846e2598020c2ccefb26f607003b164868264f8c0611b2cbf54"
+      },
+      "catch-hoenn-route-109": {
+        "title": "Hoenn Route 109",
+        "revision": 4653518,
+        "sha256": "16a801d0a6562391cd3d763cda74668941023ebfc8ef394077323d1bdc987384"
+      },
+      "catch-hoenn-route-110": {
+        "title": "Hoenn Route 110",
+        "revision": 4649718,
+        "sha256": "720e5dcff8bf14bc2c46e753d46510d85a9eb7ec4b81746e53b84e27ac4a2604"
+      },
+      "catch-hoenn-route-111": {
+        "title": "Hoenn Route 111",
+        "revision": 4677455,
+        "sha256": "457d44bdc98e4702d72d668acd1bff5b19ca00c50691577c521f76638ca8a4f1"
+      },
+      "catch-hoenn-route-112": {
+        "title": "Hoenn Route 112",
+        "revision": 4623469,
+        "sha256": "635bfd994d85d260732a44ee57ae1a42507dd1208ffe3260b35dc2fcf0d293d9"
+      },
+      "catch-hoenn-route-113": {
+        "title": "Hoenn Route 113",
+        "revision": 4675586,
+        "sha256": "d93c9f749ad157f1e670677c3f5369ec8e62bd3722bc8a02175cebfeb60f9aed"
+      },
+      "catch-hoenn-route-114": {
+        "title": "Hoenn Route 114",
+        "revision": 4650226,
+        "sha256": "610bcb5acafc48dcf288dacdc646f50169a8260329111124325d66b2b199ad73"
+      },
+      "catch-hoenn-route-115": {
+        "title": "Hoenn Route 115",
+        "revision": 4693515,
+        "sha256": "442b6c7110c3309b9ca1949cd4227044c5de2978c288b27d05e68bcdfc68d36d"
+      },
+      "catch-hoenn-route-116": {
+        "title": "Hoenn Route 116",
+        "revision": 4613211,
+        "sha256": "176f91963d008065281c32f63826a6e084656b2ea96a7771b9042ce51e890579"
+      },
+      "catch-hoenn-route-117": {
+        "title": "Hoenn Route 117",
+        "revision": 4613212,
+        "sha256": "23b03341d39bb2d5240967f1082586efa2623f98a1c53ee4317a2c84c7a979f6"
+      },
+      "catch-hoenn-route-118": {
+        "title": "Hoenn Route 118",
+        "revision": 4677453,
+        "sha256": "e9e177127047e38f6db1cdd4bd7ba65a30caaf589c7805d89056455926038950"
+      },
+      "catch-hoenn-route-119": {
+        "title": "Hoenn Route 119",
+        "revision": 4677448,
+        "sha256": "bb3998c54d4fe2c8178263d329677dc8c1d001432bcedf34f0ff989d1eb1bd64"
+      },
+      "catch-hoenn-route-120": {
+        "title": "Hoenn Route 120",
+        "revision": 4624651,
+        "sha256": "9ff1beaca55623a529cceda6c2965c06746b3d99b23d0f360e68ceb3ac4f9a80"
+      },
+      "catch-hoenn-route-121": {
+        "title": "Hoenn Route 121",
+        "revision": 4612133,
+        "sha256": "11b4966ee9e365db2e44bfb07be28097e21fdf021d88dc377e96744c72bf6867"
+      },
+      "catch-hoenn-route-122": {
+        "title": "Hoenn Route 122",
+        "revision": 4227028,
+        "sha256": "116f7f0121316f4215398d9151177b767c23765dff90d0f35f4740c3a12b6cb9"
+      },
+      "catch-hoenn-route-123": {
+        "title": "Hoenn Route 123",
+        "revision": 4650815,
+        "sha256": "2f8834d3e89c1561ad96fd1dee35da29c4edaac6464474abbd0704636c87d139"
+      },
+      "catch-hoenn-route-124": {
+        "title": "Hoenn Route 124",
+        "revision": 4605525,
+        "sha256": "f91aa4ded4f84d5073fb289698fd9b53d47d4dd0750da49ad25a0fda78a777d8"
+      },
+      "catch-hoenn-route-125": {
+        "title": "Hoenn Route 125",
+        "revision": 4605516,
+        "sha256": "bb2a2a3b5f66abd9715af3cbf20da7f93a8ac0093ea63d9b41457d46bfec1314"
+      },
+      "catch-hoenn-route-126": {
+        "title": "Hoenn Route 126",
+        "revision": 4690802,
+        "sha256": "d7c541a7a9bdef72ace262bf593b10b1a9a5e4d7d69d91bf10eb82e774352c40"
+      },
+      "catch-hoenn-route-127": {
+        "title": "Hoenn Route 127",
+        "revision": 4605605,
+        "sha256": "4fce03dbe9c8a6ec6a66089ccb56300a52cce168737ae5ec2d60afcf803bba57"
+      },
+      "catch-hoenn-route-128": {
+        "title": "Hoenn Route 128",
+        "revision": 4677457,
+        "sha256": "ab7991cabca950dc6687731d6f04746c82fec80bf37524c3f80820e05b4603cb"
+      },
+      "catch-hoenn-route-129": {
+        "title": "Hoenn Route 129",
+        "revision": 4690803,
+        "sha256": "7c60014fbf97d5ebebcc9552e6f9eb36f8945e3a793c2bf50e0784569e815738"
+      },
+      "catch-hoenn-route-130": {
+        "title": "Hoenn Route 130",
+        "revision": 4690805,
+        "sha256": "6617a3bcb090093dc51fc56a62b403e7aadcbb9531f5290271f91f6a85f5f735"
+      },
+      "catch-hoenn-route-131": {
+        "title": "Hoenn Route 131",
+        "revision": 4676442,
+        "sha256": "9065cbcddf9abe86117f5d9e4ae5b8d2f82b1240f470579115bdc55a0c85c493"
+      },
+      "catch-hoenn-route-132": {
+        "title": "Hoenn Route 132",
+        "revision": 4612135,
+        "sha256": "70ba106758753ae037c18365a76f6bb9d7408d0864849a67fc2ff2939dc16305"
+      },
+      "catch-hoenn-route-133": {
+        "title": "Hoenn Route 133",
+        "revision": 4612136,
+        "sha256": "d9cd6b866942a05c92516307593d3bc4352f13d27228c3be93c66eabd99e1ba4"
+      },
+      "catch-hoenn-route-134": {
+        "title": "Hoenn Route 134",
+        "revision": 4605788,
+        "sha256": "b70ffb51c4121614f5d3de8b19c7b6b128c7b73cd1d407d01b914334766ead8a"
+      },
+      "catch-hoenn-safari-zone": {
+        "title": "Hoenn Safari Zone",
+        "revision": 4666959,
+        "sha256": "73b2166ef614f239cf368a4030831f4d02271ba42e1731268ba5954349a0d002"
+      },
+      "catch-horde-encounter": {
+        "title": "Horde Encounter",
+        "revision": 4629897,
+        "sha256": "e4fdb53efeb3245c5556a4358c3c35f7a46adb2c6024794bd5283a05b76882b7"
+      },
+      "catch-iki-town": {
+        "title": "Iki Town",
+        "revision": 4694704,
+        "sha256": "337c4a6a4138d87890bf5816997398a38755efe1453ba5d8b8f0a02e9f0c0d6c"
+      },
+      "catch-jagged-pass": {
+        "title": "Jagged Pass",
+        "revision": 4684631,
+        "sha256": "153a34138ec34a7b368933b5dcfc98718cc1f1eaf5e5af86b7a4eabe922fc5ef"
+      },
+      "catch-kalae-bay": {
+        "title": "Kala'e Bay",
+        "revision": 4665865,
+        "sha256": "24627e767523fd640ac189a51f91046c54e56ea1c87792ab8ef445ba15196afa"
+      },
+      "catch-kalos-route-10": {
+        "title": "Kalos Route 10",
+        "revision": 4684279,
+        "sha256": "b1510c25ef9f565d291f036414990368d2cf506dea27c7652bb989708813ca03"
+      },
+      "catch-kalos-route-11": {
+        "title": "Kalos Route 11",
+        "revision": 4679276,
+        "sha256": "8b538d0eac86a1ea7f1461dea82d303a39688c4dd509ba3bc94772e078355f18"
+      },
+      "catch-kalos-route-12": {
+        "title": "Kalos Route 12",
+        "revision": 4694026,
+        "sha256": "06925fefab4445f58c94d2317e54da4c1ccc0e3089283ebe01bf09af0b9f3659"
+      },
+      "catch-kalos-route-13": {
+        "title": "Kalos Route 13",
+        "revision": 4646315,
+        "sha256": "8e4eceb9fa307bbc78cf46892e6c2b4bd008775b2404e7492adee0db3d9eb34e"
+      },
+      "catch-kalos-route-14": {
+        "title": "Kalos Route 14",
+        "revision": 4671204,
+        "sha256": "b5ec303ff6eb07bfdac97d80e6a8e2f55a5f3e42e453f01156d3f40b9ab6b7f0"
+      },
+      "catch-kalos-route-15": {
+        "title": "Kalos Route 15",
+        "revision": 4590900,
+        "sha256": "cf65da829c11526fd802556a2e25cbffb3da9e1f7e92782b86ce01542ea151cf"
+      },
+      "catch-kalos-route-16": {
+        "title": "Kalos Route 16",
+        "revision": 4555284,
+        "sha256": "9ed89332de7377c6a09106d72e0118e31484cc111a1d2634934ccd74048a7a71"
+      },
+      "catch-kalos-route-17": {
+        "title": "Kalos Route 17",
+        "revision": 4590901,
+        "sha256": "ff271051bf4875f305813b1cd3ccdd075172c6dc4f8deb2a2728074220798e49"
+      },
+      "catch-kalos-route-18": {
+        "title": "Kalos Route 18",
+        "revision": 4590903,
+        "sha256": "548e2e345f2f03caa338868e2611eed3f8a9a4005cc9f15eec460b3b3ef620b4"
+      },
+      "catch-kalos-route-19": {
+        "title": "Kalos Route 19",
+        "revision": 4590904,
+        "sha256": "8147bc52143b8dae5344ad3e8cc9ac1b2972b952939e860bab5ac60e3b8ba55f"
+      },
+      "catch-kalos-route-2": {
+        "title": "Kalos Route 2",
+        "revision": 4616960,
+        "sha256": "207bbac408a180a50f557b4a9a4fcd549fdf3d94761c1aa015100cf788396d55"
+      },
+      "catch-kalos-route-20": {
+        "title": "Kalos Route 20",
+        "revision": 4521390,
+        "sha256": "576fcdeddefcfb2cd7c9718c45ede3528bcc53aeca596b313e96333e41f884f7"
+      },
+      "catch-kalos-route-21": {
+        "title": "Kalos Route 21",
+        "revision": 4227934,
+        "sha256": "a9dfed6b7a494b423a878b8ade78910006307cfec8def63a208cb44f0b847b08"
+      },
+      "catch-kalos-route-22": {
+        "title": "Kalos Route 22",
+        "revision": 4663485,
+        "sha256": "e015a0bf4fe762d156ffc9ac664a30807c8908ca74479dcc97ac781902eef821"
+      },
+      "catch-kalos-route-3": {
+        "title": "Kalos Route 3",
+        "revision": 4628052,
+        "sha256": "99d107761f11dad3e91055a9ca271e01f4079d3dc559a0e9905da2db949d05d0"
+      },
+      "catch-kalos-route-4": {
+        "title": "Kalos Route 4",
+        "revision": 4628054,
+        "sha256": "a0dc2cad232a96bb9fd4fcfe2b24ab7e63175d056d068abb4a62d44fe51a6d70"
+      },
+      "catch-kalos-route-5": {
+        "title": "Kalos Route 5",
+        "revision": 4591738,
+        "sha256": "f9657285a5e2f8bde9630d040d153a56e4a5c9bf5cd53db888fb7b3f3746d99c"
+      },
+      "catch-kalos-route-6": {
+        "title": "Kalos Route 6",
+        "revision": 4590883,
+        "sha256": "b8c1f8c438065f515aed80c64f7afd1a9ba46c8cac97c575763bcafc3cdcd8c0"
+      },
+      "catch-kalos-route-7": {
+        "title": "Kalos Route 7",
+        "revision": 4692218,
+        "sha256": "e45cde92cb0ce630094adfb73695de2ed8d2366356675c1d64c0dd4fe2bf1b77"
+      },
+      "catch-kalos-route-8": {
+        "title": "Kalos Route 8",
+        "revision": 4648672,
+        "sha256": "a7f825c2770b0c7516a2d2d438f10d8bd8f55bbfc1dce71c4701057cf07c9f48"
+      },
+      "catch-kalos-route-9": {
+        "title": "Kalos Route 9",
+        "revision": 4633218,
+        "sha256": "31ec7641d54d0092b96d06d9c9ee729097392b00b0c081c6f08c107db89aa624"
+      },
+      "catch-konikoni-city": {
+        "title": "Konikoni City",
+        "revision": 4509828,
+        "sha256": "d6413bfe5411c72a80dd274bddfca93a376c2e2e2f5e843f1e3605fc09ac8216"
+      },
+      "catch-lake-of-the-moone": {
+        "title": "Lake of the Moone",
+        "revision": 4665889,
+        "sha256": "f0cb5216ccffe5f0c11c3deda86b6fe14c54cfa5ae8f9297cb799a63c766161d"
+      },
+      "catch-lake-of-the-sunne": {
+        "title": "Lake of the Sunne",
+        "revision": 4665890,
+        "sha256": "ed8c0a77b09089d5ec9897cf756e640eab87ffafa2998491eb23d786f2c661ae"
+      },
+      "catch-lavaridge-town": {
+        "title": "Lavaridge Town",
+        "revision": 4692374,
+        "sha256": "a720d36237730cb167f49dced1e4671aff8e59fcde971708dae9df50d7681cfd"
+      },
+      "catch-laverre-city": {
+        "title": "Laverre City",
+        "revision": 4692416,
+        "sha256": "9c4572ed637c07a47d111c74873b4f0ad29208183c2d7a0ffa65697f11fe0abe"
+      },
+      "catch-lilycove-city": {
+        "title": "Lilycove City",
+        "revision": 4692312,
+        "sha256": "983ad431a78be2e39bdb0155dca6edf012c4928b61483f89da3f78d13de98421"
+      },
+      "catch-lost-hotel": {
+        "title": "Lost Hotel",
+        "revision": 4664613,
+        "sha256": "2845a8e3ac3cd1ec34504a603311986b32d7f21c805a96c1326d07f8ad0d7bc9"
+      },
+      "catch-lush-jungle": {
+        "title": "Lush Jungle",
+        "revision": 4690060,
+        "sha256": "f1d8454c2f01e0dce587362ee5bcba9c9c25c09f184bc0d0681d799f8c6d112e"
+      },
+      "catch-malie-city": {
+        "title": "Malie City",
+        "revision": 4555374,
+        "sha256": "a17b368c2733c54c84046c671f35202224731f5f453e9b9cfead16fae69cb542"
+      },
+      "catch-malie-garden": {
+        "title": "Malie Garden",
+        "revision": 4695087,
+        "sha256": "e1d8f40ab1f3be5acc693e4957046bd2c75b46db9eb83a7e19aabcd4c69987fa"
+      },
+      "catch-megalo-tower": {
+        "title": "Megalo Tower",
+        "revision": 4664687,
+        "sha256": "ba2159b7dba5c3982fde98f8ce235024065a10f95e98120270b086be2fc567dc"
+      },
+      "catch-melemele-meadow": {
+        "title": "Melemele Meadow",
+        "revision": 4668390,
+        "sha256": "5631811df0081383018e0ccb525662ec469dee915ea60821e412f1a213f59366"
+      },
+      "catch-melemele-sea": {
+        "title": "Melemele Sea",
+        "revision": 4665870,
+        "sha256": "0e7c965151b8140a5fef4ec745e3acf997efb6956a5f6c3549ce1934f70b9f42"
+      },
+      "catch-memorial-hill": {
+        "title": "Memorial Hill",
+        "revision": 4665873,
+        "sha256": "ad1027879c69efdb9586b65b87f0b3e9f3b8372d66a5843b778d87b9931c2463"
+      },
+      "catch-meteor-falls": {
+        "title": "Meteor Falls",
+        "revision": 4677451,
+        "sha256": "682bac7274119df49e8f945634501273012b903e9527b5c7ec4a9724d43e4bde"
+      },
+      "catch-mirage-cave-north-of-fallarbor-town": {
+        "title": "Mirage Cave (north of Fallarbor Town)",
+        "revision": 4226597,
+        "sha256": "d1596ab9fce2bf96c7fd4cf91cb53c57d08fa9cf9afa4529132716c009801935"
+      },
+      "catch-mirage-cave-north-of-fortree-city": {
+        "title": "Mirage Cave (north of Fortree City)",
+        "revision": 4226526,
+        "sha256": "d0a1136f495cf400735d6d8eabcb84b8ac5680912bc3bfea13d3e3868c64d98c"
+      },
+      "catch-mirage-cave-north-of-route-124": {
+        "title": "Mirage Cave (north of Route 124)",
+        "revision": 4226564,
+        "sha256": "3d6ab837d0c5a616bb5ea0e52d8f34367472b7652e2cd372591998152d3a721b"
+      },
+      "catch-mirage-cave-north-of-route-132": {
+        "title": "Mirage Cave (north of Route 132)",
+        "revision": 4226452,
+        "sha256": "bce9d0739c47b9778899d45d6dd369711382031e48f0e461a8fd7ad6380a211d"
+      },
+      "catch-mirage-cave-south-of-route-107": {
+        "title": "Mirage Cave (south of Route 107)",
+        "revision": 4226641,
+        "sha256": "724e2a770006fdac7fcdb433a957325c83650e31a130ab72fe57294e34e8fa60"
+      },
+      "catch-mirage-cave-south-of-route-131": {
+        "title": "Mirage Cave (south of Route 131)",
+        "revision": 4226477,
+        "sha256": "4fde64f4fdfcdadab7fc0f761fb89d77d0af16fca69b9206e4aaa3578297e583"
+      },
+      "catch-mirage-cave-southeast-of-route-129": {
+        "title": "Mirage Cave (southeast of Route 129)",
+        "revision": 4226468,
+        "sha256": "48d29366b4e674e0d2be2fc2fb46459d095fe197db5613bab66123802ca53f21"
+      },
+      "catch-mirage-cave-west-of-route-115": {
+        "title": "Mirage Cave (west of Route 115)",
+        "revision": 4226577,
+        "sha256": "c4fd5d9daaff3fb7c4959f45f89cc1c6ee8718ff427316eeab7179e010971927"
+      },
+      "catch-mirage-forest-east-of-mossdeep-city": {
+        "title": "Mirage Forest (east of Mossdeep City)",
+        "revision": 4666398,
+        "sha256": "a07edc9e88e31d35b5dec3e8b3b323207b5323076679149b314fe04f99804cfd"
+      },
+      "catch-mirage-forest-north-of-lilycove-city": {
+        "title": "Mirage Forest (north of Lilycove City)",
+        "revision": 4666400,
+        "sha256": "bf8f7f698bb4ea5bf6cd050de6f7e0c4428e3940371dfa0c5cd1d73926777839"
+      },
+      "catch-mirage-forest-north-of-route-111": {
+        "title": "Mirage Forest (north of Route 111)",
+        "revision": 4666402,
+        "sha256": "e82712dbe3238f736f39da2aba507f8f20cf6b4832082182d9c4db36b0e34fe3"
+      },
+      "catch-mirage-forest-north-of-route-124": {
+        "title": "Mirage Forest (north of Route 124)",
+        "revision": 4666399,
+        "sha256": "63a80293620c845d1ebdeeb063f6ca356158dd5421d6a997ff3cac27cf369e73"
+      },
+      "catch-mirage-forest-south-of-route-109": {
+        "title": "Mirage Forest (south of Route 109)",
+        "revision": 4666403,
+        "sha256": "f37601207333f52374ce81d0c2acf3efbd378babb93037a3539917a5c55d0668"
+      },
+      "catch-mirage-forest-south-of-route-132": {
+        "title": "Mirage Forest (south of Route 132)",
+        "revision": 4666397,
+        "sha256": "fcb16fe7f7e67b007b985485508044d2a185033178a4cfe13db04c1ddb6b3a8b"
+      },
+      "catch-mirage-forest-west-of-route-105": {
+        "title": "Mirage Forest (west of Route 105)",
+        "revision": 4666404,
+        "sha256": "78a81cef30d60133eec6162661ef1d33c4cd0882e881e92dc536a09f9fc48502"
+      },
+      "catch-mirage-forest-west-of-route-114": {
+        "title": "Mirage Forest (west of Route 114)",
+        "revision": 4666401,
+        "sha256": "be9ee2c450bf866c63a1bba5dd88256d41202f959f9c63eb14acfb1bb3bb3699"
+      },
+      "catch-mirage-island-north-of-route-113": {
+        "title": "Mirage Island (north of Route 113)",
+        "revision": 4678732,
+        "sha256": "02fdeef69480b4e169ff09fe2b009b4838d650910b74ca737a60050196cad6e4"
+      },
+      "catch-mirage-island-north-of-route-124": {
+        "title": "Mirage Island (north of Route 124)",
+        "revision": 4678737,
+        "sha256": "6d17f849df7136ce575ec1b14f8833a2cc390c6f3930cb108ff1728ab2888e8c"
+      },
+      "catch-mirage-island-north-of-route-125": {
+        "title": "Mirage Island (north of Route 125)",
+        "revision": 4678733,
+        "sha256": "f445efb31ffa22385b1923eae8c17b593fae3f19d9cfa708e64114f9dda53c6c"
+      },
+      "catch-mirage-island-south-of-pacifidlog-town": {
+        "title": "Mirage Island (south of Pacifidlog Town)",
+        "revision": 4678735,
+        "sha256": "35e543152a8d195ab6634a0aa842300f66b343dd2b0819015c80133040885f21"
+      },
+      "catch-mirage-island-south-of-route-132": {
+        "title": "Mirage Island (south of Route 132)",
+        "revision": 4678743,
+        "sha256": "391ec61cc6988e2ad1a6c0eef92aeb8b6eafdc158adedb799136735d5a23f7a4"
+      },
+      "catch-mirage-island-south-of-route-134": {
+        "title": "Mirage Island (south of Route 134)",
+        "revision": 4678744,
+        "sha256": "25ff74bcc473ba6cb249df748585819e984135c11ba2230703cb3df332b64ecc"
+      },
+      "catch-mirage-island-west-of-dewford-town": {
+        "title": "Mirage Island (west of Dewford Town)",
+        "revision": 4678738,
+        "sha256": "224b67d87b5e33315e5843b013422f5a2ad3ae7c5a3155384f7602c853803103"
+      },
+      "catch-mirage-island-west-of-route-104": {
+        "title": "Mirage Island (west of Route 104)",
+        "revision": 4678731,
+        "sha256": "4c365a3bd34f57aa73bdae94e365595ff408f89c219816e6cf7f28f09ae07498"
+      },
+      "catch-mirage-mountain-east-of-route-125": {
+        "title": "Mirage Mountain (east of Route 125)",
+        "revision": 4666417,
+        "sha256": "5b0560801c5db5f9306b6a6af856eb61f840855c3297fd590bd54ac686c1c3b8"
+      },
+      "catch-mirage-mountain-north-of-lilycove-city": {
+        "title": "Mirage Mountain (north of Lilycove City)",
+        "revision": 4666414,
+        "sha256": "33c3ab8ce217853b8eb05fdab5bb7596b7bba98f5796afd8773936b35ca6582c"
+      },
+      "catch-mirage-mountain-north-of-route-125": {
+        "title": "Mirage Mountain (north of Route 125)",
+        "revision": 4666415,
+        "sha256": "92a232a1f9334413f6d5c8329393f64fa33e2cb27e2e6bd29611cbedf194456a"
+      },
+      "catch-mirage-mountain-northeast-of-route-125": {
+        "title": "Mirage Mountain (northeast of Route 125)",
+        "revision": 4666416,
+        "sha256": "c2490b2d3c7fe1b479af15b61e4b81fbeaa04aea845f302f1bd9630049c174e8"
+      },
+      "catch-mirage-mountain-south-of-route-129": {
+        "title": "Mirage Mountain (south of Route 129)",
+        "revision": 4666419,
+        "sha256": "0588627090a74d7c497c154f6466a1a4324b12774cc53751ccbc99e70571df46"
+      },
+      "catch-mirage-mountain-south-of-route-131": {
+        "title": "Mirage Mountain (south of Route 131)",
+        "revision": 4666420,
+        "sha256": "3b8b29a8605f00ec1439d5a8b003163123e22f37502ab2e4e1e51a51fe8a696a"
+      },
+      "catch-mirage-mountain-southeast-of-route-129": {
+        "title": "Mirage Mountain (southeast of Route 129)",
+        "revision": 4666418,
+        "sha256": "6e5fed5973a9857fd51932dd6b20e8793b7e4f07370cb821a33a3b2ecef2fd0c"
+      },
+      "catch-mirage-mountain-west-of-route-104": {
+        "title": "Mirage Mountain (west of Route 104)",
+        "revision": 4666413,
+        "sha256": "d86d7854e992b402c9e257aab2f5f6bef4456ca23c0fbb56f2716359629d5331"
+      },
+      "catch-mossdeep-city": {
+        "title": "Mossdeep City",
+        "revision": 4692607,
+        "sha256": "1a435c430f7a6eee149e38c365502af94575f540308186c5c3b4b48b10c20db5"
+      },
+      "catch-mount-hokulani": {
+        "title": "Mount Hokulani",
+        "revision": 4665880,
+        "sha256": "2bf3706b8ae4568bf2b7502201c90c2c7690b74613b95997021fcdb9527cd018"
+      },
+      "catch-mount-lanakila": {
+        "title": "Mount Lanakila",
+        "revision": 4680303,
+        "sha256": "97dec2f13a806e4311ebcc3b832ac68958b74db37feb87bd5c2d8e60c3c0231c"
+      },
+      "catch-mt-pyre": {
+        "title": "Mt. Pyre",
+        "revision": 4692606,
+        "sha256": "235a521b41d7f02c0944cd6138c2ad385c001498f78eb9db333c509c87afac48"
+      },
+      "catch-new-mauville": {
+        "title": "New Mauville",
+        "revision": 4691426,
+        "sha256": "089711d82f64f43d477f6b283e76aabbb63e27c174cdfb777e3c41b7c80529a8"
+      },
+      "catch-pacifidlog-town": {
+        "title": "Pacifidlog Town",
+        "revision": 4692668,
+        "sha256": "61fd143a5663a77c65eb5d79d59c17f55f0701b25c6373837d0f47b8f94934ba"
+      },
+      "catch-paniola-ranch": {
+        "title": "Paniola Ranch",
+        "revision": 4668411,
+        "sha256": "2fd4ba0ead0d4c2644ff5ae5f7cb231cb65e8fd8c2fa52854199a760398a7c65"
+      },
+      "catch-paniola-town": {
+        "title": "Paniola Town",
+        "revision": 4509888,
+        "sha256": "fc3fa8853b64c0a55ec83076d47885f2bf4d9ecacd0e75ec35aabfdb0d095ae6"
+      },
+      "catch-parfum-palace": {
+        "title": "Parfum Palace",
+        "revision": 4679273,
+        "sha256": "c9afd813d88f0702b15bb35a91d771ab90ea256d1a0693c3be23521c34549f9f"
+      },
+      "catch-petalburg-city": {
+        "title": "Petalburg City",
+        "revision": 4692642,
+        "sha256": "184085477dc715973032b73ec159cab341838f2307af05d7fb0f889a4cb4fb86"
+      },
+      "catch-petalburg-woods": {
+        "title": "Petalburg Woods",
+        "revision": 4677720,
+        "sha256": "4fde64d3e452f882a58cec000ce895393c39eec934578bce10f311e8ca1516e8"
+      },
+      "catch-pikachu-valley": {
+        "title": "Pikachu Valley",
+        "revision": 4665958,
+        "sha256": "34751be56cbc23df73e2e5313bf2233fd6e22a67a6498b50ee095dfa29645566"
+      },
+      "catch-pokemon-research-lab-kalos": {
+        "title": "Pokémon Research Lab (Kalos)",
+        "revision": 4664108,
+        "sha256": "8b75834e82c1b0966ff1bfccd413d8aa931ce7a4cbb04cfb057f540fe61edc3d"
+      },
+      "catch-pokemon-village": {
+        "title": "Pokémon Village",
+        "revision": 4664619,
+        "sha256": "bdfbb569af09aa440e6a4fed40edc3c18127858e6c361d80cd2809027e56fdd1"
+      },
+      "catch-pokemon-x-and-y-demo": {
+        "title": "Pokémon X and Y demo",
+        "revision": 4383931,
+        "sha256": "6e8b64ee4a7a5e2308da1a5bc0ddeebd2ec32276b8afdbe5007e55d61b64a8dd"
+      },
+      "catch-poni-breaker-coast": {
+        "title": "Poni Breaker Coast",
+        "revision": 4665895,
+        "sha256": "46d6956a0bc985380667cdad6f0d4fff301f302c104ffade2600e93137b474d0"
+      },
+      "catch-poni-coast": {
+        "title": "Poni Coast",
+        "revision": 4665920,
+        "sha256": "73d32b6b8b8ad4773f969a93d0392c401cc78a92c40d8ecbff1e58e0889dd60e"
+      },
+      "catch-poni-gauntlet": {
+        "title": "Poni Gauntlet",
+        "revision": 4665921,
+        "sha256": "702be3a3edaca91858502e8d0313b73a713d1c69dd7637fc865fd374b6df2854"
+      },
+      "catch-poni-grove": {
+        "title": "Poni Grove",
+        "revision": 4665914,
+        "sha256": "8f03fc6d8744905a3e8ce6093aac8189232fd233635aef1e600cc28fea81cc67"
+      },
+      "catch-poni-meadow": {
+        "title": "Poni Meadow",
+        "revision": 4665916,
+        "sha256": "675361496cb7c730b23d070e8e3d6dadc678e49e499e38209f3b0a55251ce292"
+      },
+      "catch-poni-plains": {
+        "title": "Poni Plains",
+        "revision": 4665915,
+        "sha256": "47f5d477d451d164a281de8bfd66f452844fbcf44c95c8a8ee6d4f87020bed9c"
+      },
+      "catch-poni-wilds": {
+        "title": "Poni Wilds",
+        "revision": 4665892,
+        "sha256": "4ad7e769a2b185c0f8f990020e516d98bd535b73c83528f8f6109fbdbdbaf707"
+      },
+      "catch-reflection-cave": {
+        "title": "Reflection Cave",
+        "revision": 4667016,
+        "sha256": "c3dad865c10d7225a5ef7b3b45602176f70d481d57e2b1546153a68a2421cf21"
+      },
+      "catch-resolution-cave": {
+        "title": "Resolution Cave",
+        "revision": 4665918,
+        "sha256": "60b0683d8a4080075368632d92ebeecf2786462f2ff827813ccb9a7bbe05a7ab"
+      },
+      "catch-royal-avenue": {
+        "title": "Royal Avenue",
+        "revision": 4668865,
+        "sha256": "07dc3d87c036a4ae62e3641205fc2519a8b1896eb16c4f5a56dd3e4601bac947"
+      },
+      "catch-rustboro-city": {
+        "title": "Rustboro City",
+        "revision": 4692729,
+        "sha256": "311a5896fe6b2de13a8b45455f09aadec2c6980ee12f8af06859a1e2c8c32bfb"
+      },
+      "catch-rusturf-tunnel": {
+        "title": "Rusturf Tunnel",
+        "revision": 4684622,
+        "sha256": "883a06dc40ca97a219d559eefa879822726bbfa330285ee2ab41372b508ef232"
+      },
+      "catch-sandy-cave": {
+        "title": "Sandy Cave",
+        "revision": 4665945,
+        "sha256": "627f16d3a015f1bb6cd62995893319db0c4187a2ec3e66778599f834f9297ea8"
+      },
+      "catch-santalune-city": {
+        "title": "Santalune City",
+        "revision": 4692686,
+        "sha256": "985c33acdb3f1c02d73141b41b389f3aa57bd8cf4e9e0ea15682933e6abf6d91"
+      },
+      "catch-santalune-forest": {
+        "title": "Santalune Forest",
+        "revision": 4664599,
+        "sha256": "3dbf3857a9ceec8fd22c7418b501f44d5796cd205de477b7b5a06102ae078274"
+      },
+      "catch-scorched-slab": {
+        "title": "Scorched Slab",
+        "revision": 4684693,
+        "sha256": "c5ac580459a0b4352c4bcfc9d839b06da0691faf0092799e325760d97672e0f0"
+      },
+      "catch-sea-mauville": {
+        "title": "Sea Mauville",
+        "revision": 4677449,
+        "sha256": "a4566132219703812d5e4397abacde44e1d22689f83f209c8ee05adc23c8d85c"
+      },
+      "catch-seafloor-cavern": {
+        "title": "Seafloor Cavern",
+        "revision": 4675196,
+        "sha256": "4e77724d6fc51dc0b7af71680822541356ad016e2cfbee04cc317283b13e2616"
+      },
+      "catch-seafolk-village": {
+        "title": "Seafolk Village",
+        "revision": 4691715,
+        "sha256": "6f25e45fb047e18a12d11a4d98a7084b97e5f23cf1eac00f691a2b920f8f01b2"
+      },
+      "catch-sealed-chamber": {
+        "title": "Sealed Chamber",
+        "revision": 4663573,
+        "sha256": "b91833fff05c82c8776bd181a4f16e3cfd75c5342d99e427e4a70e45e48ee45f"
+      },
+      "catch-seaward-cave": {
+        "title": "Seaward Cave",
+        "revision": 4665864,
+        "sha256": "ab65e90338f996a2d1c50dc3bb4edf4ebdb03d33c54a4c15448098b2efac9a87"
+      },
+      "catch-shalour-city": {
+        "title": "Shalour City",
+        "revision": 4692673,
+        "sha256": "4d9ac25107eb7978a4dcae6ded9768d8d970f438efbc1f787a003883f5485b70"
+      },
+      "catch-shoal-cave": {
+        "title": "Shoal Cave",
+        "revision": 4682441,
+        "sha256": "7312831461da7c119357d3ed94b4c5a4531b6770144b7a2f6a0e467db39e468d"
+      },
+      "catch-sky-pillar": {
+        "title": "Sky Pillar",
+        "revision": 4690247,
+        "sha256": "5aad7c61f637f72fefdb23e72a1e0050ea044d9ad75467fa8da6232497dcc751"
+      },
+      "catch-slateport-city": {
+        "title": "Slateport City",
+        "revision": 4695046,
+        "sha256": "c4ce5e0f3b81dafca01fbce812e1e0469f3d99de532823fb020d1c3971749b17"
+      },
+      "catch-snowbelle-city": {
+        "title": "Snowbelle City",
+        "revision": 4692772,
+        "sha256": "4ab94a0adaa7b6d40292164487b0a36408e64f5342ca0f3d4670624c70e8c5bf"
+      },
+      "catch-soaring-in-the-sky": {
+        "title": "Soaring in the sky",
+        "revision": 4678288,
+        "sha256": "0b535e4b0f911aacfb698282b4dd4e2c0832722f4c54764c742678bec87a95e3"
+      },
+      "catch-sootopolis-city": {
+        "title": "Sootopolis City",
+        "revision": 4692742,
+        "sha256": "634006b21aa7c6cfd176942b8c54802d49fe7d0a0a2c879023fd448085a004e8"
+      },
+      "catch-south-boulevard": {
+        "title": "South Boulevard",
+        "revision": 4695543,
+        "sha256": "7e82986f757281819f7c4003df95b9dfcab82dd2fbc46803abdd98d144ab2f7e"
+      },
+      "catch-southern-island": {
+        "title": "Southern Island",
+        "revision": 4684618,
+        "sha256": "ced5cec4c307521a4ebebd548d0426547368a0227c75cd11332da1ed6eb80cfd"
+      },
+      "catch-tapu-village": {
+        "title": "Tapu Village",
+        "revision": 4565096,
+        "sha256": "9ef660e2321850fdaebde64b2846de4933a79d83c6a42ddc00dd7fc89a6ffdc3"
+      },
+      "catch-team-aqua-hideout": {
+        "title": "Team Aqua Hideout",
+        "revision": 4663562,
+        "sha256": "ca3335946e50afe5e5005541c2b77430d2a413215deda0431c87faddc7d7d66e"
+      },
+      "catch-team-magma-hideout": {
+        "title": "Team Magma Hideout",
+        "revision": 4663563,
+        "sha256": "92ee1866321dd0cd28d51057536f6f10023406aa070d3c598a3bbc8d84b387db"
+      },
+      "catch-ten-carat-hill": {
+        "title": "Ten Carat Hill",
+        "revision": 4668255,
+        "sha256": "dc6c89424d97a83f2e33b08d11c5f3f5bb1d847b22f59e2a6248c72d297845c4"
+      },
+      "catch-terminus-cave": {
+        "title": "Terminus Cave",
+        "revision": 4664618,
+        "sha256": "7af7d66f720d655c2286bb48f9d3197a57af6ed453881dfebba5d53c086f8f7d"
+      },
+      "catch-thrifty-megamart-abandoned-site": {
+        "title": "Thrifty Megamart (Abandoned Site)",
+        "revision": 4678400,
+        "sha256": "917897e556552a6fdafdca68e2729b915d74f59513cc8408e8a8cd27dfaa47e8"
+      },
+      "catch-tower-of-mastery": {
+        "title": "Tower of Mastery",
+        "revision": 4664608,
+        "sha256": "1678c76d0181c19613e14681b6c43e2b6bff02770f9059b86eee61ffbdeacff2"
+      },
+      "catch-trainers-school-alola": {
+        "title": "Trainers' School (Alola)",
+        "revision": 4668295,
+        "sha256": "0c0c3582b30ee81cdce88b47e8c89afeae29d868d9c7d9a30b4791b072f336e2"
+      },
+      "catch-ulaula-beach": {
+        "title": "Ula'ula Beach",
+        "revision": 4665882,
+        "sha256": "d48f8fa979641f0240170c10b5a95274e2a804ba35cbe5fefa62b8d205670f23"
+      },
+      "catch-ulaula-meadow": {
+        "title": "Ula'ula Meadow",
+        "revision": 4665886,
+        "sha256": "f76c8c854188fe397a184ab731a1d6ed7e4b8b12032b6613bc107cdb52456184"
+      },
+      "catch-ultra-megalopolis": {
+        "title": "Ultra Megalopolis",
+        "revision": 4675673,
+        "sha256": "3e8a2e23f35e6d2a1ba2bf51ea0813848b5303190d51246a016ebc574f8d4257"
+      },
+      "catch-ultra-space-wilds": {
+        "title": "Ultra Space Wilds",
+        "revision": 4664694,
+        "sha256": "18644b9572646e5f5734003bc1b63fef4574dab3bf628b2acc0302dbf0d0a20e"
+      },
+      "catch-underwater": {
+        "title": "Underwater",
+        "revision": 4625409,
+        "sha256": "9adb473439f402df1871c4d6b9f303adc2357c4b9dbc4c8801d7bffbdaad39d7"
+      },
+      "catch-vaniville-town": {
+        "title": "Vaniville Town",
+        "revision": 4692678,
+        "sha256": "a82ecc218f621750a24aed791c904d73ebebbbf68d7b8eec0ef1bc737e1aae43"
+      },
+      "catch-vast-poni-canyon": {
+        "title": "Vast Poni Canyon",
+        "revision": 4685515,
+        "sha256": "b3d99decce85144c7cfc5b9d94bafa7d52a8ba3986bb3fe7c630373fb63ddcb7"
+      },
+      "catch-verdant-cavern": {
+        "title": "Verdant Cavern",
+        "revision": 4665850,
+        "sha256": "204a03bb5cbb744d1c5c3373bf5083a16e333c763502e39606159a0f0f35744d"
+      },
+      "catch-verdanturf-town": {
+        "title": "Verdanturf Town",
+        "revision": 4692773,
+        "sha256": "1633902c6cbba5e7770dbed172df754a25078bb76efe1f23474edc87f1a47655"
+      },
+      "catch-victory-road-hoenn": {
+        "title": "Victory Road (Hoenn)",
+        "revision": 4663572,
+        "sha256": "b05504fb21da29cec497427e6dcb688fa35bc2d54a515e14483516ccf980b8ef"
+      },
+      "catch-victory-road-kalos": {
+        "title": "Victory Road (Kalos)",
+        "revision": 4664620,
+        "sha256": "aaaa66890527afc5658f7a5c1637424b0859ff07d9ade7648d7773a11461288a"
+      },
+      "catch-weather-institute": {
+        "title": "Weather Institute",
+        "revision": 4663555,
+        "sha256": "cb84fd4e7ff0f441783bf70ff25a26903e75054ca0868d55f3d84f05fb5e18ea"
+      },
+      "catch-wela-volcano-park": {
+        "title": "Wela Volcano Park",
+        "revision": 4668713,
+        "sha256": "247b91050b5f53a61fda93ed7a1d44e0f2ae7e3f1d5b9551d70404cdbd1170a4"
+      },
+      "champions-event-distributions": {
+        "title": "List of event distributions in Pokémon Champions",
+        "revision": 4695092,
+        "sha256": "1206e453b5e9e3f36ddcc8fb1fdb842cf80019382e43d8195a0835e8ef5f1a2e"
+      },
+      "champions-game-distributions": {
+        "title": "List of game-based distributions in Pokémon Champions",
+        "revision": 4690929,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "champions-roster-ranch": {
+        "title": "Roster Ranch",
+        "revision": 4652526,
+        "sha256": "43c6767784e4daf9ef991126b365a729b08ddde5cfd675ecc8f8bef3176e7b08"
+      },
+      "curry-dex": {
+        "title": "Curry",
+        "revision": 4671300,
+        "sha256": "39609a4d99387ce978b32bd8d76a9889579e69de599b5cce111704a292cd226f"
+      },
       "description-ability": {
         "title": "description-ability",
-        "revision": 4696047,
-        "sha256": "126870c66bc5c68dc62e2b59de0f0687416691c32d1929dd95a34805bb57a2ee"
+        "revision": 4696723,
+        "sha256": "a749bfb1ec0654ad1b1411a3d49dce5537ee7657bb5d66b7aa1acce5ba2b162f"
       },
       "description-item": {
         "title": "description-item",
@@ -1094,8 +2489,13 @@
       },
       "description-move": {
         "title": "description-move",
-        "revision": 4695943,
-        "sha256": "66ffe1875e42a394fe033f1d453bbdb708476c1cecc0b4ce98751f74c866af4b"
+        "revision": 4696702,
+        "sha256": "2b19eb5eda5bceba25660268e91620b540f1eda07de1f4ae77894ee041b51074"
+      },
+      "donut-powers": {
+        "title": "Donut",
+        "revision": 4546081,
+        "sha256": "91ee88056f49151d93671c2dea3a9d77595dedc8c6b3d0c7f6ebd661b7e5674f"
       },
       "effortLevel": {
         "title": "Effort level",
@@ -1107,15 +2507,40 @@
         "revision": 4685904,
         "sha256": "406055633ef0756709b0a9cc597dcd9a8e1ca59cf75eb339790e43e495dd647e"
       },
+      "entity-ability": {
+        "title": "entity-ability",
+        "revision": 4695945,
+        "sha256": "62d0df4d072efbeae8c624685199ce7cbf9043bef862e33bd8b2c5163476d207"
+      },
+      "entity-item": {
+        "title": "entity-item",
+        "revision": 4696000,
+        "sha256": "d83ad37b6c04b2af546929cb1325632eb3d24bde0c6504ed93f7f34409d7a089"
+      },
+      "entity-move": {
+        "title": "entity-move",
+        "revision": 4696646,
+        "sha256": "f15e93b0828e5c2a7d349b500b6da1c30bfa035637b6dd73d6325fd3e188df74"
+      },
       "grit": {
         "title": "Grit",
         "revision": 4531506,
         "sha256": "f36411793129d02c831518f1c7ce66e11310fef7df7db48741daf211aff3d608"
       },
+      "in-game-trades": {
+        "title": "In-game trade",
+        "revision": 4675589,
+        "sha256": "8352e4cfe9117c0f53e484bca575cb5ec575a81df3a61d9bbd5687590f21dbef"
+      },
+      "juice-berries": {
+        "title": "Juice Shoppe",
+        "revision": 4664396,
+        "sha256": "234a9277a558091e9b66dab516b509a54c0c43918951b7e10209512e87a8828d"
+      },
       "legends-arceus-move-pages": {
         "title": "List of moves in Pokémon Legends: Arceus",
         "revision": 4682828,
-        "sha256": "e0b9122e44301011d82c48bfe47ea678ab167c31a9dc325533dd7d990e67dbc4"
+        "sha256": "c3709a0640f9b78e44538cd9313329358a3fa931b84c4e8676aa26fbeb50dcd9"
       },
       "legends-arceus-moves": {
         "title": "List of moves in Pokémon Legends: Arceus",
@@ -1131,6 +2556,21 @@
         "title": "List of moves in Pokémon Legends: Z-A",
         "revision": 4682830,
         "sha256": "582d7eb05a73c144650c7dac8c9fc877414ebe8b147e402674a98c123281b472"
+      },
+      "paldea-eateries": {
+        "title": "Sushi High Roller (Paldea)",
+        "revision": 4671802,
+        "sha256": "13843e775c7b46dc9ff8062c23e556c68feff239f9583ac7017c287da6072f15"
+      },
+      "pokeblock-npc": {
+        "title": "Pokéblock",
+        "revision": 4695083,
+        "sha256": "7be2adb7d5d5fca6d16fbf26035ff4fcbc06aca41709af7da02ac1fe87674bc7"
+      },
+      "pokewalker-courses": {
+        "title": "Pokéwalker",
+        "revision": 4690198,
+        "sha256": "eaf60d6ea5f9e870a4c527267b50ca31c6d766db8e6d46dd481dab4b9d27970f"
       },
       "price-apricorn": {
         "title": "Apricorn (item)",
@@ -1262,6 +2702,16 @@
         "revision": 4469032,
         "sha256": "45a1ab93610ce2db8ecf0a8625140260afda4e27a1ca767b8d9eba6b573bb853"
       },
+      "sandwich-ingredients": {
+        "title": "Ingredient",
+        "revision": 4612440,
+        "sha256": "9211db1c8b4b6b828b91f2c1cb3bee32f0ec0199aba9c84e9cc92615da3c2d0a"
+      },
+      "sandwich-recipes": {
+        "title": "Sandwich recipe",
+        "revision": 4212003,
+        "sha256": "1b9dbb7eaacd6ab3af218bcbe8f6fa82824a4015bca93fc2cf47516b1cd1a6a5"
+      },
       "shadow-moves": {
         "title": "Shadow move",
         "revision": 4371142,
@@ -1277,6 +2727,21 @@
         "revision": 4629696,
         "sha256": "1acc5f63007e4a306df71121dd315c222ca12e7b69da5aa7257f3d9c9e0f4555"
       },
+      "spawns-hisui": {
+        "title": "Template:Catch/entryla",
+        "revision": 4692547,
+        "sha256": "9be1e1a03440a999b46da9410e751653e4c4285cb2baefbb85b561235c5ab10d"
+      },
+      "spawns-paldea": {
+        "title": "Template:Catch/entry9",
+        "revision": 4696741,
+        "sha256": "06b77e02ee4546da8b44cc8e9e56e3b2c1650f16a0501186614c1fa0a94122f1"
+      },
+      "spawns-za": {
+        "title": "Template:Catch/entryza",
+        "revision": 4664711,
+        "sha256": "aa157f0c612daa9f743616398bcafbc4cee60674936fc3072ae7d5d6a8a7de54"
+      },
       "spectacular-combos": {
         "title": "Contest combination",
         "revision": 4625352,
@@ -1287,22 +2752,72 @@
         "revision": 4681901,
         "sha256": "632f03686661ce3f015140cffd6d486b13e8c49daa2a942fab3fef3540e01133"
       },
-      "statusCondition": {
-        "title": "Status condition",
-        "revision": 4680223,
-        "sha256": "95cfd89b8cdcf3d3771befe2330545e160ea63e2f8fb7fe91a3834fd8790788d"
-      },
       "super-contest-show": {
         "title": "Super Contest Show",
         "revision": 4608559,
         "sha256": "950ee2c83b70730ef23a514c9e80fd72cfcdfbf6445df4e14af4186bc4c911a7"
+      },
+      "trainers-1": {
+        "title": "Trainer pages 1",
+        "revision": 4696741,
+        "sha256": "9a1e65ae0b7ea54f0d6201ecdf628b956d1b09dabb0c88b00fdb3b510430ce22"
+      },
+      "trainers-10": {
+        "title": "Trainer pages 10",
+        "revision": 4695323,
+        "sha256": "67bf9d2edf3d86992fd50dce91de3c622979adec03ccae95b0d9e0037077e2da"
+      },
+      "trainers-2": {
+        "title": "Trainer pages 2",
+        "revision": 4696639,
+        "sha256": "ed3147413da7d8c350c16496f9187c9248f3ca53ab55e7e85b2b3f7071363ce9"
+      },
+      "trainers-3": {
+        "title": "Trainer pages 3",
+        "revision": 4696411,
+        "sha256": "764aa01a68063fcf7a421c880e61575aa68e912617582eea0ed0c10fe351b95f"
+      },
+      "trainers-4": {
+        "title": "Trainer pages 4",
+        "revision": 4694704,
+        "sha256": "cdd4c4306bcfb346956d730e7d73f300004d7b3f044ede5c04cc50146a031c26"
+      },
+      "trainers-5": {
+        "title": "Trainer pages 5",
+        "revision": 4696048,
+        "sha256": "99f5b700b28134d99fd8a7575560d18a6aba4cd76f829ca4e36490d6eaa7446a"
+      },
+      "trainers-6": {
+        "title": "Trainer pages 6",
+        "revision": 4694600,
+        "sha256": "401966d65cb665ee17a8db246f14e6bf514615f6cbcd1560e53437e82f2657d1"
+      },
+      "trainers-7": {
+        "title": "Trainer pages 7",
+        "revision": 4696743,
+        "sha256": "01e96afaa9cfacbb9e47395f0d8c8a37cef80e25f33eb6a3c3792591fc041ad9"
+      },
+      "trainers-8": {
+        "title": "Trainer pages 8",
+        "revision": 4695543,
+        "sha256": "4d55b9082da1e78f6c2a17abdaee1856fcc9dee03dc557da83c0d372186fab6a"
+      },
+      "trainers-9": {
+        "title": "Trainer pages 9",
+        "revision": 4696744,
+        "sha256": "df1804b30f7f8c3d883b10b0151dfb6926ca372a77833947ff5ee70aba542955"
+      },
+      "za-cafes": {
+        "title": "Café Bataille",
+        "revision": 4692303,
+        "sha256": "c7010c5a728a854fb61a04ffaa029fa626f40e5f9fd102f711ff0c1f54807568"
       }
     }
   },
   "champions": {
     "package": "@pkmn/mods",
-    "version": "0.11.2",
-    "released": "2026-12-06",
+    "version": "0.11.3",
+    "released": "2026-12-13",
     "note": "Champions is a live game, so its values are those of the mod on the release date. Its learnsets are PokeAPI rows first, then the mod's 9M rows as method train, then the species' rows for a listed forme with neither."
   },
   "trust": {
@@ -1381,6 +2896,16 @@
       "updates": "frozen",
       "basis": "Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games' own."
     },
+    "pretTrainers": {
+      "tier": "game-data",
+      "updates": "frozen",
+      "basis": "Trainer tables of ten disassemblies and decompilations of the games, read as numbers and join keys."
+    },
+    "zaTrainers": {
+      "tier": "game-data",
+      "updates": "per-game-update",
+      "basis": "The trainer table of the Legends: Z-A dump, with no value edited."
+    },
     "almars": {
       "tier": "community-compiled",
       "updates": "manual",
@@ -1391,11 +2916,6 @@
       "updates": "manual",
       "basis": "One site's lists of Arceus and Champions moves, wild held items, zone and area species and Champions abilities, checked against PKHeX, rosters or the mod."
     },
-    "serebiiGifts": {
-      "tier": "community-compiled",
-      "updates": "manual",
-      "basis": "One site's page of Champions gift Pokémon, read for what Bulbapedia lacks."
-    },
     "cookingChecks": {
       "tier": "community-compiled",
       "updates": "manual",
@@ -1405,6 +2925,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "Serebii's Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels."
+    },
+    "serebiiGifts": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "One site's page of Champions gift Pokémon, read for what Bulbapedia lacks."
     },
     "bulbapedia": {
       "tier": "community-compiled",

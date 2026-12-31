@@ -1,7 +1,1918 @@
 {
-  "comment": "Join keys for pret's trainer tables: the Bulbapedia classes of each class constant, per repository, and the constants whose names are not pkdex's.",
-  "classes": {},
-  "moves": {},
-  "items": {},
+  "comment": "Join keys for pret's trainer tables: the Bulbapedia classes of each class constant, per repository (name: and a name for a trainer the pages give no class), and the constants whose names are not pkdex's.",
+  "classes": {
+    "pokered": {
+      "Agatha": [
+        "name:Agatha"
+      ],
+      "Beauty": [
+        "beauty"
+      ],
+      "Biker": [
+        "biker"
+      ],
+      "BirdKeeper": [
+        "bird-keeper"
+      ],
+      "Blackbelt": [
+        "blackbelt"
+      ],
+      "Blaine": [
+        "name:Blaine"
+      ],
+      "Brock": [
+        "name:Brock"
+      ],
+      "BugCatcher": [
+        "bug-catcher"
+      ],
+      "Burglar": [
+        "burglar"
+      ],
+      "Channeler": [
+        "channeler"
+      ],
+      "CooltrainerF": [
+        "cooltrainer"
+      ],
+      "CooltrainerM": [
+        "cooltrainer"
+      ],
+      "CueBall": [
+        "cue-ball"
+      ],
+      "Engineer": [
+        "engineer"
+      ],
+      "Erika": [
+        "name:Erika"
+      ],
+      "Fisher": [
+        "fisherman"
+      ],
+      "Gambler": [
+        "gambler"
+      ],
+      "Gentleman": [
+        "gentleman"
+      ],
+      "Giovanni": [
+        "name:Giovanni"
+      ],
+      "Hiker": [
+        "hiker"
+      ],
+      "JrTrainerF": [
+        "jrtrainer-f"
+      ],
+      "JrTrainerM": [
+        "jrtrainer-m"
+      ],
+      "Juggler": [
+        "juggler"
+      ],
+      "Koga": [
+        "name:Koga"
+      ],
+      "Lance": [
+        "name:Lance"
+      ],
+      "Lass": [
+        "lass"
+      ],
+      "Lorelei": [
+        "name:Lorelei"
+      ],
+      "LtSurge": [
+        "name:Lt.Surge"
+      ],
+      "Misty": [
+        "name:Misty"
+      ],
+      "Pokemaniac": [
+        "pokemaniac"
+      ],
+      "ProfOak": [
+        "name:Professor Oak"
+      ],
+      "Psychic": [
+        "psychic"
+      ],
+      "Rival1": [
+        "name:Blue"
+      ],
+      "Rival2": [
+        "name:Blue"
+      ],
+      "Rival3": [
+        "name:Blue"
+      ],
+      "Rocker": [
+        "rocker"
+      ],
+      "Rocket": [
+        "rocket"
+      ],
+      "Sabrina": [
+        "name:Sabrina"
+      ],
+      "Sailor": [
+        "sailor"
+      ],
+      "Scientist": [
+        "scientist"
+      ],
+      "SuperNerd": [
+        "super-nerd"
+      ],
+      "Swimmer": [
+        "swimmer"
+      ],
+      "Tamer": [
+        "tamer"
+      ],
+      "Youngster": [
+        "youngster"
+      ]
+    },
+    "pokeyellow": {
+      "Agatha": [
+        "name:Agatha"
+      ],
+      "Beauty": [
+        "beauty"
+      ],
+      "Biker": [
+        "biker"
+      ],
+      "BirdKeeper": [
+        "bird-keeper"
+      ],
+      "Blackbelt": [
+        "blackbelt"
+      ],
+      "Blaine": [
+        "name:Blaine"
+      ],
+      "Brock": [
+        "name:Brock"
+      ],
+      "BugCatcher": [
+        "bug-catcher"
+      ],
+      "Burglar": [
+        "burglar"
+      ],
+      "Channeler": [
+        "channeler"
+      ],
+      "CooltrainerF": [
+        "cooltrainer"
+      ],
+      "CooltrainerM": [
+        "cooltrainer"
+      ],
+      "CueBall": [
+        "cue-ball"
+      ],
+      "Engineer": [
+        "engineer"
+      ],
+      "Erika": [
+        "name:Erika"
+      ],
+      "Fisher": [
+        "fisherman"
+      ],
+      "Gambler": [
+        "gambler"
+      ],
+      "Gentleman": [
+        "gentleman"
+      ],
+      "Giovanni": [
+        "name:Giovanni"
+      ],
+      "Hiker": [
+        "hiker"
+      ],
+      "JrTrainerF": [
+        "jrtrainer-f"
+      ],
+      "JrTrainerM": [
+        "jrtrainer-m"
+      ],
+      "Juggler": [
+        "juggler"
+      ],
+      "Koga": [
+        "name:Koga"
+      ],
+      "Lance": [
+        "name:Lance"
+      ],
+      "Lass": [
+        "lass"
+      ],
+      "Lorelei": [
+        "name:Lorelei"
+      ],
+      "LtSurge": [
+        "name:Lt.Surge"
+      ],
+      "Misty": [
+        "name:Misty"
+      ],
+      "Pokemaniac": [
+        "pokemaniac"
+      ],
+      "ProfOak": [
+        "name:Professor Oak"
+      ],
+      "Psychic": [
+        "psychic"
+      ],
+      "Rival1": [
+        "name:Blue"
+      ],
+      "Rival2": [
+        "name:Blue"
+      ],
+      "Rival3": [
+        "name:Blue"
+      ],
+      "Rocker": [
+        "rocker"
+      ],
+      "Rocket": [
+        "rocket"
+      ],
+      "Sabrina": [
+        "name:Sabrina"
+      ],
+      "Sailor": [
+        "sailor"
+      ],
+      "Scientist": [
+        "scientist"
+      ],
+      "SuperNerd": [
+        "super-nerd"
+      ],
+      "Swimmer": [
+        "swimmer"
+      ],
+      "Tamer": [
+        "tamer"
+      ],
+      "Youngster": [
+        "youngster"
+      ]
+    },
+    "pokegold": {
+      "Beauty": [
+        "beauty"
+      ],
+      "Biker": [
+        "biker"
+      ],
+      "BirdKeeper": [
+        "bird-keeper"
+      ],
+      "Blackbelt": [
+        "blackbelt"
+      ],
+      "Blaine": [
+        "leader"
+      ],
+      "Blue": [
+        "leader"
+      ],
+      "Boarder": [
+        "boarder"
+      ],
+      "Brock": [
+        "leader"
+      ],
+      "BugCatcher": [
+        "bug-catcher"
+      ],
+      "Bugsy": [
+        "leader"
+      ],
+      "Burglar": [
+        "burglar"
+      ],
+      "Camper": [
+        "camper"
+      ],
+      "Champion": [
+        "champion"
+      ],
+      "Chuck": [
+        "leader"
+      ],
+      "Clair": [
+        "leader"
+      ],
+      "CooltrainerF": [
+        "cooltrainer"
+      ],
+      "CooltrainerM": [
+        "cooltrainer"
+      ],
+      "Erika": [
+        "leader"
+      ],
+      "ExecutiveF": [
+        "rocket"
+      ],
+      "ExecutiveM": [
+        "rocket"
+      ],
+      "Falkner": [
+        "leader"
+      ],
+      "Firebreather": [
+        "firebreather"
+      ],
+      "Fisher": [
+        "fisher"
+      ],
+      "Gentleman": [
+        "gentleman"
+      ],
+      "GruntF": [
+        "rocket-grunt"
+      ],
+      "GruntM": [
+        "rocket",
+        "rocket-grunt"
+      ],
+      "Guitarist": [
+        "guitarist"
+      ],
+      "Hiker": [
+        "hiker"
+      ],
+      "Janine": [
+        "leader"
+      ],
+      "Jasmine": [
+        "leader"
+      ],
+      "Juggler": [
+        "juggler"
+      ],
+      "KimonoGirl": [
+        "kimono-girl"
+      ],
+      "Koga": [
+        "elite-four"
+      ],
+      "Lass": [
+        "lass"
+      ],
+      "LtSurge": [
+        "leader"
+      ],
+      "Medium": [
+        "medium"
+      ],
+      "Misty": [
+        "leader"
+      ],
+      "Morty": [
+        "leader"
+      ],
+      "Officer": [
+        "officer"
+      ],
+      "PKMNTrainer": [
+        "pkmn-trainer"
+      ],
+      "Picnicker": [
+        "picnicker"
+      ],
+      "PokefanF": [
+        "pokefan"
+      ],
+      "PokefanM": [
+        "pokefan"
+      ],
+      "Pokemaniac": [
+        "pokemaniac"
+      ],
+      "Pryce": [
+        "leader"
+      ],
+      "Psychic": [
+        "psychic"
+      ],
+      "Red": [
+        "pkmn-trainer"
+      ],
+      "Rival1": [
+        "name:Silver"
+      ],
+      "Sabrina": [
+        "leader"
+      ],
+      "Sage": [
+        "sage"
+      ],
+      "Sailor": [
+        "sailor"
+      ],
+      "Schoolboy": [
+        "schoolboy"
+      ],
+      "Scientist": [
+        "scientist"
+      ],
+      "Skier": [
+        "skier"
+      ],
+      "SuperNerd": [
+        "super-nerd"
+      ],
+      "SwimmerF": [
+        "swimmer",
+        "swimmer-f"
+      ],
+      "SwimmerM": [
+        "swimmer",
+        "swimmer-m"
+      ],
+      "Teacher": [
+        "teacher"
+      ],
+      "Twins": [
+        "twins"
+      ],
+      "Whitney": [
+        "leader"
+      ],
+      "Will": [
+        "elite-four"
+      ],
+      "Youngster": [
+        "youngster"
+      ]
+    },
+    "pokecrystal": {
+      "Beauty": [
+        "beauty"
+      ],
+      "Biker": [
+        "biker"
+      ],
+      "BirdKeeper": [
+        "bird-keeper"
+      ],
+      "Blackbelt": [
+        "blackbelt"
+      ],
+      "Blaine": [
+        "leader"
+      ],
+      "Blue": [
+        "leader"
+      ],
+      "Boarder": [
+        "boarder"
+      ],
+      "Brock": [
+        "leader"
+      ],
+      "BugCatcher": [
+        "bug-catcher"
+      ],
+      "Bugsy": [
+        "leader"
+      ],
+      "Burglar": [
+        "burglar"
+      ],
+      "Camper": [
+        "camper"
+      ],
+      "Champion": [
+        "champion"
+      ],
+      "Chuck": [
+        "leader"
+      ],
+      "Clair": [
+        "leader"
+      ],
+      "CooltrainerF": [
+        "cooltrainer"
+      ],
+      "CooltrainerM": [
+        "cooltrainer"
+      ],
+      "Erika": [
+        "leader"
+      ],
+      "ExecutiveF": [
+        "rocket"
+      ],
+      "ExecutiveM": [
+        "rocket"
+      ],
+      "Falkner": [
+        "leader"
+      ],
+      "Firebreather": [
+        "firebreather"
+      ],
+      "Fisher": [
+        "fisher"
+      ],
+      "Gentleman": [
+        "gentleman"
+      ],
+      "GruntF": [
+        "rocket-grunt"
+      ],
+      "GruntM": [
+        "rocket",
+        "rocket-grunt"
+      ],
+      "Guitarist": [
+        "guitarist"
+      ],
+      "Hiker": [
+        "hiker"
+      ],
+      "Janine": [
+        "leader"
+      ],
+      "Jasmine": [
+        "leader"
+      ],
+      "Juggler": [
+        "juggler"
+      ],
+      "KimonoGirl": [
+        "kimono-girl"
+      ],
+      "Koga": [
+        "elite-four"
+      ],
+      "Lass": [
+        "lass"
+      ],
+      "LtSurge": [
+        "leader"
+      ],
+      "Medium": [
+        "medium"
+      ],
+      "Misty": [
+        "leader"
+      ],
+      "Morty": [
+        "leader"
+      ],
+      "Mysticalman": [
+        "mysticalman"
+      ],
+      "Officer": [
+        "officer"
+      ],
+      "PKMNTrainer": [
+        "pkmn-trainer"
+      ],
+      "Picnicker": [
+        "picnicker"
+      ],
+      "PokefanF": [
+        "pokefan"
+      ],
+      "PokefanM": [
+        "pokefan"
+      ],
+      "Pokemaniac": [
+        "pokemaniac"
+      ],
+      "Pryce": [
+        "leader"
+      ],
+      "Psychic": [
+        "psychic"
+      ],
+      "Red": [
+        "pkmn-trainer"
+      ],
+      "Rival1": [
+        "name:Silver"
+      ],
+      "Sabrina": [
+        "leader"
+      ],
+      "Sage": [
+        "sage"
+      ],
+      "Sailor": [
+        "sailor"
+      ],
+      "Schoolboy": [
+        "schoolboy"
+      ],
+      "Scientist": [
+        "scientist"
+      ],
+      "Skier": [
+        "skier"
+      ],
+      "SuperNerd": [
+        "super-nerd"
+      ],
+      "SwimmerF": [
+        "swimmer",
+        "swimmer-f"
+      ],
+      "SwimmerM": [
+        "swimmer",
+        "swimmer-m"
+      ],
+      "Teacher": [
+        "teacher"
+      ],
+      "Twins": [
+        "twins"
+      ],
+      "Whitney": [
+        "leader"
+      ],
+      "Will": [
+        "elite-four"
+      ],
+      "Youngster": [
+        "youngster"
+      ]
+    },
+    "pokeruby": {
+      "AQUA_ADMIN": [
+        "aqua-admin"
+      ],
+      "AQUA_LEADER": [
+        "aqua-leader"
+      ],
+      "AROMA_LADY": [
+        "aroma-lady"
+      ],
+      "BATTLE_GIRL": [
+        "battle-girl"
+      ],
+      "BEAUTY": [
+        "beauty"
+      ],
+      "BIRD_KEEPER": [
+        "bird-keeper"
+      ],
+      "BLACK_BELT": [
+        "black-belt"
+      ],
+      "BOARDER": [
+        "boarder"
+      ],
+      "BUG_CATCHER": [
+        "bug-catcher"
+      ],
+      "BUG_MANIAC": [
+        "bug-maniac"
+      ],
+      "CAMPER": [
+        "camper"
+      ],
+      "CHAMPION": [
+        "champion"
+      ],
+      "COLLECTOR": [
+        "collector"
+      ],
+      "COOL_TRAINER": [
+        "cool-trainer",
+        "cooltrainer"
+      ],
+      "DRAGON_TAMER": [
+        "dragon-tamer"
+      ],
+      "ELITE_FOUR": [
+        "elite-four"
+      ],
+      "EXPERT": [
+        "expert"
+      ],
+      "FISHERMAN": [
+        "fisherman"
+      ],
+      "GENTLEMAN": [
+        "gentleman"
+      ],
+      "GUITARIST": [
+        "guitarist"
+      ],
+      "HEX_MANIAC": [
+        "hex-maniac"
+      ],
+      "HIKER": [
+        "hiker"
+      ],
+      "INTERVIEWER": [
+        "interviewer"
+      ],
+      "KINDLER": [
+        "kindler"
+      ],
+      "LADY": [
+        "lady"
+      ],
+      "LASS": [
+        "lass"
+      ],
+      "LEADER": [
+        "leader"
+      ],
+      "MAGMA_ADMIN": [
+        "magma-admin"
+      ],
+      "MAGMA_LEADER": [
+        "magma-leader"
+      ],
+      "NINJA_BOY": [
+        "ninja-boy"
+      ],
+      "OLD_COUPLE": [
+        "old-couple"
+      ],
+      "PARASOL_LADY": [
+        "parasol-lady"
+      ],
+      "PICNICKER": [
+        "picnicker"
+      ],
+      "POKEFAN": [
+        "pokefan"
+      ],
+      "POKEMANIAC": [
+        "pokemaniac"
+      ],
+      "POKEMON_BREEDER": [
+        "pokemon-breeder"
+      ],
+      "POKEMON_RANGER": [
+        "pokemon-ranger"
+      ],
+      "POKEMON_TRAINER_3": [
+        "pkmn-trainer"
+      ],
+      "PSYCHIC": [
+        "psychic"
+      ],
+      "RICH_BOY": [
+        "rich-boy"
+      ],
+      "RUIN_MANIAC": [
+        "ruin-maniac"
+      ],
+      "SAILOR": [
+        "sailor"
+      ],
+      "SCHOOL_KID": [
+        "school-kid"
+      ],
+      "SIS_AND_BRO": [
+        "sis-and-bro"
+      ],
+      "SR_AND_JR": [
+        "srand-jr"
+      ],
+      "SWIMMER_F": [
+        "swimmer",
+        "swimmer-f"
+      ],
+      "SWIMMER_M": [
+        "swimmer",
+        "swimmer-m"
+      ],
+      "TEAM_AQUA": [
+        "team-aqua-grunt"
+      ],
+      "TEAM_MAGMA": [
+        "team-magma-grunt"
+      ],
+      "TRIATHLETE": [
+        "triathlete"
+      ],
+      "TUBER_F": [
+        "tuber"
+      ],
+      "TUBER_M": [
+        "tuber"
+      ],
+      "TWINS": [
+        "twins"
+      ],
+      "WINSTRATE": [
+        "winstrate"
+      ],
+      "YOUNGSTER": [
+        "youngster"
+      ],
+      "YOUNG_COUPLE": [
+        "young-couple"
+      ]
+    },
+    "pokeemerald": {
+      "AQUA_ADMIN": [
+        "aqua-admin"
+      ],
+      "AQUA_LEADER": [
+        "aqua-leader"
+      ],
+      "AROMA_LADY": [
+        "aroma-lady"
+      ],
+      "BATTLE_GIRL": [
+        "battle-girl"
+      ],
+      "BEAUTY": [
+        "beauty"
+      ],
+      "BIRD_KEEPER": [
+        "bird-keeper"
+      ],
+      "BLACK_BELT": [
+        "black-belt"
+      ],
+      "BUG_CATCHER": [
+        "bug-catcher"
+      ],
+      "BUG_MANIAC": [
+        "bug-maniac"
+      ],
+      "CAMPER": [
+        "camper"
+      ],
+      "CHAMPION": [
+        "champion"
+      ],
+      "COLLECTOR": [
+        "collector"
+      ],
+      "COOLTRAINER": [
+        "cool-trainer",
+        "cooltrainer"
+      ],
+      "COOLTRAINER_2": [
+        "cooltrainer"
+      ],
+      "DRAGON_TAMER": [
+        "dragon-tamer"
+      ],
+      "ELITE_FOUR": [
+        "elite-four"
+      ],
+      "EXPERT": [
+        "expert"
+      ],
+      "FISHERMAN": [
+        "fisherman"
+      ],
+      "GENTLEMAN": [
+        "gentleman"
+      ],
+      "GUITARIST": [
+        "guitarist"
+      ],
+      "HEX_MANIAC": [
+        "hex-maniac"
+      ],
+      "HIKER": [
+        "hiker"
+      ],
+      "INTERVIEWER": [
+        "interviewer"
+      ],
+      "KINDLER": [
+        "kindler"
+      ],
+      "LADY": [
+        "lady"
+      ],
+      "LASS": [
+        "lass"
+      ],
+      "LEADER": [
+        "leader"
+      ],
+      "MAGMA_ADMIN": [
+        "magma-admin"
+      ],
+      "MAGMA_LEADER": [
+        "magma-leader"
+      ],
+      "NINJA_BOY": [
+        "ninja-boy"
+      ],
+      "OLD_COUPLE": [
+        "old-couple"
+      ],
+      "PARASOL_LADY": [
+        "parasol-lady"
+      ],
+      "PICNICKER": [
+        "picnicker"
+      ],
+      "PKMN_BREEDER": [
+        "pokemon-breeder"
+      ],
+      "PKMN_RANGER": [
+        "pokemon-ranger"
+      ],
+      "POKEFAN": [
+        "pokefan"
+      ],
+      "POKEMANIAC": [
+        "pokemaniac"
+      ],
+      "PSYCHIC": [
+        "psychic"
+      ],
+      "RICH_BOY": [
+        "rich-boy"
+      ],
+      "RIVAL": [
+        "pkmn-trainer"
+      ],
+      "RUIN_MANIAC": [
+        "ruin-maniac"
+      ],
+      "SAILOR": [
+        "sailor"
+      ],
+      "SCHOOL_KID": [
+        "school-kid"
+      ],
+      "SIS_AND_BRO": [
+        "sis-and-bro"
+      ],
+      "SR_AND_JR": [
+        "srand-jr"
+      ],
+      "SWIMMER_F": [
+        "swimmer",
+        "swimmer-f"
+      ],
+      "SWIMMER_M": [
+        "swimmer",
+        "swimmer-m"
+      ],
+      "TEAM_AQUA": [
+        "team-aqua-grunt"
+      ],
+      "TEAM_MAGMA": [
+        "team-magma-grunt"
+      ],
+      "TRIATHLETE": [
+        "triathlete"
+      ],
+      "TUBER_F": [
+        "tuber"
+      ],
+      "TUBER_M": [
+        "tuber"
+      ],
+      "TWINS": [
+        "twins"
+      ],
+      "WINSTRATE": [
+        "winstrate"
+      ],
+      "YOUNGSTER": [
+        "youngster"
+      ],
+      "YOUNG_COUPLE": [
+        "young-couple"
+      ]
+    },
+    "pokefirered": {
+      "BEAUTY": [
+        "beauty"
+      ],
+      "BIKER": [
+        "biker"
+      ],
+      "BIRD_KEEPER": [
+        "bird-keeper"
+      ],
+      "BLACK_BELT": [
+        "black-belt"
+      ],
+      "BOSS": [
+        "boss"
+      ],
+      "BUG_CATCHER": [
+        "bug-catcher"
+      ],
+      "BURGLAR": [
+        "burglar"
+      ],
+      "CAMPER": [
+        "camper"
+      ],
+      "CHAMPION": [
+        "champion"
+      ],
+      "CHANNELER": [
+        "channeler"
+      ],
+      "COOLTRAINER": [
+        "cooltrainer"
+      ],
+      "COOL_COUPLE": [
+        "cool-couple"
+      ],
+      "CRUSH_KIN": [
+        "crush-kin"
+      ],
+      "CUE_BALL": [
+        "cue-ball"
+      ],
+      "ELITE_FOUR": [
+        "elite-four"
+      ],
+      "ENGINEER": [
+        "engineer"
+      ],
+      "FISHERMAN": [
+        "fisherman"
+      ],
+      "GAMER": [
+        "gamer"
+      ],
+      "GENTLEMAN": [
+        "gentleman"
+      ],
+      "HIKER": [
+        "hiker"
+      ],
+      "JUGGLER": [
+        "juggler"
+      ],
+      "LADY": [
+        "lady"
+      ],
+      "LASS": [
+        "lass"
+      ],
+      "LEADER": [
+        "leader"
+      ],
+      "PICNICKER": [
+        "picnicker"
+      ],
+      "POKEMANIAC": [
+        "pokemaniac"
+      ],
+      "PSYCHIC": [
+        "psychic"
+      ],
+      "RIVAL_EARLY": [
+        "rival"
+      ],
+      "RIVAL_LATE": [
+        "rival"
+      ],
+      "ROCKER": [
+        "rocker"
+      ],
+      "SAILOR": [
+        "sailor"
+      ],
+      "SCIENTIST": [
+        "scientist"
+      ],
+      "SIS_AND_BRO": [
+        "sis-and-bro"
+      ],
+      "SUPER_NERD": [
+        "super-nerd"
+      ],
+      "SWIMMER_F": [
+        "swimmer-f"
+      ],
+      "SWIMMER_M": [
+        "swimmer",
+        "swimmer-m"
+      ],
+      "TAMER": [
+        "tamer"
+      ],
+      "TEAM_ROCKET": [
+        "team-rocket",
+        "team-rocket-grunt"
+      ],
+      "TWINS": [
+        "twins"
+      ],
+      "YOUNGSTER": [
+        "youngster"
+      ],
+      "YOUNG_COUPLE": [
+        "young-couple"
+      ]
+    },
+    "pokediamond": {
+      "ACE_TRAINER_F": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_M": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_SNOW_F": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_SNOW_M": [
+        "ace-trainer"
+      ],
+      "AROMA_LADY": [
+        "aroma-lady"
+      ],
+      "ARTIST": [
+        "artist"
+      ],
+      "BATTLE_GIRL": [
+        "battle-girl"
+      ],
+      "BEAUTY": [
+        "beauty"
+      ],
+      "BELLE__PA": [
+        "belle-pa"
+      ],
+      "BIRD_KEEPER": [
+        "bird-keeper"
+      ],
+      "BLACK_BELT": [
+        "black-belt"
+      ],
+      "BUG_CATCHER": [
+        "bug-catcher"
+      ],
+      "CAMERAMAN": [
+        "cameraman"
+      ],
+      "CAMPER": [
+        "camper"
+      ],
+      "CHAMPION": [
+        "champion"
+      ],
+      "CLOWN": [
+        "clown"
+      ],
+      "COLLECTOR": [
+        "collector"
+      ],
+      "COMMANDER_JUPITER": [
+        "commander"
+      ],
+      "COMMANDER_MARS": [
+        "commander"
+      ],
+      "COMMANDER_SATURN": [
+        "commander"
+      ],
+      "COWGIRL": [
+        "cowgirl"
+      ],
+      "CYCLIST_F": [
+        "cyclist"
+      ],
+      "CYCLIST_M": [
+        "cyclist"
+      ],
+      "DOUBLE_TEAM": [
+        "double-team"
+      ],
+      "DRAGON_TAMER": [
+        "dragon-tamer"
+      ],
+      "ELITE_FOUR_AARON": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_BERTHA": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_FLINT": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_LUCIEN": [
+        "elite-four"
+      ],
+      "FISHERMAN": [
+        "fisherman"
+      ],
+      "GALACTIC": [
+        "galactic-grunt"
+      ],
+      "GALACTIC_BOSS": [
+        "galactic-boss"
+      ],
+      "GALACTIC_F": [
+        "galactic-grunt"
+      ],
+      "GENTLEMAN": [
+        "gentleman"
+      ],
+      "GUITARIST": [
+        "guitarist"
+      ],
+      "HIKER": [
+        "hiker"
+      ],
+      "IDOL": [
+        "idol"
+      ],
+      "INTERVIEWERS": [
+        "interviewers"
+      ],
+      "JOGGER": [
+        "jogger"
+      ],
+      "LADY": [
+        "lady"
+      ],
+      "LASS": [
+        "lass"
+      ],
+      "LEADER_BYRON": [
+        "leader"
+      ],
+      "LEADER_FANTINA": [
+        "leader"
+      ],
+      "LEADER_GARDENIA": [
+        "leader"
+      ],
+      "LEADER_MAYLENE": [
+        "leader"
+      ],
+      "LEADER_ROARK": [
+        "leader"
+      ],
+      "LEADER_VOLKNER": [
+        "leader"
+      ],
+      "LEADER_WAKE": [
+        "leader"
+      ],
+      "NINJA_BOY": [
+        "ninja-boy"
+      ],
+      "PARASOL_LADY": [
+        "parasol-lady"
+      ],
+      "PI": [
+        "pi"
+      ],
+      "PICNICKER": [
+        "picnicker"
+      ],
+      "PKMN_BREEDER_F": [
+        "pokemon-breeder"
+      ],
+      "PKMN_BREEDER_M": [
+        "pokemon-breeder"
+      ],
+      "PKMN_RANGER_F": [
+        "pokemon-ranger"
+      ],
+      "PKMN_RANGER_M": [
+        "pokemon-ranger"
+      ],
+      "PKMN_TRAINER_BARRY": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_BUCK": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_CHERYL": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_DAWN": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_LUCAS": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_MARLEY": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_MIRA": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_RILEY": [
+        "pkmn-trainer"
+      ],
+      "POKEFAN_F": [
+        "pokefan"
+      ],
+      "POKEFAN_M": [
+        "pokefan"
+      ],
+      "POKE_KID": [
+        "poke-kid"
+      ],
+      "POLICEMAN": [
+        "policeman"
+      ],
+      "PSYCHIC_F": [
+        "psychic"
+      ],
+      "PSYCHIC_M": [
+        "psychic"
+      ],
+      "RANCHER": [
+        "rancher"
+      ],
+      "REPORTER": [
+        "reporter"
+      ],
+      "RICH_BOY": [
+        "rich-boy"
+      ],
+      "ROUGHNECK": [
+        "roughneck"
+      ],
+      "RUIN_MANIAC": [
+        "ruin-maniac"
+      ],
+      "SAILOR": [
+        "sailor"
+      ],
+      "SCHOOL_KID_F": [
+        "school-kid"
+      ],
+      "SCHOOL_KID_M": [
+        "school-kid"
+      ],
+      "SCIENTIST": [
+        "scientist"
+      ],
+      "SKIER_F": [
+        "skier"
+      ],
+      "SKIER_M": [
+        "skier"
+      ],
+      "SOCIALITE": [
+        "socialite"
+      ],
+      "SWIMMER_F": [
+        "swimmer"
+      ],
+      "SWIMMER_M": [
+        "swimmer"
+      ],
+      "TUBER_F": [
+        "tuber"
+      ],
+      "TUBER_M": [
+        "tuber"
+      ],
+      "TWINS": [
+        "twins"
+      ],
+      "VETERAN": [
+        "veteran"
+      ],
+      "WAITRESS": [
+        "waitress"
+      ],
+      "WORKER": [
+        "worker"
+      ],
+      "YOUNGSTER": [
+        "youngster"
+      ],
+      "YOUNG_COUPLE": [
+        "young-couple"
+      ]
+    },
+    "pokeplatinum": {
+      "ACE_TRAINER_FEMALE": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_MALE": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_SNOW_FEMALE": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_SNOW_MALE": [
+        "ace-trainer"
+      ],
+      "AROMA_LADY": [
+        "aroma-lady"
+      ],
+      "ARTIST": [
+        "artist"
+      ],
+      "BATTLE_GIRL": [
+        "battle-girl"
+      ],
+      "BEAUTY": [
+        "beauty"
+      ],
+      "BELLE_AND_PA": [
+        "belle-pa"
+      ],
+      "BIRD_KEEPER": [
+        "bird-keeper"
+      ],
+      "BLACK_BELT": [
+        "black-belt"
+      ],
+      "BREEDER_FEMALE": [
+        "pokemon-breeder"
+      ],
+      "BREEDER_MALE": [
+        "pokemon-breeder"
+      ],
+      "BUG_CATCHER": [
+        "bug-catcher"
+      ],
+      "CAMERAMAN": [
+        "cameraman"
+      ],
+      "CAMPER": [
+        "camper"
+      ],
+      "CHAMPION_CYNTHIA": [
+        "champion"
+      ],
+      "CLOWN": [
+        "clown"
+      ],
+      "COLLECTOR": [
+        "collector"
+      ],
+      "COMMANDER_JUPITER": [
+        "commander"
+      ],
+      "COMMANDER_MARS": [
+        "commander"
+      ],
+      "COWGIRL": [
+        "cowgirl"
+      ],
+      "CYCLIST_FEMALE": [
+        "cyclist"
+      ],
+      "CYCLIST_MALE": [
+        "cyclist"
+      ],
+      "DOUBLE_TEAM": [
+        "double-team"
+      ],
+      "DP_PLAYER_FEMALE": [
+        "pkmn-trainer"
+      ],
+      "DP_PLAYER_MALE": [
+        "pkmn-trainer"
+      ],
+      "DRAGON_TAMER": [
+        "dragon-tamer"
+      ],
+      "ELITE_FOUR_AARON": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_BERTHA": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_FLINT": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_LUCIAN": [
+        "elite-four"
+      ],
+      "FISHERMAN": [
+        "fisherman"
+      ],
+      "GALACTIC_BOSS": [
+        "galactic-boss"
+      ],
+      "GALACTIC_GRUNT_FEMALE": [
+        "galactic-grunt"
+      ],
+      "GALACTIC_GRUNT_MALE": [
+        "galactic-grunt"
+      ],
+      "GENTLEMAN": [
+        "gentleman"
+      ],
+      "GUITARIST": [
+        "guitarist"
+      ],
+      "HIKER": [
+        "hiker"
+      ],
+      "IDOL": [
+        "idol"
+      ],
+      "INTERVIEWERS": [
+        "interviewers"
+      ],
+      "JOGGER": [
+        "jogger"
+      ],
+      "LADY": [
+        "lady"
+      ],
+      "LASS": [
+        "lass"
+      ],
+      "LEADER_BYRON": [
+        "leader"
+      ],
+      "LEADER_FANTINA": [
+        "leader"
+      ],
+      "LEADER_GARDENIA": [
+        "leader"
+      ],
+      "LEADER_MAYLENE": [
+        "leader"
+      ],
+      "LEADER_ROARK": [
+        "leader"
+      ],
+      "LEADER_VOLKNER": [
+        "leader"
+      ],
+      "LEADER_WAKE": [
+        "leader"
+      ],
+      "MAID": [
+        "maid"
+      ],
+      "NINJA_BOY": [
+        "ninja-boy"
+      ],
+      "PARASOL_LADY": [
+        "parasol-lady"
+      ],
+      "PI": [
+        "pi"
+      ],
+      "PICNICKER": [
+        "picnicker"
+      ],
+      "POKEFAN_FEMALE": [
+        "pokefan"
+      ],
+      "POKEFAN_MALE": [
+        "pokefan"
+      ],
+      "POKE_KID": [
+        "poke-kid"
+      ],
+      "POLICEMAN": [
+        "policeman"
+      ],
+      "PSYCHIC_FEMALE": [
+        "psychic"
+      ],
+      "PSYCHIC_MALE": [
+        "psychic"
+      ],
+      "RANCHER": [
+        "rancher"
+      ],
+      "RANGER_FEMALE": [
+        "pokemon-ranger"
+      ],
+      "RANGER_MALE": [
+        "pokemon-ranger"
+      ],
+      "REPORTER": [
+        "reporter"
+      ],
+      "RICH_BOY": [
+        "rich-boy"
+      ],
+      "RIVAL": [
+        "pkmn-trainer"
+      ],
+      "ROUGHNECK": [
+        "roughneck"
+      ],
+      "RUIN_MANIAC": [
+        "ruin-maniac"
+      ],
+      "SAILOR": [
+        "sailor"
+      ],
+      "SCHOOL_KID_FEMALE": [
+        "school-kid"
+      ],
+      "SCHOOL_KID_MALE": [
+        "school-kid"
+      ],
+      "SCIENTIST": [
+        "scientist"
+      ],
+      "SKIER_FEMALE": [
+        "skier"
+      ],
+      "SKIER_MALE": [
+        "skier"
+      ],
+      "SOCIALITE": [
+        "socialite"
+      ],
+      "SWIMMER_FEMALE": [
+        "swimmer"
+      ],
+      "SWIMMER_MALE": [
+        "swimmer"
+      ],
+      "TRAINER_BUCK": [
+        "pkmn-trainer"
+      ],
+      "TRAINER_CHERYL": [
+        "pkmn-trainer"
+      ],
+      "TRAINER_MARLEY": [
+        "pkmn-trainer"
+      ],
+      "TRAINER_MIRA": [
+        "pkmn-trainer"
+      ],
+      "TRAINER_RILEY": [
+        "pkmn-trainer"
+      ],
+      "TUBER_FEMALE": [
+        "tuber"
+      ],
+      "TUBER_MALE": [
+        "tuber"
+      ],
+      "TWINS": [
+        "twins"
+      ],
+      "VETERAN": [
+        "veteran"
+      ],
+      "WAITRESS": [
+        "waitress"
+      ],
+      "WORKER": [
+        "worker"
+      ],
+      "YOUNGSTER": [
+        "youngster"
+      ],
+      "YOUNG_COUPLE": [
+        "young-couple"
+      ]
+    },
+    "pokeheartgold": {
+      "ACE_TRAINER_F": [
+        "ace-trainer"
+      ],
+      "ACE_TRAINER_M": [
+        "ace-trainer"
+      ],
+      "BEAUTY": [
+        "beauty"
+      ],
+      "BIKER": [
+        "biker"
+      ],
+      "BIRD_KEEPER_GS": [
+        "bird-keeper"
+      ],
+      "BLACK_BELT": [
+        "black-belt"
+      ],
+      "BOARDER": [
+        "boarder"
+      ],
+      "BUG_CATCHER": [
+        "bug-catcher"
+      ],
+      "BURGLAR": [
+        "burglar"
+      ],
+      "CAMPER": [
+        "camper"
+      ],
+      "CHAMPION": [
+        "champion"
+      ],
+      "DOUBLE_TEAM": [
+        "double-team"
+      ],
+      "ELDER": [
+        "elder"
+      ],
+      "ELITE_FOUR_BRUNO": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_KAREN": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_KOGA": [
+        "elite-four"
+      ],
+      "ELITE_FOUR_WILL": [
+        "elite-four"
+      ],
+      "EXECUTIVE_ARIANA": [
+        "executive"
+      ],
+      "EXECUTIVE_PETREL": [
+        "executive"
+      ],
+      "EXECUTIVE_PROTON": [
+        "executive"
+      ],
+      "FIREBREATHER": [
+        "firebreather"
+      ],
+      "FISHERMAN": [
+        "fisher",
+        "fisherman"
+      ],
+      "GENTLEMAN": [
+        "gentleman"
+      ],
+      "GUITARIST": [
+        "guitarist"
+      ],
+      "HIKER": [
+        "hiker"
+      ],
+      "JUGGLER": [
+        "juggler"
+      ],
+      "KIMONO_GIRL": [
+        "kimono-girl"
+      ],
+      "LASS": [
+        "lass"
+      ],
+      "LEADER_BLAINE": [
+        "leader"
+      ],
+      "LEADER_BLUE": [
+        "leader"
+      ],
+      "LEADER_BROCK": [
+        "leader"
+      ],
+      "LEADER_BUGSY": [
+        "leader"
+      ],
+      "LEADER_CHUCK": [
+        "leader"
+      ],
+      "LEADER_CLAIR": [
+        "leader"
+      ],
+      "LEADER_ERIKA": [
+        "leader"
+      ],
+      "LEADER_FALKNER": [
+        "leader"
+      ],
+      "LEADER_JANINE": [
+        "leader"
+      ],
+      "LEADER_JASMINE": [
+        "leader"
+      ],
+      "LEADER_LT_SURGE": [
+        "leader"
+      ],
+      "LEADER_MISTY": [
+        "leader"
+      ],
+      "LEADER_MORTY": [
+        "leader"
+      ],
+      "LEADER_PRYCE": [
+        "leader"
+      ],
+      "LEADER_SABRINA": [
+        "leader"
+      ],
+      "LEADER_WHITNEY": [
+        "leader"
+      ],
+      "MEDIUM": [
+        "medium"
+      ],
+      "MYSTERY_MAN": [
+        "mystery-man"
+      ],
+      "PASSERBY": [
+        "passerby"
+      ],
+      "PICNICKER": [
+        "picnicker"
+      ],
+      "PKMN_TRAINER_LANCE": [
+        "pkmn-trainer"
+      ],
+      "PKMN_TRAINER_RED": [
+        "pkmn-trainer"
+      ],
+      "POKEFAN": [
+        "pokefan"
+      ],
+      "POKEFAN_M": [
+        "pokefan"
+      ],
+      "POKE_MANIAC": [
+        "poke-maniac",
+        "pokemaniac"
+      ],
+      "POLICEMAN": [
+        "policeman"
+      ],
+      "PSYCHIC_M": [
+        "psychic"
+      ],
+      "RIVAL": [
+        "rival"
+      ],
+      "ROCKET_BOSS": [
+        "rocket-boss"
+      ],
+      "SAGE": [
+        "sage"
+      ],
+      "SAILOR": [
+        "sailor"
+      ],
+      "SCHOOL_KID_M": [
+        "school-kid"
+      ],
+      "SCIENTIST_GS": [
+        "scientist"
+      ],
+      "SKIER": [
+        "skier"
+      ],
+      "SUPER_NERD": [
+        "super-nerd"
+      ],
+      "SWIMMER_F": [
+        "swimmer",
+        "swimmer-f"
+      ],
+      "SWIMMER_M": [
+        "swimmer"
+      ],
+      "TEACHER": [
+        "teacher"
+      ],
+      "TEAM_ROCKET": [
+        "team-rocket",
+        "team-rocket-grunt"
+      ],
+      "TEAM_ROCKET_F": [
+        "team-rocket-grunt"
+      ],
+      "TWINS": [
+        "twins"
+      ],
+      "YOUNGSTER": [
+        "youngster"
+      ],
+      "YOUNG_COUPLE": [
+        "young-couple"
+      ]
+    }
+  },
+  "moves": {
+    "HI_JUMP_KICK": "high-jump-kick",
+    "PSYCHIC_M": "psychic",
+    "FAINT_ATTACK": "feint-attack",
+    "VICEGRIP": "vise-grip",
+    "VICE_GRIP": "vise-grip"
+  },
+  "items": {
+    "X_SPECIAL": "x-sp-atk",
+    "X_DEFEND": "x-defense"
+  },
   "species": {}
 }

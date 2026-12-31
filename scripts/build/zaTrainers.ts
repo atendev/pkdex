@@ -15,6 +15,14 @@ export interface ZaTrainerInput {
   item(num: number): string;
 }
 
+/** The forme of each national number and form index. Formes that share a row are listed base first, and the appearance rows name the cosmetic forms. */
+export function zaFormes(entries: readonly { forme: string; national: number; form: number }[], appearances: readonly { forme: string; national: number; forms: readonly number[] }[]): ReadonlyMap<string, string> {
+  const map = new Map<string, string>();
+  for (const e of entries) if (!map.has(`${e.national}:${e.form}`)) map.set(`${e.national}:${e.form}`, e.forme);
+  for (const a of appearances) for (const form of a.forms) map.set(`${a.national}:${form}`, a.forme);
+  return map;
+}
+
 const shape = (members: readonly { forme: string; level?: number }[]) => members.map(m => `${m.forme}:${m.level}`).sort().join(' ');
 
 function member(mon: ZaTrainerMon, { forme, move, item }: ZaTrainerInput): TrainerPokemon {

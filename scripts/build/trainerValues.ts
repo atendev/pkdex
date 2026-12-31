@@ -6,7 +6,7 @@ import { PRET_TRAINER_GAMES, PRET_TRAINER_REPOS, type PretMon, type PretTrainer,
 import type { TrainerPokemon, TrainerTeam } from '../../src/records';
 import { idOf, type UnnumberedBattle } from './trainers';
 
-/** `tables/pret-trainers.json`: per repository, the Bulbapedia classes of each class constant, and the constants whose names are not pkdex's. */
+/** `tables/pret-trainers.json`: per repository, the Bulbapedia classes of each class constant (`name:` and a name for a trainer the pages give no class), and the constants whose names are not pkdex's. */
 export interface PretTrainerTable {
   classes: Partial<Record<PretTrainerRepo, Record<string, string[]>>>;
   moves: Record<string, string>;
@@ -42,6 +42,8 @@ const lookup = (kind: string, ids: Iterable<string>, older: Readonly<Record<stri
   };
 };
 
+const sameMoves = (a: readonly string[] | undefined, b: readonly string[] | undefined) => a !== undefined && b !== undefined && JSON.stringify(a.toSorted()) === JSON.stringify(b.toSorted());
+
 interface Row {
   trainer: PretTrainer;
   numbers: number[];
@@ -73,15 +75,18 @@ export function joinPret<T extends UnnumberedBattle>(battles: readonly T[], { da
     rows.set(repo, byShape);
   }
 
-  const candidates = (repo: PretTrainerRepo, cls: string | undefined, team: TrainerTeam) =>
-    (rows.get(repo)!.get(shape(team.members.map(m => [numberOf(m.forme), m.level]))) ?? []).filter(row => cls !== undefined && table.classes[repo]?.[row.trainer.class]?.includes(cls));
+  const candidates = (repo: PretTrainerRepo, trainer: { class?: string; name?: string }, team: TrainerTeam) => {
+    // Pages state no class for many bosses and rivals, so the table names them.
+    const as = trainer.class ?? `name:${trainer.name}`;
+    return (rows.get(repo)!.get(shape(team.members.map(m => [numberOf(m.forme), m.level]))) ?? []).filter(row => table.classes[repo]?.[row.trainer.class]?.includes(as));
+  };
 
   // First which battles each row could belong to: a row that fits more battles than there are rows like it joins two things.
   for (const battle of battles) {
     for (const trainer of battle.trainers) {
       for (const team of trainer.teams) {
         for (const repo of new Set((team.games ?? battle.games).flatMap(game => repoOf.get(game) ?? []))) {
-          for (const row of candidates(repo, trainer.class, team)) row.joined.add(battle);
+          for (const row of candidates(repo, trainer, team)) row.joined.add(battle);
         }
       }
     }
@@ -106,7 +111,10 @@ export function joinPret<T extends UnnumberedBattle>(battles: readonly T[], { da
     };
     const left = trainer.party.map((m, i) => ({ m, number: numbers[i]! }));
     const members = team.members.map((member): TrainerPokemon => {
-      const at = left.findIndex(x => x.number === numberOf(member.forme) && x.m.level === member.level);
+      // Two Pokémon of one species and level are told apart by their moves.
+      const alike = (x: (typeof left)[number]) => x.number === numberOf(member.forme) && x.m.level === member.level;
+      const moved = left.findIndex(x => alike(x) && sameMoves(member.moves, x.m.moves?.map(moveId)));
+      const at = moved >= 0 ? moved : left.findIndex(alike);
       return withMon(member, left.splice(at, 1)[0]!.m, repo, conflict);
     });
     const battleType = trainer.double ? 'double' : trainer.double === false && battle.trainers.length === 1 ? 'single' : undefined;
@@ -132,7 +140,7 @@ export function joinPret<T extends UnnumberedBattle>(battles: readonly T[], { da
     }
     if (mon.moves?.length) {
       const known = mon.moves.map(moveId) as NonNullable<TrainerPokemon['moves']>;
-      if (out.moves && JSON.stringify(out.moves.toSorted()) !== JSON.stringify(known.toSorted())) conflict('moves');
+      if (out.moves && !sameMoves(out.moves, known)) conflict('moves');
       out.moves = known;
     } else if (!out.moves && repo !== 'pokered' && repo !== 'pokeyellow') {
       // Generation 1 gives some Pokémon one move of their own, which these rows do not hold.
@@ -154,7 +162,7 @@ export function joinPret<T extends UnnumberedBattle>(battles: readonly T[], { da
         const made = new Map<string, { team: TrainerTeam; games: TrainerTeam['games'] & string[] }>();
         for (const game of games) {
           const repo = repoOf.get(game);
-          const found = repo ? candidates(repo, trainer.class, team) : [];
+          const found = repo ? candidates(repo, trainer, team) : [];
           const one = found.length > 0 && new Set(found.map(values)).size === 1 ? found.filter(row => !row.ambiguous) : [];
           // Twins of one class take the rows in the table's order.
           const row = one.find(r => !used.has(r)) ?? one[0];

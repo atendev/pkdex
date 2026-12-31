@@ -60,6 +60,12 @@ const battle: UnnumberedBattle = {
 };
 
 describe('pret values', () => {
+  test('reads a move list without braces', () => {
+    const party = 'static const struct TrainerMonNoItemCustomMoves sParty_Roxanne2[] = {\n    {\n    .iv = 0,\n    .level = 24,\n    .species = SPECIES_SANDSLASH,\n        .moves = MOVE_DIG, MOVE_SLASH, MOVE_NONE, MOVE_NONE\n    }\n};';
+    const [first] = decodeGen3('\n    [TRAINER_A] = { .trainerClass = TRAINER_CLASS_LEADER, .party = X(sParty_Roxanne2) },', party);
+    expect(first!.party[0]!.moves).toEqual(['DIG', 'SLASH']);
+  });
+
   test('gives Roxanne in Emerald her Potions first and three Full Restores on the rematch', () => {
     const { battles, unjoined } = joinPret([battle], input);
     const [first, rematch] = battles[0]!.trainers[0]!.teams;

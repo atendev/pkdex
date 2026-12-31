@@ -1,0 +1,5 @@
+{
+  "comment": "The games with trainer battles. A game in neither list has none.",
+  "present": ["legends-za", "mega-dimension"],
+  "partial": ["x", "y", "diamond", "pearl", "platinum", "brilliant-diamond", "shining-pearl", "omega-ruby", "alpha-sapphire", "sun", "moon", "ultra-sun", "ultra-moon", "legends-arceus", "red", "blue", "yellow", "firered", "leafgreen", "lets-go-pikachu", "lets-go-eevee", "xd", "black", "white", "black-2", "white-2", "shield", "scarlet", "violet", "sapphire", "emerald", "heartgold", "soulsilver", "sword", "colosseum", "gold", "silver", "crystal", "ruby"]
+}

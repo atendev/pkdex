@@ -4,6 +4,13 @@ import { toId } from '../ids/toId';
 import { splitParts } from '../pipeline/parts';
 import type { TrainerBattle, TrainerBattleIndexRow } from '../../src/records';
 
+/** `tables/trainer-coverage.json`: the games with battles. A game in neither list has none. */
+export interface TrainerCoverageTable {
+  /** The games' own trainer table is read, so no battle is missing. */
+  present: string[];
+  partial: string[];
+}
+
 export type UnnumberedBattle = Omit<TrainerBattle, 'id'>;
 
 /**

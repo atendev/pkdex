@@ -545,6 +545,8 @@ export interface Trainers {
   unjoined: ReturnType<typeof joinPret>['unjoined'];
   /** The Z-A rows that ship without a name or place. */
   unnamed: string[];
+  /** The games that have a battle. */
+  games: string[];
 }
 
 export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup, pret, za }: TrainersInput): Trainers {
@@ -592,6 +594,7 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
     leftovers: [...left.values()],
     unjoined,
     unnamed,
+    games: [...new Set<string>(battles.flatMap(battle => battle.games))],
   };
 }
 

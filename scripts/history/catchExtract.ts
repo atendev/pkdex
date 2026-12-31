@@ -70,7 +70,7 @@ export function extractCatch(wikitext: string): CatchExtract {
     if (heading) {
       const level = heading[1]!.length;
       while (stack.length > 0 && stack[stack.length - 1]!.level >= level) stack.pop();
-      stack.push({ level, text: plain(heading[2]!).replace(/'{2,}/g, '').trim() });
+      stack.push({ level, text: plain(heading[2]!).replace(/'{2,}/g, '').trim().slice(0, 40) });
       list = undefined;
       partKey++;
       continue;
