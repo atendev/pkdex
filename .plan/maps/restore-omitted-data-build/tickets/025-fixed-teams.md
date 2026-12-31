@@ -2,6 +2,8 @@
 type: task
 blocked_by: [023-trainers-datamine, 024-facility-pools]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-31T08:31:00Z
 ---
 
 # Ship fixed facility teams and Pyramid items
