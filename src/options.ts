@@ -62,6 +62,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   eateries: { get: [1] },
   pelago: { get: [0] },
   refresh: { get: [1] },
+  amie: { get: [1] },
   statRules: { get: [0] },
   battleRules: { get: [0] },
   battleFacilities: { get: [1], list: [0] },

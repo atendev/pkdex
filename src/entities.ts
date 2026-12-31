@@ -89,6 +89,7 @@ export function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: 
 }
 
 const COOKING_FOODS: readonly string[] = ['sandwiches', 'curries', 'donuts', 'poffins', 'pokeblocks', 'poke-puffs', 'aprijuice', 'poke-beans'];
+const AMIE_FILES: readonly string[] = ['pokemon-amie', 'petting', 'affection-messages'];
 const REFRESH_FILES: readonly string[] = ['pokemon-refresh', 'petting', 'affection-messages'];
 const EATERY_FILES: readonly string[] = ['paldea-meals', 'lumiose-cafes', 'lumiose-restaurants', 'juice-shoppe', 'alola-food'];
 
@@ -103,8 +104,11 @@ function closedFile(core: Core, file: string, signal?: AbortSignal): Promise<Rec
 /** The version groups with Pokémon Refresh. */
 export const GEN7_GROUPS: readonly string[] = ['sun-moon', 'ultra-sun-ultra-moon'];
 
-/** The petting and message files are shared with Pokémon-Amie: a list keeps the rows that name one of `groups` or no game. */
-export function refreshRows(file: object, groups: readonly string[]): object {
+/** The version groups with Pokémon-Amie. */
+export const AMIE_GROUPS: readonly string[] = ['x-y', 'omega-ruby-alpha-sapphire'];
+
+/** Pokémon-Amie and Refresh share the petting and message files: a list keeps the rows that name one of `groups` or no game. */
+export function gameRows(file: object, groups: readonly string[]): object {
   return Object.fromEntries(Object.entries(file).map(([key, value]) => [key, key !== 'versionGroups' && Array.isArray(value)
     ? value.filter((row: { versionGroups?: string[] }) => row.versionGroups?.some(g => groups.includes(g)) ?? true)
     : value]));
@@ -174,7 +178,7 @@ export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespa
   };
 }
 
-export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
+export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'amie' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
   const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
@@ -246,11 +250,18 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
     pelago: {
       get: async options => await closedFile(core, 'side-features/poke-pelago.json', options?.signal) as never,
     },
+    amie: {
+      get: async (file, options) => {
+        if (typeof file !== 'string') throw badArgument('amie: a file must be a string');
+        if (!AMIE_FILES.includes(file)) return undefined;
+        return gameRows(await closedFile(core, `side-features/${file}.json`, options?.signal), AMIE_GROUPS) as never;
+      },
+    },
     refresh: {
       get: async (file, options) => {
         if (typeof file !== 'string') throw badArgument('refresh: a file must be a string');
         if (!REFRESH_FILES.includes(file)) return undefined;
-        return refreshRows(await closedFile(core, `side-features/${file}.json`, options?.signal), GEN7_GROUPS) as never;
+        return gameRows(await closedFile(core, `side-features/${file}.json`, options?.signal), GEN7_GROUPS) as never;
       },
     },
     eateries: {

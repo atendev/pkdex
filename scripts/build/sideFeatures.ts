@@ -4,10 +4,12 @@
  * of the Ultra games' visitors are Serebii's.
  */
 import { toId } from '../ids/toId.ts';
+import type { AmieChecks } from '../history/amieChecksSource.ts';
 import type { AffectionLine, PelagoExtract, PelagoVisitorRow, PettingExtract } from '../history/bulbapediaPelago.ts';
 import type { PelagoChecks } from '../history/pelagoChecksSource.ts';
 import type { Finding } from '../pipeline/report.ts';
 import { SideFeaturesSchema, type SideFeatureFiles } from '../schema/sideFeatures.ts';
+import { buildAmie, type AmieExtract } from './amie.ts';
 import { comparable } from './lib/secondSource.ts';
 
 const XY_ORAS = ['x-y', 'omega-ruby-alpha-sapphire'];
@@ -149,6 +151,9 @@ export interface SideFeatureInput {
   petting: PettingExtract;
   affectionLines: readonly AffectionLine[];
   checks: PelagoChecks;
+  amie: AmieExtract;
+  amieChecks: AmieChecks;
+  puffs: ReadonlySet<string>;
   items: ReadonlySet<string>;
   formes: ReadonlySet<string>;
 }
@@ -169,7 +174,10 @@ export function buildSideFeatures(input: SideFeatureInput): { sideFeatures: Side
     return formes.map(forme => ({ forme, ...(h.gamesFromOras ? { versionGroups: ['omega-ruby-alpha-sapphire', ...GEN7] } : {}) }));
   });
 
+  const amie = buildAmie({ ...input.amie, checks: input.amieChecks, items: input.items, puffs: input.puffs });
+
   const sideFeatures = SideFeaturesSchema.parse({
+    'pokemon-amie': amie.amie,
     'poke-pelago': {
       versionGroups: GEN7,
       crateSpeed: 2,
@@ -213,5 +221,6 @@ export function buildSideFeatures(input: SideFeatureInput): { sideFeatures: Side
   known('item', paths.flatMap(p => p.items.map(i => i.item)), input.items);
   known('forme', [...effects, ...highFives, ...unusedVisitors].map(r => r.forme), input.formes);
 
-  return { sideFeatures, findings: excluded.map(message => ({ severity: 'report', check: 'second-source-text', message: `left out: ${message}` })) };
+  const messagesOf = [...excluded.map(message => `left out: ${message}`), ...amie.findings.map(message => `kept Bulbapedia's spelling: ${message}`)];
+  return { sideFeatures, findings: messagesOf.map(message => ({ severity: 'report', check: 'second-source-text', message })) };
 }

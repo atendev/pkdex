@@ -131,6 +131,8 @@ const pokePuffs = z.object({
   versionGroups,
   flavors: z.array(name),
   levels: z.array(puff), supreme: z.array(puff),
+  /** Every puff: each level in each flavor, then the Supreme puffs. */
+  puffs: z.array(Id),
   fullness: z.object({ perPuff: count, perBite: z.array(z.object({ bites: count, fullness: count }).strict()), max: count }).strict(),
   limit: count,
   cannotEat: z.array(Id),

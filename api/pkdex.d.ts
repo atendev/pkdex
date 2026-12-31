@@ -468,6 +468,7 @@ export interface View {
     eateries: Dex['eateries'];
     pelago: Dex['pelago'];
     refresh: Dex['refresh'];
+    amie: Dex['amie'];
     /** The rows that name the view's group. */
     statRules: Dex['statRules'];
     battleRules: Dex['battleRules'];
@@ -553,7 +554,14 @@ export interface Dex {
      * rows of Sun, Moon, Ultra Sun and Ultra Moon and the rows that name no game. An unknown name gives `undefined`, and so does a view of a game without Refresh.
      */
     refresh: {
-        get<F extends Exclude<keyof SideFeatures, 'poke-pelago'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined>;
+        get<F extends Exclude<keyof SideFeatures, 'poke-pelago' | 'pokemon-amie'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined>;
+    };
+    /**
+     * `side-features/{file}.json` of Pokémon-Amie: `pokemon-amie`, `petting` or `affection-messages`, each read on the first call for it. The last two keep the
+     * rows of X, Y, Omega Ruby and Alpha Sapphire and the rows that name no game. An unknown name gives `undefined`, and so does a view of a game without Pokémon-Amie.
+     */
+    amie: {
+        get<F extends Exclude<keyof SideFeatures, 'poke-pelago' | 'pokemon-refresh'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined>;
     };
     /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
     statRules: {
@@ -715,8 +723,10 @@ type Fetch<Rec> = (id: string, signal?: AbortSignal) => Promise<Rec | undefined>
 export declare function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: EntitySpec, fetch: Fetch<Rec>): Lookup<Rec, R, Id>;
 /** The version groups with Pokémon Refresh. */
 export declare const GEN7_GROUPS: readonly string[];
-/** The petting and message files are shared with Pokémon-Amie: a list keeps the rows that name one of `groups` or no game. */
-export declare function refreshRows(file: object, groups: readonly string[]): object;
+/** The version groups with Pokémon-Amie. */
+export declare const AMIE_GROUPS: readonly string[];
+/** Pokémon-Amie and Refresh share the petting and message files: a list keeps the rows that name one of `groups` or no game. */
+export declare function gameRows(file: object, groups: readonly string[]): object;
 /** The species file of a forme, found through `indexes/forme-species.json`. */
 export declare function speciesOfForme(core: Core, formeId: string, signal?: AbortSignal): Promise<string | undefined>;
 export declare const speciesFile: (core: Core, id: string, signal?: AbortSignal) => Promise<SpeciesFile>;
@@ -729,7 +739,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'amie' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -6835,6 +6845,506 @@ export interface RefreshAction {
      */
     versionGroups?: VersionGroupId[];
 }
+/** A Décor item. It is not a bag item, so it has no `Item` record. */
+export interface AmieDecorItem {
+    /**
+     * pkdex's own ID.
+     * @source curated:scripts/build/amie.ts
+     */
+    id: string;
+    /**
+     * The item's name. Names the second source spells another way are listed in the build report.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    name: string;
+    /**
+     * The game's group.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    kind: 'wallpaper' | 'cushions-1' | 'cushions-2' | 'objects-1' | 'objects-2';
+    /**
+     * A type ID, `color`, `cloud`, `pattern` or `classy`. It decides the item's set.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    category: string;
+    /**
+     * The player starts with it.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    starter?: true;
+}
+/** How the Décor items of some categories are earned. */
+export interface AmieDecorSet {
+    /**
+     * pkdex's letter for the set.
+     * @source curated:scripts/build/amie.ts
+     */
+    set: 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
+    /**
+     * The item categories in the set.
+     * @source curated:scripts/build/amie.ts
+     */
+    categories: string[];
+    /**
+     * The minigame difficulty that gives an item when it is unlocked.
+     * @source curated:scripts/build/amie.ts
+     */
+    unlock?: 'easy' | 'normal' | 'hard' | 'unlimited';
+    /**
+     * The difficulty and minigames whose 5 stars give an item.
+     * @source curated:scripts/build/amie.ts
+     */
+    fiveStars?: {
+        difficulty: 'easy' | 'normal' | 'hard' | 'unlimited';
+        games: ('berry-picker' | 'head-it' | 'tile-puzzle')[];
+    };
+    /**
+     * The affection points at which a Pokémon gives one.
+     * @source curated:scripts/build/amie.ts
+     */
+    affection?: number[];
+}
+/** What one action does to the three stats, each from 0 to 255. 0 means the source states no change. */
+export interface AmieAction {
+    /**
+     * The action.
+     * @source curated:scripts/build/amie.ts
+     */
+    action: string;
+    /**
+     * Conditions that all hold together. `From` includes the number and `Below` does not.
+     * @source curated:scripts/build/amie.ts
+     */
+    when?: {
+        spot?: 'normal' | 'favored' | 'disfavored';
+        enjoymentBelow?: number;
+        enjoymentFrom?: number;
+        steps?: number;
+        games?: ('berry-picker' | 'head-it' | 'tile-puzzle')[];
+        difficulties?: ('easy' | 'normal' | 'hard' | 'unlimited')[];
+        oncePerLoad?: true;
+        originalTrainer?: true;
+    };
+    /**
+     * Who changes. Without it, the active Pokémon.
+     * @source curated:scripts/build/amie.ts
+     */
+    appliesTo?: 'participants' | 'party';
+    /**
+     * Affection points.
+     * @source curated:scripts/build/amie.ts
+     */
+    affection: number;
+    /**
+     * Fullness points.
+     * @source curated:scripts/build/amie.ts
+     */
+    fullness: number;
+    /**
+     * Enjoyment points.
+     * @source curated:scripts/build/amie.ts
+     */
+    enjoyment: number;
+    /**
+     * The games, where the row does not hold for both pairs.
+     * @source curated:scripts/build/amie.ts
+     */
+    versionGroups?: VersionGroupId[];
+}
+/** What one star rating needs and gives. A timed puzzle's 0 stars needs nothing. */
+export interface AmieRating {
+    /**
+     * From 0 to 5.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    stars: number;
+    /**
+     * Berries needed, in Berry Picker.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    minBerries?: number;
+    /**
+     * Points needed, in Head It.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    minPoints?: number;
+    /**
+     * The slowest time that earns it, in Tile Puzzle.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    maxSeconds?: number;
+    /**
+     * Puzzles needed, in unlimited Tile Puzzle.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    minPuzzles?: number;
+    /**
+     * Poké Puff IDs of `cooking/poke-puffs.json`. An ID listed twice means two puffs.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    rewards: string[];
+}
+/** One difficulty of a minigame. A field is there for the minigames it applies to. */
+export interface AmieDifficulty {
+    /**
+     * The difficulty.
+     * @source curated:scripts/build/amie.ts
+     */
+    difficulty: 'easy' | 'normal' | 'hard' | 'unlimited';
+    /**
+     * The game's title below 5 stars. No second source has the titles.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    title: string;
+    /**
+     * The game's title for 5 stars.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    fiveStarTitle: string;
+    /**
+     * The seven ratings.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    ratings: AmieRating[];
+    /**
+     * The time limit.
+     * @source curated:scripts/build/amie.ts
+     */
+    seconds?: number;
+    /**
+     * Misses that end an unlimited game.
+     * @source curated:scripts/build/amie.ts
+     */
+    misses?: number;
+    /**
+     * The Berries of Berry Picker.
+     * @source curated:scripts/build/amie.ts
+     */
+    berries?: ItemId[];
+    /**
+     * How many kinds of Berry, where the source does not name them.
+     * @source curated:scripts/build/amie.ts
+     */
+    berryCount?: number;
+    /**
+     * Berry Picker's steps: how many Pokémon want Berries and for how many Berries. A step without `berries` lasts until time runs out.
+     * @source curated:scripts/build/amie.ts
+     */
+    rotation?: {
+        pokemon: number;
+        berries?: number;
+        waitSeconds: number;
+        minWaitSeconds?: number;
+    }[];
+    /**
+     * Head It: hits in a row that start fever.
+     * @source curated:scripts/build/amie.ts
+     */
+    feverHits?: number;
+    /**
+     * Head It: the points of the big ball.
+     * @source curated:scripts/build/amie.ts
+     */
+    bigBall?: {
+        perfect: number;
+        late: number;
+    };
+    /**
+     * Head It's phases, in order. Unlimited repeats them for times that vary.
+     * @source curated:scripts/build/amie.ts
+     */
+    phases?: {
+        color: string;
+        pokemon: number;
+        seconds?: number;
+    }[];
+    /**
+     * Tile Puzzle's rows.
+     * @source curated:scripts/build/amie.ts
+     */
+    rows?: number;
+    /**
+     * Tile Puzzle's columns.
+     * @source curated:scripts/build/amie.ts
+     */
+    columns?: number;
+    /**
+     * Unlimited Tile Puzzle: the puzzle sizes, repeating.
+     * @source curated:scripts/build/amie.ts
+     */
+    puzzleOrder?: ('easy' | 'normal' | 'hard' | 'unlimited')[];
+    /**
+     * The timer at the start.
+     * @source curated:scripts/build/amie.ts
+     */
+    startSeconds?: number;
+    /**
+     * Time added for every second tile placed.
+     * @source curated:scripts/build/amie.ts
+     */
+    secondsPerTwoTiles?: number;
+    /**
+     * Time added for a finished puzzle: it starts at `start` and falls to `min`.
+     * @source curated:scripts/build/amie.ts
+     */
+    puzzleBonusSeconds?: {
+        start: number;
+        stepDown: number;
+        min: number;
+    };
+    /**
+     * Points for a tile placed.
+     * @source curated:scripts/build/amie.ts
+     */
+    pointsPerTile?: number;
+    /**
+     * Points for a finished puzzle of each size, times how often that size was finished.
+     * @source curated:scripts/build/amie.ts
+     */
+    puzzleBonusPoints?: {
+        easy: number;
+        normal: number;
+        hard: number;
+    };
+    /**
+     * The highest score shown.
+     * @source curated:scripts/build/amie.ts
+     */
+    maxScore?: number;
+}
+/** A minigame. */
+export interface AmieMinigame {
+    /**
+     * The minigame.
+     * @source curated:scripts/build/amie.ts
+     */
+    id: 'berry-picker' | 'head-it' | 'tile-puzzle';
+    /**
+     * Easy, normal, hard and unlimited.
+     * @source curated:scripts/build/amie.ts
+     */
+    difficulties: AmieDifficulty[];
+    /**
+     * Head It: the points of a hit.
+     * @source curated:scripts/build/amie.ts
+     */
+    hitPoints?: {
+        sweetSpot: number;
+        imperfect: number;
+    };
+    /**
+     * Head It: the multiplier in fever, from the hit after the one that starts it, not on combo bonuses.
+     * @source curated:scripts/build/amie.ts
+     */
+    feverMultiplier?: number;
+    /**
+     * Head It: combo bonuses. Only the highest that applies counts.
+     * @source curated:scripts/build/amie.ts
+     */
+    comboBonuses?: {
+        everyHits: number;
+        points: number;
+    }[];
+    /**
+     * Head It: the bonus for the longest combo.
+     * @source curated:scripts/build/amie.ts
+     */
+    longestComboPointsPerHit?: number;
+    /**
+     * Head It: the highest main score.
+     * @source curated:scripts/build/amie.ts
+     */
+    maxMainScore?: number;
+    /**
+     * Head It: the highest longest-combo bonus.
+     * @source curated:scripts/build/amie.ts
+     */
+    maxLongestComboBonus?: number;
+}
+/** Visiting groups of Pokémon. */
+export interface AmieVisitors {
+    /**
+     * Pokémon in a group.
+     * @source curated:scripts/build/amie.ts
+     */
+    groupSize: number;
+    /**
+     * How long a talk takes.
+     * @source curated:scripts/build/amie.ts
+     */
+    talkSeconds: number;
+    /**
+     * Gifts that can wait.
+     * @source curated:scripts/build/amie.ts
+     */
+    maxUnclaimedGifts: number;
+    /**
+     * What the placed Poké Puff does: how many groups it lasts for and the lowest Décor set and puff given.
+     * @source curated:scripts/build/amie.ts
+     */
+    placedPuffs: {
+        puffLevel: 'none' | 'basic' | 'frosted' | 'fancy' | 'deluxe' | 'supreme-seasonal' | 'supreme-special';
+        groups?: number;
+        minSet: 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
+        minPuffLevel: 'none' | 'basic' | 'frosted' | 'fancy' | 'deluxe' | 'supreme-seasonal' | 'supreme-special';
+    }[];
+    /**
+     * A group of one evolution line.
+     * @source curated:scripts/build/amie.ts
+     */
+    sameEvolutionLine: {
+        gift: 'any';
+        ignoresPlacedPuff: boolean;
+    };
+    /**
+     * A group that shares a type and is not all of one line.
+     * @source curated:scripts/build/amie.ts
+     */
+    sharedType: {
+        gift: 'decor-of-type';
+        tieBreak: 'first-type-of-first-listed';
+    };
+    /**
+     * The talk icons, pkdex's own words, by the gift. `minHeartShare` is a percent.
+     * @source curated:scripts/build/amie.ts
+     */
+    conversations: {
+        icons: string[];
+        sets?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f')[];
+        puffLevels?: ('none' | 'basic' | 'frosted' | 'fancy' | 'deluxe' | 'supreme-seasonal' | 'supreme-special')[];
+        minHeartShare?: number;
+    }[];
+    /**
+     * The set whose conversation both special rules show.
+     * @source curated:scripts/build/amie.ts
+     */
+    specialRuleConversation: 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
+    /**
+     * Puffs visitors leave after a special event.
+     * @source curated:scripts/build/amie.ts
+     */
+    specialGifts: {
+        puff: string;
+        when: 'player-birthday' | 'hall-of-fame';
+    }[];
+}
+/** What the Pokémon shows at certain points. */
+export interface AmieCues {
+    /**
+     * An icon for the lower of fullness and enjoyment appears below this; fullness on a tie.
+     * @source curated:scripts/build/amie.ts
+     */
+    needIconBelow: number;
+    /**
+     * Both stats from this show a music note.
+     * @source curated:scripts/build/amie.ts
+     */
+    happyNoteFrom: number;
+    /**
+     * Affection points at which the Pokémon dances.
+     * @source curated:scripts/build/amie.ts
+     */
+    danceAtAffection: number[];
+    /**
+     * Sparkles at this enjoyment.
+     * @source curated:scripts/build/amie.ts
+     */
+    sparklesAtEnjoyment: number;
+    /**
+     * The Pokémon stops moving at this fullness.
+     * @source curated:scripts/build/amie.ts
+     */
+    stopsAtFullness: number;
+    /**
+     * It refuses a puff at this fullness.
+     * @source curated:scripts/build/amie.ts
+     */
+    refusesPuffAtFullness: number;
+    /**
+     * How fast it eats by fullness. Species that eat a puff in two bites do not slow down partway.
+     * @source curated:scripts/build/amie.ts
+     */
+    biteSpeed: {
+        fullnessFrom?: number;
+        fullnessBelow?: number;
+        speed: 'quick' | 'slows-partway' | 'slow';
+    }[];
+}
+/** `side-features/pokemon-amie.json`. Petting and messages are in the shared files; puffs are in `cooking/poke-puffs.json`. */
+export interface PokemonAmie {
+    /**
+     * The games with Pokémon-Amie.
+     * @source curated:scripts/build/amie.ts
+     */
+    versionGroups: VersionGroupId[];
+    /**
+     * The 206 Décor items, in the source's order.
+     * @source curated:scripts/history/bulbapediaAmie.ts
+     */
+    decor: AmieDecorItem[];
+    /**
+     * How each set is earned.
+     * @source curated:scripts/build/amie.ts
+     */
+    decorSets: AmieDecorSet[];
+    /**
+     * Wallpaper does not count towards `maxPlaced`. Only the latest minigame item is received.
+     * @source curated:scripts/build/amie.ts
+     */
+    decorRules: {
+        maxPlaced: number;
+        maxFromMinigamesPerVisit: number;
+    };
+    /**
+     * The points by action. Whole Poké Puffs are in `cooking/poke-puffs.json`.
+     * @source curated:scripts/build/amie.ts
+     */
+    actions: AmieAction[];
+    /**
+     * What a trade does to affection. Fullness and enjoyment do not change.
+     * @source curated:scripts/build/amie.ts
+     */
+    trade: {
+        affectionResetTo: number;
+        restoredForOriginalTrainer: boolean;
+    };
+    /**
+     * The three minigames.
+     * @source curated:scripts/build/amie.ts
+     */
+    minigames: AmieMinigame[];
+    /**
+     * Partners must not be fainted or have a status condition.
+     * @source curated:scripts/build/amie.ts
+     */
+    minigameRules: {
+        participants: number;
+        starsToUnlockNext: number;
+        partners: {
+            pick: 'lowest-enjoyment';
+            tie: 'party-order';
+            tieExcept: ('berry-picker' | 'head-it' | 'tile-puzzle')[];
+        };
+    };
+    /**
+     * Making Faces.
+     * @source curated:scripts/build/amie.ts
+     */
+    makingFaces: {
+        requestsToWin: number;
+        gesturesToStart: number;
+    };
+    /**
+     * Visitors and their gifts.
+     * @source curated:scripts/build/amie.ts
+     */
+    visitors: AmieVisitors;
+    /**
+     * What the Pokémon shows.
+     * @source curated:scripts/build/amie.ts
+     */
+    cues: AmieCues;
+}
 /** `side-features/pokemon-refresh.json`. Bean values are in `cooking/poke-beans.json`. */
 export interface PokemonRefresh {
     /**
@@ -7000,6 +7510,11 @@ export interface AffectionMessages {
 }
 /** The files of `side-features/`. */
 export interface SideFeatures {
+    /**
+     * `side-features/pokemon-amie.json`.
+     * @source curated:scripts/build/amie.ts
+     */
+    'pokemon-amie'?: PokemonAmie;
     /**
      * `side-features/poke-pelago.json`.
      * @source curated:scripts/build/sideFeatures.ts
@@ -8956,6 +9471,11 @@ export interface PokePuffCooking {
         affection: number;
     }[];
     /**
+     * Every puff's ID: each level in each flavor, such as `deluxe-mint`, then the Supreme puffs.
+     * @source curated:scripts/build/petFoods.ts
+     */
+    puffs: string[];
+    /**
      * Fullness from a whole puff, and from one bite by the number of bites the species takes.
      * @source curated:scripts/build/petFoods.ts
      */
@@ -9867,7 +10387,7 @@ export declare function buildTrainerLookup(core: Core, view?: {
 import { type Core } from './core.js';
 import type { Dex } from './dex.js';
 import { type ViewBase } from './viewEntities.js';
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'statRules' | 'battleRules'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'amie' | 'statRules' | 'battleRules'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 export declare function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at'];

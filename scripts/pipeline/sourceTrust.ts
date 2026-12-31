@@ -43,6 +43,7 @@ export const SOURCE_TRUST = {
   almars: { tier: 'community-compiled', updates: 'manual', basis: 'Lists one site compiled from the games\' data for Colosseum and XD, checked here against the games\' own tables and ROM-derived prices.' },
   serebii: { tier: 'community-compiled', updates: 'manual', basis: 'One site\'s lists of Arceus and Champions moves, wild held items, zone and area species and Champions abilities, checked against PKHeX, rosters or the mod.' },
   cookingChecks: { tier: 'community-compiled', updates: 'manual', basis: 'Serebii\'s recipe, curry and donut pages and PKHeX\'s donut Berry table, read to check the cooking data and for the donut power budgets.' },
+  amieChecks: { tier: 'community-compiled', updates: 'manual', basis: 'Serebii\'s X and Y Pokémon-Amie decorations page, read to check the Décor item names.' },
   pelagoChecks: { tier: 'community-compiled', updates: 'manual', basis: 'Serebii\'s Sun and Moon Poké Pelago page, read to check the path texts and relaxation lines.' },
   eateryChecks: { tier: 'community-compiled', updates: 'manual', basis: 'Serebii\'s Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels.' },
   serebiiGifts: { tier: 'community-compiled', updates: 'manual', basis: 'One site\'s page of Champions gift Pokémon, read for what Bulbapedia lacks.' },

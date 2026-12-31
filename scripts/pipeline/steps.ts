@@ -1223,11 +1223,12 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'side-features',
-    inputs: ['itemSnapshots', 'formeSnapshots', 'bulbapedia', 'rawPelagoChecks'],
+    inputs: ['itemSnapshots', 'formeSnapshots', 'bulbapedia', 'rawPelagoChecks', 'rawAmieChecks', 'cooking'],
     outputs: ['sideFeatures', 'sideFeatureFindings'],
     async run(bag) {
       const built = buildSideFeatures({
-        ...bag.bulbapedia.sideFeatures(), checks: bag.rawPelagoChecks, items: new Set(Object.keys(bag.itemSnapshots)), formes: new Set(Object.keys(bag.formeSnapshots)),
+        ...bag.bulbapedia.sideFeatures(), checks: bag.rawPelagoChecks, amie: bag.bulbapedia.amie(), amieChecks: bag.rawAmieChecks,
+        puffs: new Set(bag.cooking['poke-puffs'].puffs), items: new Set(Object.keys(bag.itemSnapshots)), formes: new Set(Object.keys(bag.formeSnapshots)),
       });
       return { sideFeatures: built.sideFeatures, sideFeatureFindings: built.findings };
     },

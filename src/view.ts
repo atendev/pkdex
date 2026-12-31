@@ -1,4 +1,4 @@
-import { GEN7_GROUPS, refreshRows } from './entities.js';
+import { AMIE_GROUPS, gameRows, GEN7_GROUPS } from './entities.js';
 import { isId, type Core } from './core.js';
 import { buildBattleFacilityLookup } from './battleFacilities.js';
 import { buildTrainerLookup } from './trainers.js';
@@ -22,7 +22,7 @@ function rowsOf<T extends object>(tables: T | undefined, group: string): T | und
   return kept.some(([, rows]) => rows.length > 0) ? (deepFreeze(Object.fromEntries(kept)) as T) : undefined;
 }
 
-type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'statRules' | 'battleRules'>;
+type PassThrough = Pick<Dex, 'locations' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'amie' | 'statRules' | 'battleRules'>;
 type Base = PassThrough & Omit<ViewBase, 'sprites' | 'evolution'>;
 type Resolve = (id: string, signal?: AbortSignal) => Promise<string | undefined>;
 
@@ -83,7 +83,14 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
       get: async (name, callOptions) => {
         if (!GEN7_GROUPS.includes(group.id)) return undefined;
         const file = await base.refresh.get(name, callOptions);
-        return file && refreshRows(file, [group.id]) as never;
+        return file && gameRows(file, [group.id]) as never;
+      },
+    };
+    const amie: Dex['amie'] = {
+      get: async (name, callOptions) => {
+        if (!AMIE_GROUPS.includes(group.id)) return undefined;
+        const file = await base.amie.get(name, callOptions);
+        return file && gameRows(file, [group.id]) as never;
       },
     };
     const statRules: Dex['statRules'] = { get: async callOptions => rowsOf(await base.statRules.get(callOptions), group.id) };
@@ -93,7 +100,7 @@ export function buildAt(core: Core, base: Base, resolveMethod: Resolve): Dex['at
       {
         ...entities,
         moves: { ...entities.moves, learners },
-        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, eateries, pelago, refresh, statRules, battleRules, trainers: buildTrainerLookup(core, { group: group.id, games }), shops: buildShopLookup(core, games), battleFacilities: buildBattleFacilityLookup(core, games),
+        locations, games: base.games, versionGroups, generations, learnMethods, statusConditions, effortLevels, farmHarvests, contests, cooking, eateries, pelago, refresh, amie, statRules, battleRules, trainers: buildTrainerLookup(core, { group: group.id, games }), shops: buildShopLookup(core, games), battleFacilities: buildBattleFacilityLookup(core, games),
         learnsets, encounters: buildEncounters(core, base.games, games), drops: buildDrops(core, games), machines: buildMachines(core, group.id),
       } as unknown as Record<string, object>,
       hint,
