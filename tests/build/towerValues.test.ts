@@ -65,5 +65,8 @@ test('every mode and tournament is named in the condition table', async () => {
   const courses = (page: string) => Object.values(table.pages[page]!).map(c => c.course);
   expect(courses('Trainer Hill')).toEqual(['normal', 'variety', 'unique', 'expert']);
   expect(courses('Trainer Tower')).toEqual(['single', 'double', 'knockout', 'mixed']);
-  expect(Object.values(table.tournaments).flat()).toContain('driftveil');
+  expect([...new Set(Object.values(table.tournaments).flat())].sort()).toEqual([
+    'battle-between-legendary-pokemon', 'challenge-the-champion-lance', 'champions', 'driftveil', 'gathered-gym-leader', 'hoenn-leaders', 'japan-representative-challenge-2012', 'johto-leaders',
+    'kanto-leaders', 'legendary-rotation-battle', 'mix', 'mix-master', 'sinnoh-leaders', 'type-expert', 'unova-leaders', 'world-leaders', 'you-challenge-the-unova-league-too',
+  ]);
 });

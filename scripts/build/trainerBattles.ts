@@ -287,7 +287,8 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
     let trainers = block.trainers.map(row => trainer(ownName(row, block), scope, facts, known, statesPartner(block.headings)));
     const tournaments = tournamentsOf(block, page, context);
     trainers = trainers.map((t, i) => ({ ...t, teams: t.teams.flatMap(team => listed(team, block, block.trainers[i]!, tournaments, scope)) }));
-    const facility = context.facility(block.location ?? page) ?? context.facility(page);
+    // An e-Reader card's page names Trainer Hill, but its list is not one the facility itself holds.
+    const facility = page.endsWith('(Battle e)') ? undefined : context.facility(block.location ?? page) ?? context.facility(page);
     return {
       battle: {
         games: games as TrainerBattle['games'],
