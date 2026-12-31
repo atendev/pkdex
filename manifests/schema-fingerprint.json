@@ -483,6 +483,92 @@
         "optional": true
       }
     },
+    "BattleBuffet": {
+      "covers": {
+        "type": "BuffetCover[]",
+        "optional": false
+      },
+      "dishes": {
+        "type": "BuffetDish[]",
+        "optional": false
+      },
+      "fee": {
+        "type": "number",
+        "optional": false
+      },
+      "itemsPerDay": {
+        "type": "number",
+        "optional": false
+      },
+      "line": {
+        "type": "BuffetLine",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": false
+      },
+      "mealsPerDay": {
+        "type": "{ versionGroups: VersionGroupId<string>[]; count: number | null }[]",
+        "optional": false
+      },
+      "queen": {
+        "type": "BuffetQueen",
+        "optional": false
+      },
+      "rewards": {
+        "type": "BuffetReward[]",
+        "optional": false
+      },
+      "servings": {
+        "type": "BuffetServings[]",
+        "optional": false
+      },
+      "turns": {
+        "type": "number",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "BattleCafe": {
+      "locations": {
+        "type": "LocationId<string>[]",
+        "optional": false
+      },
+      "odds": {
+        "type": "Missing",
+        "optional": false
+      },
+      "retryAfterLoss": {
+        "type": "boolean",
+        "optional": false
+      },
+      "rewards": {
+        "type": "BattleCafeReward[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "winsPerDay": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "BattleCafeReward": {
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "locations": {
+        "type": "LocationId<string>[]",
+        "optional": true
+      }
+    },
     "BattleFacility": {
       "apprenticeMoves": {
         "type": "MoveId<string>[]",
@@ -507,6 +593,10 @@
       "pools": {
         "type": "FacilityPool[]",
         "optional": false
+      },
+      "pyramidItems": {
+        "type": "BattlePyramidItems",
+        "optional": true
       },
       "sets": {
         "type": "Record<string, FacilitySet>",
@@ -559,6 +649,24 @@
       "when": {
         "type": "string[]",
         "optional": true
+      }
+    },
+    "BattlePyramidItems": {
+      "floorChances": {
+        "type": "number[][]",
+        "optional": false
+      },
+      "pickupChances": {
+        "type": "number[]",
+        "optional": false
+      },
+      "rounds": {
+        "type": "ItemId<string>[][]",
+        "optional": false
+      },
+      "roundsAfterLast": {
+        "type": "{ floor: 'wrap'; pickup: 'last' }",
+        "optional": false
       }
     },
     "BattleRules": {
@@ -721,6 +829,126 @@
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
         "optional": false
+      }
+    },
+    "BuffetCover": {
+      "depletion": {
+        "type": "{ servings: number; everyTurns: number }",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "multiplier": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "BuffetDish": {
+      "cover": {
+        "type": "string",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string | Missing",
+        "optional": false
+      }
+    },
+    "BuffetLine": {
+      "depletionOrder": {
+        "type": "'left-to-right'",
+        "optional": false
+      },
+      "dishOdds": {
+        "type": "Missing",
+        "optional": false
+      },
+      "emptyDishRefills": {
+        "type": "'at-once'",
+        "optional": false
+      },
+      "hintWhenNextCoverIs": {
+        "type": "string",
+        "optional": false
+      },
+      "newDishServings": {
+        "type": "number",
+        "optional": false
+      },
+      "queueFixedAt": {
+        "type": "'payment'",
+        "optional": false
+      },
+      "startingDishes": {
+        "type": "number",
+        "optional": false
+      },
+      "startingServings": {
+        "type": "{ min: number; max: number; odds: Missing }",
+        "optional": false
+      },
+      "takenPlaceRefills": {
+        "type": "'after-next-dish-taken'",
+        "optional": false
+      },
+      "trainerPerDish": {
+        "type": "{ pick: 'random'; when: 'dish-appears'; odds: Missing }",
+        "optional": false
+      }
+    },
+    "BuffetQueen": {
+      "condition": {
+        "type": "{ champion: boolean; mealsEaten: number }",
+        "optional": false
+      },
+      "fee": {
+        "type": "number",
+        "optional": false
+      },
+      "givesItem": {
+        "type": "boolean",
+        "optional": false
+      },
+      "leavesWhenBeaten": {
+        "type": "boolean",
+        "optional": false
+      },
+      "winScore": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "BuffetReward": {
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "minScore": {
+        "type": "number",
+        "optional": false
+      },
+      "queenText": {
+        "type": "string",
+        "optional": true
+      },
+      "text": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "BuffetServings": {
+      "count": {
+        "type": "number",
+        "optional": false
+      },
+      "text": {
+        "type": "string",
+        "optional": true
       }
     },
     "ByStyle": {
@@ -1554,6 +1782,14 @@
         "type": "AlolaFood",
         "optional": true
       },
+      "'battle-buffet'": {
+        "type": "BattleBuffet",
+        "optional": true
+      },
+      "'battle-cafe'": {
+        "type": "BattleCafe",
+        "optional": true
+      },
       "'juice-shoppe'": {
         "type": "JuiceShoppe",
         "optional": true
@@ -1564,6 +1800,10 @@
       },
       "'lumiose-restaurants'": {
         "type": "LumioseRestaurants",
+        "optional": true
+      },
+      "'mauville-food-court'": {
+        "type": "MauvilleFoodCourt",
         "optional": true
       },
       "'paldea-meals'": {
@@ -1944,6 +2184,14 @@
       }
     },
     "FacilityPool": {
+      "always": {
+        "type": "string[]",
+        "optional": true
+      },
+      "picks": {
+        "type": "number | Partial<Record<'single' | 'double' | 'rotation' | 'triple', number>>",
+        "optional": true
+      },
       "rates": {
         "type": "number[]",
         "optional": true
@@ -1996,6 +2244,10 @@
         "type": "Partial<Record<'hp' | 'atk' | 'def' | 'spe' | 'special', number>>",
         "optional": true
       },
+      "dynamaxLevel": {
+        "type": "number",
+        "optional": true
+      },
       "effortLevels": {
         "type": "Partial<(Record<Stat, number>)>",
         "optional": true
@@ -2046,6 +2298,10 @@
       }
     },
     "FacilityTeam": {
+      "name": {
+        "type": "string",
+        "optional": true
+      },
       "secondSets": {
         "type": "string[]",
         "optional": true
@@ -2057,7 +2313,7 @@
     },
     "FacilityTrainer": {
       "battles": {
-        "type": "(FacilityRange & { last?: 'only' | 'never' })[]",
+        "type": "{ min?: number; max?: number; last?: 'only' | 'never'; every?: number }[]",
         "optional": true
       },
       "class": {
@@ -2238,6 +2494,68 @@
       },
       "text": {
         "type": "string",
+        "optional": false
+      }
+    },
+    "FoodCourtItemPrize": {
+      "count": {
+        "type": "number",
+        "optional": false
+      },
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": true
+      },
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      }
+    },
+    "FoodCourtMeal": {
+      "battleType": {
+        "type": "'single' | 'double' | 'triple'",
+        "optional": false
+      },
+      "condition": {
+        "type": "{ badge?: string; story?: string }",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "name": {
+        "type": "string | Missing",
+        "optional": false
+      },
+      "price": {
+        "type": "number",
+        "optional": false
+      },
+      "rewards": {
+        "type": "{ exactTurns: (FoodCourtItemPrize | FoodCourtRandomPrize)[]; allTrainersBeaten: (FoodCourtItemPrize | FoodCourtRandomPrize)[] }",
+        "optional": false
+      },
+      "trainers": {
+        "type": "number",
+        "optional": false
+      },
+      "turns": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "FoodCourtRandomPrize": {
+      "count": {
+        "type": "number",
+        "optional": false
+      },
+      "odds": {
+        "type": "Missing",
+        "optional": false
+      },
+      "oneOf": {
+        "type": "ItemId<string>[]",
         "optional": false
       }
     },
@@ -3089,6 +3407,28 @@
       "schedule": {
         "type": "{ daysOnSale: number; daysOffSale: number; startsAt: 'off-sale' }",
         "optional": true
+      }
+    },
+    "MauvilleFoodCourt": {
+      "healsAfterBattle": {
+        "type": "boolean",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": false
+      },
+      "meals": {
+        "type": "FoodCourtMeal[]",
+        "optional": false
+      },
+      "timesPerDay": {
+        "type": "number",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
       }
     },
     "MealPower": {
@@ -5602,6 +5942,10 @@
         "type": "TrainerCondition",
         "optional": true
       },
+      "edition": {
+        "type": "'japan' | 'international'",
+        "optional": true
+      },
       "facility": {
         "type": "string",
         "optional": true
@@ -5666,6 +6010,10 @@
         "type": "string",
         "optional": true
       },
+      "eReaderCards": {
+        "type": "number",
+        "optional": true
+      },
       "time": {
         "type": "'morning' | 'day' | 'evening' | 'night'",
         "optional": true
@@ -5708,6 +6056,10 @@
         "type": "FormeId<string>",
         "optional": false
       },
+      "friendship": {
+        "type": "number",
+        "optional": true
+      },
       "gender": {
         "type": "'M' | 'F'",
         "optional": true
@@ -5730,6 +6082,10 @@
       },
       "moves": {
         "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "nature": {
+        "type": "NatureId<string>",
         "optional": true
       },
       "plusMoves": {
@@ -5776,6 +6132,10 @@
         "type": "ItemId<string>[]",
         "optional": true
       },
+      "leads": {
+        "type": "FormeId<string>",
+        "optional": true
+      },
       "megaEvolves": {
         "type": "true",
         "optional": true
@@ -5783,6 +6143,10 @@
       "members": {
         "type": "TrainerPokemon[]",
         "optional": false
+      },
+      "picks": {
+        "type": "number | Partial<Record<'single' | 'double' | 'rotation' | 'triple', number>>",
+        "optional": true
       },
       "pools": {
         "type": "string[]",
@@ -5818,8 +6182,16 @@
         "type": "string",
         "optional": true
       },
+      "course": {
+        "type": "('normal' | 'variety' | 'unique' | 'expert' | 'single' | 'double' | 'knockout' | 'mixed') | ('normal' | 'variety' | 'unique' | 'expert' | 'single' | 'double' | 'knockout' | 'mixed')[]",
+        "optional": true
+      },
       "difficulty": {
         "type": "'easy' | 'normal' | 'challenge'",
+        "optional": true
+      },
+      "floors": {
+        "type": "{ min: number; max: number }",
         "optional": true
       },
       "onwards": {
@@ -5848,6 +6220,10 @@
       },
       "strong": {
         "type": "true",
+        "optional": true
+      },
+      "tournament": {
+        "type": "string | string[]",
         "optional": true
       },
       "tower": {
