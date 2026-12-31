@@ -151,10 +151,10 @@ export function readShopNote(note: string): Pick<ShopLine, 'games' | 'condition'
 const DIRECTION = String.raw`(?:(?:the )?(?:far |very )?(?:north|south|east|west|top|bottom|left|right|upper|lower|middle|cent|front|back|rear|side|inside|outside|entrance|exit|above|below|other)\w*|Route \d|B?\d+F\b)`;
 
 /** A description that says who hands the item over: "Entrance; from Drayton", "from a Scientist", "held by traded Togepi", "Random prize". */
-const GIFT = new RegExp(String.raw`(?:^|[;,:] *|\* *)from (?!${DIRECTION})|\bfrom (?:a |an |the )?(?:male |female )?(?:[A-Z]\w+ )?(?:Scientist|Ranger|Trainer|Breeder|Grunt|Hiker|Backpacker|man|woman|boy|[Gg]irl|Maid)\b`, 'i');
+const GIFT = new RegExp(String.raw`(?:^|[;,:] *)from (?!${DIRECTION})|\bfrom (?:a |an |the )?(?:male |female )?(?:[A-Z]\w+ )?(?:Scientist|Ranger|Trainer|Breeder|Grunt|Hiker|Backpacker|man|woman|boy|[Gg]irl|Maid)\b`, 'i');
 
 /** A description of a row that is handed over, bought, won or grown, and so is not an item on the ground. */
-const NOT_ON_THE_GROUND = /^(from|obtained|received?|reward|bought|sometimes|given|prize|after|trade|talk|randomly|once|upon|when|if the player|upgraded|by (talking|trading|showing))\b|\b(held by|prize|win streak|souvenir|buyable|(obtained|retrieved) from)\b|\b(gives?|given|gifts?|rewards?|receiv\w*|bought|purchas\w*|sold|in exchange|as a prize|berry (tree|patch|pile|field|crop)s?)\b/i;
+const NOT_ON_THE_GROUND = /^(from|obtained|received?|reward|bought|sometimes|given|prize|after|trade|talk|randomly|once|upon|when|if the player|upgraded|achieve|by (talking|trading|showing))\b|\b(for winning|exchanged for|dropped by|if the player is talking)\b|\b(held by|prize(?! room)|win streak|souvenir|buyable|(obtained|retrieved) from)\b|\b(gives?|given|gifts?|rewards?|receiv\w*|bought|purchas\w*|sold|in exchange|as a prize|berry (tree|patch|pile|field|crop)s?)\b/i;
 
 const NAME_SUFFIX = / (I{1,3}|IV|V|VI|VII|VIII|IX|BDSP|SV|ZA|LA|LGPE|PE|SwSh|SM|USUM|XY|ORAS|BW|HGSS|DPPt|DP|Pt|FRLG|RSE|E)$/;
 
@@ -242,7 +242,9 @@ export function extractPlacePage(wikitext: string): PlacePage {
       const [sprite = '', description = ''] = positional;
       const item = rowItem(sprite, display);
       const plain = description.replace(/\{\{(?:[^{}|]*\|)*([^{}|]*)\}\}/g, '$1').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').trim();
-      if (NOT_ON_THE_GROUND.test(plain) || GIFT.test(plain)) { skip('gift, purchase, reward or berry tree'); continue; }
+      // A row of several spots, one to a bullet, lies on the ground if any of them does.
+      const spots = plain.split(/(?:^|\n)\s*\*+/).map(spot => spot.trim()).filter(Boolean);
+      if (spots.length > 0 && spots.every(spot => NOT_ON_THE_GROUND.test(spot) || GIFT.test(spot))) { skip('gift, purchase, reward or berry tree'); continue; }
       if (item === undefined) { skip('row without an item'); continue; }
       if (games.length === 0) { skip('row without a game'); continue; }
       const count = /×\s?(\d+)/.exec(display ?? '')?.[1];

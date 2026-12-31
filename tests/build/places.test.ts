@@ -73,11 +73,13 @@ describe('notes, gifts and recipes', () => {
   test.each([
     'Entrance; from Drayton after defeating Kieran', 'First floor, from a Scientist', 'Held by Rocky, an Onix the player can obtain in a trade',
     'Random prize for a win streak of 42 or more', '1F; obtained from a Sailor',
+    'For winning 7 battles in a row', 'Exchanged for 10 Green Shards', '*From Ranger Brenda\n*From Ranger Claude',
   ])('%s is no ground row', description => {
     expect(extractPlacePage(`{{itemlist|Potion|${description}|Sc=yes}}`).items).toEqual([]);
   });
 
-  test.each(['North from the entrance', 'On a cliff accessible from B1F', 'Behind the house, west of the path from Route 4'])('%s is a ground row', description => {
+  test.each(['North from the entrance', 'On a cliff accessible from B1F', 'Behind the house, west of the path from Route 4',
+    'Next to the door to the prize room', '*By the tree\n*From the man in the house'])('%s is a ground row', description => {
     expect(extractPlacePage(`{{itemlist|Potion|${description}|Sc=yes}}`).items).toHaveLength(1);
   });
 
