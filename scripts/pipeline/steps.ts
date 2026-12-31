@@ -1224,6 +1224,7 @@ export const STEPS: readonly Step[] = [
     outputs: ['battleFacilities', 'battleFacilityFindings', 'facilityClasses'],
     async run(bag) {
       const forms = await loadJson('tables/facility-forms.json');
+      const pretItems = (await loadJson('tables/pret-trainers.json')).items as Record<string, string>;
       const context = trainerContext({
         notes: { notes: {}, ignored: [], unstated: [], headings: {} }, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
         species: bag.speciesSnapshots,
@@ -1237,7 +1238,8 @@ export const STEPS: readonly Step[] = [
       const built = buildBattleFacilities({
         pages: bag.bulbapedia.facilityPages(),
         pret: bag.rawPretFacilities,
-        names: facilityNames(context, forms, Object.keys(bag.speciesSnapshots)),
+        // pret writes a few items by their older constants.
+        names: facilityNames({ ...context, item: name => context.item(pretItems[name.toUpperCase()] ?? name) }, forms, Object.keys(bag.speciesSnapshots)),
         table: await loadJson('tables/battle-facilities.json') as FacilityFileTable,
       });
       return {

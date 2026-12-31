@@ -28,6 +28,7 @@ export const FacilitySetSchema = z.object({
   stats: byStat.optional(),
   effortLevels: byStat.partial().optional(),
   levelBelow: z.object({ min: natural, max: natural, floor: count }).strict().optional(),
+  dynamaxLevel: count.optional(),
 }).strict();
 
 export const FacilityConditionSchema = z.object({
@@ -51,15 +52,17 @@ export const FacilityPoolSchema = z.object({
     number: count.optional(),
     class: Id.optional(),
     name: text.optional(),
-    battles: z.array(range.extend({ last: z.enum(['only', 'never']).optional() })).min(1).optional(),
+    battles: z.array(range.partial({ min: true }).extend({ last: z.enum(['only', 'never']).optional(), every: count.optional() })).min(1).optional(),
     ranks: range.optional(),
     dynamaxes: z.array(Id).min(1).optional(),
   }).strict()).min(1).optional(),
   rental: flag.optional(),
   wild: flag.optional(),
   rates: z.array(z.number().positive()).optional(),
+  picks: z.union([count, z.object({ single: count, double: count, rotation: count, triple: count }).partial().strict()]).optional(),
+  always: z.array(Id).min(1).optional(),
   sets: z.array(Id).min(1).optional(),
-  teams: z.array(z.object({ sets: z.array(Id).min(1), secondSets: z.array(Id).min(1).optional() }).strict()).min(1).optional(),
+  teams: z.array(z.object({ name: text.optional(), sets: z.array(Id).min(1), secondSets: z.array(Id).min(1).optional() }).strict()).min(1).optional(),
 }).strict()
   .refine(pool => (pool.sets === undefined) !== (pool.teams === undefined), 'a pool has sets or teams')
   .refine(pool => pool.rates === undefined || pool.rates.length === pool.sets?.length, 'a rate for each set');
@@ -80,8 +83,14 @@ export const BattleFacilitySchema = z.object({
   }).strict()).min(1).optional(),
   apprentices: z.array(z.object({ number: count, class: Id, name: text, formes: z.array(Id).min(1) }).strict()).optional(),
   apprenticeMoves: z.array(Id).min(1).optional(),
+  pyramidItems: z.object({
+    rounds: z.array(z.array(Id).length(10)).length(20),
+    floorChances: z.array(z.array(natural).length(10)).length(7),
+    pickupChances: z.array(natural).length(10),
+    roundsAfterLast: z.object({ floor: z.literal('wrap'), pickup: z.literal('last') }).strict(),
+  }).strict().optional(),
 }).strict().superRefine((file, context) => {
-  const named = file.pools.flatMap(pool => [...(pool.sets ?? []), ...(pool.teams ?? []).flatMap(team => [...team.sets, ...(team.secondSets ?? [])])]);
+  const named = file.pools.flatMap(pool => [...(pool.sets ?? []), ...(pool.always ?? []), ...(pool.teams ?? []).flatMap(team => [...team.sets, ...(team.secondSets ?? [])])]);
   for (const key of new Set(named)) {
     if (!(key in file.sets)) context.addIssue({ code: 'custom', message: `${file.id}: no set ${key}` });
   }

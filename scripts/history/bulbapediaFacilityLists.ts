@@ -127,6 +127,30 @@ export function facilityBlocks(wikitext: string, where: string): FacilityListRow
   }));
 }
 
+/** The Battle Pyramid's item tables: the chances of floors 1 to 7 and of Pickup, and ten item names for each round the page lists. */
+export interface PyramidItemTables {
+  floors: number[][];
+  pickup: number[];
+  rounds: string[][];
+}
+
+export function pyramidItemTables(wikitext: string, where: string): PyramidItemTables {
+  const items = sections(wikitext).find(s => s.under.at(-1) === 'Items')?.text ?? fail(where, 'has no Items section');
+  const out: PyramidItemTables = { floors: [], pickup: [], rounds: [] };
+  for (const row of items.split(/^\|-.*$/m)) {
+    const bags = [...row.matchAll(/\{\{Bag3\|([^}|]+)[^}]*\}\}/g)].map(m => m[1]!.trim().replace('. ', '.'));
+    if (bags.length === 10) out.rounds.push(bags);
+    // A cell's style may hold a template, whose pipe is no cell border.
+    const numbers = [...row.replace(/\{\{[^{}]*\}\}/g, '').matchAll(/^\|(?:[^|\n]*\|)? *(\d+) *$/gm)].map(m => Number(m[1]));
+    const label = /^!.*\| *(Floor \d|.*Pickup.*?) *$/m.exec(row.replace(/\{\{[^{}]*\}\}/g, ''))?.[1];
+    if (!label || numbers.length !== 10) continue;
+    if (label.startsWith('Floor')) out.floors.push(numbers);
+    else out.pickup = numbers;
+  }
+  if (out.floors.length !== 7 || out.pickup.length !== 10 || out.rounds.length < 20) fail(where, `has ${out.floors.length} floor rows and ${out.rounds.length} rounds of items`);
+  return out;
+}
+
 export interface FacilityApprenticeRow {
   class: string;
   name: string;

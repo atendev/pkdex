@@ -7,7 +7,7 @@ import { sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
 import { sha256 } from '../pipeline/hash';
 import {
-  binarySet, binaryTrainer, crystalSets, emeraldApprenticeMoves, emeraldFactoryIvs, emeraldPike, emeraldPyramid, emeraldSets, emeraldTrainers, narcMembers, platinumSet,
+  binarySet, binaryTrainer, crystalSets, emeraldApprenticeMoves, emeraldFactoryIvs, emeraldPike, emeraldPyramid, emeraldPyramidItems, emeraldSets, emeraldTrainers, narcMembers, platinumSet,
   platinumTrainer, rubySets, type PretSet, type PretTrainer,
 } from './pretFacilities';
 import { cDefines, sparseClone } from './pretSource';
@@ -15,7 +15,7 @@ import { cDefines, sparseClone } from './pretSource';
 export const PRET_FACILITY_PINS = {
   pokecrystal: { commit: 'cd787f948bdf0d9b3ecf63912e98511fe5c96d66', paths: ['/data/battle_tower/parties.asm'] },
   pokeruby: { commit: '5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f', paths: ['/src/data/battle_tower/'] },
-  pokeemerald: { commit: 'd2e25d26edb99e4341377c8c42af1c41e452a635', paths: ['/src/data/battle_frontier/', '/src/battle_factory.c', '/src/battle_pike.c', '/include/constants/battle_frontier_mons.h'] },
+  pokeemerald: { commit: 'd2e25d26edb99e4341377c8c42af1c41e452a635', paths: ['/src/data/battle_frontier/', '/src/battle_factory.c', '/src/battle_pike.c', '/src/battle_pyramid.c', '/include/constants/battle_frontier_mons.h'] },
   pokediamond: { commit: 'b623abef1b4dfe204ca50aab42447ac00c134290', paths: ['/files/battle/b_tower/'] },
   pokeplatinum: { commit: '458f65910f3e7a7dc0b3aca3b28c2086ca1b5b96', paths: ['/res/trainers/frontier/', '/res/prebuilt/battle/b_pl_stage/pl_bsdpm.narc', '/generated/species.txt', '/generated/moves.txt', '/generated/items.txt', '/generated/natures.txt'] },
   pokeheartgold: { commit: '8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa', paths: ['/files/a/2/0/2', '/files/a/2/0/3', '/files/a/2/0/4'] },
@@ -37,6 +37,7 @@ export interface PretFacilityData {
     tents: Record<Lowercase<(typeof TENTS)[number]>, { sets: PretSet[]; trainers: PretTrainer[] }>;
     pyramid: ReturnType<typeof emeraldPyramid>;
     pike: ReturnType<typeof emeraldPike>;
+    pyramidItems: ReturnType<typeof emeraldPyramidItems>;
     apprenticeMoves: string[];
     /** The Battle Factory's IVs by round: an ordinary trainer's, then the last. */
     factoryIvs: [number, number][];
@@ -101,6 +102,7 @@ export function extractPretFacilities(files: PretFacilityFiles): PretFacilityDat
       tents,
       pyramid: ['level_50', 'open_level'].flatMap(level => emeraldPyramid(text('pokeemerald', `${frontier}battle_pyramid_${level}_wild_mons.h`))),
       pike: emeraldPike(text('pokeemerald', 'src/battle_pike.c')),
+      pyramidItems: emeraldPyramidItems(text('pokeemerald', 'src/battle_pyramid.c')),
       factoryIvs: emeraldFactoryIvs(text('pokeemerald', 'src/battle_factory.c')),
       apprenticeMoves: emeraldApprenticeMoves(text('pokeemerald', `${frontier}apprentice.h`)),
     },

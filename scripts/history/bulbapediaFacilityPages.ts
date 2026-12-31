@@ -2,7 +2,7 @@
 
 import facilityPages from '../../tables/facility-pages.json';
 import type { BulbapediaPage } from './bulbapediaSource';
-import { facilityApprentices, facilityBlocks, facilityRows, facilityTables, type FacilityApprenticeRow, type FacilityListRow, type FacilityTable } from './bulbapediaFacilityLists';
+import { facilityApprentices, facilityBlocks, pyramidItemTables, type PyramidItemTables, facilityRows, facilityTables, type FacilityApprenticeRow, type FacilityListRow, type FacilityTable } from './bulbapediaFacilityLists';
 
 export interface FacilityPage {
   /** The position of the page in `tables/facility-pages.json`: a title may be too long for an extract. */
@@ -11,6 +11,7 @@ export interface FacilityPage {
   blocks: FacilityListRow[];
   tables: FacilityTable[];
   apprentices: FacilityApprenticeRow[];
+  pyramidItems?: PyramidItemTables;
 }
 
 /** The Battle Pike page's `lop/facility` rows are not sets of its pools; only its blocks are. */
@@ -33,6 +34,7 @@ export function extractFacilityPage(page: number, wikitext: string): FacilityPag
     blocks: keyed(facilityBlocks(wikitext, title)),
     tables: facilityTables(wikitext),
     apprentices: facilityApprentices(wikitext),
+    ...(title === 'Battle Pyramid' && { pyramidItems: pyramidItemTables(wikitext, title) }),
   };
 }
 
@@ -42,7 +44,7 @@ export const FACILITY_PAGE_IDS: readonly string[] = Array.from({ length: Math.ce
 export const FACILITY_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(FACILITY_PAGE_IDS.map((id, i) => [id, {
   title: `Battle facility pages ${i + 1}`,
   titles: facilityPages.titles.slice(i * PAGES_PER_ENTRY, (i + 1) * PAGES_PER_ENTRY),
-  version: 1,
+  version: 4,
   extract: () => [],
   extractMembers: (pages: readonly { wikitext: string }[]) => pages.map((page, j) => extractFacilityPage(i * PAGES_PER_ENTRY + j, page.wikitext)),
 }]));

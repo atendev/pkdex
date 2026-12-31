@@ -7179,6 +7179,8 @@ export interface FacilitySet {
    * @source pret
    */
   levelBelow?: { min: number; max: number; floor: number };
+  /** The Dynamax Level of a rental Pokémon. @source bulbapedia */
+  dynamaxLevel?: number;
 }
 
 /** What must hold for a pool to be used. Every key present must hold together. */
@@ -7219,17 +7221,20 @@ export interface FacilityTrainer {
   name?: string;
   /**
    * The battle numbers of a win streak at which the trainer can appear. `last: 'only'` means only as the last battle of a round, `'never'` means never then.
+   * With `every`, the trainer appears each time that many battles are won, and `min` may be absent.
    * @source bulbapedia
    */
-  battles?: (FacilityRange & { last?: 'only' | 'never' })[];
+  battles?: { min?: number; max?: number; last?: 'only' | 'never'; every?: number }[];
   /** The ranks at which the trainer can appear. 11 is the rank the source writes as `MAX`. @source bulbapedia */
   ranks?: FacilityRange;
-  /** The formes a trainer with a Dynamax Band Dynamaxes. @source bulbapedia */
+  /** The formes a trainer with a Dynamax Band Dynamaxes. A Gigantamax forme means the Pokémon Gigantamaxes. @source bulbapedia */
   dynamaxes?: FormeId[];
 }
 
 /** One fixed team, or the two of a pair of trainers, as keys of the file's sets. */
 export interface FacilityTeam {
+  /** The team's name. @source bulbapedia */
+  name?: string;
   /** The team's sets. @source bulbapedia */
   sets: string[];
   /** The second trainer's sets. @source bulbapedia */
@@ -7248,6 +7253,10 @@ export interface FacilityPool {
   wild?: true;
   /** The percent chance of each entry of `sets`, in the same order. @source bulbapedia */
   rates?: number[];
+  /** How many Pokémon the opponent brings, for every battle type or for each. @source bulbapedia */
+  picks?: number | Partial<Record<'single' | 'double' | 'rotation' | 'triple', number>>;
+  /** Keys of the sets that are always brought. It does not say that they are sent out first. @source bulbapedia */
+  always?: string[];
   /** Keys of the file's sets. A repeated key is a repeated slot. Absent where the pool has `teams`. @source bulbapedia */
   sets?: string[];
   /** Whole teams, one of which is brought at random. @source bulbapedia */
@@ -7282,6 +7291,18 @@ export interface FacilityApprentice {
   formes: FormeId[];
 }
 
+/** The items the Battle Pyramid's floors and the Pickup ability give. A chance belongs to the item at the same position. */
+export interface BattlePyramidItems {
+  /** Ten items for each of rounds 1 to 20. @source bulbapedia */
+  rounds: ItemId[][];
+  /** Ten percent chances for each of floors 1 to 7. @source bulbapedia */
+  floorChances: number[][];
+  /** Ten percent chances of what Pickup finds, on every floor. @source bulbapedia */
+  pickupChances: number[];
+  /** What happens after round 20: floor items start again at round 1, and Pickup keeps round 20's. @source pret */
+  roundsAfterLast: { floor: 'wrap'; pickup: 'last' };
+}
+
 /** One battle facility pool file. */
 export interface BattleFacility {
   /** The file's ID. @source derived */
@@ -7300,6 +7321,8 @@ export interface BattleFacility {
   apprentices?: FacilityApprentice[];
   /** The moves an apprentice may ask about. @source pret */
   apprenticeMoves?: MoveId[];
+  /** Emerald's Battle Pyramid items. @source bulbapedia */
+  pyramidItems?: BattlePyramidItems;
 }
 
 /** One row of the battle facility index. */
