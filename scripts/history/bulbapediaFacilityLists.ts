@@ -40,14 +40,17 @@ const fail = (where: string, why: string): never => { throw new Error(`Bulbapedi
 
 /** The text under each heading, with the headings it stands under. */
 export function sections(wikitext: string): { under: string[]; anchors: string[]; text: string }[] {
-  const parts = wikitext.split(/^(={2,6})[ \t]*(.+?)[ \t]*\1[ \t]*$/m);
+  // One page has a stray quote before a heading.
+  const parts = wikitext.split(/^"?(={2,6})[ \t]*(.+?)[ \t]*\1[ \t]*$/m);
   const open: { level: number; title: string }[] = [];
   const out = [{ under: [] as string[], anchors: [] as string[], text: parts[0]! }];
   for (let i = 1; i < parts.length; i += 3) {
     const level = parts[i]!.length;
     while (open.length > 0 && open.at(-1)!.level >= level) open.pop();
-    const anchors = [...parts[i + 1]!.matchAll(/\{\{anchor\|([^}|]+)\}\}/g)].map(m => m[1]!.trim());
-    open.push({ level, title: plainText(parts[i + 1]!.replace(/\{\{anchor\|[^}]*\}\}/g, '')) });
+    // An anchor stands on the heading's line, just above the heading, or first under it.
+    const around = [/(?:\{\{anchor\|[^}]*\}\}\s*)+$/i.exec(parts[i - 1]!)?.[0], parts[i + 1]!, /^"?\s*(?:\{\{anchor\|[^}]*\}\}\s*)+/i.exec(parts[i + 2]!)?.[0]];
+    const anchors = [...around.join(' ').matchAll(/\{\{anchor\|([^}|]+)\}\}/gi)].map(m => m[1]!.trim());
+    open.push({ level, title: plainText(parts[i + 1]!.replace(/\{\{anchor\|[^}]*\}\}/gi, '')) });
     out.push({ under: open.map(h => h.title), anchors, text: parts[i + 2]! });
   }
   return out;

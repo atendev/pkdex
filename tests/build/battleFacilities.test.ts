@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { streakRanges } from '../../scripts/build/battleFacilityTrainers';
 import { checkAgainstPret, codeEvs, joiner, keySets, trainerPools, type FacilityNames } from '../../scripts/build/battleFacilitySets';
 import type { FacilitySet } from '../../src/records';
 
@@ -40,4 +41,8 @@ describe('battle facility sets', () => {
       { when: { level: 'open' }, trainers: [trainer(3)], sets: ['mew-1'] },
     ]);
   });
+});
+
+test('joins neighbouring streak columns, and leaves the last one open', () => {
+  expect(streakRanges(['Name', '1-7', '8-14', '15-21', '22+'], { cells: ['Jim', '✔', '✔', '', '✓'], anchors: [] })).toEqual([{ min: 1, max: 14 }, { min: 22 }]);
 });

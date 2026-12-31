@@ -60,15 +60,24 @@ export function keySets(sets: readonly FacilitySet[]): [key: string, set: Facili
 
 const joinKey = (set: Pick<FacilitySet, 'forme' | 'moves'>) => `${set.forme} ${set.moves.toSorted().join(' ')}`;
 
+/** What tells apart two sets of one forme, moves and item, such as a page's rows for two pairs of games. */
+const SPREAD: readonly (keyof FacilitySet)[] = ['nature', 'unusedNature', 'evs', 'ability'];
+
+/** Two pages of one facility may write 252 and 255 for the same EVs. */
+const compared = (value: unknown) => JSON.stringify(value, (_, v: unknown) => (v === 255 ? 252 : v));
+
 /**
- * Finds sets by forme and moves, and then by item. A set that joins nothing or two different things is `undefined`; two entries that are the same set in every
+ * Finds sets by forme and moves, then by item, then by nature, EVs and ability. A set that joins nothing or two different things is `undefined`; two entries that are the same set in every
  * field give the first.
  */
-export function joiner(sets: readonly (readonly [key: string, set: FacilitySet])[]): (set: Pick<FacilitySet, 'forme' | 'moves' | 'heldItem'>) => string | undefined {
+export function joiner(sets: readonly (readonly [key: string, set: FacilitySet])[]): (set: Partial<FacilitySet> & Pick<FacilitySet, 'forme' | 'moves'>) => string | undefined {
   const by = Map.groupBy(sets, ([, set]) => joinKey(set));
-  return wanted => {
+  return (wanted: Partial<FacilitySet> & Pick<FacilitySet, 'forme' | 'moves'>) => {
     let found = by.get(joinKey(wanted)) ?? [];
-    if (found.length > 1) found = found.filter(([, set]) => set.heldItem === wanted.heldItem);
+    for (const field of ['heldItem', ...SPREAD] as const) {
+      if (found.length < 2 || wanted[field] === undefined) continue;
+      found = found.filter(([, set]) => compared(set[field]) === compared(wanted[field]));
+    }
     if (new Set(found.map(([, set]) => JSON.stringify(set))).size !== 1) return undefined;
     return found[0]![0];
   };
