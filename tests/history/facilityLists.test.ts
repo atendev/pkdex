@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { facilityBlocks, facilityRows } from '../../scripts/history/bulbapediaFacilityLists';
+import { facilityBlocks, facilityRows, facilityTables } from '../../scripts/history/bulbapediaFacilityLists';
 
 describe('facility lists', () => {
   test('reads a set with its headings, leaving out named arguments', () => {
@@ -27,5 +27,26 @@ describe('facility lists', () => {
 
   test('refuses a short row', () => {
     expect(() => facilityRows('{{lop/facility|001|Bulbasaur}}', 'test')).toThrow('2 cells');
+  });
+});
+
+describe('facility trainer tables', () => {
+  test('reads ticks written as header cells, and labels each column from the header', () => {
+    const [table] = facilityTables(`{|
+! rowspan=2 | #
+! rowspan=2 | Name
+! colspan=2 | Consecutive Battle No.
+|-
+! width=30 | 1-7
+! width=30 | 50+
+|-
+|001
+|{{tc|Youngster}} [[List of Trainers/Youngster#Jim|Jim]]
+! style=background:#fff | ✔
+|
+|-
+|}`);
+    expect(table!.columns).toEqual(['#', 'Name', '1-7', '50+']);
+    expect(table!.rows).toEqual([{ cells: ['001', 'Youngster Jim', '✔', ''], links: [undefined, 'List of Trainers/Youngster#Jim', undefined, undefined] }]);
   });
 });

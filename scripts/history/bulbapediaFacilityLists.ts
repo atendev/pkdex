@@ -1,10 +1,11 @@
 /**
- * The Pokémon lists of Bulbapedia's battle facility pages: one row of a `lop/facility` table, or one `{{Pokémon}}` block, per set. Names are kept as the page writes
+ * Bulbapedia's battle facility pages: one row of a `lop/facility` table, or one `{{Pokémon}}` block, per set, and the tables of trainers. Names are kept as the page writes
  * them, for the build to join to IDs.
  */
 
 import { templates } from './bulbapediaText';
 import { plainText } from './bulbapediaTrainers';
+import { wikiRows } from './wikiTable';
 
 export interface FacilityListRow {
   /** The headings the row stands under, outermost first. */
@@ -93,5 +94,38 @@ export function facilityBlocks(wikitext: string, where: string): FacilityListRow
       ...(level !== undefined && { level }),
       moves: [1, 2, 3, 4].flatMap(n => get(`move${n}`) ?? []).map(plainText),
     };
+  }));
+}
+
+export interface FacilityTableRow {
+  /** Each cell down to what a reader sees. */
+  cells: string[];
+  /** The page each cell's first link names, with its anchor. */
+  links: (string | undefined)[];
+}
+
+export interface FacilityTable {
+  under: string[];
+  /** The label of each column, from the lowest header row that covers it. */
+  columns: string[];
+  rows: FacilityTableRow[];
+}
+
+/** The trainer tables: every table whose rows name a `{{tc}}` class. A tick is written as a header cell, so header and data cells are read alike. */
+export function facilityTables(wikitext: string): FacilityTable[] {
+  return sections(wikitext).flatMap(({ under, text }) => [...text.matchAll(/^\{\|[\s\S]*?^\|\}/gm)].flatMap(([table]) => {
+    const rows = wikiRows(table.replace(/<!--[\s\S]*?-->/g, '').replace(/^!(.*)$/gm, (_, line: string) => `|${line.replaceAll('!!', '||')}`).replace(/^\|-.*$/gm, '|-'));
+    const first = rows.findIndex(row => row.some(cell => cell.includes('{{tc|')));
+    if (first < 0) return [];
+    const header = rows.slice(0, first);
+    const width = Math.max(...rows.map(row => row.length));
+    return [{
+      under,
+      columns: Array.from({ length: width }, (_, i) => plainText(header.findLast(row => row[i] !== undefined)?.[i] ?? '')),
+      rows: rows.slice(first).filter(row => row.some(cell => plainText(cell) !== '')).map(row => ({
+        cells: row.map(plainText),
+        links: row.map(cell => /\[\[([^\]|]+)/.exec(cell)?.[1]!.trim()),
+      })),
+    }];
   }));
 }
