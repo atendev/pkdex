@@ -643,7 +643,7 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
     location(name) {
       const find = (text: string) => byPlace.get(bare(text)) ?? byName.get(bare(text));
       // A gym stands in its town, and a page tells two places of one name apart by the region after it.
-      const [, town] = / Gym$/.test(name) ? [name, name.replace(/ Gym$/, '')] : [];
+      const town = / Gym$/.test(name) ? name.replace(/ Gym$/, '') : undefined;
       const [, place, region] = /^(.+) \((\w+)\)$/.exec(name) ?? [];
       // A table leaves out that a route is over water.
       return find(name) ?? find(name.replace(/ Route (?=\d+$)/, ' Sea Route ')) ?? (town ? find(`${town} City`) ?? find(`${town} Town`) : undefined) ?? (place ? find(`${region} ${place}`) : undefined);

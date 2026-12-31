@@ -214,7 +214,7 @@ export function buildCatchEncounters({ pages, rawLocations, wild, locationNumber
         const range = files.get(version)!.get(`${toId(location.name)}:${num}`);
         if (range === undefined || row.minLevel < range[0] || row.maxLevel > range[1]) { leave(`PKHeX's ${version} file has no ${range === undefined ? 'such species at the location' : 'such levels at the location'}`); return; }
         // Two cells are day and night, three are morning, day and night.
-        const times = row.rates.length === 3 ? ['time-morning', 'time-day', 'time-night'] : ['time-day', 'time-night'];
+        const times = row.rates.length === 3 ? TIMES : TIMES.slice(1);
         const rates = new Set(row.rates).size === 1 ? [{ conditions: [] as string[], rate: row.rates[0]! }] : row.rates.map((rate, i) => ({ conditions: [times[i]!], rate }));
         for (const { conditions, rate } of rates) {
           if (rate === 0) continue;
@@ -229,7 +229,7 @@ export function buildCatchEncounters({ pages, rawLocations, wild, locationNumber
   const counts: Record<string, number> = {};
   for (const [key, found] of [...spots].sort(([a], [b]) => byString(a, b))) {
     const totals = new Map<string, number>();
-    for (const { row } of found) for (const time of row.conditions.length > 0 ? row.conditions : ['time-morning', 'time-day', 'time-night']) totals.set(time, (totals.get(time) ?? 0) + row.rate);
+    for (const { row } of found) for (const time of row.conditions.length > 0 ? row.conditions : TIMES) totals.set(time, (totals.get(time) ?? 0) + row.rate);
     if (new Set(found.map(f => f.part)).size > 1 && [...totals.values()].some(t => t > 100)) {
       found.forEach(() => leave(`several tables for one spot: ${key}`));
       continue;
