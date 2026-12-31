@@ -495,6 +495,8 @@ No new source. Bulbapedia's page of single moves gives the values the move table
 
 `tables/added-items.json` holds item names and Canari Plush effect numbers read from Bulbapedia, and Canari Bread's healing from za-textport's `WorkRecvPower`. PKHeX's Legends: Arceus numbers and za-textport's item numbers are the join keys.
 
+The Legends: Arceus items also take their game text (see the 2026-12-28 update) and, from the same pages, the two numbers of the Legends: Arceus `ItemPrice` row, as the drop materials do. Where a buy price rises with the number held (the three charms), only the sell price is read. The recipes have no page; Craftworks' shop table gives the price of those it sells.
+
 ## Update 2026-12-29: species, item and nature facts
 
 No new source. Habitats, gender differences, nature traits and the filled Fling powers come from PokeAPI. Events, encounters, forme flags and item boosts come from the pinned `@pkmn` packages. Which fields ship is decided in [ticket 009 of the decision map](../../.plan/maps/restore-omitted-data/tickets/009-species-item-fields.md).

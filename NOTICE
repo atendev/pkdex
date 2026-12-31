@@ -190,7 +190,8 @@ LICENSE-DATA:
 The names of the added Legends: Arceus, Legends: Z-A and Mega Dimension items
 (tables/added-items.json), the Canari Plush effect numbers and the game text of
 the Z-A items come from Bulbapedia. The healing number of Canari Bread and the
-Z-A prices come from za-textport.
+Z-A prices come from za-textport. The game text of the added Legends: Arceus
+items and their buy and sell prices also come from Bulbapedia.
 
 The older names of moves, abilities and items and the bag pockets of earlier
 generations are read from Bulbapedia's pages of each, listed in
