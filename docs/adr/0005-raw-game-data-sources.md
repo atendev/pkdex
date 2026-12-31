@@ -581,3 +581,7 @@ The wild tables of X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ul
 Shop tables and item lists are read from the Bulbapedia pages in `tables/place-pages.json`, names, numbers and join keys only. Row descriptions are read to tell a ground item from a gift and whether it is hidden, and are not kept. za-textport's `PriceColorfulScrew` is read, and is the stock of the Colorful Screw exchange where no page lists it.
 
 The item price tables of pokered, pokegold, pokecrystal, pokeemerald and pokefirered are read as a check, and pret's number ships where it differs from a shop table's. They price only the items a shop sells, so they fill nothing by themselves (see the [ticket 110](../../.plan/maps/all-generations/tickets/110-pret-item-prices.md) reasons above).
+
+## Update 2026-12-31: Poké Pelago and Pokémon Refresh
+
+[Ticket 032 of the decision map](../../.plan/maps/restore-omitted-data/tickets/032-pelago-refresh-shape.md) decides what ships. Numbers, names and game text come from Bulbapedia's Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages. Serebii's `sunmoon/pokepelago.shtml` is read to check the Isle Aphun path texts and Isle Avue lines, and its Ultra page gives the levels of the Ultra games' visitors.

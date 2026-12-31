@@ -55,10 +55,9 @@ export interface EncounterBuildInput {
   wildPlaceCounts?: Readonly<Record<string, number>>;
   /** Game ID → rows of its zone index (`indexes/forme-wild-zones`). */
   wildZoneCounts?: Readonly<Record<string, number>>;
-  /** PokeAPI area name → encounter rows from another source (ticket 127: Bulbapedia's Brilliant Diamond and Shining Pearl tables), merged with the area's PokeAPI rows. */
   /** Area ID → Isle Abeens' visitors with their exact rates. Such a row replaces PokeAPI's rounded one, and the area PokeAPI lacks is made. */
   pelago?: Readonly<Record<string, readonly PelagoEncounter[]>>;
-  /** PokeAPI area name → encounter rows from another source (ticket 127). */
+  /** PokeAPI area name → encounter rows from another source (ticket 127: Bulbapedia's Brilliant Diamond and Shining Pearl tables), merged with the area's PokeAPI rows. */
   extraEncounters?: Readonly<Record<string, readonly { version: string; forme: string; appearance?: string; method: string; conditions: readonly string[]; minLevel: number; maxLevel: number; rate: number }[]>>;
 }
 
@@ -238,13 +237,12 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
           merged.set(JSON.stringify([e.version, e.forme, null, e.method, e.conditions, e.minLevel, e.maxLevel]), { ...e, conditions: [] });
           methods.add(e.method);
         }
-        // PokeAPI has at most one gift row a game in an area. More rows mean it has taken the table up.
-        if (replaced.length > 4) error('encounter-rows', `area ${areaId}: PokeAPI has ${replaced.length} rows, more than the four the Pelago table replaces`);
+        // PokeAPI rounds the table's rates to whole percents. A row the table lacks, or one further off, means the two have parted.
         for (const old of replaced) {
           const exact = merged.get(JSON.stringify([old.version, old.forme, null, old.method, old.conditions, old.minLevel, old.maxLevel]));
-          if (!exact) error('encounter-rows', `area ${areaId}: PokeAPI's row of ${old.forme} in ${old.version} is not in the Pelago table`);
-          else findings.push({ severity: 'report', check: 'encounter-pelago-rate', message: `${areaId}: ${old.forme} in ${old.version} ships ${exact.rate}, PokeAPI has ${old.rate}` });
+          if (!exact || Math.abs(exact.rate - old.rate) > 0.5) error('encounter-rows', `area ${areaId}: PokeAPI's row of ${old.forme} in ${old.version} is not in the Pelago table`);
         }
+        if (replaced.length > 0) findings.push({ severity: 'report', check: 'encounter-pelago-rate', message: `${areaId}: ${replaced.length} PokeAPI rows ship the Pelago table's exact rates` });
       }
 
       const order = new Map(rawGames.map((g, i) => [g.name, i]));

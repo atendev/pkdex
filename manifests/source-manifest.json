@@ -840,6 +840,19 @@
       "cafes": "3c6442dee59ba2d17a73c2a476f0dea661125499021e1172107c94bb3ae06494"
     }
   },
+  "pelagoChecks": {
+    "serebii": {
+      "site": "https://www.serebii.net",
+      "paths": [
+        "/sunmoon/pokepelago.shtml"
+      ]
+    },
+    "retrieved": "2026-12-31",
+    "sha256": {
+      "paths": "393e500b242186c6d3bae70dd275850f0bb111a83f5d1aaa582a626ad4551352",
+      "statements": "aaae45c82b96eee7549089e08f0f009db4d9ec4a4618f415ab8154271d91587f"
+    }
+  },
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
@@ -2942,6 +2955,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "Serebii's Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels."
+    },
+    "pelagoChecks": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "Serebii's Sun and Moon Poké Pelago page, read to check the path texts and relaxation lines."
     },
     "serebiiGifts": {
       "tier": "community-compiled",

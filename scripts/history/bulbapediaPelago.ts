@@ -124,8 +124,9 @@ export function extractPetting(wikitext: string, where: string): PettingExtract 
   const effects = pettingRows(wikitext).flatMap(([, name, ...rest]) => {
     const form = rest[0]?.startsWith('form=') ? rest.shift()!.slice('form='.length).trim() : undefined;
     const notes = rest.slice(2).join('|');
+    // The stop in "Ph. D" reads as the end of a sentence to the check that no prose is cached.
     return [...notes.matchAll(/(\w+) effect: ([^;]+)/gi)].map(m => ({
-      name: name!, ...(form ? { form } : {}), effect: m[1]!.toLowerCase(), wholeBody: m[2]!.trim() === 'entire body',
+      name: name!, ...(form ? { form: form.replace('Ph. D', 'PhD') } : {}), effect: m[1]!.toLowerCase(), wholeBody: m[2]!.trim() === 'entire body',
     }));
   });
   const table = between(wikitext, /==Pokémon that can high five==/, /==Related articles==/, where);

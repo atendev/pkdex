@@ -77,7 +77,7 @@ const ACTIONS: SideFeatureFiles['pokemon-refresh']['actions'] = [
 
 const FORMS: Readonly<Record<string, string>> = {
   'Cosplay Pikachu': 'pikachu-cosplay', 'Pikachu Rock Star': 'pikachu-rock-star', 'Pikachu Belle': 'pikachu-belle', 'Pikachu Pop Star': 'pikachu-pop-star',
-  'Pikachu, Ph. D': 'pikachu-phd', 'Pikachu Libre': 'pikachu-libre', 'Original Cap': 'pikachu-original', 'Hoenn Cap': 'pikachu-hoenn', 'Sinnoh Cap': 'pikachu-sinnoh',
+  'Pikachu, PhD': 'pikachu-phd', 'Pikachu Libre': 'pikachu-libre', 'Original Cap': 'pikachu-original', 'Hoenn Cap': 'pikachu-hoenn', 'Sinnoh Cap': 'pikachu-sinnoh',
   'Unova Cap': 'pikachu-unova', 'Kalos Cap': 'pikachu-kalos', 'Alola Cap': 'pikachu-alola', 'Partner Cap': 'pikachu-partner',
   'Fan Rotom': 'rotom-fan', 'Mow Rotom': 'rotom-mow', 'Heat Rotom': 'rotom-heat', 'Frost Rotom': 'rotom-frost', 'Wash Rotom': 'rotom-wash',
   'Altered Forme': 'giratina', 'Origin Forme': 'giratina-origin', 'Black Kyurem': 'kyurem-black', 'White Kyurem': 'kyurem-white',

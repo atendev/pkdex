@@ -7,10 +7,12 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 ### Breaking (API)
 
 - `WildZoneKind` gains `pokewalker-course` and `WildPlaceKind` gains `mass-outbreak` and `distortion`, so a TypeScript `switch` that covers every kind stops compiling.
+- `battle-rules.json` no longer has the `friendship` row `affection-level-thresholds`: the thresholds are `affection[].levels`.
 - A Grand Underground cave now has two rows for a forme that is both a visible and a rare spawn (`rare`).
 
 ### Added
 
+- Poké Pelago and Pokémon Refresh (additive). `dex.pelago.get()` reads the islands, and `dex.refresh.get(file)` reads `pokemon-refresh`, `petting` and `affection-messages`, from `data/side-features/`. Isle Abeens' visitors are `Encounter` rows of `poke-pelago` in Sun, Moon, Ultra Sun and Ultra Moon, with the new area `poke-pelago-akala-island-reached`; their rates have two decimals and replace PokeAPI's rounded ones. `battle-rules.json` gains `affection`. A line ships only where Serebii has the same words.
 - Battle facility pools (additive). `dex.battleFacilities.list()` and `.get(id)` read 15 files of `data/battle-facilities/`: the sets each facility draws from, and which trainers, stages or teams draw them, for Crystal to Legends: Arceus. Read from Bulbapedia, checked against pret, which also supplies the Verdanturf and Fallarbor Battle Tents.
 - Encounter holes (data and additive). Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ultra Moon gain `Encounter` rows from Bulbapedia for the places and spots PokeAPI has none for, checked against PKHeX's wild files by location. Brilliant Diamond and Shining Pearl gain the Backlot rows, `appearance` rows for Shellos, Gastrodon and Unown, and Solaceon Ruins as `wildPlaces` with the new optional `WildPlace.rate` and `spot`.
 - Paldea, Kitakami, Terarium and Hisui spawns (additive): `WildPlace` rows gain level ranges, alpha levels, times, weather, terrain and spawn weights, and Legends: Arceus gets `wildPlaces`. A row can name an `appearance`, such as a Burmy cloak. PKHeX adds fixed spawns and wild Tera battles. Legends: Z-A `wildZones` gain levels, times and weather.

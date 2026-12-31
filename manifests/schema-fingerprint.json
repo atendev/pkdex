@@ -6,6 +6,8 @@
     "abilities/*.json",
     "abilities/index.json",
     "aliases.json",
+    "battle-facilities/*.json",
+    "battle-facilities/index.json",
     "battle-rules.json",
     "cap/*.json",
     "cap/abilities/*.json",
@@ -70,6 +72,7 @@
     "indexes/forme-wild-places/*.json",
     "indexes/forme-wild-zones/*.json",
     "indexes/item-holders.json",
+    "indexes/item-pickups/*.json",
     "indexes/move-learners/*.json",
     "indexes/species-chain.json",
     "indexes/species-pokedexes.json",
@@ -92,6 +95,9 @@
     "pokedexes/index.json",
     "presence/*.json",
     "renames.json",
+    "shops/*.json",
+    "shops/index.json",
+    "side-features/*.json",
     "special/*.json",
     "special/index.json",
     "species/*.json",
@@ -221,6 +227,98 @@
         "optional": false
       }
     },
+    "AffectionBenefit": {
+      "accuracyReduction": {
+        "type": "number",
+        "optional": true
+      },
+      "chance": {
+        "type": "number",
+        "optional": true
+      },
+      "chanceMultiplier": {
+        "type": "number",
+        "optional": true
+      },
+      "effect": {
+        "type": "string",
+        "optional": false
+      },
+      "minPoints": {
+        "type": "number",
+        "optional": false
+      },
+      "multiplier": {
+        "type": "number | [number, number]",
+        "optional": true
+      }
+    },
+    "AffectionMessage": {
+      "against": {
+        "type": "string[]",
+        "optional": true
+      },
+      "event": {
+        "type": "string",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "minFriendship": {
+        "type": "number",
+        "optional": true
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": true
+      },
+      "text": {
+        "type": "string",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": true
+      }
+    },
+    "AffectionMessages": {
+      "animations": {
+        "type": "{ minLevel: number; maxLevel: number; animation: string }[]",
+        "optional": false
+      },
+      "battleStartChance": {
+        "type": "number",
+        "optional": false
+      },
+      "messages": {
+        "type": "AffectionMessage[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "AffectionRule": {
+      "benefits": {
+        "type": "AffectionBenefit[]",
+        "optional": false
+      },
+      "disabledIn": {
+        "type": "string[]",
+        "optional": false
+      },
+      "levels": {
+        "type": "{ level: number; minPoints: number }[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
     "AlolaFood": {
       "beanRewards": {
         "type": "{ versionGroups: VersionGroupId<string>[] | Missing; rewards: { beansFed: number; item: ItemId<string> }[] }",
@@ -253,6 +351,46 @@
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
         "optional": false
+      }
+    },
+    "AphunPath": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "items": {
+        "type": "AphunPathItem[]",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "phase": {
+        "type": "number",
+        "optional": false
+      },
+      "text": {
+        "type": "string",
+        "optional": true
+      }
+    },
+    "AphunPathItem": {
+      "item": {
+        "type": "ItemId<string>",
+        "optional": false
+      },
+      "phase": {
+        "type": "number",
+        "optional": true
+      },
+      "rarity": {
+        "type": "'very-common' | 'common' | 'rare' | 'very-rare'",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": true
       }
     },
     "Appearance": {
@@ -426,6 +564,10 @@
     "BattleRules": {
       "activeAbilities": {
         "type": "ActiveAbility[]",
+        "optional": false
+      },
+      "affection": {
+        "type": "AffectionRule[]",
         "optional": false
       },
       "balls": {
@@ -2533,6 +2675,16 @@
         "optional": false
       }
     },
+    "HighFive": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": true
+      }
+    },
     "HpCut": {
       "fraction": {
         "type": "[ number, number ]",
@@ -3493,6 +3645,186 @@
         "optional": false
       }
     },
+    "PelagoIsland": {
+      "beansOnGround": {
+        "type": "number",
+        "optional": true
+      },
+      "boxPokemon": {
+        "type": "SideFeatureRange",
+        "optional": true
+      },
+      "eggCyclesPerTick": {
+        "type": "number",
+        "optional": true
+      },
+      "expeditionHours": {
+        "type": "number",
+        "optional": true
+      },
+      "friendshipPerTick": {
+        "type": "number",
+        "optional": true
+      },
+      "groupSize": {
+        "type": "SideFeatureRange",
+        "optional": true
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "messages": {
+        "type": "PelagoMessage[]",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "overheatAfterHours": {
+        "type": "number",
+        "optional": true
+      },
+      "overheatAgainAfterHours": {
+        "type": "number",
+        "optional": true
+      },
+      "overheatedFriendshipPerTick": {
+        "type": "number",
+        "optional": true
+      },
+      "paths": {
+        "type": "AphunPath[]",
+        "optional": true
+      },
+      "phases": {
+        "type": "PelagoPhase[]",
+        "optional": false
+      },
+      "sessionMinutes": {
+        "type": "number",
+        "optional": true
+      },
+      "sessions": {
+        "type": "SideFeatureRange",
+        "optional": true
+      },
+      "visitorHours": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "PelagoMessage": {
+      "maxFriendship": {
+        "type": "number",
+        "optional": true
+      },
+      "minFriendship": {
+        "type": "number",
+        "optional": true
+      },
+      "state": {
+        "type": "'overheated'",
+        "optional": true
+      },
+      "text": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "PelagoPhase": {
+      "capacity": {
+        "type": "number",
+        "optional": true
+      },
+      "effortValuesPerSession": {
+        "type": "number",
+        "optional": true
+      },
+      "experiencePerSession": {
+        "type": "number",
+        "optional": true
+      },
+      "groups": {
+        "type": "number",
+        "optional": true
+      },
+      "itemsPerExpedition": {
+        "type": "number",
+        "optional": true
+      },
+      "phase": {
+        "type": "number",
+        "optional": false
+      },
+      "plainBeansNeeded": {
+        "type": "number",
+        "optional": true
+      },
+      "plots": {
+        "type": "number",
+        "optional": true
+      },
+      "pokemonNeeded": {
+        "type": "number",
+        "optional": true
+      },
+      "relaxHours": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "Petting": {
+      "effects": {
+        "type": "PettingEffect[]",
+        "optional": false
+      },
+      "formes": {
+        "type": "PettingForme[]",
+        "optional": false
+      },
+      "highFiveRules": {
+        "type": "{ minAffection: number; holdSeconds: number }",
+        "optional": false
+      },
+      "highFives": {
+        "type": "HighFive[]",
+        "optional": false
+      },
+      "spotAtZeroAffection": {
+        "type": "'normal'",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PettingEffect": {
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "stopsPetting": {
+        "type": "boolean",
+        "optional": false
+      }
+    },
+    "PettingForme": {
+      "effect": {
+        "type": "string",
+        "optional": false
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "wholeBody": {
+        "type": "true",
+        "optional": true
+      }
+    },
     "PoffinCooking": {
       "conditions": {
         "type": "{ flavor: ('spicy' | 'dry' | 'sweet' | 'bitter' | 'sour'); condition: ('cool' | 'beauty' | 'cute' | 'smart' | 'tough') }[]",
@@ -3610,6 +3942,28 @@
       },
       "varieties": {
         "type": "{ id: string; name: string; colors: number; affection: number; plainBeansExchange: number; crateMinutes: number }[]",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokePelago": {
+      "completionReward": {
+        "type": "{ rainbowBeans: number }",
+        "optional": false
+      },
+      "crateSpeed": {
+        "type": "number",
+        "optional": false
+      },
+      "islands": {
+        "type": "PelagoIsland[]",
+        "optional": false
+      },
+      "unusedVisitors": {
+        "type": "UnusedVisitor[]",
         "optional": false
       },
       "versionGroups": {
@@ -3794,6 +4148,20 @@
       },
       "sourceIds": {
         "type": "SourceIds",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokemonRefresh": {
+      "actions": {
+        "type": "RefreshAction[]",
+        "optional": false
+      },
+      "careTools": {
+        "type": "string[]",
         "optional": false
       },
       "versionGroups": {
@@ -4109,6 +4477,66 @@
       "name": {
         "type": "string",
         "optional": false
+      }
+    },
+    "RefreshAction": {
+      "action": {
+        "type": "string",
+        "optional": false
+      },
+      "affection": {
+        "type": "number",
+        "optional": false
+      },
+      "enjoyment": {
+        "type": "number",
+        "optional": false
+      },
+      "fullness": {
+        "type": "number",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": true
+      },
+      "when": {
+        "type": "RefreshCondition",
+        "optional": true
+      }
+    },
+    "RefreshCondition": {
+      "enjoymentBelow": {
+        "type": "number",
+        "optional": true
+      },
+      "enjoymentFrom": {
+        "type": "number",
+        "optional": true
+      },
+      "flavor": {
+        "type": "'disliked' | 'neutral' | 'liked'",
+        "optional": true
+      },
+      "inARowBelow": {
+        "type": "number",
+        "optional": true
+      },
+      "inARowFrom": {
+        "type": "number",
+        "optional": true
+      },
+      "needsCare": {
+        "type": "boolean",
+        "optional": true
+      },
+      "spot": {
+        "type": "'normal' | 'favored' | 'disfavored'",
+        "optional": true
+      },
+      "steps": {
+        "type": "number",
+        "optional": true
       }
     },
     "SandwichCooking": {
@@ -4494,6 +4922,34 @@
       },
       "quantity": {
         "type": "number",
+        "optional": true
+      }
+    },
+    "SideFeatureRange": {
+      "max": {
+        "type": "number",
+        "optional": false
+      },
+      "min": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "SideFeatures": {
+      "'affection-messages'": {
+        "type": "AffectionMessages",
+        "optional": true
+      },
+      "'poke-pelago'": {
+        "type": "PokePelago",
+        "optional": true
+      },
+      "'pokemon-refresh'": {
+        "type": "PokemonRefresh",
+        "optional": true
+      },
+      "petting": {
+        "type": "Petting",
         "optional": true
       }
     },
@@ -5501,6 +5957,28 @@
       "watts": {
         "type": "number",
         "optional": true
+      }
+    },
+    "UnusedVisitor": {
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "maxLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "minLevel": {
+        "type": "number",
+        "optional": false
+      },
+      "rate": {
+        "type": "number",
+        "optional": false
+      },
+      "version": {
+        "type": "GameId<string>",
+        "optional": false
       }
     },
     "VersionGroup": {

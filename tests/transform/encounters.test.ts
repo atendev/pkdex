@@ -69,6 +69,19 @@ describe('encounters', () => {
     for (const list of Object.values(built.formeEncounters)) for (const e of list) expect(() => FormeEncounterSchema.parse(e)).not.toThrow();
   });
 
+  test('the Pelago table replaces PokeAPI\'s rounded rows, and one it lacks or one further off fails', () => {
+    const row = (rarity: number, pokemon = 'skarmory') => ({ pokemon: { name: pokemon }, version: { name: 'sun' }, min_level: 37, max_level: 43, encounterslot: { rarity, encountermethod: { name: 'gift' } }, encounterconditionvaluemaps: [] });
+    const location = { ...rawLocations[0]!, name: 'poke-pelago', locationareas: [{ id: 1, name: 'poke-pelago-poni-island-reached', locationareanames: [], encounters: [row(8)] }] } as unknown as RawLocation;
+    const pelago = { 'poke-pelago-poni-island-reached': [{ version: 'sun', forme: 'skarmory', method: 'gift' as const, conditions: [] as [], minLevel: 37, maxLevel: 43, rate: 7.89 }] };
+    const run = (area: RawLocation) => buildEncounters({ rawLocations: [...rawLocations, area], rawGames, formeIds: new Set([...formeIds, 'skarmory', 'zubat']), crosswalk: cw, coverage, heldItemCoverage, trainerCoverage, wildLevelCounts, wildPlaceCounts, wildZoneCounts, pelago });
+    const ok = run(location);
+    expect(ok.locationAreas['poke-pelago-poni-island-reached']!.encounters.map(e => e.rate)).toEqual([7.89]);
+    for (const bad of [row(9), row(8, 'zubat')]) {
+      const parted = { ...location, locationareas: [{ ...location.locationareas[0]!, encounters: [bad] }] };
+      expect(errors(run(parted)).map(f => f.message)).toContainEqual(expect.stringContaining('is not in the Pelago table'));
+    }
+  });
+
   test('a rate is a whole or a half percent', () => {
     const row = Object.values(built.formeEncounters)[0]![0]!;
     expect(FormeEncounterSchema.safeParse({ ...row, rate: 5.5 }).success).toBe(true);

@@ -151,6 +151,11 @@ LICENSE-DATA:
   experience from Serebii (www.serebii.net). Serebii's descriptions are read
   only to check them. Numbers from pret's code set two cooking constants and
   the Aprijuice stand.
+  The files under `side-features/`, the Isle Abeens encounter rows and the
+  affection rules hold numbers, names and copies of game text from Bulbapedia's
+  Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages. The
+  Ultra games' visitor levels are from Serebii (www.serebii.net). Serebii's text
+  is read only to check Bulbapedia's copy.
   The trainer battles under `trainers/` hold class and character names, numbers
   and join keys from the trainer tables and team blocks of the Bulbapedia pages
   listed in tables/trainer-pages.json.
