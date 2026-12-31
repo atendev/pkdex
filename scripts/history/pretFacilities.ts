@@ -184,8 +184,8 @@ export function crystalSets(asm: string): PretSet[][] {
     const [hp, atk, def, spe, special] = statExp as [number, number, number, number, number];
     return {
       species: lines[0]!.toLowerCase(),
-      item: lines[1]!.replace(/^db /, '').toLowerCase(),
-      moves: lines[2]!.replace(/^db /, '').split(',').map(m => m.trim()).filter(m => m !== 'NO_MOVE').map(m => m.toLowerCase()),
+      item: lines[1]!.replace(/^db /, '').toLowerCase().replace(/^no_item$/, 'none'),
+      moves: lines[2]!.replace(/^db /, '').split(',').map(m => m.trim()).filter(m => m !== 'NO_MOVE' && m !== '0').map(m => m.toLowerCase()),
       // Happiness stands before the level: the last bare number is the level.
       level: Number(level.at(-1)),
       dvs: { atk: Number(dvs[1]), def: Number(dvs[2]), spe: Number(dvs[3]), special: Number(dvs[4]) },

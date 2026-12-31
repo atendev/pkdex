@@ -6,7 +6,7 @@ import type { PretSet } from '../history/pretFacilities';
 
 /** Turns a name as a source writes it into an ID. A look or form stands in `dex`, after the number. */
 export interface FacilityNames {
-  forme(dex: string): string | undefined;
+  forme(dex: string): string | Pick<FacilitySet, 'forme' | 'appearance'> | undefined;
   item(name: string): string | undefined;
   move(name: string): string | undefined;
   ability(name: string): string | undefined;
@@ -30,13 +30,15 @@ export interface ListReading {
   unusedNature?: boolean;
 }
 
+const formeFields = (forme: string | Pick<FacilitySet, 'forme' | 'appearance'>) => (typeof forme === 'string' ? { forme } : forme);
+
 export function setFromRow(row: FacilityListRow, names: FacilityNames, { where, unusedNature }: ListReading): FacilitySet {
   const at = `${where} ${row.dex} ${row.name}`;
   const named = (kind: 'item' | 'move' | 'ability', name: string) => need(names[kind](name), `${at} has the unknown ${kind} ${name}`);
   const nature = row.nature?.toLowerCase();
   const level = row.level === undefined ? undefined : /^\d+$/.test(row.level) ? Number(row.level) : need(undefined, `${at} has the level ${row.level}`);
   return {
-    forme: need(names.forme(row.dex), `${at} has no forme`),
+    ...formeFields(need(names.forme(row.dex), `${at} has no forme`)),
     ...(level !== undefined && { level }),
     ...(row.ability && { ability: named('ability', row.ability) }),
     ...(row.item !== undefined && { heldItem: row.item === '' || row.item === 'None' || row.item === 'No item' ? null : named('item', row.item) }),
@@ -84,7 +86,7 @@ export function joiner(sets: readonly (readonly [key: string, set: FacilitySet])
 }
 
 /** pret's order of names for a stat in an EV spread, to ours. */
-const PRET_STATS: Readonly<Record<string, (typeof STATS)[number]>> = {
+export const PRET_STATS: Readonly<Record<string, (typeof STATS)[number]>> = {
   hp: 'hp', attack: 'atk', defense: 'def', sp_attack: 'spa', sp_defense: 'spd', special_attack: 'spa', special_defense: 'spd', speed: 'spe',
 };
 
@@ -103,7 +105,7 @@ export function codeEvs(page: Partial<Record<string, number>>, trained: readonly
     if (!(value === 255 && page[stat] === 252)) throw new Error(`battle facilities: ${where} has ${page[stat]} ${stat} EVs, and the game gives ${value}`);
     raised++;
   }
-  return { evs: Object.fromEntries(stats.map(stat => [stat, value])), raised };
+  return { evs: Object.fromEntries(STATS.filter(stat => stats.includes(stat)).map(stat => [stat, value])), raised };
 }
 
 export interface PretCheck {
@@ -129,10 +131,24 @@ export function checkAgainstPret(sets: readonly (readonly [string, FacilitySet])
     const forme = need(names.species(row.species, row.form), `${at} has no forme`);
     const moves = row.moves.map(move => need(names.move(move), `${at} has the unknown move ${move}`));
     const item = row.item === undefined || row.item === 'none' ? null : need(names.item(row.item), `${at} has the unknown item ${row.item}`);
-    const key = need(join({ forme, moves, heldItem: item }), `${at} joins no one set of the page`);
+    // Where rows share forme, moves and item, the nature and then the EVs tell them apart.
+    const wanted = { forme, moves, heldItem: item };
+    const spread: Partial<FacilitySet>[] = row.nature ? [{ nature: row.nature }, { unusedNature: row.nature }] : [];
+    if (row.trained) {
+      const trained = new Set(row.trained.map(stat => PRET_STATS[stat]));
+      const value = Math.min(255, Math.floor(510 / trained.size));
+      const evs = Object.fromEntries(STATS.filter(stat => trained.has(stat)).map(stat => [stat, value]));
+      spread.push(...[{ nature: row.nature, evs }, { unusedNature: row.nature, evs }]);
+    }
+    const key = need(spread.reduce<string | undefined>((found, extra) => found ?? join({ ...wanted, ...extra }), join(wanted)), `${at} joins no one set of the page`);
     const set = by.get(key)!;
     const differs = (field: 'heldItem' | 'nature', ours: string | null | undefined, theirs: string | null) => {
       if (ours === theirs) return;
+      // A page with no cell states nothing, so pret's "no item" fills it.
+      if (ours === undefined && theirs === null) {
+        set[field] = theirs as null;
+        return;
+      }
       const conflict = `${where} ${key} ${field}: ${ours} on the page, ${theirs} in pret`;
       if (!recorded(conflict)) throw new Error(`battle facilities: unrecorded conflict: ${conflict}`);
       conflicts.push(conflict);
