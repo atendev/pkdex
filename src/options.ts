@@ -62,6 +62,7 @@ const CALLS: Record<string, Record<string, Call>> = {
   eateries: { get: [1] },
   statRules: { get: [0] },
   battleRules: { get: [0] },
+  trainers: { get: [2], list: [1], classes: [0] },
   special: LOOKUP,
   learnsets: { get: [1, 'method', 'includeEvents', 'includePrevoEggMoves'], versionGroups: [1] },
   encounters: { forForme: [1], forSpecies: [1], raids: [1], outbreaks: [1], special: [1] },

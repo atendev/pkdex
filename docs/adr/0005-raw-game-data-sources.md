@@ -568,3 +568,7 @@ The wild tables of X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ul
 ## Update 2026-12-30: restaurant, café and stall food
 
 [Ticket 037 of the decision map](../../.plan/maps/restore-omitted-data/tickets/037-meals-stalls-shape.md) decides what ships. Numbers, names and the games' descriptions come from Bulbapedia's pages of the Paldea and Kitakami eateries, the Blueberry Academy Cafeteria, the Legends: Z-A cafés, the Lumiose restaurants, the Juice Shoppe, Malasada and the Pokémon Center Café, and eight item pages. Serebii's `scarletviolet/restaurantmeals.shtml` and `legendsz-a/cafes.shtml` are read to check descriptions, Meal Powers and café prices, and give the levels of Meal Powers that Bulbapedia leaves out.
+
+## Update 2026-12-30: trainer battles
+
+[Ticket 019 of the decision map](../../.plan/maps/restore-omitted-data/tickets/019-trainer-records.md) decides what ships. The trainer tables and team blocks of the Bulbapedia pages listed in `tables/trainer-pages.json` give class and character names, numbers and join keys, through the MediaWiki API. No page text is kept.

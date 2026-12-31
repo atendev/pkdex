@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
@@ -378,6 +378,7 @@ export interface View {
   /** The rows that name the view's group. */
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
+  trainers: Dex['trainers'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;
@@ -449,6 +450,16 @@ export interface Dex {
   statRules: { get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined> };
   /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
   battleRules: { get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined> };
+  /**
+   * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
+   * A version group without trainers, and a view of another version group, gives `[]` or `undefined`.
+   */
+  trainers: {
+    get(versionGroup: VersionGroupId, id: string, options?: CallOptions): Promise<DeepReadonly<TrainerBattle> | undefined>;
+    list(versionGroup: VersionGroupId, options?: CallOptions): Promise<DeepReadonly<TrainerBattleIndexRow>[]>;
+    /** The label of each trainer class. */
+    classes(options?: CallOptions): Promise<DeepReadonly<Record<string, string>>>;
+  };
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;

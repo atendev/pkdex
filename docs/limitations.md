@@ -695,3 +695,20 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - MissingNo.'s `bird` type has no type record.
 - Neither `dex.cap` nor `dex.special` exists on `dex.at(...)`.
 - No reuse terms for CAP names and designs were found beyond Pokémon Showdown's MIT licence.
+
+## Trainer battles
+
+`dex.trainers` holds what Bulbapedia's location tables and team blocks state.
+
+- Location tables give no moves, abilities, IVs, AI flags or used items, so most ordinary trainers have none. `area`, `dynamax`, `gigantamax` and `alpha` are not filled yet. `multi` is set only where a table says Multi Battle, and `role` only where a heading says partner.
+- A battle type is stated only where a page notes it.
+- A table or block that names no game, names a Pokémon, move or item pkdex cannot join, or depends on a condition pkdex cannot express is left out. A value noted with such a condition is dropped. The build report lists each one by page.
+- A table marked with only a generation number takes its games from its heading, else from the region of its location. Where neither says, it is listed and does not ship.
+- A rematch is a team of the battle it repeats where its row, divider or heading says so, and the place and trainer class are the same. A numbered story battle, a tournament team, a Battle Chateau writ, a rematch the game holds but never uses (`unused`) and a trainer who comes with several teams that nothing tells apart stay battles of their own.
+- More than one `after` can hold at once, such as two badges. The team with the latest story point is the one meant.
+- A condition that only another heading or divider states, such as a room or a visit, is not read. Nor are the weekdays and times at which a trainer calls for a rematch.
+- `prize` is money, Battle Points or Poké Coupons. Items won, such as Poké Balls in Let's Go, are not held. A prize that two people pay together stands on each.
+- A Shadow Pokémon without a `ShadowPokemon` record is listed in the build report.
+- A value noted for a condition that a team does not have is left off that team.
+- Where two tables of one battle disagree, the page named for the trainer ships, else a team block, else the first table (`tables/trainer-conflicts.json`).
+- Stadium, Stadium 2 and Battle Revolution teams, random facility pools and trainer dialogue do not ship.

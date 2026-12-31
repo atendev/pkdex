@@ -151,6 +151,9 @@ LICENSE-DATA:
   experience from Serebii (www.serebii.net). Serebii's descriptions are read
   only to check them. Numbers from pret's code set two cooking constants and
   the Aprijuice stand.
+  The trainer battles under `trainers/` hold class and character names, numbers
+  and join keys from the trainer tables and team blocks of the Bulbapedia pages
+  listed in tables/trainer-pages.json.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

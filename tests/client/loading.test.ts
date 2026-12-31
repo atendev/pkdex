@@ -19,7 +19,7 @@ test('species.get, formes.list and dex.at read only what they always read', asyn
   await dex.moves.get('surf');
   await dex.abilities.get('static');
   await dex.moves.list();
-  expect(every.filter(path => path.startsWith('conquest/') || path.startsWith('cooking/') || path.startsWith('eateries/'))).toEqual([]);
+  expect(every.filter(path => path.startsWith('conquest/') || path.startsWith('cooking/') || path.startsWith('eateries/') || path.startsWith('trainers/'))).toEqual([]);
   expect(every.filter(path => path.startsWith('competitive/') || path === 'cap/tiers.json' || path.startsWith('cap/random-battles/'))).toEqual([]);
 });
 
@@ -58,6 +58,29 @@ test('dex.eateries reads one file on its first call, and a view of another game 
   expect(reads.filter(path => path.startsWith('eateries/'))).toEqual(['eateries/juice-shoppe.json']);
   expect(await (await dex.at('scarlet-violet')).eateries.get('juice-shoppe')).toBeUndefined();
   expect(await dex.eateries.get('nothing' as never)).toBeUndefined();
+});
+
+test('dex.trainers reads the files of one version group, and a view gives no other group', async () => {
+  const row = { id: 'unova-route-9-biker-zeke', games: ['black-2'], trainers: [{ class: 'biker', name: 'Zeke' }], location: 'unova-route-9', part: 1 };
+  const battle = { id: row.id, games: row.games, location: row.location, trainers: [{ class: 'biker', name: 'Zeke', teams: [{ members: [{ forme: 'pawniard' }] }] }] };
+  const scarlet = { ...row, games: ['scarlet'] };
+  const fixture = fixtureReader({ edit: files => {
+    const groups = files['version-groups.json'] as Record<string, object>;
+    groups['scarlet-violet'] = { ...groups['scarlet-violet'], versions: ['scarlet', 'violet'] };
+    files['trainers/scarlet-violet/index.json'] = [scarlet, { ...scarlet, id: 'other-game', games: ['black-2'] }];
+    files['trainers/scarlet-violet/1.json'] = [{ ...battle, games: ['scarlet'] }, { ...battle, id: 'other-game', games: ['black-2'] }];
+    files['trainers/black-2-white-2/index.json'] = [row];
+    files['trainers/black-2-white-2/1.json'] = [battle];
+  } });
+  const dex = createDex({ dataSource: fixture });
+  expect(await dex.trainers.list('black-2-white-2')).toEqual([row] as never);
+  expect(await dex.trainers.get('black-2-white-2', row.id)).toEqual(battle as never);
+  expect(await dex.trainers.list('x-y')).toEqual([]);
+  expect(await dex.trainers.classes()).toEqual({});
+  expect(await (await dex.at('scarlet-violet')).trainers.list('black-2-white-2')).toEqual([]);
+  const view = await dex.at('scarlet-violet');
+  expect(await view.trainers.list('scarlet-violet')).toEqual([scarlet] as never);
+  expect(await view.trainers.get('scarlet-violet', 'other-game')).toBeUndefined();
 });
 
 test('a browser bundle that imports pkdex pulls in no data JSON', async () => {

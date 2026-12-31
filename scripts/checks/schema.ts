@@ -7,6 +7,7 @@ import {
 import { CompetitiveSchema } from '../schema/competitive.ts';
 import { CapAbilitySchema, CapEvolutionChainSchema, CapFormeSchema, CapItemSchema, CapMoveSchema, CapSpeciesSchema, SpecialSchema } from '../schema/apart.ts';
 import { Id } from '../schema/primitives.ts';
+import { TrainerFilesSchema } from '../schema/trainers.ts';
 import type { Finding } from '../pipeline/report';
 
 /** How to parse one output: `record` parses each value, `whole` parses the output as one value. */
@@ -49,6 +50,7 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   farmHarvests: { schema: ENTITY_SCHEMAS.farmHarvest, mode: 'record' },
   cooking: { schema: ENTITY_SCHEMAS.cooking, mode: 'whole' },
   eateries: { schema: ENTITY_SCHEMAS.eateries, mode: 'whole' },
+  trainers: { schema: TrainerFilesSchema, mode: 'whole' },
   statRules: { schema: ENTITY_SCHEMAS.statRules, mode: 'whole' },
   battleRules: { schema: ENTITY_SCHEMAS.battleRules, mode: 'whole' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },

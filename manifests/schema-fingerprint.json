@@ -4617,6 +4617,238 @@
         "optional": true
       }
     },
+    "Trainer": {
+      "class": {
+        "type": "string",
+        "optional": true
+      },
+      "name": {
+        "type": "string",
+        "optional": true
+      },
+      "role": {
+        "type": "'partner'",
+        "optional": true
+      },
+      "teams": {
+        "type": "TrainerTeam[]",
+        "optional": false
+      }
+    },
+    "TrainerBattle": {
+      "area": {
+        "type": "string",
+        "optional": true
+      },
+      "condition": {
+        "type": "TrainerCondition",
+        "optional": true
+      },
+      "facility": {
+        "type": "string",
+        "optional": true
+      },
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": true
+      },
+      "multi": {
+        "type": "true",
+        "optional": true
+      },
+      "trainers": {
+        "type": "Trainer[]",
+        "optional": false
+      },
+      "unused": {
+        "type": "true",
+        "optional": true
+      }
+    },
+    "TrainerBattleIndexRow": {
+      "facility": {
+        "type": "string",
+        "optional": true
+      },
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "location": {
+        "type": "LocationId<string>",
+        "optional": true
+      },
+      "part": {
+        "type": "number",
+        "optional": false
+      },
+      "trainers": {
+        "type": "{ class?: string; name?: string }[]",
+        "optional": false
+      }
+    },
+    "TrainerCondition": {
+      "after": {
+        "type": "string",
+        "optional": true
+      },
+      "before": {
+        "type": "string",
+        "optional": true
+      },
+      "time": {
+        "type": "'morning' | 'day' | 'evening' | 'night'",
+        "optional": true
+      },
+      "weekday": {
+        "type": "'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'",
+        "optional": true
+      }
+    },
+    "TrainerPokemon": {
+      "ability": {
+        "type": "AbilityId<string>",
+        "optional": true
+      },
+      "alpha": {
+        "type": "true",
+        "optional": true
+      },
+      "appearance": {
+        "type": "AppearanceId<string>",
+        "optional": true
+      },
+      "dynamax": {
+        "type": "true",
+        "optional": true
+      },
+      "forme": {
+        "type": "FormeId<string>",
+        "optional": false
+      },
+      "gender": {
+        "type": "'M' | 'F'",
+        "optional": true
+      },
+      "gigantamax": {
+        "type": "true",
+        "optional": true
+      },
+      "heldItem": {
+        "type": "ItemId<string>",
+        "optional": true
+      },
+      "level": {
+        "type": "number",
+        "optional": true
+      },
+      "moves": {
+        "type": "MoveId<string>[]",
+        "optional": true
+      },
+      "shadow": {
+        "type": "true",
+        "optional": true
+      },
+      "shiny": {
+        "type": "true",
+        "optional": true
+      },
+      "teraType": {
+        "type": "TypeId<string>",
+        "optional": true
+      }
+    },
+    "TrainerPrize": {
+      "amount": {
+        "type": "number",
+        "optional": false
+      },
+      "currency": {
+        "type": "'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon'",
+        "optional": true
+      }
+    },
+    "TrainerTeam": {
+      "battleType": {
+        "type": "'single' | 'double' | 'triple' | 'rotation' | 'sky' | 'inverse'",
+        "optional": true
+      },
+      "games": {
+        "type": "GameId<string>[]",
+        "optional": true
+      },
+      "members": {
+        "type": "TrainerPokemon[]",
+        "optional": false
+      },
+      "prize": {
+        "type": "TrainerPrize",
+        "optional": true
+      },
+      "when": {
+        "type": "TrainerTeamCondition",
+        "optional": true
+      }
+    },
+    "TrainerTeamCondition": {
+      "after": {
+        "type": "string",
+        "optional": true
+      },
+      "before": {
+        "type": "string",
+        "optional": true
+      },
+      "difficulty": {
+        "type": "'easy' | 'normal' | 'challenge'",
+        "optional": true
+      },
+      "onwards": {
+        "type": "true",
+        "optional": true
+      },
+      "rank": {
+        "type": "string",
+        "optional": true
+      },
+      "rematch": {
+        "type": "number",
+        "optional": true
+      },
+      "rivalEevee": {
+        "type": "SpeciesId<string>",
+        "optional": true
+      },
+      "round": {
+        "type": "number",
+        "optional": true
+      },
+      "starter": {
+        "type": "SpeciesId<string>",
+        "optional": true
+      },
+      "strong": {
+        "type": "true",
+        "optional": true
+      },
+      "tower": {
+        "type": "'darkness' | 'waters'",
+        "optional": true
+      }
+    },
     "TrainingItem": {
       "amount": {
         "type": "number",
@@ -4834,12 +5066,20 @@
         "type": "number",
         "optional": true
       },
+      "rate": {
+        "type": "number",
+        "optional": true
+      },
       "scaledMaxLevel": {
         "type": "number",
         "optional": true
       },
       "scaledMinLevel": {
         "type": "number",
+        "optional": true
+      },
+      "spot": {
+        "type": "string",
         "optional": true
       },
       "terrain": {

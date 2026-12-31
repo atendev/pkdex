@@ -1,0 +1,430 @@
+{
+ "comment": "Notes of Bulbapedia's trainer tables: the condition a story point states, the notes that state nothing the record holds, and the conditions no key expresses, whose value is dropped and listed. `headings` are the headings that name a later fight or a changed team of one battle.",
+ "notes": {
+  "Litten If the player chose Litten": {
+   "starter": "litten"
+  },
+  "Popplio If the player chose Popplio": {
+   "starter": "popplio"
+  },
+  "Rowlet If the player chose Rowlet": {
+   "starter": "rowlet"
+  },
+  "Second reamtch": {
+   "rematch": 2
+  },
+  "After Darkest Day": {
+   "after": "darkest-day"
+  },
+  "After Galarian Star Tournament": {
+   "after": "galarian-star-tournament"
+  },
+  "After Mega Dimension": {
+   "after": "mega-dimension"
+  },
+  "After Mochi Mayhem": {
+   "after": "mochi-mayhem"
+  },
+  "After Reward Match 20": {
+   "after": "reward-match-20"
+  },
+  "After Reward macth 20": {
+   "after": "reward-match-20"
+  },
+  "After Stark Mountain": {
+   "after": "stark-mountain"
+  },
+  "After acquiring Maingate Key": {
+   "after": "acquiring-maingate-key"
+  },
+  "After arriving at Pyrite Town": {
+   "after": "arriving-at-pyrite-town"
+  },
+  "After becoming Champion": {
+   "after": "champion"
+  },
+  "After becoming Champion and defeating th": {
+   "after": "champion"
+  },
+  "After clearing out Cipher Key Lair": {
+   "after": "clearing-out-cipher-key-lair"
+  },
+  "After defeating Dakim": {
+   "after": "defeating-dakim"
+  },
+  "After defeating Eagun": {
+   "after": "defeating-eagun"
+  },
+  "After defeating Ein": {
+   "after": "defeating-ein"
+  },
+  "After defeating Evice": {
+   "after": "defeating-evice"
+  },
+  "After defeating Gonzap": {
+   "after": "defeating-gonzap"
+  },
+  "After defeating Greevil": {
+   "after": "defeating-greevil"
+  },
+  "After defeating Miror B.": {
+   "after": "defeating-miror-b"
+  },
+  "After defeating Team Plasma in Opelucid": {
+   "after": "defeating-team-plasma-in-opelucid-city"
+  },
+  "After delivering the Sapphire to Celio": {
+   "after": "delivering-the-sapphire-to-celio"
+  },
+  "After delivering the Sapphire to Celio a": {
+   "after": "delivering-the-sapphire-to-celio"
+  },
+  "After earning the Balance": {
+   "after": "balance"
+  },
+  "After earning the Cliff": {
+   "after": "cliff"
+  },
+  "After earning the Dynamo": {
+   "after": "dynamo"
+  },
+  "After earning the Feather": {
+   "after": "feather"
+  },
+  "After earning the Hall of Fame": {
+   "after": "hall-of-fame"
+  },
+  "After earning the Heat": {
+   "after": "heat"
+  },
+  "After earning the Knuckle": {
+   "after": "knuckle"
+  },
+  "After earning the Mind": {
+   "after": "mind"
+  },
+  "After earning the Rain": {
+   "after": "rain"
+  },
+  "After earning the Stone": {
+   "after": "stone"
+  },
+  "After entering the Hall of Fame": {
+   "after": "hall-of-fame"
+  },
+  "After failing to reach the S.S.Libra and": {
+   "after": "failing-to-reach-ss-libra"
+  },
+  "After finishing The Way Home": {
+   "after": "the-way-home"
+  },
+  "After giving Eagun the player's P★DA num": {
+   "after": "giving-eagun-the-pda-number"
+  },
+  "After reaching Blackthorn City and defea": {
+   "after": "reaching-blackthorn-city"
+  },
+  "After reaching Celadon City": {
+   "after": "reaching-celadon-city"
+  },
+  "After reaching Cianwood City": {
+   "after": "reaching-cianwood-city"
+  },
+  "After reaching Cianwood City and defeati": {
+   "after": "reaching-cianwood-city"
+  },
+  "After reaching Ecruteak City and defeati": {
+   "after": "reaching-ecruteak-city"
+  },
+  "After reaching Fuchsia City": {
+   "after": "reaching-fuchsia-city"
+  },
+  "After reaching Fuchsia City and defeatin": {
+   "after": "reaching-fuchsia-city"
+  },
+  "After reaching Goldenrod City and defeat": {
+   "after": "reaching-goldenrod-city"
+  },
+  "After reaching Mahogany Town": {
+   "after": "reaching-mahogany-town"
+  },
+  "After reaching Mahogany Town and defeati": {
+   "after": "reaching-mahogany-town"
+  },
+  "After reaching Olivine City and defeatin": {
+   "after": "reaching-olivine-city"
+  },
+  "After reaching the Lake of Rage": {
+   "after": "reaching-the-lake-of-rage"
+  },
+  "After reaching the Lake of Rage and defe": {
+   "after": "reaching-the-lake-of-rage"
+  },
+  "After receiving Duking's email": {
+   "after": "receiving-dukings-email"
+  },
+  "After receiving Mayor's Note": {
+   "after": "receiving-mayors-note"
+  },
+  "After receiving Secc's third email": {
+   "after": "receiving-seccs-third-email"
+  },
+  "After returning the Machine Part": {
+   "after": "returning-the-machine-part"
+  },
+  "After returning the Machine Part and def": {
+   "after": "returning-the-machine-part"
+  },
+  "After snagging Shadow Flaaffy": {
+   "after": "snagging-shadow-flaaffy"
+  },
+  "After snagging Shadow Misdreavus": {
+   "after": "snagging-shadow-misdreavus"
+  },
+  "After snagging Shadow Noctowl": {
+   "after": "snagging-shadow-noctowl"
+  },
+  "After snagging Shadow Quagsire": {
+   "after": "snagging-shadow-quagsire"
+  },
+  "After snagging Shadow Skiploom": {
+   "after": "snagging-shadow-skiploom"
+  },
+  "After snagging Shadow Slugma": {
+   "after": "snagging-shadow-slugma"
+  },
+  "After snagging all Shadow Pokémon": {
+   "after": "snagging-all-shadow-pokemon"
+  },
+  "After talking to Perr": {
+   "after": "talking-to-perr"
+  },
+  "After talking to the Sailor on the lower": {
+   "after": "talking-to-the-sailor"
+  },
+  "After the Goldenrod Radio Tower incident": {
+   "after": "goldenrod-radio-tower-incident"
+  },
+  "After the Mahogany Town incident": {
+   "after": "the-mahogany-town-incident"
+  },
+  "After the Mahogany Town incident and def": {
+   "after": "the-mahogany-town-incident"
+  },
+  "After the Robo Groudon battle": {
+   "after": "the-robo-groudon-battle"
+  },
+  "After visiting Pyrite Town": {
+   "after": "visiting-pyrite-town"
+  },
+  "Before Darkest Day": {
+   "before": "darkest-day"
+  },
+  "Before Galarian Star Tournament": {
+   "before": "galarian-star-tournament"
+  },
+  "Before Reward Match 20": {
+   "before": "reward-match-20"
+  },
+  "Before Stark Mountain": {
+   "before": "stark-mountain"
+  },
+  "Before completing Mega Dimensions": {
+   "before": "mega-dimension"
+  },
+  "Before completing The Indigo Disk": {
+   "before": "the-indigo-disk"
+  },
+  "Before finishing The Way Home": {
+   "before": "the-way-home"
+  },
+  "after Stark Mountain": {
+   "after": "stark-mountain"
+  },
+  "after completing Mega Dimensions": {
+   "after": "mega-dimension"
+  },
+  "before Stark Mountain": {
+   "before": "stark-mountain"
+  },
+  "before completing Mega Dimension": {
+   "before": "mega-dimension"
+  }
+ },
+ "ignored": [
+  "72 in version 1.0.0",
+  "Accessed from B1F",
+  "Ao-chan",
+  "As an opponent",
+  "Canari",
+  "Corbeau",
+  "Griselle",
+  "Grisham",
+  "Gwynn",
+  "Horde Trainer Battle",
+  "Ivor",
+  "Jacinthe",
+  "Lebanne",
+  "Optional; battled only if spoken to",
+  "Philippe",
+  "Potential Multi or Double BattleW2 with",
+  "PotentialB2 Multi Battle with Cora",
+  "PotentialB2 Multi Battle with Ray",
+  "PotentialW2 Multi or Double BattleW2 wit",
+  "Side Mission 200",
+  "Tarragon",
+  "The game freezes",
+  "The game will immediately freeze",
+  "This Trainer can be defeated",
+  "This Trainer may freeze the game when hi",
+  "Western version",
+  "Will battle again after re-entering area",
+  "William"
+ ],
+ "unstated": [
+  "1,360 if Togetic was in the last slot of",
+  "16,500 if Gold Writ of Invitation is in",
+  "5,100 if Shadow Salamence faints",
+  "After the previous battle",
+  "Against Faba",
+  "Autumn only",
+  "Between The Indigo Disk and Mochi Mayhem",
+  "Between The Indigo Disk and Mochi Mayhen",
+  "Driftveil Tournament",
+  "During rain",
+  "First two Multi Battles",
+  "If traded Cottonee was below 65; if at l",
+  "If traded Cottonee was below 65; otherwi",
+  "If traded Excadrill was below 65; if at",
+  "If traded Excadrill was below 65; otherw",
+  "If traded Hippowdon was below 65; if at",
+  "If traded Minccino was below 65; if at l",
+  "If traded Minccino was below 65; otherwi",
+  "If traded Petilil was below 65; if at le",
+  "If traded Petilil was below 65; otherwis",
+  "Infinite Z-A Royale, after completing Me",
+  "Japanese and Korean versions",
+  "League Club Room",
+  "Mix Tournament",
+  "On first visit only",
+  "Once Cave Poké Spot is marked on map",
+  "Once Gateon Port is marked on map",
+  "Once Pyrite Town is marked on map",
+  "Once Pyrite Town is marked on the map",
+  "Once S.S.Libra is marked on map",
+  "Only before defeating the Team Rocket Ad",
+  "Only before obtaining the Magma Emblem",
+  "Optional rematch",
+  "Provided the player's team had no Legend",
+  "Provided the player's team has no Legend",
+  "Rotation BattleB/Triple BattleW",
+  "Shadow Entei in his party",
+  "Shadow Entei previously Snagged",
+  "Side Mission 118 / Reward match 6",
+  "Side Mission 119 / After Reward Match 20",
+  "Side Mission 140 / After Reward Match 20",
+  "Single Battle only if the player has onl",
+  "Spring only",
+  "Subsequent battles, after completing Meg",
+  "Summer only",
+  "Third Multi Battle",
+  "This is a Rotation Battle in Black.",
+  "This is a Rotation Battle in White.",
+  "This is a Triple Battle in Black.",
+  "This is a Triple Battle in White.",
+  "Title Defense battle",
+  "Triple BattleBl/Rotation BattleW",
+  "Winter only"
+ ],
+ "headings": {
+  "Post-game rematch": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Post-game rematches": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Pokémon League rematch": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Battle Chateau rematch": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Second clear": {
+   "rematch": 1
+  },
+  "Third clear": {
+   "rematch": 2
+  },
+  "Fourth clear": {
+   "rematch": 3
+  },
+  "Subsequent clears": {
+   "rematch": 4,
+   "onwards": true
+  },
+  "pre-National Pokédex": {
+   "before": "national-pokedex"
+  },
+  "Before National Pokédex": {
+   "before": "national-pokedex"
+  },
+  "post-National Pokédex": {
+   "after": "national-pokedex"
+  },
+  "After National Pokédex": {
+   "after": "national-pokedex"
+  },
+  "Post-game": {
+   "after": "main-story"
+  },
+  "post game": {
+   "after": "main-story"
+  },
+  "Post–Hall of Fame": {
+   "after": "hall-of-fame"
+  },
+  "After entering the Hall of Fame 10 times": {
+   "after": "hall-of-fame-10-times"
+  },
+  "After entering the Hall of Fame 20 times": {
+   "after": "hall-of-fame-20-times"
+  },
+  "Before completing The Way Home": {
+   "before": "the-way-home"
+  },
+  "After completing The Way Home": {
+   "after": "the-way-home"
+  },
+  "Before snagging": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After snagging": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "Before Snagging": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After Snagging": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "Before snagging Tyranitar": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After snagging Tyranitar": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "Before snagging Metagross": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After snagging Metagross": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "without Shadow Pokémon": {
+   "after": "snagging-the-shadow-pokemon"
+  }
+ }
+}
