@@ -1215,8 +1215,37 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'battle-facilities',
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'locations', 'bulbapedia', 'rawPretFacilities'],
+    outputs: ['battleFacilities', 'battleFacilityFindings', 'facilityClasses'],
+    async run(bag) {
+      const forms = await loadJson('tables/facility-forms.json');
+      const context = trainerContext({
+        notes: { notes: {}, ignored: [], unstated: [], headings: {} }, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
+        species: bag.speciesSnapshots,
+        items: new Set(Object.keys(bag.itemSnapshots)),
+        moves: new Set(Object.keys(bag.moveSnapshots)),
+        abilities: new Set(Object.keys(bag.abilitySnapshots)),
+        types: new Set(Object.keys(bag.typeSnapshots)),
+        locations: bag.locations,
+        aliases: buildAliases({ moves: bag.moveSnapshots, abilities: bag.abilitySnapshots, items: bag.itemSnapshots }, {}),
+      });
+      const built = buildBattleFacilities({
+        pages: bag.bulbapedia.facilityPages(),
+        pret: bag.rawPretFacilities,
+        names: facilityNames(context, forms, Object.keys(bag.speciesSnapshots)),
+        table: await loadJson('tables/battle-facilities.json') as FacilityFileTable,
+      });
+      return {
+        battleFacilities: built.files,
+        facilityClasses: built.classes,
+        battleFacilityFindings: built.findings.map(message => ({ severity: 'report' as const, check: 'battle-facilities', message })),
+      };
+    },
+  }),
+  step({
     name: 'trainers',
-    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'bulbapedia'],
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'bulbapedia', 'facilityClasses'],
     outputs: ['trainers', 'trainerFindings'],
     async run(bag) {
       const conflicts = new Set((await loadJson('tables/trainer-conflicts.json')).conflicts as string[]);
@@ -1224,6 +1253,7 @@ export const STEPS: readonly Step[] = [
       const facilities = await loadJson('tables/trainer-facilities.json');
       const shadows = new Set(Object.entries(bag.formeSnapshots).flatMap(([id, forme]) => (forme.shadowPokemon ?? []).map(({ game }) => `${id} ${game}`)));
       const built = buildTrainers({
+        facilityClasses: bag.facilityClasses,
         pages: bag.bulbapedia.trainerPages(),
         context: trainerContext({
           notes: await loadJson('tables/trainer-conditions.json'),
@@ -1252,34 +1282,6 @@ export const STEPS: readonly Step[] = [
       return {
         trainers: built.files,
         trainerFindings: built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),
-      };
-    },
-  }),
-  step({
-    name: 'battle-facilities',
-    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'locations', 'bulbapedia', 'rawPretFacilities'],
-    outputs: ['battleFacilities', 'battleFacilityFindings'],
-    async run(bag) {
-      const forms = await loadJson('tables/facility-forms.json');
-      const context = trainerContext({
-        notes: { notes: {}, ignored: [], unstated: [], headings: {} }, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
-        species: bag.speciesSnapshots,
-        items: new Set(Object.keys(bag.itemSnapshots)),
-        moves: new Set(Object.keys(bag.moveSnapshots)),
-        abilities: new Set(Object.keys(bag.abilitySnapshots)),
-        types: new Set(Object.keys(bag.typeSnapshots)),
-        locations: bag.locations,
-        aliases: buildAliases({ moves: bag.moveSnapshots, abilities: bag.abilitySnapshots, items: bag.itemSnapshots }, {}),
-      });
-      const built = buildBattleFacilities({
-        pages: bag.bulbapedia.facilityPages(),
-        pret: bag.rawPretFacilities,
-        names: facilityNames(context, forms, Object.keys(bag.speciesSnapshots)),
-        table: await loadJson('tables/battle-facilities.json') as FacilityFileTable,
-      });
-      return {
-        battleFacilities: built.files,
-        battleFacilityFindings: built.findings.map(message => ({ severity: 'report' as const, check: 'battle-facilities', message })),
       };
     },
   }),

@@ -8,8 +8,8 @@ import type { FacilityListRow, FacilityTable, FacilityTableRow } from '../histor
 import type { FacilityPage } from '../history/bulbapediaFacilityPages';
 import type { PretSet, PretTrainer } from '../history/pretFacilities';
 import type { PretFacilityData } from '../history/pretFacilitiesSource';
-import { checkAgainstPret, joiner, keySets, PRET_STATS, setFromRow, trainerPools, type FacilityNames, type ListReading, type TrainerList } from './battleFacilitySets';
-import { streakRanges, trainerLists, type ClassPage } from './battleFacilityTrainers';
+import { checkAgainstPret, EV_SHARE, joiner, keySets, PRET_STATS, setFromRow, trainerPools, type EvShare, type FacilityNames, type ListReading, type TrainerList } from './battleFacilitySets';
+import { cellClass, trainerLists, type ClassPage } from './battleFacilityTrainers';
 import { idOf } from './trainers';
 import type { TrainerContext } from './trainerBattles';
 
@@ -35,6 +35,8 @@ export interface FacilityBuildInput {
 export interface FacilityBuild {
   files: [path: string, value: BattleFacility | BattleFacilityIndexRow[]][];
   findings: string[];
+  /** The label of each class slug the files use, for `trainers/classes.json`. */
+  classes: Record<string, string>;
 }
 
 type Keyed = [key: string, set: FacilitySet];
@@ -81,6 +83,12 @@ const L = 'List of Battle ';
 
 export function buildBattleFacilities({ pages, pret, names, table }: FacilityBuildInput): FacilityBuild {
   const findings: string[] = [];
+  const classes: Record<string, string> = {};
+  const classOf = (label: string) => {
+    const id = idOf(label);
+    classes[id] ??= label;
+    return id;
+  };
   const unused = new Set(table.conflicts);
   const recorded = (conflict: string) => unused.delete(conflict) || table.conflicts.includes(conflict);
   const byTitle = new Map(pages.map(page => [page.title, page]));
@@ -95,14 +103,13 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
   };
   const setsOf = (titles: readonly string[], reading: Omit<ListReading, 'where'> = {}) =>
     titles.flatMap(title => rowsOf(title).map(row => setFromRow(row, names, { ...reading, where: title })));
-  const classPages = (base: string, keep: (row: FacilityListRow) => boolean = () => true): ClassPage[] =>
-    pages.filter(p => p.title.startsWith(`${base}/`)).map(p => ({ class: p.title.slice(base.length + 1), rows: p.rows.filter(keep) }));
+  const classPages = (base: string): ClassPage[] => pages.filter(p => p.title.startsWith(`${base}/`)).map(p => ({ class: p.title.slice(base.length + 1), rows: p.rows }));
   const tables = (title: string): FacilityTable[] => (page(title).tables.length > 0 ? page(title).tables : fail(title, 'has no trainer table'));
   const cell = (tb: FacilityTable, row: FacilityTableRow, column: string) => row.cells[need(tb.columns.includes(column) ? tb.columns.indexOf(column) : undefined, column, 'is no column')]!;
 
-  const pretCheck = (sets: readonly Keyed[], theirs: readonly PretSet[], game: string) => {
-    const checked = checkAgainstPret(sets, theirs, names, recorded, game);
-    findings.push(`${game}: ${checked.raised} EVs the page writes as 252 are 255 in the game, and ${checked.conflicts.length} recorded conflicts`);
+  const pretCheck = (sets: readonly Keyed[], theirs: readonly PretSet[], share: EvShare, game: string) => {
+    const checked = checkAgainstPret(sets, theirs, names, recorded, share, game);
+    findings.push(`${game}: ${checked.raised} EVs the page writes as 252 are 255 in the game, ${checked.single} of one trained stat are 254, and ${checked.conflicts.length} recorded conflicts`);
     return checked.keys;
   };
 
@@ -125,8 +132,10 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
   const allKeys = (keyed: readonly Keyed[]) => keyed.map(([key]) => key);
 
   /** A facility whose trainers each have a list on their class's page. */
-  const listed = (title: string, base: string, keyed: readonly Keyed[], options: { column?: string; anchor?: (a: string) => string; missing?: (name: string) => void; rows?: (row: FacilityListRow) => boolean } = {}) =>
-    tables(title).map(tb => ({ table: tb, lists: trainerLists(tb, classPages(base, options.rows), keyed, names, { name: options.column, anchor: options.anchor, missing: options.missing }, title) }));
+  const listed = (title: string, base: string, keyed: readonly Keyed[], options: { column?: string; anchor?: (a: string) => string; missing?: (name: string) => void; unusedNature?: boolean } = {}) => {
+    const { column: name, ...reading } = options;
+    return tables(title).map(tb => ({ table: tb, lists: trainerLists(tb, classPages(base), keyed, names, { name, classOf, ...reading }, title) }));
+  };
 
   const crystal = (): Body => {
     const title = `${L}Tower Pokémon in Generation II`;
@@ -147,14 +156,14 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
       const theirs = need(pret.crystal[level / 10 - 1], title, `has level ${level}, which pret has not`);
       const own = keyed.slice(from, from + count);
       if (theirs.length !== own.length) fail(title, `has ${own.length} sets at level ${level}, and pret ${theirs.length}`);
-      const keys = pretCheck(own, theirs.map(({ dvs: _dvs, statExperience: _exp, level: _level, ...set }) => set), `crystal level ${level}`);
+      const keys = pretCheck(own, theirs.map(({ dvs: _dvs, statExperience: _exp, level: _level, ...set }) => set), EV_SHARE.gen3, `crystal level ${level}`);
       const by = new Map(own);
       theirs.forEach((row, i) => Object.assign(by.get(keys[i]!)!, { dvs: row.dvs, statExperience: row.statExperience }));
     }
     const trainers = tables('Battle Tower (Generation II)').flatMap(tb => tb.rows.flatMap(row => row.cells.filter(text => text !== '' && !text.startsWith('File:'))))
       .map((text): FacilityTrainer => {
-        const [, cls, name] = /^(.+) (\S+)$/.exec(text) ?? fail('Battle Tower (Generation II)', `has the trainer ${text}`);
-        return { class: idOf(cls!), name: name! };
+        const [, cls, name] = /^(.+?) (Van \S+|\S+)$/.exec(text) ?? fail('Battle Tower (Generation II)', `has the trainer ${text}`);
+        return { class: classOf(cls!), name: name! };
       });
     return { sets: record(keyed), pools: groups.map(({ level, from, count }) => ({ when: { level }, trainers, sets: allKeys(keyed.slice(from, from + count)) })) };
   };
@@ -167,7 +176,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     const pools: FacilityPool[] = [];
     for (const level of [50, 100] as const) {
       const own = keyed.filter((_, i) => rows[i]!.under.includes(`Level ${level}`));
-      pretCheck(own, level === 50 ? pret.ruby.level50 : pret.ruby.level100, `ruby-sapphire level ${level}`);
+      pretCheck(own, level === 50 ? pret.ruby.level50 : pret.ruby.level100, EV_SHARE.gen3, `ruby-sapphire level ${level}`);
       const lists = listed(trainersPage, `${L}Tower Trainers in Pokémon Ruby and Sapphire`, own, { anchor: a => `${a}${level}` }).flatMap(t => t.lists);
       pools.push(...when(trainerPools(lists), { level }));
     }
@@ -189,7 +198,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
   const emerald = (): Body => {
     const title = `${L}Frontier Pokémon in Generation III`;
     const keyed = keySets(setsOf([title]));
-    const keys = pretCheck(keyed, pret.emerald.sets, 'emerald');
+    const keys = pretCheck(keyed, pret.emerald.sets, EV_SHARE.gen3, 'emerald');
     const position = new Map(keys.map((key, i) => [key, i]));
     const base = `${L}Frontier Trainers in Generation III`;
     const lists = pretTrainerLists(listed(base, base, keyed).flatMap(t => t.lists), pret.emerald.trainers, keys, 'emerald');
@@ -198,11 +207,11 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     const sets = record(keyed);
     const wild = wildPools();
     const apprentices = page('Apprentice').apprentices.map((row, i) => ({
-      number: i + 1, class: idOf(row.class), name: row.name,
+      number: i + 1, class: classOf(row.class), name: row.name,
       formes: row.dex.map(dex => formeId(dex, 'Apprentice')),
     }));
     return {
-      sets: { ...sets, ...wild.sets }, pools: [...pools, ...wild.pools], apprentices,
+      sets: { ...sets, ...wild.sets }, pools: [...pools, ...wild.pools], apprentices, ivs: factoryIvs(pret.emerald.factoryIvs),
       apprenticeMoves: pret.emerald.apprenticeMoves.map(move => need(names.move(move), 'apprentice', `may ask about ${move}`)),
     };
   };
@@ -277,7 +286,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
       const keys = theirs.map((row, i) => {
         const where = `${tent} tent set ${i + 1}`;
         const trained = row.trained ?? fail(where, 'is trained in no stat');
-        const value = Math.min(255, Math.floor(510 / trained.length));
+        const value = EV_SHARE.gen3(trained.length);
         return add({
           forme: need(names.species(row.species, row.form), where, `has no forme ${row.species}`),
           heldItem: row.item === undefined || row.item === 'none' ? null : need(names.item(row.item), where, `has the item ${row.item}`),
@@ -293,7 +302,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
       });
       pools.push(...when(trainerPools(lists), { facility }));
       if (tent !== 'slateport') continue;
-      const join = joiner(keys.map(key => [key, sets[key]!]));
+      const join = joiner(keys.map(key => [key, sets[key]!]), { strict: true });
       const rental = setsOf(['Battle Tent']).map(set => join(set) ?? add(set));
       pools.push({ when: { facility }, rental: true, sets: rental });
     }
@@ -303,8 +312,8 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
   /** The Diamond and Pearl Battle Tower, and the Platinum, HeartGold and SoulSilver Battle Frontier. */
   const sinnoh = (setsPage: string, trainersPage: string, base: string, theirs: PretSet[], game: string, reading: Omit<ListReading, 'where'> = {}) => {
     const keyed = keySets(setsOf([`${setsPage}/Group 1`, `${setsPage}/Group 2`], reading));
-    const keys = pretCheck(keyed, theirs, game);
-    return { keyed, keys, lists: listed(trainersPage, base, keyed).flatMap(t => t.lists) };
+    const keys = pretCheck(keyed, theirs, EV_SHARE.gen4, game);
+    return { keyed, keys, lists: listed(trainersPage, base, keyed, { unusedNature: reading.unusedNature }).flatMap(t => t.lists) };
   };
 
   const diamondPearl = (): Body => {
@@ -316,11 +325,13 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
   const platinum = (): Body => {
     const base = `${L}Frontier Trainers in Generation IV`;
     const { keyed, keys, lists } = sinnoh(`${L}Frontier Pokémon in Generation IV`, base, base, pret.platinum.sets, 'platinum');
-    // HeartGold's trainers are numbered as the page numbers them; Platinum's are in no such order, and each list of one is the other's.
+    // HeartGold's trainers are numbered as the page numbers them; Platinum's are in no such order, so theirs are found by the name in the file's name.
     const norm = (list: readonly string[]) => [...new Set(list)].sort().join(' ');
-    const inPlatinum = new Set(pret.platinum.trainers.map(t => norm(t.sets.map(i => keys[i]!))));
-    const absent = lists.filter(list => !inPlatinum.has(norm(list.sets)));
-    if (absent.length > 0) fail(base, `${absent.length} lists are not in pret's Platinum tables`);
+    const absent = lists.filter(({ trainer, sets }) => {
+      const suffix = `_${idOf(trainer.name!).replaceAll('-', '_')}`;
+      return !pret.platinum.trainers.some(t => t.file!.endsWith(suffix) && norm(t.sets.map(i => keys[i]!)) === norm(sets));
+    });
+    if (absent.length > 0) fail(base, `${absent.length} lists differ from pret's Platinum trainer of that name, such as ${absent[0]!.trainer.name}`);
     return { sets: record(keyed), pools: trainerPools(pretTrainerLists(lists, pret.heartgold.trainers, keys, 'heartgold-soulsilver')) };
   };
 
@@ -328,7 +339,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     const title = `${L}Hall Pokémon`;
     const rows = rowsOf(title);
     const keyed = keySets(rows.map(row => setFromRow(row, names, { where: title })));
-    pretCheck(keyed, pret.platinum.hall, 'hall');
+    pretCheck(keyed, pret.platinum.hall, EV_SHARE.gen4, 'hall');
     const groups = Map.groupBy(keyed.map(([key], i) => [key, Number(/^Group (\d+)$/.exec(rows[i]!.under.at(-1) ?? '')?.[1] ?? fail(title, 'has a set under no group'))] as const), ([, group]) => group);
     return { sets: record(keyed), pools: [...groups].map(([group, own]) => ({ when: { group }, sets: own.map(([key]) => key) })) };
   };
@@ -372,6 +383,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
       const sets = own.filter((_, i) => bosses[i]!.under.at(-1) === heading).map(([key]) => key);
       return { when: { facility: 'battle-agency', ...condition }, sets: sets.length > 0 ? sets : fail(agency, `has no set under ${heading}`) };
     });
+    if (boss.reduce((n, pool) => n + pool.sets.length, 0) !== own.length) fail(agency, 'has a set under an unknown heading');
     return { sets: record(keyed), pools: [...pools, ...boss] };
   };
 
@@ -452,7 +464,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
       for (const row of tb.rows) {
         // The first row carries the header over it, and a class is written with its sex.
         const [first, a, second, b] = row.cells.slice(-4).map(text => text.replace('†', '')) as [string, string, string, string];
-        pairs.set(`${a} ${b}`, [{ class: idOf(first.replace(/(?:fe)?male$/, '')), name: a }, { class: idOf(second.replace(/(?:fe)?male$/, '')), name: b }]);
+        pairs.set(`${a} ${b}`, [{ class: classOf(cellClass(first)), name: a }, { class: classOf(cellClass(second)), name: b }]);
       }
     }
     const pools: FacilityPool[] = [];
@@ -467,7 +479,7 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
         if (paired && named[0] === named[1]) continue;
         const trainers = paired
           ? need(pairs.get(named.join(' ')), where, 'is no pair of the index')
-          : named.map(name => ({ class: idOf(source.title.slice(base.length + 1)), name }));
+          : named.map(name => ({ class: classOf(source.title.slice(base.length + 1)), name }));
         const keys = rows.map(row => keyOf(row, source.title));
         if (paired && keys.length !== 4) fail(where, `has ${keys.length} Pokémon for two trainers`);
         const when = condition(team, where);
@@ -492,13 +504,25 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
   for (const [id, build] of bodies) {
     const { usedBy, coverage, ivs: stated } = need(table.files[id], id, 'is not in tables/battle-facilities.json');
     const body = build();
-    const ivs = body.ivs ?? statedIvs(stated);
-    files.push([`battle-facilities/${id}.json`, { id, usedBy, coverage, ...body, ...(ivs && { ivs }) } as BattleFacility]);
+    const ivs = [...(statedIvs(stated) ?? []), ...(body.ivs ?? [])];
+    files.push([`battle-facilities/${id}.json`, { id, usedBy, coverage, ...body, ...(ivs.length > 0 && { ivs }) } as BattleFacility]);
     index.push({ id, usedBy, sets: Object.keys(body.sets).length, coverage } as BattleFacilityIndexRow);
   }
   if (unused.size > 0) fail([...unused][0]!, 'is recorded and no longer found');
   files.push(['battle-facilities/index.json', index]);
-  return { files, findings };
+  return { files, findings, classes };
+}
+
+/**
+ * The Emerald Battle Factory's rows, from its table of a first and a last trainer's IVs by round of seven battles. The game counts the round from the Battle
+ * Tower's Level 50 streak. The round after the table's last reads past it and gives random IVs, so it has no row; later rounds use the last.
+ */
+export function factoryIvs(table: readonly (readonly [number, number])[]): FacilityIvs[] {
+  const row = (min: number, max: number | undefined, value: number): FacilityIvs => ({
+    facility: 'battle-factory', streakOf: 'battle-tower', battles: { min, ...(max !== undefined && { max }) }, ivs: everyStat(value),
+  });
+  const rounds = table.flatMap(([first, last], i) => (first === last ? [row(i * 7 + 1, i * 7 + 7, first)] : [row(i * 7 + 1, i * 7 + 6, first), row(i * 7 + 7, i * 7 + 7, last)]));
+  return [...rounds, row((table.length + 1) * 7 + 1, undefined, table.at(-1)![0])];
 }
 
 const everyStat = (value: number) => ({ hp: value, atk: value, def: value, spa: value, spd: value, spe: value });

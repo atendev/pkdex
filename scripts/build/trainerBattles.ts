@@ -512,6 +512,8 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
 }
 
 export interface TrainersInput {
+  /** The classes only the battle facility files name. */
+  facilityClasses?: Record<string, string>;
   pages: readonly (TrainerPage & { title: string })[];
   context: TrainerContext;
   ids: TrainerIds;
@@ -539,7 +541,7 @@ export interface Trainers {
   leftovers: TrainerLeftover[];
 }
 
-export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup }: TrainersInput): Trainers {
+export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup, facilityClasses = {} }: TrainersInput): Trainers {
   const found: FoundBattle[] = [];
   const classes: Record<string, string> = {};
   const left = new Map<string, TrainerLeftover>();
@@ -573,7 +575,7 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
   return {
     files: [
       ...[...groups.keys()].sort().flatMap(group => trainerFiles(group, groups.get(group)!.map(one => one.battle))),
-      ['trainers/classes.json', Object.fromEntries(Object.entries(classes).sort(([a], [b]) => (a < b ? -1 : 1)))],
+      ['trainers/classes.json', Object.fromEntries(Object.entries({ ...facilityClasses, ...classes }).sort(([a], [b]) => (a < b ? -1 : 1)))],
     ],
     classes,
     ids: table,

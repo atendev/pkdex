@@ -47,7 +47,7 @@ describe('the page list', () => {
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
     // Description and name extracts and the Spectacular effect sentences are the games' own text (ADR 0008).
-    expect(proseProblems(Object.fromEntries(Object.entries(fixture.extracts).filter(([id]) => !id.startsWith('description-') && !id.startsWith('entity-') && !id.startsWith('trainers-') && !id.startsWith('facilities-') && !['spectacular-moves', 'sandwich-recipes', 'curry-dex', 'donut-powers', 'paldea-eateries', 'za-cafes'].includes(id))))).toEqual([]);
+    expect(proseProblems(Object.fromEntries(Object.entries(fixture.extracts).filter(([id]) => !id.startsWith('description-') && !id.startsWith('entity-') && !id.startsWith('trainers-') && !['spectacular-moves', 'sandwich-recipes', 'curry-dex', 'donut-powers', 'paldea-eateries', 'za-cafes'].includes(id))))).toEqual([]);
   });
 });
 

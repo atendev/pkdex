@@ -703,7 +703,10 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - Black Tower and White Treehollow trainers' pools do not ship.
 - Fixed facility teams and known opponents with their own list, such as Battle Tree's special trainers and the Battle Tower bosses, are trainer battles, not pools.
 - The Verdanturf and Fallarbor Battle Tent sets come from pret alone. No tent trainer has a name, and a tent trainer has a class only where a Frontier trainer of the same pret class names it.
-- IVs ship only where a page states them: none for Crystal (it has DVs), Sword and Shield's Battle Tower, the Battle Subway, Battle Tree, Battle Royal Dome, Brilliant Diamond and Shining Pearl or Legends: Arceus, and none for Emerald's Battle Factory. Diamond and Pearl trainers 201 to 220 have none.
+- IVs ship only where a page states them: none for Crystal (it has DVs), Sword and Shield's Battle Tower, the Battle Subway, Battle Tree, Battle Royal Dome, Brilliant Diamond and Shining Pearl or Legends: Arceus. Diamond and Pearl trainers 201 to 220 have none.
+- Emerald's Battle Factory rows cover opponents, not rental Pokémon. The game takes the round from the Battle Tower's Level 50 streak, and which battle is the round's last from the Battle Factory. The round of battles 57 to 63 reads past the game's table and gives random IVs, so it has no row.
+- A facility's trainer pages sometimes write a different nature with no stat effect (Hardy, Docile, Quirky) from the facility's full list. The full list's ships.
+- The Battle Pike's `group` 1 to 4 goes by the Pike win streak, counted in rooms: up to 280, up to 560, up to 840, and above.
 - The stats of Brilliant Diamond and Shining Pearl sets come with no level.
 - Sword and Shield's Battle Tower is `partial`: trainers whose sets no page lists are left out. The rank the page writes as `MAX` is 11.
 - Where pret's Diamond and Pearl or Emerald trainer lists differ from Bulbapedia's, pret's ship.

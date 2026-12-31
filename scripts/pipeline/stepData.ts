@@ -97,6 +97,7 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   trainers: ReturnType<typeof buildTrainers>['files'];
   trainerFindings: Finding[];
   battleFacilities: ReturnType<typeof buildBattleFacilities>['files'];
+  facilityClasses: ReturnType<typeof buildBattleFacilities>['classes'];
   battleFacilityFindings: Finding[];
   berries: ReturnType<typeof buildBerries>;
   farmHarvests: ReturnType<typeof buildFarmHarvests>;

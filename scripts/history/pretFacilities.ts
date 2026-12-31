@@ -23,6 +23,8 @@ export interface PretTrainer {
   class: string;
   /** Positions in the facility's list of sets, from 0. */
   sets: number[];
+  /** Platinum's file of the trainer, whose name ends in theirs: a join key. */
+  file?: string;
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`pret ${where}: ${why}`); };
@@ -151,6 +153,13 @@ export function emeraldPike(source: string): { list: number; open: boolean; sets
       })),
     };
   });
+}
+
+/** The IVs of the Battle Factory's opponents by round: an ordinary trainer's, then the round's last. */
+export function emeraldFactoryIvs(source: string): [number, number][] {
+  const where = 'pokeemerald sFixedIVTable';
+  const body = /\bsFixedIVTable\s*\[\]\[2\]\s*=\s*\{([\s\S]*?)\};/.exec(uncommented(source))?.[1] ?? fail(where, 'no array');
+  return [...body.matchAll(/\{\s*(\d+),\s*(\d+)\s*\}/g)].map(m => [Number(m[1]), Number(m[2])]);
 }
 
 /** The moves an apprentice of Emerald may ask about. */

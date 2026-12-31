@@ -6996,7 +6996,7 @@ export interface FacilityCondition {
   battleType?: 'single' | 'double' | 'triple' | 'rotation' | 'multi';
   /** The level rule. @source bulbapedia */
   level?: number | 'open';
-  /** The level group. @source bulbapedia */
+  /** The level group, or the Battle Pike's list by win streak in rooms: 1 up to 280, 2 up to 560, 3 up to 840, 4 above. @source bulbapedia */
   group?: number;
   /** The battle numbers of a win streak. @source bulbapedia */
   battles?: FacilityRange;
@@ -7065,7 +7065,7 @@ export interface FacilityIvs {
   trainers?: FacilityRange;
   /** The ranks. @source bulbapedia */
   ranks?: FacilityRange;
-  /** The battle numbers. @source bulbapedia */
+  /** The battle numbers. Emerald's Battle Factory goes by round of seven, and a row of one battle is its round's last trainer. @source pret */
   battles?: FacilityRange;
   /** The facility whose win streak the game counts, where it is another one. @source pret */
   streakOf?: string;

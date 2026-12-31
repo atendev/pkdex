@@ -4,7 +4,6 @@
  */
 
 import type { FacilitySet, FacilityTrainer } from '../../src/records';
-import { idOf } from './trainers';
 import type { FacilityListRow, FacilityTable, FacilityTableRow } from '../history/bulbapediaFacilityLists';
 import { joiner, setFromRow, type FacilityNames, type TrainerList } from './battleFacilitySets';
 
@@ -17,11 +16,19 @@ export interface ClassPage {
 /** A table writes a class with its sex or clothes after it, and shortens some words. */
 const classText = (cell: string) => cell.replace(/^PKMN /, 'Pokémon ').replace(/^Poké Fan/, 'Pokéfan');
 
+/** A table's class cell without the sex, clothes or place its sprite adds. */
+export const cellClass = (cell: string) => cell
+  .replace(/(?:fe)?male.*$/, '')
+  .replace(/ ?(?:Ice|(?:Blue|White) helmet|(?:Pink|Blue|Black|White) furisode)$/, '')
+  .replace(/^PKMN /, 'Pokémon ');
+
+const untitled = (page: ClassPage) => page.class.replace(/ \(.*\)$/, '');
+
 /** The class pages that may list a table's class: those of the longest title the cell begins with, or every page when none does. */
 function pagesFor(cell: string, pages: readonly ClassPage[]): ClassPage[] {
   const text = classText(cell);
   // A class with two lists, one a level, has two pages: `Triathlete (Lv 50)`.
-  const bareTitle = (page: ClassPage) => classText(page.class).replace(/ \(.*\)$/, '');
+  const bareTitle = (page: ClassPage) => classText(untitled(page));
   const found = pages.filter(page => text.startsWith(bareTitle(page)));
   const longest = Math.max(0, ...found.map(page => bareTitle(page).length));
   // A table may link a trainer to another class's page, as for Sword and Shield's Schoolgirls.
@@ -53,6 +60,10 @@ export interface TrainerColumns {
   name?: string;
   /** Told of a trainer whose sets no page lists, who is then left out. Absent: every trainer must have them. */
   missing?(name: string): void;
+  /** The ID of a class, told its label. */
+  classOf(label: string): string;
+  /** The page's natures are stored by the game and then not used. */
+  unusedNature?: boolean;
   /** Which of a trainer's headings to read, where a page lists one for each level. */
   anchor?(anchor: string): string;
 }
@@ -61,9 +72,9 @@ export interface TrainerColumns {
  * Each trainer of a table with the keys of their sets. A trainer whose heading is not found and not excused, or a row of theirs that joins no set of the main list, throws.
  */
 export function trainerLists(
-  table: FacilityTable, pages: readonly ClassPage[], sets: readonly (readonly [string, FacilitySet])[], names: FacilityNames, { name: nameColumn = 'Name', anchor, missing }: TrainerColumns, where: string,
+  table: FacilityTable, pages: readonly ClassPage[], sets: readonly (readonly [string, FacilitySet])[], names: FacilityNames, { name: nameColumn = 'Name', anchor, missing, classOf, unusedNature }: TrainerColumns, where: string,
 ): TrainerList[] {
-  const join = joiner(sets);
+  const join = joiner(sets, { strict: true });
   const column = (label: string) => {
     const i = table.columns.indexOf(label);
     if (i < 0) throw new Error(`battle facilities: ${where} has no column ${label}`);
@@ -83,14 +94,15 @@ export function trainerLists(
       return [];
     }
     const keys = rows.map(set => {
-      const key = join(setFromRow(set, names, { where: at }));
+      const key = join(setFromRow(set, names, { where: at, unusedNature }));
       if (key === undefined) throw new Error(`battle facilities: ${at} has a set of ${set.dex} that joins no one set of the list`);
       return key;
     });
+    const titles = new Set(found.map(untitled));
     const battles = streakRanges(table.columns, row);
     const trainer: FacilityTrainer = {
       ...(Number(row.cells[numberAt]) > 0 && { number: Number(row.cells[numberAt]) }),
-      class: idOf(found.length === 1 ? found[0]!.class.replace(/ \(.*\)$/, '') : row.cells[classAt]!),
+      class: classOf(titles.size === 1 ? untitled(found[0]!) : cellClass(row.cells[classAt]!)),
       name,
       ...(battles.length > 0 && { battles }),
     };

@@ -68,7 +68,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `facility` | `string` | no | `derived` | - | The facility. |
 | `trainers` | `FacilityRange` | no | `bulbapedia` | - | The trainer numbers. |
 | `ranks` | `FacilityRange` | no | `bulbapedia` | - | The ranks. |
-| `battles` | `FacilityRange` | no | `bulbapedia` | - | The battle numbers. |
+| `battles` | `FacilityRange` | no | `pret` | - | The battle numbers. Emerald's Battle Factory goes by round of seven, and a row of one battle is its round's last trainer. |
 | `streakOf` | `string` | no | `pret` | - | The facility whose win streak the game counts, where it is another one. |
 | `ivs` | `Partial<StatTable>` | yes | `bulbapedia` | - | The IVs by stat. |
 
@@ -90,7 +90,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `course` | `string` | no | `bulbapedia` | - | The course or named rank. |
 | `battleType` | `'single' \| 'double' \| 'triple' \| 'rotation' \| 'multi'` | no | `bulbapedia` | - | The kind of battle. |
 | `level` | `number \| 'open'` | no | `bulbapedia` | - | The level rule. |
-| `group` | `number` | no | `bulbapedia` | - | The level group. |
+| `group` | `number` | no | `bulbapedia` | - | The level group, or the Battle Pike's list by win streak in rooms: 1 up to 280, 2 up to 560, 3 up to 840, 4 above. |
 | `battles` | `FacilityRange` | no | `bulbapedia` | - | The battle numbers of a win streak. |
 | `ranks` | `FacilityRange` | no | `bulbapedia` | - | The ranks. |
 | `round` | `number` | no | `bulbapedia` | - | The round. |
