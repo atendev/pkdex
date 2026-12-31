@@ -1,3 +1,4 @@
+import type { AffectionLine, PelagoExtract, PettingExtract } from './bulbapediaPelago';
 import { PLACE_PAGE_IDS, type TitledPlacePage } from './bulbapediaPlaces';
 import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_PAGE_ID, ROSTER_RANCH_PAGE_ID, type ChampionsGift, type InGameTrade, type RosterRanchExtract } from './bulbapediaGiftsSource';
 import { entityPageId, type EntityExtract } from './bulbapediaNames';
@@ -153,6 +154,10 @@ export class Bulbapedia {
 
   eateryRewards(): { cafeRewards: CafeRewardRow[]; buffet: BuffetExtract; foodCourt: FoodCourtRewardRow[] } {
     return { cafeRewards: this.page('battle-cafe'), buffet: this.page('battle-buffet'), foodCourt: this.page('mauville-food-court') };
+  }
+
+  sideFeatures(): { pelago: PelagoExtract; petting: PettingExtract; affectionLines: AffectionLine[] } {
+    return { pelago: this.page('pelago'), petting: this.page('petting'), affectionLines: this.page('affection-lines') };
   }
 
   pokeblockNpcResults(): PokeblockNpcRow[] {

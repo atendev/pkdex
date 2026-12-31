@@ -118,3 +118,19 @@ test('dex.shops and items.pickups read their files on the first call, and a view
   expect(await view.items.pickups('potion' as never)).toEqual([rows[0]] as never);
   expect(await dex.items.pickups('nothing' as never)).toBeUndefined();
 });
+
+test('dex.pelago and dex.refresh read their files on the first call, and keep the rows of Sun and Moon or of no stated game', async () => {
+  const fixture = fixtureReader({ edit: files => {
+    const groups = files['version-groups.json'] as Record<string, object>;
+    groups['sun-moon'] = { ...groups['scarlet-violet'], id: 'sun-moon' };
+  } });
+  const dex = createDex({ dataSource: fixture });
+  expect((await dex.pelago.get())?.versionGroups).toContain('sun-moon');
+  expect((await dex.refresh.get('petting'))?.highFives.map(r => r.forme as string)).toEqual(['pikachu', 'ralts']);
+  await dex.refresh.get('petting');
+  expect(fixture.reads.filter(path => path.startsWith('side-features/'))).toEqual(['side-features/poke-pelago.json', 'side-features/petting.json']);
+  expect((await (await dex.at('sun-moon')).refresh.get('petting'))?.highFives).toHaveLength(2);
+  expect(await (await dex.at('scarlet-violet')).pelago.get()).toBeUndefined();
+  expect(await (await dex.at('scarlet-violet')).refresh.get('petting')).toBeUndefined();
+  expect(await dex.refresh.get('nothing' as never)).toBeUndefined();
+});

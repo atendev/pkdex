@@ -8,6 +8,7 @@ import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawLocation } from '../pipeline/rawTypes';
 import type { Encounter, FormeEncounter, Game, Location, LocationArea } from '../schema/index.ts';
 import { WILD_LEVEL_FILES } from '../schema/world.ts';
+import { PELAGO_STAGES, type PelagoEncounter } from './sideFeatures.ts';
 
 const Note = z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict();
 const Added = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -53,6 +54,8 @@ export interface EncounterBuildInput {
   wildPlaceCounts?: Readonly<Record<string, number>>;
   /** Game ID → rows of its zone index (`indexes/forme-wild-zones`). */
   wildZoneCounts?: Readonly<Record<string, number>>;
+  /** Area ID → Isle Abeens' visitors with their exact rates. Such a row replaces PokeAPI's rounded one, and the area PokeAPI lacks is made. */
+  pelago?: Readonly<Record<string, readonly PelagoEncounter[]>>;
   /** PokeAPI area name → encounter rows from another source (ticket 127: Bulbapedia's Brilliant Diamond and Shining Pearl tables), merged with the area's PokeAPI rows. */
   extraEncounters?: Readonly<Record<string, readonly { version: string; forme: string; appearance?: string; method: string; conditions: readonly string[]; minLevel: number; maxLevel: number; rate: number }[]>>;
 }
@@ -180,7 +183,10 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
     const locationName = english ?? humanize(loc.name);
     const areaIds: string[] = [];
 
-    for (const area of [...loc.locationareas].sort((a, b) => a.id - b.id)) {
+    const own = locationId === 'poke-pelago' && input.pelago ? PELAGO_STAGES[0].area : undefined;
+    if (own && loc.locationareas.some(a => slug(a.name) === own)) error('encounter-rows', `PokeAPI now has the area ${own}: drop pkdex's own`);
+    const sourceAreas = [...loc.locationareas].sort((a, b) => a.id - b.id);
+    for (const area of own ? [{ name: own, locationareanames: sourceAreas[0]?.locationareanames ?? [], encounters: [], own: true }, ...sourceAreas] : sourceAreas) {
       const areaId = slug(area.name);
       if (locationAreas[areaId]) { error('encounter-ids', `areas ${locationAreas[areaId]!.sourceIds.pokeapi} and ${area.name} share the ID ${areaId}`); continue; }
       areaIds.push(areaId);
@@ -221,6 +227,23 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
         else merged.set(key, { version: e.version, forme: e.forme, ...(e.appearance ? { appearance: e.appearance } : {}), method: e.method, conditions: [...e.conditions], minLevel: e.minLevel, maxLevel: e.maxLevel, rate: e.rate });
       }
 
+      const visitors = input.pelago?.[areaId];
+      if (visitors) {
+        const replaced = [...merged.values()];
+        merged.clear();
+        for (const e of visitors) {
+          if (!gameNames.has(e.version) || !input.formeIds.has(e.forme)) error('encounter-rows', `area ${areaId}: the row of ${e.forme} in ${e.version} names no game or forme`);
+          merged.set(JSON.stringify([e.version, e.forme, null, e.method, e.conditions, e.minLevel, e.maxLevel]), { ...e, conditions: [] });
+          methods.add(e.method);
+        }
+        // PokeAPI rounds the table's rates to whole percents. A row the table lacks, or one further off, means the two have parted.
+        for (const old of replaced) {
+          const exact = merged.get(JSON.stringify([old.version, old.forme, null, old.method, old.conditions, old.minLevel, old.maxLevel]));
+          if (!exact || Math.abs(exact.rate - old.rate) > 0.5) error('encounter-rows', `area ${areaId}: PokeAPI's row of ${old.forme} in ${old.version} is not in the Pelago table`);
+        }
+        if (replaced.length > 0) findings.push({ severity: 'report', check: 'encounter-pelago-rate', message: `${areaId}: ${replaced.length} PokeAPI rows ship the Pelago table's exact rates` });
+      }
+
       const order = new Map(rawGames.map((g, i) => [g.name, i]));
       const encounters = [...merged.values()].sort((a, b) =>
         order.get(a.version)! - order.get(b.version)! || byString(a.forme, b.forme) || byString(a.appearance ?? '', b.appearance ?? '')
@@ -242,7 +265,7 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
       locationAreas[areaId] = {
         id: areaId,
         name: area.locationareanames[0]?.name ?? locationName,
-        sourceIds: sourceIds(undefined, area.name),
+        sourceIds: 'own' in area ? {} : sourceIds(undefined, area.name),
         location: locationId,
         encounters,
       };

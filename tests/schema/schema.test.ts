@@ -55,6 +55,12 @@ const samples: Record<EntityName, unknown> = {
     pokeblocks: pokeblocks(() => 'cheri-berry', [], {}),
     ...petFoods(() => 'red-apricorn', () => 'metapod'),
   },
+  sideFeatures: {
+    'poke-pelago': { versionGroups: ['sun-moon'], crateSpeed: 2, completionReward: { rainbowBeans: 10 }, islands: ['abeens', 'aplenny', 'aphun', 'evelup', 'avue'].map(name => ({ id: `isle-${name}`, name: `Isle ${name}`, phases: [{ phase: 1 }, { phase: 2 }, { phase: 3 }] })), unusedVisitors: [] },
+    'pokemon-refresh': { versionGroups: ['sun-moon'], actions: [{ action: 'care', affection: 4, fullness: 0, enjoyment: -51 }], careTools: ['comb'] },
+    petting: { versionGroups: ['x-y'], effects: [], formes: [], highFives: [], highFiveRules: { minAffection: 5, holdSeconds: 5 }, spotAtZeroAffection: 'normal' },
+    'affection-messages': { versionGroups: ['x-y'], messages: [], animations: [], battleStartChance: 20 },
+  },
   eateries: {
     'paldea-meals': { versionGroups: ['scarlet-violet'], eateries: [] },
     'lumiose-cafes': { versionGroups: ['legends-za'], effect: { healsParty: true, raisesFriendshipOf: 'lead', friendship: marker('no-source') }, cafes: [] },
@@ -75,7 +81,7 @@ const samples: Record<EntityName, unknown> = {
   },
   statRules: { rules: [], items: [{ versionGroups: ['emerald'], item: 'pomeg-berry', stats: ['hp'], amount: -10, atCap: marker('no-source') }], modifiers: [], candyCosts: [] },
   battleRules: {
-    damage: [], multipliers: [], stages: [], criticalHits: [], catch: [], balls: [], experience: [], friendship: [], cooldown: [],
+    affection: [], damage: [], multipliers: [], stages: [], criticalHits: [], catch: [], balls: [], experience: [], friendship: [], cooldown: [],
     plusMove: [{ versionGroups: ['legends-za'], id: 'damage', value: 1.2 }], activeAbilities: [], frameRate: [], hyperMode: [],
   },
   presenceRoster: { formes: { present: ['bulbasaur', 'ivysaur'], unknown: ['mew'] }, moves: { present: ['tackle'], unobtainable: ['tackle'] } },

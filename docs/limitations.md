@@ -508,6 +508,15 @@ What stays a `no-source` marker, and why:
 - Anything a table does not hold: Generation 1 has no gender, friendship, hatch cycles or egg groups, and Generation 2's height and weight are in imperial units in the English games and are not read.
 - Item prices. The five repositories hold a price table (`prices.asm`, `attributes.asm`, `items.h`, `items.json`), and none is read. The tables give an item's base price, and `price.buy` means the price in a shop, absent where no shop sells the item. PokeAPI's buy prices equal the tables' on 25 of 25 rows, but 23 items PokeAPI marks as not sold (Premier Ball, TM01 in four of the games, the apricorn balls and others) have a nonzero table price, so filling `buy` from the tables would price items no shop sells. A sold-or-not rule needs the shop tables as well ([ticket 110](../.plan/maps/all-generations/tickets/110-pret-item-prices.md)). Generation 2's tables hold `$9999` on 38 entries for items the game never sells.
 
+## Poké Pelago and Pokémon Refresh
+
+- A line ships only where Serebii has the same words. No allowed second source quotes the affection battle lines, so `affection-messages` holds no message text; the build report lists each one left out.
+- Where on the body a Pokémon's petting effect is, the favored and disfavored petting spots, and the games of each effect and high five are not known.
+- Which moves and weather call for each care tool, the chance that a Pokémon needs grooming, and which species can be combed or skip the dryer are not known.
+- The Isle Aphun path items have a rarity order and no percentages. `boxPokemon` is a range, not split by phase.
+- Isle Evelup drink names and descriptions, other than the Level Boost Drink's, are not shipped.
+- Mohn's lines are not shipped. They are character dialogue.
+
 ## Cooking data
 
 - A description ships only where Serebii has the same words. The rest are listed in the build report. Donut Flavor Power and kind descriptions have no second source and do not ship.

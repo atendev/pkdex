@@ -24,14 +24,18 @@ const encounterShape = {
   conditions: z.array(z.string()),
   minLevel: z.number().int(),
   maxLevel: z.number().int(),
-  rate: z.number().multipleOf(0.5),
+  rate: z.number().multipleOf(0.01),
 };
+const halfPercents = (rate: number) => Number.isInteger(rate * 2);
+/** Only the Poké Pelago's visitor table gives two decimals. */
+const rateFits = (area: string, rates: readonly { rate: number }[]) => area.startsWith('poke-pelago-') || rates.every(e => halfPercents(e.rate));
+const RATE_RULE = 'a rate is a whole or half percent outside the Poké Pelago';
 const levelsOrdered = (e: { minLevel: number; maxLevel: number }) => e.minLevel <= e.maxLevel;
 
 export const EncounterSchema = z.object(encounterShape).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
 
 /** One row of `indexes/forme-encounters/{formeId}.json`: the encounter with the area and location it belongs to (spec 13.2). */
-export const FormeEncounterSchema = z.object({ ...encounterShape, area: Id, location: Id }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel');
+export const FormeEncounterSchema = z.object({ ...encounterShape, area: Id, location: Id }).strict().refine(levelsOrdered, 'minLevel is at most maxLevel').refine(e => rateFits(e.area, [e]), RATE_RULE);
 
 /**
  * One row of `indexes/forme-wild-levels/{formeId}.json`: the lowest and highest level the game's wild file gives for the forme, over all its slots. It has no method,
@@ -226,7 +230,7 @@ export const DropTierSchema = z.object({
 }).strict();
 
 /** `location-areas/{areaId}.json`: the area with its encounters (spec 13.2). */
-export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict();
+export const LocationAreaSchema = z.object({ ...slugBase, location: Id, encounters: z.array(EncounterSchema) }).strict().refine(a => rateFits(a.id, a.encounters), RATE_RULE);
 
 export const GameSchema = z.object({
   ...slugBase,

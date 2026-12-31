@@ -37,10 +37,13 @@ Generations 1 to 4 and 6: `floor(baseExperience * L / flat-divisor)`, where `L` 
 
 Generation 5 and 7 on: `floor(floor(baseExperience * L / scaled-divisor) * ((2 * L + 10) / (L + Lp + 10)) ^ 2.5) + 1`, where `Lp` is the level of the Pokémon that gains it. With `Lp` 50 the same Pokémon gives `1421`.
 
+`effect` and `shortEffect` hold upstream prose. A text redaction may remove them; see [Text redactions](../limitations.md#text-redactions).
+
 ## Fields
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
+| `affection` | `AffectionRule[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Affection levels and battle benefits. |
 | `damage` | `BattleFactor[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Damage formula constants. |
 | `multipliers` | `BattleFactor[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Damage multipliers: same-type bonus, critical damage, weather, terrain, screens, items and abilities. |
 | `stages` | `BattleFactor[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Stat, accuracy and evasion stage multipliers, stages -6 to 6. |
@@ -54,6 +57,15 @@ Generation 5 and 7 on: `floor(floor(baseExperience * L / scaled-divisor) * ((2 *
 | `activeAbilities` | `ActiveAbility[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Abilities known to act although stored. |
 | `frameRate` | `BattleFactor[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Frames a second. |
 | `hyperMode` | `BattleFactor[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Hyper Mode constants. |
+
+## AffectionRule
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `versionGroups` | `VersionGroupId[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | The games. |
+| `levels` | `{ level: number; minPoints: number }[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | The affection points of each level. |
+| `benefits` | `AffectionBenefit[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | The benefits. |
+| `disabledIn` | `string[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Cases with no affection benefit at all. |
 
 ## BattleFactor
 
@@ -105,3 +117,14 @@ Generation 5 and 7 on: `floor(floor(baseExperience * L / scaled-divisor) * ((2 *
 |---|---|---|---|---|---|
 | `versionGroups` | `VersionGroupId[]` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | The version groups the row holds for. |
 | `ability` | `AbilityId` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | The ability. |
+
+## AffectionBenefit
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `effect` | `string` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | `experience`, `endure` (rolled for each hit), `cure-status` (at the end of the turn), `evade` (not against moves that cannot miss) or `critical-hit`. |
+| `minPoints` | `number` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Affection needed. |
+| `multiplier` | `number \| [number, number]` | no | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Experience multiplier, or a fraction. |
+| `chance` | `number` | no | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Percent chance. |
+| `accuracyReduction` | `number` | no | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Points taken from the opposing move's accuracy. |
+| `chanceMultiplier` | `number` | no | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Multiplier of the critical hit chance. |

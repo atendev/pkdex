@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { historySection, overlayIntro, presenceIntro } from './historyPages.ts';
-import { battleRulesIntro, cookingIntro, eateriesIntro, statRulesIntro } from './rulesPages.ts';
+import { battleRulesIntro, cookingIntro, eateriesIntro, sideFeaturesIntro, statRulesIntro } from './rulesPages.ts';
 import { SOURCE_TRUST, type SourceKey } from '../pipeline/sourceTrust.ts';
 import { lintFields, pageInterfaces, parseRecords, resolveFields, type FieldDoc, type InterfaceDoc } from './records.ts';
 
@@ -37,6 +37,7 @@ export const PAGES: readonly SchemaPage[] = [
   { file: 'battle-facility', title: 'Battle facility', root: 'BattleFacility', about: '`battle-facilities/{id}.json`: the sets one facility, or several, draw from. `battle-facilities/index.json` lists the files with their set counts.', intro: () => ['Read it through `dex.battleFacilities`: `list()` gives the index rows and `get(id)` one file. Each pool names keys of `sets`; `when` keys all hold together. Gaps are in [limitations](../limitations.md#battle-facility-pools).', ''] },
   { file: 'cooking', title: 'Cooking', root: 'Cooking', about: '`cooking/{food}.json`: one file for each food.', intro: () => cookingIntro() },
   { file: 'eateries', title: 'Eateries', root: 'Eateries', about: '`eateries/{file}.json`: restaurants, cafés and food stalls.', intro: () => eateriesIntro() },
+  { file: 'side-features', title: 'Poké Pelago and Pokémon Refresh', root: 'SideFeatures', about: '`side-features/{file}.json`: Poké Pelago, Pokémon Refresh, petting and affection messages.', intro: () => sideFeaturesIntro() },
   { file: 'stat-rules', title: 'Stat rules', root: 'StatRules', about: '`stat-rules.json`: the stat formulas and training rules of each version group.', intro: () => statRulesIntro() },
   { file: 'battle-rules', title: 'Battle rules', root: 'BattleRules', about: '`battle-rules.json`: the constants of battles, catching, experience and friendship.', intro: () => battleRulesIntro() },
   { file: 'farm-harvest', title: 'Farm harvest', root: 'FarmHarvest', about: 'A harvest of the Legends: Arceus farm, one entry of `farm-harvests.json`.', intro: () => ['Read it through `dex.farmHarvests`.', ''] },

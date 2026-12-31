@@ -89,6 +89,7 @@ export function lookup<Rec, R extends Row, Id extends string>(core: Core, spec: 
 }
 
 const COOKING_FOODS: readonly string[] = ['sandwiches', 'curries', 'donuts', 'poffins', 'pokeblocks', 'poke-puffs', 'aprijuice', 'poke-beans'];
+const REFRESH_FILES: readonly string[] = ['pokemon-refresh', 'petting', 'affection-messages'];
 const EATERY_FILES: readonly string[] = ['paldea-meals', 'lumiose-cafes', 'lumiose-restaurants', 'juice-shoppe', 'alola-food'];
 
 function closedFile(core: Core, file: string, signal?: AbortSignal): Promise<Record<string, Row>> {
@@ -97,6 +98,16 @@ function closedFile(core: Core, file: string, signal?: AbortSignal): Promise<Rec
     if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new PkdexError('bad-data', `${file} is not an object`, { path: file });
     return value;
   });
+}
+
+/** The version groups with Pokémon Refresh. */
+export const GEN7_GROUPS: readonly string[] = ['sun-moon', 'ultra-sun-ultra-moon'];
+
+/** The petting and message files are shared with Pokémon-Amie: a list keeps the rows that name one of `groups` or no game. */
+export function refreshRows(file: object, groups: readonly string[]): object {
+  return Object.fromEntries(Object.entries(file).map(([key, value]) => [key, key !== 'versionGroups' && Array.isArray(value)
+    ? value.filter((row: { versionGroups?: string[] }) => row.versionGroups?.some(g => groups.includes(g)) ?? true)
+    : value]));
 }
 
 function closedSet<Rec, Id extends string | number>(core: Core, ns: string, file: string, sourced: boolean): ClosedSet<Rec, Id> & { bySource?: SourcedSet<Rec, string & Id>['bySource'] } {
@@ -163,7 +174,7 @@ export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespa
   };
 }
 
-export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
+export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'pelago' | 'refresh' | 'statRules' | 'battleRules' | 'trainers' | 'shops' | 'battleFacilities'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
   const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
@@ -230,6 +241,16 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
         if (typeof food !== 'string') throw badArgument('cooking: a food must be a string');
         if (!COOKING_FOODS.includes(food)) return undefined;
         return await closedFile(core, `cooking/${food}.json`, options?.signal) as never;
+      },
+    },
+    pelago: {
+      get: async options => await closedFile(core, 'side-features/poke-pelago.json', options?.signal) as never,
+    },
+    refresh: {
+      get: async (file, options) => {
+        if (typeof file !== 'string') throw badArgument('refresh: a file must be a string');
+        if (!REFRESH_FILES.includes(file)) return undefined;
+        return refreshRows(await closedFile(core, `side-features/${file}.json`, options?.signal), GEN7_GROUPS) as never;
       },
     },
     eateries: {

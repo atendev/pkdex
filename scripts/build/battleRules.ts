@@ -15,7 +15,7 @@
  * The status condition capture bonus and damage factors ship in the status conditions and are not repeated.
  */
 import { marker } from '../history/markers.ts';
-import { BattleRulesSchema, type ActiveAbility, type BallRule, type BattleFactor, type BattleRulesFile, type CooldownRule, type FriendshipRule } from '../schema/battleRules.ts';
+import { BattleRulesSchema, type ActiveAbility, type AffectionRule, type BallRule, type BattleFactor, type BattleRulesFile, type CooldownRule, type FriendshipRule } from '../schema/battleRules.ts';
 
 const NS = marker('no-source');
 
@@ -322,7 +322,6 @@ const friendship: FriendshipRule[] = [
   { versionGroups: [...G3, ...G4, ...G5, ...G6, ...G7, ...G8, ...SV], action: 'luxury-ball-bonus', changes: [1] },
   { versionGroups: [...G3, ...G4, ...G5, ...G6, ...G7, ...G8, ...SV], action: 'met-location-bonus', changes: [1] },
   { versionGroups: [...G3, ...G4, ...G5, ...G6, ...G7, ...G8, ...SV], action: 'soothe-bell-bonus-percent', changes: [50] },
-  { versionGroups: [...G6, ...G7], action: 'affection-level-thresholds', changes: [1, 50, 100, 150, 255] },
 ];
 
 const c = (id: string, value: number): CooldownRule => ({ versionGroups: ZA, id, value, evidence: 'community' });
@@ -340,9 +339,22 @@ const activeAbilities: ActiveAbility[] = [
 const frameRate = [f(ZA, 'frames-per-second', 30, w('switch')), f(ZA, 'frames-per-second', 60, w('switch-2'))];
 const hyperMode = [f(['colosseum'], 'shadow-rush-critical-chance', 0.90625, w('hyper-mode'))];
 
+const affection: AffectionRule[] = ([[G6, 1.2], [G7, q(4915)]] as const).map(([versionGroups, multiplier]) => ({
+  versionGroups: [...versionGroups],
+  levels: [0, 1, 50, 100, 150, 255].map((minPoints, level) => ({ level, minPoints })),
+  benefits: [
+    { effect: 'experience', minPoints: 50, multiplier },
+    ...([[100, 10], [150, 15], [200, 20], [255, 25]] as const).map(([minPoints, chance]) => ({ effect: 'endure', minPoints, chance })),
+    { effect: 'cure-status', minPoints: 150, chance: 20 },
+    { effect: 'evade', minPoints: 200, accuracyReduction: 10 },
+    { effect: 'critical-hit', minPoints: 255, chanceMultiplier: 2 },
+  ],
+  disabledIn: ['mega-evolved', 'link-battle', 'battle-facility'],
+}));
+
 /** `battle-rules.json`. Every version group a row names must exist. */
 export function buildBattleRules(versionGroups: Readonly<Record<string, unknown>>): BattleRulesFile {
-  const file = BattleRulesSchema.parse({ damage, multipliers, stages, criticalHits, catch: catchRules, balls, experience, friendship, cooldown, plusMove, activeAbilities, frameRate, hyperMode });
+  const file = BattleRulesSchema.parse({ affection, damage, multipliers, stages, criticalHits, catch: catchRules, balls, experience, friendship, cooldown, plusMove, activeAbilities, frameRate, hyperMode });
   const named = new Set(Object.values(file).flatMap(rows => rows.flatMap(row => row.versionGroups)));
   const unknown = [...named].filter(vg => !versionGroups[vg]);
   if (unknown.length > 0) throw new Error(`battle rules: unknown version group ${unknown.join(', ')}`);
