@@ -4,7 +4,7 @@ import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
 import type {
   Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId,FormeKind, FormeRef, Forme, Game, GameId,
   GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory,
-  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
+  MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, BattleFacility, BattleFacilityIndexRow, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow,
   TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction,
   AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile,
   RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset,
@@ -379,6 +379,7 @@ export interface View {
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
   trainers: Dex['trainers'];
+  battleFacilities: Dex['battleFacilities'];
   learnsets: LearnsetsNamespace;
   encounters: EncountersNamespace;
   drops: DropsNamespace;
@@ -454,6 +455,14 @@ export interface Dex {
    * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
    * A version group without trainers, and a view of another version group, gives `[]` or `undefined`.
    */
+  /**
+   * `battle-facilities/{id}.json`: the Pokémon sets a battle facility draws from and who draws from which, read on the first call. `list` gives the index rows and
+   * `get` one file. An unknown ID gives `undefined`, and so does a view of a game no facility of the file is in.
+   */
+  battleFacilities: {
+    get(id: string, options?: CallOptions): Promise<DeepReadonly<BattleFacility> | undefined>;
+    list(options?: CallOptions): Promise<DeepReadonly<BattleFacilityIndexRow>[]>;
+  };
   trainers: {
     get(versionGroup: VersionGroupId, id: string, options?: CallOptions): Promise<DeepReadonly<TrainerBattle> | undefined>;
     list(versionGroup: VersionGroupId, options?: CallOptions): Promise<DeepReadonly<TrainerBattleIndexRow>[]>;

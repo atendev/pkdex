@@ -1,4 +1,5 @@
 import { badArgument, PkdexError } from './errors.js';
+import { buildBattleFacilityLookup } from './battleFacilities.js';
 import { buildTrainerLookup } from './trainers.js';
 import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, ClosedSet, Dex, FormeRow, FormesNamespace, ItemsNamespace, Lookup, PokedexesNamespace, SourceQuery, SourcedSet } from './dex.js';
@@ -161,7 +162,7 @@ export function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespa
   };
 }
 
-export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
+export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'battleFacilities'> & { formes: FormesNamespace; pokedexes: PokedexesNamespace } {
   const byFile = (spec: EntitySpec): Fetch<unknown> => (id, signal) => core.loader.need(`${spec.dir}/${id}.json`, signal);
 
   const species = lookup<Species, Row, string>(core, SPECS.species, async (id, signal) => (await speciesFile(core, id, signal)).species);
@@ -240,6 +241,7 @@ export function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'item
     statRules: { get: async options => closedFile(core, 'stat-rules.json', options?.signal) as never },
     battleRules: { get: async options => closedFile(core, 'battle-rules.json', options?.signal) as never },
     trainers: buildTrainerLookup(core),
+    battleFacilities: buildBattleFacilityLookup(core),
   };
 }
 
