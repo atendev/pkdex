@@ -37,12 +37,35 @@ const need = <T>(value: T | undefined, what: string): T => {
 
 const holds = (when: TrainerTeamCondition) => JSON.stringify(Object.entries(when).sort(([a], [b]) => (a < b ? -1 : 1)));
 
-/** Whether every key of `part` holds in `when`. */
-const within = (part: TrainerTeamCondition, when: TrainerTeamCondition) => Object.entries(part).every(([name, value]) => when[name as keyof TrainerTeamCondition] === value);
+/** `when` without its rematch numbers, which may be a range. */
+const besides = ({ rematch: _, onwards: _open, ...rest }: TrainerTeamCondition): TrainerTeamCondition => rest;
+
+/** Both conditions at once: the rematches the two share, and nothing where they share none. */
+function meet(a: TrainerTeamCondition, b: TrainerTeamCondition): TrainerTeamCondition | undefined {
+  if (a.rematch === undefined || b.rematch === undefined) return { ...a, ...b };
+  const rematch = Math.max(a.rematch, b.rematch);
+  if ([a, b].some(when => !when.onwards && when.rematch !== rematch)) return undefined;
+  return { ...besides(a), ...besides(b), rematch, ...(a.onwards && b.onwards && { onwards: true as const }) };
+}
+
+/** Whether `part` holds wherever `when` does. */
+function within(part: TrainerTeamCondition, when: TrainerTeamCondition): boolean {
+  if (!Object.entries(besides(part)).every(([name, value]) => when[name as keyof TrainerTeamCondition] === value)) return false;
+  if (part.rematch === undefined) return true;
+  const shared = when.rematch === undefined ? undefined : meet(part, when);
+  return shared !== undefined && shared.rematch === when.rematch && shared.onwards === when.onwards;
+}
 
 /** Each condition of one list with each of the other. */
 const both = (a: readonly TrainerTeamCondition[], b: readonly TrainerTeamCondition[]): TrainerTeamCondition[] =>
-  a.length === 0 ? [...b] : a.flatMap(x => b.map(y => ({ ...x, ...y })));
+  a.length === 0 ? [...b] : a.flatMap(x => b.flatMap(y => meet(x, y) ?? []));
+
+/** Whether two teams hold for one fight, so that nothing says which is used. */
+const overlap = (a: TrainerTeam, b: TrainerTeam) => {
+  const [x, y] = [a.when ?? {}, b.when ?? {}];
+  if (a.games && b.games && !a.games.some(game => b.games!.includes(game))) return false;
+  return holds(besides(x)) === holds(besides(y)) && (x.rematch === undefined) === (y.rematch === undefined) && meet(x, y) !== undefined;
+};
 
 function read(note: string, context: TrainerContext): NoteReading {
   const reading = readNote(note, context.notes);
@@ -147,7 +170,11 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
   }
   const valued = conditions(row, context);
   // A condition of the caption or name holds for the whole row. Each noted value makes a team under it, and the values without a note make the last one.
-  const all: (TrainerTeamCondition | undefined)[] = named.length > 0 ? named.flatMap(n => [...valued.map(v => ({ ...n, ...v })), n]) : [...valued, undefined];
+  // A cell may note a rematch that the name leaves out, and then the cell is right.
+  const unnamed = valued.filter(v => both(named, [v]).length === 0);
+  const all: (TrainerTeamCondition | undefined)[] = named.length > 0
+    ? named.flatMap(n => [...both([n], valued), ...unnamed.map(v => ({ ...besides(n), ...v })), n])
+    : [...valued, undefined];
   const distinct = [...new Map(all.map(when => [when && holds(when), when])).values()];
   // Where every level is noted for some condition, there is no team without one. The same holds for the prize of the team that adds no noted condition; a team
   // under a noted condition ships without a prize where none is noted for it.
@@ -159,10 +186,13 @@ function trainer(row: TrainerRow, scope: Scope, battle: { condition?: TrainerCon
   }));
   const stated = distinct.filter(when => [...(plain(when) && !levelled(when) ? [row.prize] : []), ...row.mons.map(m => m.level)].every(cell => !cell?.some(v => v.note && read(v.note, context).kind === 'when') || pick(cell, when, scope) !== undefined));
   const whens = stated.length > 0 ? stated : distinct;
+  // `Subsequent battles` counts from the second rematch where the first has values of its own.
+  const counted = (when: TrainerTeamCondition) =>
+    (when.onwards && whens.some(w => w && !w.onwards && w.rematch === when.rematch && holds(besides(w)) === holds(besides(when))) ? { ...when, rematch: when.rematch! + 1 } : when);
   const teams = whens.map((when): TrainerTeam => {
     const prize = partner ? undefined : prizeOf(pick(row.prize, when, scope));
     return {
-      ...(when && { when }),
+      ...(when && { when: counted(when) }),
       ...(battleType && { battleType }),
       ...(prize && { prize }),
       members: row.mons.map(m => member(m, when, scope)),
@@ -473,7 +503,7 @@ export function mergeBattles(found: readonly FoundBattle[], recorded: (conflict:
     const better = rank(part) < rank(other);
     const [first, second] = better ? [{ ...part.battle, ...(location && { location }), ...(facility && { facility }) }, other.battle] : [other.battle, part.battle];
     const { into, differ } = filled(first, arranged(renamed(second, first), first));
-    Object.assign(other, { battle: into, under: narrowedBy(part.under, other.under), ...(better && { kind: part.kind, page: part.page }) });
+    Object.assign(other, { battle: into, under: narrowedBy(part.under, other.under), ...(better && { kind: part.kind, page: part.page, at: part.at }) });
     keep(into, differ);
     folded.add(part);
   }
@@ -536,7 +566,7 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
     }
   }
   const merged = mergeBattles(found, recorded);
-  const untold = merged.find(b => b.trainers.some(t => t.teams.filter(team => !team.when).length > 1));
+  const untold = merged.find(b => b.trainers.some(t => t.teams.some((team, i) => t.teams.slice(i + 1).some(other => overlap(team, other)))));
   if (untold) throw new Error(`Trainers: teams that no condition tells apart, ${untold.location ?? untold.facility} ${untold.trainers.map(t => t.name ?? t.class).join('+')}`);
   const { battles, table, added } = numberBattles(merged, ids, versionGroup);
   const groups = Map.groupBy(battles.flatMap(battle => [...new Set(battle.games.map(versionGroup))].map(group => ({ group, battle }))), one => one.group);
@@ -572,10 +602,10 @@ export interface TrainerLookups {
 }
 
 /** The one-letter and two-letter number suffixes of the location tables. */
-const REGION_LETTERS: Readonly<Record<string, string>> = { A: 'alola', G: 'galar', H: 'hisui', P: 'paldea', F: 'f' };
+const REGION_LETTERS: Readonly<Record<string, string>> = { A: 'alola', G: 'galar', H: 'hisui', P: 'paldea' };
 
 /** Suffixes that name the base forme. */
-const BASE_SUFFIXES: readonly string[] = ['Full', 'Shield', 'Plant', 'West', 'East', 'Red', 'Baile', 'Single Strike', 'M'];
+const BASE_SUFFIXES: readonly string[] = ['Full', 'Shield', 'Plant', 'West', 'East', 'Red', 'Baile', 'Single Strike'];
 
 /** An id without its hyphens: a table writes a name as its game did, so spaces, hyphens and case do not count. */
 const bare = (name: string) => idOf(name).replaceAll('-', '');
@@ -598,8 +628,8 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
       const found = byNumber.get(dex);
       if (/^\d+$/.test(cell)) return found?.formes[0];
       // The sexes of a species whose female is no forme of its own share the base one.
-      if (suffix === 'Male') return found?.formes[0];
-      if (suffix === 'Female') return found?.formes.find(f => f.endsWith('-f')) ?? found?.formes[0];
+      if (suffix === 'Male' || suffix === 'M') return found?.formes[0];
+      if (suffix === 'Female' || suffix === 'F') return found?.formes.find(f => f.endsWith('-f')) ?? found?.formes[0];
       if (forms[cell]) return forms[cell].forme;
       if (!found || !suffix) return undefined;
       const word = REGION_LETTERS[suffix] ?? idOf(suffix);

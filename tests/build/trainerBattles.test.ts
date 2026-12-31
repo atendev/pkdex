@@ -111,6 +111,22 @@ describe('teams under conditions', () => {
     expect(teams.map(t => [t.when, t.prize?.amount])).toEqual([[{ rematch: 2 }, 240], [{ rematch: 3 }, undefined]]);
   });
 
+  test('takes the rematches a name and a cell share, and none where they share none', () => {
+    const noted = (notes: string[], ...levels: [string, string][]) =>
+      rows({ notes, prize: [], mons: [{ dex: '624', level: levels.map(([v, note]) => ({ v, note })) }] }).map(t => [t.when, t.members[0]!.level]);
+    const split: [string, string][] = [['31', 'Third rematch'], ['34', 'Fourth rematch onwards']];
+    const expected = [[{ rematch: 3 }, 31], [{ rematch: 4, onwards: true as const }, 34]];
+    expect(noted(['Third rematch onwards'], ...split)).toEqual(expected);
+    expect(noted(['Third and fourth rematch onwards'], ...split)).toEqual(expected);
+    // A name that leaves out a rematch its cells note.
+    expect(noted(['Third rematch'], ...split)).toEqual(expected);
+  });
+
+  test('starts the battles after a first rematch at the second', () => {
+    const teams = rows({ prize: [], mons: [{ dex: '624', level: [{ v: '69', note: 'First rematch' }, { v: '73', note: 'Subsequent battles' }] }] });
+    expect(teams.map(t => [t.when, t.members[0]!.level])).toEqual([[{ rematch: 1 }, 69], [{ rematch: 2, onwards: true }, 73]]);
+  });
+
   test('reads a sex written as a word or a sign', () => {
     const teams = rows({ prize: [], mons: [{ dex: '624', gender: [{ v: 'female' }] }, { dex: '624', gender: [{ v: '♂' }] }, { dex: '624', gender: [{ v: 'both' }] }] });
     expect(teams[0]!.members.map(m => m.gender)).toEqual(['F', 'M', undefined]);
@@ -266,6 +282,16 @@ describe('the values of a row', () => {
     expect(only({ prize: [{ v: '100' }] }, ['Pokémon', 'First Multi Battle partner']).trainers[0]).toMatchObject({ role: 'partner' });
     expect(only({}, ['Third battle and Multi Battle partner']).trainers[0]!.role).toBeUndefined();
   });
+});
+
+test('two teams that hold for one rematch fail the build', () => {
+  const row = (note: string, level: string): TrainerBlock => ({ ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [], notes: [note], mons: [{ dex: '624', level: [{ v: level }] }] }] });
+  const build = (...blocks: TrainerBlock[]) => () => buildTrainers({
+    pages: [{ title: 'Unova Route 9', blocks: [{ ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [], mons: [{ dex: '624', level: [{ v: '20' }] }] }] }, ...blocks], skipped: {} }],
+    context, ids: {}, recorded: () => false, isShadow: () => true, versionGroup: () => 'black-2-white-2',
+  });
+  expect(build(row('Second rematch onwards', '30'), row('Third rematch', '40'))).toThrow('teams that no condition tells apart');
+  expect(build(row('Second rematch', '30'), row('Third rematch onwards', '40'))).not.toThrow();
 });
 
 test('a battle the ID table lacks and a Shadow Pokémon without a record are reported', () => {

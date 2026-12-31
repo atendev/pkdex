@@ -17,6 +17,8 @@ All choices made by the agent (auto mode).
 | A corrected Pokémon in the ID table | match it loosely; correct the entry by hand | By hand. The build fails and shows the new entry, and a loose match could reuse a number |
 | Prizes with a unit or an item after them | drop; read the number and the unit | Read. Battle Points and Poké Coupons get their currency; items are a listed gap |
 | Partners | leave out; read the heading | `role: "partner"` where a heading says so, without a prize |
+| A name and a cell that note different rematches | the cell overwrites the name; only what both share | What both share, and the cell where the two share none. Two teams that hold for one rematch fail the build |
+| "Subsequent battles" beside a "First rematch" | rematch 1 onwards; rematch 2 onwards | Rematch 2 onwards |
 | Shadow Pokémon without a record | fail; list | List in the build report |
 
 ## Audit

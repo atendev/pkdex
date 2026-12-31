@@ -678,7 +678,7 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - A battle type is stated only where a page notes it.
 - A table or block that names no game, names a Pokémon, move or item pkdex cannot join, or depends on a condition pkdex cannot express is left out. A value noted with such a condition is dropped. The build report lists each one by page.
 - A table marked with only a generation number takes its games from its heading, else from the region of its location. Where neither says, it is listed and does not ship.
-- A rematch is a team of the battle it repeats where its row, divider or heading says so, and the place and trainer class are the same. A numbered story battle, a tournament team, a Battle Chateau writ and a trainer who comes with several teams that nothing tells apart stay battles of their own.
+- A rematch is a team of the battle it repeats where its row, divider or heading says so, and the place and trainer class are the same. A numbered story battle, a tournament team, a Battle Chateau writ, a rematch the game holds but never uses (`unused`) and a trainer who comes with several teams that nothing tells apart stay battles of their own.
 - More than one `after` can hold at once, such as two badges. The team with the latest story point is the one meant.
 - A condition that only another heading or divider states, such as a room or a visit, is not read. Nor are the weekdays and times at which a trainer calls for a rematch.
 - `prize` is money, Battle Points or Poké Coupons. Items won, such as Poké Balls in Let's Go, are not held. A prize that two people pay together stands on each.
