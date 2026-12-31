@@ -43,6 +43,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship raids and event outbreaks](./tickets/020-raids-outbreaks.md): `dex.encounters.raids` and `.outbreaks` ship from PKHeX; move numbers 356 to 373 no longer read as XD Shadow moves, which removes 51 duplicate gift events; `manifests/` still need a fresh-source build.
 - [Ship Paldea, Hisui and Z-A spawns and the Pokéwalker](./tickets/018-wild-places.md): spawn rows for Paldea, Hisui and Z-A, the Pokéwalker courses, `dex.locations.undergroundLevels()` and seven own locations ship; PKHeX's Tera battles are `tera` rows, and `manifests/` still need a fresh-source build.
 - [Ship cooking data](./tickets/026-cooking.md): eight food files ship through `dex.cooking` with pret's gold Pokéblock and Poffin smoothness numbers; text without a second source is left out, and `manifests/` still need a fresh-source build.
+- [Fill encounter holes in older games](./tickets/019-encounter-holes.md): PokeAPI's holes are filled for Omega Ruby, Alpha Sapphire and Generation 7 (X and Y get no rows), Solaceon Ruins, the Backlot and the Brilliant Diamond and Shining Pearl looks ship, and `manifests/` still need a fresh-source build.
+- [Ship restaurant, café and stall food](./tickets/027-eateries.md): five files ship through `dex.eateries`; Bulbapedia wins over Serebii, with differences recorded; nine dish texts are left out, and `manifests/` still need a fresh-source build.
+- [Ship trainer battles from Bulbapedia](./tickets/022-trainers-bulbapedia.md): `dex.trainers` ships battles for 24 version groups with every team by difficulty, rematch or starter; the build fails on an unknown note, an unrecorded conflict, an unnumbered battle or two teams for one fight, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 
