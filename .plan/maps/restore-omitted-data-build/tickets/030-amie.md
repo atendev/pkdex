@@ -2,6 +2,8 @@
 type: task
 blocked_by: [029-pelago-refresh]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-31T14:01:00Z
 ---
 
 # Ship Pokémon-Amie data
