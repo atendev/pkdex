@@ -48,6 +48,7 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   contests: { schema: ENTITY_SCHEMAS.contests, mode: 'whole' },
   farmHarvests: { schema: ENTITY_SCHEMAS.farmHarvest, mode: 'record' },
   cooking: { schema: ENTITY_SCHEMAS.cooking, mode: 'whole' },
+  eateries: { schema: ENTITY_SCHEMAS.eateries, mode: 'whole' },
   statRules: { schema: ENTITY_SCHEMAS.statRules, mode: 'whole' },
   battleRules: { schema: ENTITY_SCHEMAS.battleRules, mode: 'whole' },
   formeEncounters: { schema: z.array(FormeEncounterSchema), mode: 'record' },

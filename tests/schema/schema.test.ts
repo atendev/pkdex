@@ -55,6 +55,13 @@ const samples: Record<EntityName, unknown> = {
     pokeblocks: pokeblocks(() => 'cheri-berry', [], {}),
     ...petFoods(() => 'red-apricorn', () => 'metapod'),
   },
+  eateries: {
+    'paldea-meals': { versionGroups: ['scarlet-violet'], eateries: [] },
+    'lumiose-cafes': { versionGroups: ['legends-za'], effect: { healsParty: true, raisesFriendshipOf: 'lead', friendship: marker('no-source') }, cafes: [] },
+    'lumiose-restaurants': { versionGroups: ['x-y'], restaurants: [], xyRules: { rewardLostPerFaint: 1, rewardLostPerTurnOff: 1, discountPercent: 10, tip: 10000, healsBetweenCourses: true }, legendsZaRules: { healsBetweenCourses: false } },
+    'juice-shoppe': { versionGroups: ['x-y'], juices: [], berries: [], strengths: { twoColors: [], sameBerry: [], differentBerries: [] }, rules: { friendshipFromEffortJuice: 4, premadePerDay: 1, mixesPerDay: 1, choices: [], sodaEvolves: false, sodaTeachesMoves: false } },
+    'alola-food': { versionGroups: ['sun-moon'], malasadas: [], maxFullnessLevel: 3, drinks: [], drinkPrice: 198, cafes: [], dailyBonus: { versionGroups: marker('no-source'), days: [] }, beanRewards: { versionGroups: ['sun-moon'], rewards: [] } },
+  },
   statRules: { rules: [], items: [{ versionGroups: ['emerald'], item: 'pomeg-berry', stats: ['hp'], amount: -10, atCap: marker('no-source') }], modifiers: [], candyCosts: [] },
   battleRules: {
     damage: [], multipliers: [], stages: [], criticalHits: [], catch: [], balls: [], experience: [], friendship: [], cooldown: [],

@@ -9,6 +9,7 @@ import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
 import { pretAdapter } from '../history/pretSource';
 import { serebiiGiftsAdapter } from '../history/serebiiGiftsSource';
 import { cookingChecksAdapter } from '../history/cookingChecksSource';
+import { eateryChecksAdapter } from '../history/eateryChecksSource';
 import { serebiiAdapter } from '../history/serebiiSource';
 import { showdownCompetitiveAdapter } from '../history/showdownCompetitiveSource';
 import { showdownAdapter } from '../history/showdownSource';
@@ -36,6 +37,7 @@ export const ADAPTERS = {
   serebii: serebiiAdapter,
   serebiiGifts: serebiiGiftsAdapter,
   cookingChecks: cookingChecksAdapter,
+  eateryChecks: eateryChecksAdapter,
   bulbapedia: bulbapediaAdapter,
 };
 

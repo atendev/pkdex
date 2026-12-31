@@ -142,6 +142,10 @@ LICENSE-DATA:
   Numbers from Bulbapedia's pages on stats, training, damage, catching,
   experience and friendship, from PKHeX and from pret's code fill
   `stat-rules.json` and `battle-rules.json`.
+  The restaurant, café and stall files under `eateries/` hold numbers, names and
+  copies of game descriptions from Bulbapedia, and three Meal Power levels from
+  Serebii (www.serebii.net). Serebii's descriptions and café prices are read only
+  to check them.
   The cooking files under `cooking/` hold numbers, names and copies of game
   descriptions from Bulbapedia, and the donut power budgets and curry base
   experience from Serebii (www.serebii.net). Serebii's descriptions are read

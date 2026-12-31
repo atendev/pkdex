@@ -5252,6 +5252,462 @@ export interface BattleRules {
 }
 
 
+// Restaurant, café and stall food, `eateries/{file}.json`.
+
+/** A Meal Power a dish gives. */
+export interface EateryMealPower {
+  /**
+   * The `id` of the power in `cooking/sandwiches.json`.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  power: string;
+  /**
+   * The type the power holds for, or `all`.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  type?: TypeId;
+  /**
+   * Level 1 to 3, or a marker when no source gives it.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  level: number | Missing;
+}
+
+/** A dish of a Paldea, Kitakami or Blueberry Academy eatery. */
+export interface EateryDish {
+  /**
+   * pkdex's ID.
+   * @source curated:scripts/build/eateries.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  name: string;
+  /**
+   * The price in the eatery's currency.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  price: number;
+  /**
+   * The powers it gives.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  mealPowers: EateryMealPower[];
+  /**
+   * The game's description. Left out when a second source does not have the same words.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  text?: string;
+  /**
+   * The branches that sell it. Without it, every branch does.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  locations?: LocationId[];
+}
+
+/** A chain or stall. */
+export interface Eatery {
+  /**
+   * pkdex's ID.
+   * @source curated:scripts/build/eateries.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  name: string;
+  /**
+   * The version groups that have it.
+   * @source curated:scripts/build/eateries.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * What the prices are in.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  currency: 'pokedollar' | 'blueberry-point';
+  /**
+   * Where it is, and how many branches each place has.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  branches: { location: LocationId; count: number }[];
+  /**
+   * Its menu.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  dishes: EateryDish[];
+}
+
+/** `eateries/paldea-meals.json`. */
+export interface PaldeaMeals {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateries.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The eateries.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  eateries: Eatery[];
+}
+
+/** A row of a café menu. */
+export interface CafeDrink {
+  /**
+   * The game's name.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  name: string;
+  /**
+   * The price in Pokédollars at this café.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  price: number;
+  /**
+   * What has to be done before it is sold.
+   * @source curated:scripts/build/eateries.ts
+   */
+  condition?: { sideMission: number };
+}
+
+/** A café of Legends: Z-A. */
+export interface LumioseCafe {
+  /**
+   * pkdex's ID.
+   * @source curated:scripts/build/eateries.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  name: string;
+  /**
+   * The city.
+   * @source curated:scripts/build/eateries.ts
+   */
+  location: LocationId;
+  /**
+   * Its menus.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  menus: { coffee?: CafeDrink[]; tea?: CafeDrink[]; other?: CafeDrink[] };
+}
+
+/** `eateries/lumiose-cafes.json`. */
+export interface LumioseCafes {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateries.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * What any drink does.
+   * @source curated:scripts/build/eateries.ts
+   */
+  effect: { healsParty: boolean; raisesFriendshipOf: 'lead'; friendship: number | Missing };
+  /**
+   * The cafés.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  cafes: LumioseCafe[];
+}
+
+/** A restaurant of X and Y. */
+export interface XyMealRules {
+  /**
+   * The price in Pokédollars.
+   * @source curated:scripts/build/eateries.ts
+   */
+  price: number;
+  /**
+   * The battle formats on offer, with the turns each course should take, in course order.
+   * @source curated:scripts/build/eateries.ts
+   */
+  meals: { format: 'double' | 'triple' | 'rotation'; turns: number[] }[];
+  /**
+   * What a perfect meal gives.
+   * @source curated:scripts/build/eateries.ts
+   */
+  perfectReward: { item: ItemId; count: number };
+  /**
+   * The style from which the discount is offered.
+   * @source curated:scripts/build/eateries.ts
+   */
+  discountStyle: number;
+  /**
+   * What opens the restaurant. Left out when it is open from the start.
+   * @source curated:scripts/build/eateries.ts
+   */
+  access?: { champion: boolean; style?: number };
+}
+
+/** A restaurant of Legends: Z-A. */
+export interface ZaMealRules {
+  /**
+   * The price in Pokédollars.
+   * @source curated:scripts/build/eateries.ts
+   */
+  price: number;
+  /**
+   * How many courses, each a battle.
+   * @source curated:scripts/build/eateries.ts
+   */
+  courses: number;
+  /**
+   * What winning gives.
+   * @source curated:scripts/build/eateries.ts
+   */
+  rewards: { item: ItemId; count: number }[];
+  /**
+   * The side mission that opens it.
+   * @source curated:scripts/build/eateries.ts
+   */
+  condition: { sideMission: number };
+  /**
+   * How many opponents battle at once.
+   * @source curated:scripts/build/eateries.ts
+   */
+  opponentsAtOnce?: number;
+  /**
+   * Whether it counts for Mable's Research.
+   * @source curated:scripts/build/eateries.ts
+   */
+  countsForMablesResearch?: boolean;
+}
+
+/** A restaurant of Lumiose City. */
+export interface LumioseRestaurant {
+  /**
+   * pkdex's ID.
+   * @source curated:scripts/build/eateries.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/build/eateries.ts
+   */
+  name: string;
+  /**
+   * The city.
+   * @source curated:scripts/build/eateries.ts
+   */
+  location: LocationId;
+  /**
+   * Its rules in X and Y.
+   * @source curated:scripts/build/eateries.ts
+   */
+  xy: XyMealRules;
+  /**
+   * Its rules in Legends: Z-A.
+   * @source curated:scripts/build/eateries.ts
+   */
+  legendsZa: ZaMealRules;
+}
+
+/** `eateries/lumiose-restaurants.json`. */
+export interface LumioseRestaurants {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateries.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The restaurants.
+   * @source curated:scripts/build/eateries.ts
+   */
+  restaurants: LumioseRestaurant[];
+  /**
+   * The rules every restaurant of X and Y shares.
+   * @source curated:scripts/build/eateries.ts
+   */
+  xyRules: { rewardLostPerFaint: number; rewardLostPerTurnOff: number; discountPercent: number; tip: number; healsBetweenCourses: boolean };
+  /**
+   * The rules every restaurant of Legends: Z-A shares.
+   * @source curated:scripts/build/eateries.ts
+   */
+  legendsZaRules: { healsBetweenCourses: boolean };
+}
+
+/** A drink of the Juice Shoppe. */
+export interface Juice {
+  /**
+   * pkdex's ID.
+   * @source curated:scripts/build/eateries.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/build/eateries.ts
+   */
+  name: string;
+  /**
+   * What it does.
+   * @source curated:scripts/build/eateries.ts
+   */
+  effect: 'friendship' | 'effort-values' | 'level' | 'reset-effort-values';
+  /**
+   * The stat of an effort value juice.
+   * @source curated:scripts/build/eateries.ts
+   */
+  stat?: 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
+  /**
+   * Pokédollars for each point of friendship, effort value or level. Left out when it cannot be bought.
+   * @source curated:scripts/build/eateries.ts
+   */
+  unitPrice?: number;
+  /**
+   * The strength of a ready-made one, and the style it needs.
+   * @source curated:scripts/build/eateries.ts
+   */
+  premade?: { min: number; max: number; style: number };
+  /**
+   * The Berries that make it. A `pair` goes before the color rules.
+   * @source curated:scripts/build/eateries.ts
+   */
+  mix: { kind: 'two-colors' } | { kind: 'one-color'; color: string } | { kind: 'pair'; items: ItemId[]; levels?: number };
+}
+
+/** `eateries/juice-shoppe.json`. */
+export interface JuiceShoppe {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateries.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The drinks.
+   * @source curated:scripts/build/eateries.ts
+   */
+  juices: Juice[];
+  /**
+   * The Berries that can be mixed, with their color and group.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  berries: { item: ItemId; color: string; group: number }[];
+  /**
+   * Friendship of a Colorful Shake, or effort values of a juice, by the groups of the two Berries.
+   * @source curated:scripts/build/eateries.ts
+   */
+  strengths: { twoColors: { groups: number[]; amount: number }[]; sameBerry: { group: number; amount: number }[]; differentBerries: { groups: number[]; amount: number }[] };
+  /**
+   * The limits of the shop. `choices` gives how many ready-made drinks are on sale from each style.
+   * @source curated:scripts/build/eateries.ts
+   */
+  rules: { friendshipFromEffortJuice: number; premadePerDay: number; mixesPerDay: number; choices: { style: number; count: number }[]; sodaEvolves: boolean; sodaTeachesMoves: boolean };
+}
+
+/** A flavored malasada of Alola. */
+export interface Malasada {
+  /**
+   * pkdex's ID.
+   * @source curated:scripts/build/eateries.ts
+   */
+  id: string;
+  /**
+   * The game's name.
+   * @source curated:scripts/build/eateries.ts
+   */
+  name: string;
+  /**
+   * Its flavor. Mythic Malasada has none.
+   * @source curated:scripts/build/eateries.ts
+   */
+  flavor?: 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour';
+  /**
+   * The price in Pokédollars.
+   * @source curated:scripts/build/eateries.ts
+   */
+  price: number;
+  /**
+   * The towns whose shop sells it.
+   * @source curated:scripts/build/eateries.ts
+   */
+  locations: LocationId[];
+  /**
+   * When it is on sale. The days off sale run from the end of the sale week.
+   * @source curated:scripts/build/eateries.ts
+   */
+  schedule?: { daysOnSale: number; daysOffSale: number; startsAt: 'off-sale' };
+}
+
+/** `eateries/alola-food.json`. */
+export interface AlolaFood {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateries.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The flavored malasadas.
+   * @source curated:scripts/build/eateries.ts
+   */
+  malasadas: Malasada[];
+  /**
+   * The highest fullness level at which a Pokémon can still eat one.
+   * @source curated:scripts/build/eateries.ts
+   */
+  maxFullnessLevel: number;
+  /**
+   * The drinks of the Pokémon Center Café. They have no effect.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  drinks: { id: string; name: string }[];
+  /**
+   * The price of a drink in Pokédollars.
+   * @source curated:scripts/build/eateries.ts
+   */
+  drinkPrice: number;
+  /**
+   * The drinks each café sells.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  cafes: { location: LocationId; drinks: string[] }[];
+  /**
+   * What the first drink of each day of the week gives.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  dailyBonus: { versionGroups: VersionGroupId[] | Missing; days: { day: string; item: ItemId }[] };
+  /**
+   * What feeding that many Poké Beans in total gives.
+   * @source curated:scripts/history/bulbapediaEateries.ts
+   */
+  beanRewards: { versionGroups: VersionGroupId[] | Missing; rewards: { beansFed: number; item: ItemId }[] };
+}
+
+/** The files of `eateries/`. */
+export interface Eateries {
+  /**
+   * `eateries/paldea-meals.json`.
+   * @source curated:scripts/build/eateries.ts
+   */
+  'paldea-meals'?: PaldeaMeals;
+  /**
+   * `eateries/lumiose-cafes.json`.
+   * @source curated:scripts/build/eateries.ts
+   */
+  'lumiose-cafes'?: LumioseCafes;
+  /**
+   * `eateries/lumiose-restaurants.json`.
+   * @source curated:scripts/build/eateries.ts
+   */
+  'lumiose-restaurants'?: LumioseRestaurants;
+  /**
+   * `eateries/juice-shoppe.json`.
+   * @source curated:scripts/build/eateries.ts
+   */
+  'juice-shoppe'?: JuiceShoppe;
+  /**
+   * `eateries/alola-food.json`.
+   * @source curated:scripts/build/eateries.ts
+   */
+  'alola-food'?: AlolaFood;
+}
+
 // Cooking and food data, `cooking/{food}.json`.
 
 /** A flavor of food. `salty` is a flavor of Scarlet and Violet's sandwiches only, and `spicy` is what their pages call Hot. */

@@ -594,6 +594,20 @@
       "donutBerries": "ca609d0f93db01830f00e5f89cfd33d49e9665b986cd4d53bd70eb340e547dd8"
     }
   },
+  "eateryChecks": {
+    "serebii": {
+      "site": "https://www.serebii.net",
+      "paths": [
+        "/scarletviolet/restaurantmeals.shtml",
+        "/legendsz-a/cafes.shtml"
+      ]
+    },
+    "retrieved": "2026-12-30",
+    "sha256": {
+      "meals": "742655df5ca8e39fbb601dee8eff19b699ad20b2207ef9c5d298e29e86a17721",
+      "cafes": "3c6442dee59ba2d17a73c2a476f0dea661125499021e1172107c94bb3ae06494"
+    }
+  },
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
@@ -1386,6 +1400,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "Serebii's recipe, curry and donut pages and PKHeX's donut Berry table, read to check the cooking data and for the donut power budgets."
+    },
+    "eateryChecks": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "Serebii's Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels."
     },
     "bulbapedia": {
       "tier": "community-compiled",
