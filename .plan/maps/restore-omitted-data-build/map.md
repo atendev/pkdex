@@ -49,6 +49,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship shops, prices and items on the ground](./tickets/021-shops-prices-pickups.md): `dex.shops` and `dex.items.pickups` ship 650 shops and 16,533 pickup rows, pret's price wins over a shop table, the package packs to 11.3 MB, and `manifests/` still need a fresh-source build.
 - [Ship battle facility pools](./tickets/024-facility-pools.md): `dex.battleFacilities` ships 15 files from Bulbapedia, checked against pret; one-stat EVs are 254 in Ruby and Emerald, Battle Factory IVs ship, and `manifests/` still need a fresh-source build.
 - [Fill trainer teams from pret and za-textport](./tickets/023-trainers-datamine.md): `dex.trainers` holds pret's Generation 1 to 4 values and the Legends: Z-A teams; 1,176 pret rows match no single team and add nothing, and `manifests/` still need a fresh-source build.
+- [Ship Battle Café, Buffet and Food Court rewards](./tickets/028-facility-rewards.md): `battle-cafe`, `battle-buffet` and `mauville-food-court` ship through `dex.eateries`; nine buffet dish names are markers and thirteen lines are left out for want of a second source, and `manifests/` still need a fresh-source build.
+- [Ship Poké Pelago and Pokémon Refresh data](./tickets/029-pelago-refresh.md): the data ships; PokeAPI's 254 rounded Pelago rows take Bulbapedia's exact rates (owner's choice), no affection battle line ships because none has a second source, and `manifests/` still need a fresh-source build.
+- [Ship fixed facility teams and Pyramid items](./tickets/025-fixed-teams.md): Leon's rosters, rental teams and Pyramid items ship in the pool files, World Tournament and Japanese tower rows ship as trainer battles with `edition`, and 25 battles the build had dropped now ship.
 
 ## Not yet specified
 

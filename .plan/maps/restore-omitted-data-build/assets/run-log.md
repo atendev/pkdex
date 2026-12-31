@@ -29,3 +29,6 @@
 | 021 Shops and pickups | task | claude-sonnet-5-6 | medium | default | 2 | 1 handoff | 30.6M | $7.78 |
 | 023 Datamined trainers | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 33.6M | $8.87 |
 | 024 Facility pools | task | claude-sonnet-5-6 | medium | default | 2 | 3 handoffs | 47.3M | $12.01 |
+| 025 Fixed teams | task | claude-sonnet-5-6 | medium | default | 3 | 2 handoffs | 43.9M | $10.51 |
+| 028 Café and buffet rewards | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 8.3M | $2.69 |
+| 029 Pelago and Refresh | task | claude-sonnet-5-6 | medium | default | 2 | 1 handoff | 18.6M | $5.66 |
