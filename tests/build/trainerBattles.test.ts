@@ -328,6 +328,7 @@ describe('a fixed facility list', () => {
     const card = blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, facility: () => 'trainer-hill' });
     expect(card).toHaveProperty('battle');
     expect(card).not.toHaveProperty('battle.facility');
+    expect(blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, facility: () => 'trainer-tower' })).toHaveProperty('battle.facility', 'trainer-tower');
   });
 
   test('a list one of a tournament opponent draws from states how many are brought and who leads', () => {
