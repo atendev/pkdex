@@ -712,8 +712,8 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - A value noted for a condition that a team does not have is left off that team.
 - Where two tables of one battle disagree, the page named for the trainer ships, else a team block, else the first table (`tables/trainer-conflicts.json`).
 - Stadium, Stadium 2 and Battle Revolution teams, random facility pools and trainer dialogue do not ship.
-- A pret row adds values only where it joins one Bulbapedia team on game, class, species and levels. About 1,190 rows join none or more than one, so they add nothing. The build report lists them.
+- A pret row adds values only where it joins one Bulbapedia team on game, class, species and levels. About 1,180 rows join none or more than one, so they add nothing. The build report lists them.
 - Red, Blue and Yellow have no used items and no AI flags. Diamond and Pearl have no AI flags. A Red, Blue or Yellow Pokémon with no listed moves is not marked `defaultMoves`.
 - Legends: Z-A has no IVs, natures or abilities from the game's table, and the flag that makes a trainer Mega Evolve their last Pokémon is not read. A Vivillon, Flabébé or Furfrou there ships as the base forme.
 - 3,394 Legends: Z-A table rows join no Bulbapedia team, so their battles have no name and no place.
-- `Game.trainerCoverage` is a checked-in table (`tables/trainer-coverage.json`). `present` means the game's own trainer table is read, not that every field is filled.
+- `Game.trainerCoverage` is a checked-in table (`tables/trainer-coverage.json`). `present` means every row of the game's own trainer table ships, not that every field is filled.

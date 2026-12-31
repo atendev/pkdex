@@ -15,6 +15,8 @@ export interface ZaTrainerInput {
   item(num: number): string;
   /** `tables/za-trainer-suffixes.json`. */
   suffixes: Readonly<Record<string, TrainerTeamCondition>>;
+  /** The segment of an ID that marks someone who fights beside the player, from the same table. */
+  partner: string;
 }
 
 /** The forme of each national number and form index. Formes that share a row are listed base first, and the appearance rows name the cosmetic forms. */
@@ -93,23 +95,26 @@ const ZA_GAMES: readonly string[] = ['legends-za', 'mega-dimension'];
 export function joinZa(battles: readonly TrainerBattle[], input: ZaTrainerInput): ZaTrainers {
   const isZa = (battle: TrainerBattle) => battle.games.some(game => ZA_GAMES.includes(game));
   const all = teams(input);
-  const places = new Map<string, { team: TrainerTeam; cls?: string }[]>();
+  const places = new Map<string, { team: TrainerTeam; cls?: string; partner: boolean }[]>();
   for (const battle of battles.filter(isZa)) {
     for (const trainer of battle.trainers) {
       for (const team of trainer.teams) {
         const at = shape(team.members);
-        places.set(at, [...(places.get(at) ?? []), { team, cls: trainer.class }]);
+        places.set(at, [...(places.get(at) ?? []), { team, cls: trainer.class, partner: trainer.role === 'partner' }]);
       }
     }
   }
   const byShape = Map.groupBy(all, one => shape(one.team.members));
   const joined = new Map<TrainerTeam, ZaTeam>();
   const classes = new Map<string, Set<string | undefined>>();
+  const isPartner = (ids: readonly string[]) => ids.every(id => id.split('_').includes(input.partner));
+  let partnerProven = false;
   for (const [at, [one, ...more]] of byShape) {
     const [place, ...others] = places.get(at) ?? [];
     // One row and one team, else nothing says which is which.
     if (!place || others.length > 0 || more.length > 0) continue;
     joined.set(place.team, one!);
+    partnerProven ||= place.partner && isPartner(one!.ids);
     classes.set(one!.type, (classes.get(one!.type) ?? new Set()).add(place.cls));
   }
   const classOf = (type: string) => {
@@ -148,8 +153,8 @@ export function joinZa(battles: readonly TrainerBattle[], input: ZaTrainerInput)
     out.push({
       id: ['no-place', ...(cls ? [cls] : []), idOf(one.ids[0]!.replaceAll('_', ' '))].join('-'),
       games: [(one.pools.length > 0 ? 'mega-dimension' : 'legends-za') as TrainerBattle['games'][number]],
-      trainers: [{ ...(cls && { class: cls }), teams: [{ ...(when && { when }), ...one.team }] }],
+      trainers: [{ ...(cls && { class: cls }), ...(partnerProven && isPartner(one.ids) && { role: 'partner' as const }), teams: [{ ...(when && { when }), ...one.team }] }],
     });
   }
-  return { battles: out, unnamed, unproven: Object.keys(input.suffixes).filter(suffix => !proven.has(suffix)) };
+  return { battles: out, unnamed, unproven: [...Object.keys(input.suffixes).filter(suffix => !proven.has(suffix)), ...(partnerProven ? [] : [input.partner])] };
 }

@@ -15,13 +15,18 @@
         "bird-keeper"
       ],
       "Blackbelt": [
-        "blackbelt"
+        "blackbelt",
+        "name:Blackbelt",
+        "name:Koichi"
       ],
       "Blaine": [
         "name:Blaine"
       ],
       "Brock": [
         "name:Brock"
+      ],
+      "Bruno": [
+        "name:Bruno"
       ],
       "BugCatcher": [
         "bug-catcher"
@@ -111,7 +116,9 @@
         "rocker"
       ],
       "Rocket": [
-        "rocket"
+        "rocket",
+        "name:Rocket",
+        "name:Team Rocket Grunt"
       ],
       "Sabrina": [
         "name:Sabrina"
@@ -149,13 +156,18 @@
         "bird-keeper"
       ],
       "Blackbelt": [
-        "blackbelt"
+        "blackbelt",
+        "name:Blackbelt",
+        "name:Koichi"
       ],
       "Blaine": [
         "name:Blaine"
       ],
       "Brock": [
         "name:Brock"
+      ],
+      "Bruno": [
+        "name:Bruno"
       ],
       "BugCatcher": [
         "bug-catcher"
@@ -197,10 +209,12 @@
         "hiker"
       ],
       "JrTrainerF": [
-        "jrtrainer-f"
+        "jrtrainer-f",
+        "name:Jr.Trainer♀"
       ],
       "JrTrainerM": [
-        "jrtrainer-m"
+        "jrtrainer-m",
+        "name:Jr.Trainer♂"
       ],
       "Juggler": [
         "juggler"
@@ -245,7 +259,9 @@
         "rocker"
       ],
       "Rocket": [
-        "rocket"
+        "rocket",
+        "name:Rocket",
+        "name:Team Rocket Grunt"
       ],
       "Sabrina": [
         "name:Sabrina"
@@ -266,7 +282,8 @@
         "tamer"
       ],
       "Youngster": [
-        "youngster"
+        "youngster",
+        "name:Youngster"
       ]
     },
     "pokegold": {
@@ -293,6 +310,9 @@
       ],
       "Brock": [
         "leader"
+      ],
+      "Bruno": [
+        "elite-four"
       ],
       "BugCatcher": [
         "bug-catcher"
@@ -364,6 +384,9 @@
       "Juggler": [
         "juggler"
       ],
+      "Karen": [
+        "elite-four"
+      ],
       "KimonoGirl": [
         "kimono-girl"
       ],
@@ -413,6 +436,10 @@
         "pkmn-trainer"
       ],
       "Rival1": [
+        "name:Silver",
+        "name:?"
+      ],
+      "Rival2": [
         "name:Silver"
       ],
       "Sabrina": [
@@ -485,6 +512,9 @@
       "Brock": [
         "leader"
       ],
+      "Bruno": [
+        "elite-four"
+      ],
       "BugCatcher": [
         "bug-catcher"
       ],
@@ -555,6 +585,9 @@
       "Juggler": [
         "juggler"
       ],
+      "Karen": [
+        "elite-four"
+      ],
       "KimonoGirl": [
         "kimono-girl"
       ],
@@ -607,6 +640,10 @@
         "pkmn-trainer"
       ],
       "Rival1": [
+        "name:Silver",
+        "name:?"
+      ],
+      "Rival2": [
         "name:Silver"
       ],
       "Sabrina": [
@@ -1254,6 +1291,9 @@
       "LEADER_BYRON": [
         "leader"
       ],
+      "LEADER_CANDICE": [
+        "leader"
+      ],
       "LEADER_FANTINA": [
         "leader"
       ],
@@ -1469,6 +1509,9 @@
       "COMMANDER_MARS": [
         "commander"
       ],
+      "COMMANDER_SATURN": [
+        "commander"
+      ],
       "COWGIRL": [
         "cowgirl"
       ],
@@ -1539,6 +1582,9 @@
         "lass"
       ],
       "LEADER_BYRON": [
+        "leader"
+      ],
+      "LEADER_CANDICE": [
         "leader"
       ],
       "LEADER_FANTINA": [
@@ -1735,6 +1781,9 @@
       "ELITE_FOUR_WILL": [
         "elite-four"
       ],
+      "EXECUTIVE_ARCHER": [
+        "executive"
+      ],
       "EXECUTIVE_ARIANA": [
         "executive"
       ],
@@ -1852,7 +1901,8 @@
         "psychic"
       ],
       "RIVAL": [
-        "rival"
+        "rival",
+        "passerby"
       ],
       "ROCKET_BOSS": [
         "rocket-boss"

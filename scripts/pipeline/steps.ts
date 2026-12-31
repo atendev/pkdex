@@ -1,4 +1,3 @@
-import type { TrainerTeamCondition } from '../../src/records';
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildCap } from '../build/cap';
@@ -9,7 +8,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, OWN_LOCATIONS, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
-import { zaFormes } from '@build/zaTrainers';
+import { zaFormes, type ZaTrainerInput } from '@build/zaTrainers';
 import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
 import { crossCheckLearnsets, loadPkmnGen9, staleAllowlist } from '@build/learnsetCrossCheck';
@@ -1255,7 +1254,7 @@ export const STEPS: readonly Step[] = [
           forme: (national, form) => required(formeOf, `${national}:${form}`, 'forme'),
           move: num => required(moveOf, num, 'move'),
           item: num => required(itemOf, num, 'item'),
-          suffixes: (await loadJson('tables/za-trainer-suffixes.json')).suffixes as Record<string, TrainerTeamCondition>,
+          ...(await loadJson('tables/za-trainer-suffixes.json') as Pick<ZaTrainerInput, 'suffixes' | 'partner'>),
         },
         pret: {
           data: bag.rawPretTrainers,

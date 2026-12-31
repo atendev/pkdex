@@ -106,7 +106,7 @@ describe('Z-A trainers', () => {
     [ZA_TRAINER_FILES[0]]: JSON.stringify({ Table: [zaRow('00_test_data', 1, 5), zaRow('dim_rank_01_01', 1, 50), zaRow('dim_rank_01_02', 1, 50), zaRow('Ev_d01', 1, 7)] }),
     [ZA_TRAINER_FILES[1]]: JSON.stringify({ Table: [{ Info: { SpeciesInternal: 1, Form: 0, SpeciesNational: 1 } }] }),
   }, 'commit');
-  const za: ZaTrainerInput = { data, forme: () => 'bulbasaur', move: () => 'tackle', item: () => 'potion', suffixes: { '02': { starter: 'tepig' } } };
+  const za: ZaTrainerInput = { data, forme: () => 'bulbasaur', move: () => 'tackle', item: () => 'potion', suffixes: { '02': { starter: 'tepig' } }, partner: 'multi' };
 
   test('does not read the test row', () => {
     expect(data.rows.map(row => row.id)).toEqual(['dim_rank_01_01', 'dim_rank_01_02', 'Ev_d01']);
@@ -119,6 +119,17 @@ describe('Z-A trainers', () => {
     expect(battles[0]!.trainers[0]!.teams[0]!.members[0]).toMatchObject({ moves: ['tackle'], plusMoves: ['tackle'], evs: { hp: 252 } });
     expect(battles[1]).toMatchObject({ id: 'no-place-hex-maniac-dim-rank-01-01', games: ['mega-dimension'], trainers: [{ teams: [{ sourceIds: ['dim_rank_01_01', 'dim_rank_01_02'], pools: ['dim-rank-01'] }] }] });
     expect(unnamed).toEqual(['dim_rank_01_01', 'dim_rank_01_02']);
-    expect(joinZa([named], za).unproven).toEqual(['02']);
+    expect(joinZa([named], za).unproven).toEqual(['02', 'multi']);
+  });
+
+  test('marks a partner by the ID segment only where a joined partner bears it out', () => {
+    const row = data.rows[0]!;
+    const input = (ids: string[]) => ({ ...za, data: { ...data, rows: ids.map((id, i) => ({ ...row, id, party: row.party.map(p => ({ ...p, level: p.level + i })) })) } });
+    const rows = input(['Ev_a_multi', 'Ev_b_multi_hono']);
+    const partner: TrainerBattle = { id: 'lumiose-city-lida', games: ['legends-za'] as never, trainers: [{ name: 'Lida', role: 'partner', teams: [{ members: [{ forme: 'bulbasaur' as never, level: row.party[0]!.level }] }] }] };
+    expect(joinZa([partner], rows).battles[1]!.trainers[0]!.role).toBe('partner');
+    const unproven = joinZa([], rows);
+    expect(unproven.battles[0]!.trainers[0]!.role).toBeUndefined();
+    expect(unproven.unproven).toContain('multi');
   });
 });

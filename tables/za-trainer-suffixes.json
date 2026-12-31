@@ -1,5 +1,6 @@
 {
-  "comment": "The endings of za-textport's trainer IDs that stand for a team condition. The build applies an ending only where a Bulbapedia team with that condition joins a row with it.",
+  "comment": "The endings of za-textport's trainer IDs that stand for a team condition. The build applies an ending only where a Bulbapedia team with that condition joins a row with it. `partner` is the ID segment of a trainer who fights beside the player, applied the same way.",
+  "partner": "multi",
   "suffixes": {
     "hono": { "starter": "tepig" },
     "kusa": { "starter": "chikorita" },

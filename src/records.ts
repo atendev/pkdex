@@ -2829,7 +2829,7 @@ export interface Game extends Keyed {
    */
   heldItemCoverage: { status: HeldItemCoverage; notes?: { note: string; cite: string }[] };
   /**
-   * How much of the game's trainer battles `dex.trainers` holds. `present` means the game's own trainer table is read. `partial` means battles can be missing or lack values. `none` means the dataset has no battle for the game.
+   * How much of the game's trainer battles `dex.trainers` holds. `present` means every row of the game's own trainer table ships. `partial` means battles can be missing or lack values. `none` means the dataset has no battle for the game.
    * @source curated:tables/trainer-coverage.json
    */
   trainerCoverage: { status: 'none' | 'partial' | 'present' };
