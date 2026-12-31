@@ -3,7 +3,9 @@
  * table is read from them.
  */
 
+import { sourceAdapter, type Fetched } from '../pipeline/adapter';
 import type { SourceCache } from '../pipeline/cache';
+import { sha256 } from '../pipeline/hash';
 import {
   binarySet, binaryTrainer, crystalSets, emeraldApprenticeMoves, emeraldPike, emeraldPyramid, emeraldSets, emeraldTrainers, narcMembers, platinumSet,
   platinumTrainer, rubySets, type PretSet, type PretTrainer,
@@ -127,3 +129,14 @@ export async function fetchPretFacilitySource(cache: SourceCache, fetch: () => P
   const entry = await cache.get('pret-facilities', 'extract', CACHE_KEY, null, async () => JSON.stringify(await fetch()));
   return { value: JSON.parse(entry.body) as PretFacilityData, fetchedAt: entry.fetchedAt };
 }
+
+export const pretFacilitiesAdapter = sourceAdapter({
+  refresh: 'pretfacilities',
+  seed: 'rawPretFacilities',
+  fixture: 'pretFacilities',
+  fetch: cache => fetchPretFacilitySource(cache),
+  check(_: PretFacilityData) {},
+  record: ({ value, fetchedAt }: Fetched<PretFacilityData>) => ({
+    repos: Object.fromEntries(Object.entries(PRET_FACILITY_PINS).map(([repo, pin]) => [repo, pin.commit])), retrieved: fetchedAt.slice(0, 10), sha256: sha256(JSON.stringify(value)),
+  }),
+});

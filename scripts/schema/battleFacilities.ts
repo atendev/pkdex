@@ -88,3 +88,6 @@ export const BattleFacilitySchema = z.object({
 });
 
 export const BattleFacilityIndexRowSchema = z.object({ id: Id, usedBy: z.array(FacilityUseSchema).min(1), sets: count, coverage: z.enum(['partial', 'present']) }).strict();
+
+/** The build's `[path, value]` pairs: each facility file, and the index generated from them. */
+export const BattleFacilityFilesSchema = z.array(z.tuple([text, z.union([BattleFacilitySchema, z.array(BattleFacilityIndexRowSchema).min(1)])]));

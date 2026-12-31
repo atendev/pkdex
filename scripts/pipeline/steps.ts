@@ -22,6 +22,7 @@ import { buildCooking, checkPkhexDonutBerries } from '@build/cooking';
 import { buildEateries } from '@build/eateries';
 import { buildAliases } from './aliases';
 import { buildTrainers, trainerContext, type TrainerFacilities } from '@build/trainerBattles';
+import { buildBattleFacilities, facilityNames, type FacilityFileTable } from '@build/battleFacilities';
 import type { TrainerIds } from '@build/trainers';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
@@ -1255,6 +1256,34 @@ export const STEPS: readonly Step[] = [
     },
   }),
   step({
+    name: 'battle-facilities',
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'locations', 'bulbapedia', 'rawPretFacilities'],
+    outputs: ['battleFacilities', 'battleFacilityFindings'],
+    async run(bag) {
+      const forms = await loadJson('tables/facility-forms.json');
+      const context = trainerContext({
+        notes: {}, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
+        species: bag.speciesSnapshots,
+        items: new Set(Object.keys(bag.itemSnapshots)),
+        moves: new Set(Object.keys(bag.moveSnapshots)),
+        abilities: new Set(Object.keys(bag.abilitySnapshots)),
+        types: new Set(Object.keys(bag.typeSnapshots)),
+        locations: bag.locations,
+        aliases: buildAliases({ moves: bag.moveSnapshots, abilities: bag.abilitySnapshots, items: bag.itemSnapshots }, {}),
+      });
+      const built = buildBattleFacilities({
+        pages: bag.bulbapedia.facilityPages(),
+        pret: bag.rawPretFacilities,
+        names: facilityNames(context, forms, Object.keys(bag.speciesSnapshots)),
+        table: await loadJson('tables/battle-facilities.json') as FacilityFileTable,
+      });
+      return {
+        battleFacilities: built.files,
+        battleFacilityFindings: built.findings.map(message => ({ severity: 'report' as const, check: 'battle-facilities', message })),
+      };
+    },
+  }),
+  step({
     name: 'items-history',
     inputs: ['itemSnapshots', 'versionGroups', 'presence', 'moveSnapshots', 'history', 'rawItemFlavorText', 'bulbapedia', 'berries'],
     outputs: ['items'],
@@ -1328,6 +1357,7 @@ export const OUTPUT_FILES: Readonly<Record<string, string>> = {
   cooking: 'cooking/',
   eateries: 'eateries/',
   trainers: 'trainers/',
+  battleFacilities: 'battle-facilities/',
   statRules: 'stat-rules.json',
   battleRules: 'battle-rules.json',
   conquestSpecies: 'conquest-species.json',

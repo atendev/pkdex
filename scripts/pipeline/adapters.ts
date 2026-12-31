@@ -7,6 +7,7 @@ import { pkhexSpecialAdapter } from '../history/pkhexSpecialSource';
 import { pkhexWildAdapter } from '../history/pkhexWildSource';
 import { pokeapiCsvAdapter } from '../history/pokeapiCsvSource';
 import { pretAdapter } from '../history/pretSource';
+import { pretFacilitiesAdapter } from '../history/pretFacilitiesSource';
 import { serebiiGiftsAdapter } from '../history/serebiiGiftsSource';
 import { cookingChecksAdapter } from '../history/cookingChecksSource';
 import { eateryChecksAdapter } from '../history/eateryChecksSource';
@@ -33,6 +34,7 @@ export const ADAPTERS = {
   xdCode: xdCodeAdapter,
   pokeapiCsv: pokeapiCsvAdapter,
   pret: pretAdapter,
+  pretFacilities: pretFacilitiesAdapter,
   almars: almarsAdapter,
   serebii: serebiiAdapter,
   serebiiGifts: serebiiGiftsAdapter,

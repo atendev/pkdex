@@ -15,6 +15,8 @@ import { PRICE_PAGE_PREFIX, type MaterialPrice } from './bulbapediaPrices';
 import type { ShadowExtract, ShadowRushExtract } from './bulbapediaShadow';
 import type { ShadowPokemonRow } from './bulbapediaShadowPokemon';
 import { BULBAPEDIA_PAGES, type BulbapediaData } from './bulbapediaSource';
+import facilityPages from '../../tables/facility-pages.json';
+import { FACILITY_PAGE_IDS, type FacilityPage } from './bulbapediaFacilityPages';
 import { descriptionPageId, type DescriptionExtract, type DescriptionKind, type DescriptionRow } from './bulbapediaText';
 import { squash } from './serebiiSource';
 import type { SpawnPage, WalkerCourseRow } from './bulbapediaSpawns';
@@ -162,6 +164,10 @@ export class Bulbapedia {
 
   trainerPages(): TitledTrainerPage[] {
     return TRAINER_PAGE_IDS.flatMap(id => this.page<TitledTrainerPage[]>(id));
+  }
+
+  facilityPages(): (FacilityPage & { title: string })[] {
+    return FACILITY_PAGE_IDS.flatMap(id => this.page<FacilityPage[]>(id)).map(page => ({ ...page, title: facilityPages.titles[page.page]! }));
   }
 
   farmHarvests(): FarmHarvestRow[] {

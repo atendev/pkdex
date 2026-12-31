@@ -48,6 +48,11 @@ const PRET_FORMS: Readonly<Record<string, readonly string[]>> = { wormadam: ['wo
 /** The rank the page writes as `MAX`, above the tenth. */
 const MAX_RANK = 11;
 
+/** Moves as older pages and pret write them. pokecrystal tells the move Psychic apart from the type of that name. */
+const OLD_MOVES: Readonly<Record<string, string>> = {
+  faintattack: 'feint-attack', hijumpkick: 'high-jump-kick', smellingsalt: 'smelling-salts', vicegrip: 'vise-grip', psychicm: 'psychic',
+};
+
 const bare = (name: string) => idOf(name).replaceAll('-', '');
 
 /** The names of a facility's sources, read as the trainer pages' names are. */
@@ -59,8 +64,7 @@ export function facilityNames(context: TrainerContext, forms: Readonly<Record<st
       return forms[dex] ?? context.forme(dex, undefined);
     },
     item: context.item,
-    // pokecrystal tells the move Psychic apart from the type of that name.
-    move: name => context.move(name === 'psychic_m' ? 'psychic' : name),
+    move: name => context.move(OLD_MOVES[bare(name)] ?? name),
     ability: context.ability,
     species(constant, form) {
       const id = PRET_SPECIES[constant] ?? byConstant.get(bare(constant));
