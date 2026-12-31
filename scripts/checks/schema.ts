@@ -1,6 +1,6 @@
-import { ItemPickupSchema, ShopSchema } from '../schema/shops';
 import type { ZodType } from 'zod';
 import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, EventOutbreakSchema, FormeEncounterSchema, RaidSchema, SpecialEncounterSchema, UndergroundLevelSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
+import { ItemPickupSchema, ShopSchema } from '../schema/shops.ts';
 import { z } from 'zod';
 import {
   ConquestAbilitySchema, ConquestEpisodeSchema, ConquestKingdomSchema, ConquestMovesSchema, ConquestSkillSchema, ConquestSpeciesSchema, ConquestWarriorSchema,

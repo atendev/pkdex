@@ -23,7 +23,7 @@ import { buildEateries } from '@build/eateries';
 import { buildAliases } from './aliases';
 import { buildTrainers, trainerContext, type TrainerFacilities } from '@build/trainerBattles';
 import type { TrainerIds } from '@build/trainers';
-import { buildPlaces, type PlaceTables } from '../build/places';
+import { buildPlaces, type PlaceTables } from '@build/places';
 import { buildStatRules } from '@build/statRules';
 import { buildBattleRules } from '@build/battleRules';
 import { buildBerries, buildFarmHarvests } from '@build/berries';
