@@ -21,8 +21,20 @@ Auto mode. Every choice below was made by the agent. None reopens ticket 012.
 | A note that names a game | drop the note; apply it to the whole table; apply it to that game | that game alone, so games with different lines get their own shop |
 | A PokeAPI row with a sell price and no buy price | keep without buy; fill from the shop | filled |
 
+## Audit
+
+Council: claude (claude-opus-5-6) and gemini (gemini-4-neon). The gpt seat was skipped, with 17 Copilot credits left. It passed in round 2: claude 8, gemini 9.
+
+Round 1 failed with claude 5 and gemini 6. Fixed: gifts shipped as ground items, game-named badge notes read wrongly, no pret price check, a PokeAPI row without a buy price ignoring the shop's price, `dex.shops.get('index')` returning the index, no client tests, hidden items marked "randomly hidden", recipe lines, spaces lost from page titles, two-digit badge counts.
+
+Rebutted: missing League Point, Colorful Screw and sphere currency codes. No shop table in the saved pages uses them; the gap is in `docs/limitations.md`.
+
+Declined: a shop line's sprite argument sets the games of a table that nothing else names games for.
+
 ## Not verified
 
 - The extractor was written against pages saved on 2026-12-27, not a fresh read.
 - `manifests/` were not rebuilt from fresh sources.
 - Which rows are gifts was not checked row by row.
+- The second round of fixes (more gift wordings, bullet rows) was tested but not reviewed again, being minor.
+- The pret test fixture was re-read at the pinned commits, so `manifests/` will record new file hashes at the next fresh build.
