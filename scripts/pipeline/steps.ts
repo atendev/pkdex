@@ -1176,12 +1176,13 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'trainers',
-    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'locations', 'versionGroups', 'bulbapedia'],
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'bulbapedia'],
     outputs: ['trainers', 'trainerFindings'],
     async run(bag) {
       const conflicts = new Set((await loadJson('tables/trainer-conflicts.json')).conflicts as string[]);
       const groupOf = new Map(Object.entries(bag.versionGroups).flatMap(([id, g]) => g.versions.map(game => [game as string, id] as const)));
       const facilities = await loadJson('tables/trainer-facilities.json');
+      const shadows = new Set(Object.entries(bag.formeSnapshots).flatMap(([id, forme]) => (forme.shadowPokemon ?? []).map(({ game }) => `${id} ${game}`)));
       const built = buildTrainers({
         pages: bag.bulbapedia.trainerPages(),
         context: trainerContext({
@@ -1200,12 +1201,14 @@ export const STEPS: readonly Step[] = [
         }),
         ids: (await loadJson('tables/trainer-ids.json')).ids as TrainerIds,
         recorded: key => conflicts.has(key),
+        isShadow: (forme, game) => shadows.has(`${forme} ${game}`),
         versionGroup(game) {
           const group = groupOf.get(game);
           if (!group) throw new Error(`trainers: ${game} is in no version group`);
           return group;
         },
       });
+      if (built.unnumbered.length > 0) throw new Error(`trainers: tables/trainer-ids.json does not number ${built.unnumbered.length} battles, such as ${built.unnumbered.slice(0, 10).join(', ')}`);
       return {
         trainers: built.files,
         trainerFindings: built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),

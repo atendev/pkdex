@@ -43,6 +43,8 @@ export interface TrainerBlock {
   game?: string;
   location?: string;
   caption?: string;
+  /** Set for a row under a `Rematch` divider of its table. */
+  rematch?: true;
   /** Two for a team block of two people. */
   trainers: TrainerRow[];
 }
@@ -96,16 +98,20 @@ function templates(wikitext: string): Template[] {
   });
 }
 
+/** A footnote stands inside the cell it is on, and is no part of its value. */
+const withoutNotes = (text: string): string => text.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref\b[^>]*\/>|<ref\b[^>]*>[\s\S]*?<\/ref>/gi, '');
+
 /** Wiki markup down to the words a reader sees. */
 export function plainText(text: string): string {
-  let out = text.replace(/&nbsp;/g, ' ').replace(/<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/'{2,}/g, '')
+  let out = withoutNotes(text).replace(/&nbsp;|&#8239;/g, ' ').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/'{2,}/g, '')
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');
   for (let previous = ''; previous !== out;) {
     previous = out;
     out = out.replace(/\{\{([^{}]*)\}\}/g, (_, body: string) => {
       const [name, ...rest] = body.split('|').map(a => a.trim());
       const key = name!.toLowerCase();
-      if (/dollar/.test(key)) return '';
+      // The sign of the money, and the day a trainer calls, are no part of a prize.
+      if (/dollar/.test(key) || key === 'dotw') return '';
       if (key === 'tt' || key.startsWith('color') || key === 'dl') return rest[1] ?? rest[0] ?? '';
       if (key === 'game2') return rest.join(' ');
       if (key === 'game' || key === 'g' || key === 'gen') return rest[0] ?? '';
@@ -123,7 +129,7 @@ export const key = (text: string): string => plainText(text).replace(/[{}<>]|\[\
 export function cell(text: string): Value[] {
   const out: Value[] = [];
   // A small line under a value is a note on it, as a tooltip is.
-  let rest = text.replace(/<!--[\s\S]*?-->/g, '').replace(/(?:<br\s*\/?>\s*)?<small>([\s\S]*?)<\/small>/gi, '{{tt|*|$1}}').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')
+  let rest = withoutNotes(text).replace(/(?:<br\s*\/?>\s*)?<small>([\s\S]*?)<\/small>/gi, '{{tt|*|$1}}').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')
     // A superscript marks the games a value holds in.
     .replace(/\{\{sup[^|{}]*\|([^{}]*)\}\}/gi, '{{tt|*|$1}}').trim();
   const tooltip = /\{\{tt\|((?:[^{}|]|\{\{(?:[^{}]|\{\{[^{}]*\}\})*\}\})*)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}/g;
@@ -143,7 +149,9 @@ export function cell(text: string): Value[] {
     const [, shown, note] = match;
     if (shown!.trim() === '*') {
       const previous = out.at(-1);
-      if (previous) previous.note = key(note!);
+      // A second note on one value is another case it holds in.
+      if (previous?.note !== undefined) out.push({ v: previous.v, note: key(note!) });
+      else if (previous) previous.note = key(note!);
       else out.push({ v: '', note: key(note!) });
     } else out.push({ v: key(shown!), note: key(note!) });
   }
@@ -171,15 +179,23 @@ const unqualified = (text: string): string => text.replace(/ \([^)]*\)?$/, '');
 function named(text: string): { name: string; notes?: string[] } {
   const values = cell(text);
   const notes = values.flatMap(v => v.note ?? []);
-  const name = values.map(v => unqualified(v.v)).filter(Boolean).join('/');
+  const name = [...new Set(values.map(v => unqualified(v.v)).filter(Boolean))].join('/');
   return notes.length > 0 ? { name, notes } : { name };
+}
+
+/** The people of a location table's name cell: `Jill{{sup/3|RuSa}}/Paula{{sup/3|E}}` is one person in some games and another in the rest. */
+function namedByGame(text: string): { name: string; notes?: string[] }[] {
+  const values = cell(text);
+  const names = new Set(values.map(v => v.v));
+  if (names.size < 2 || !values.every(({ v, note }) => v && note && /^[A-Za-z]{1,4}$/.test(note))) return [named(text)];
+  return [...names].map(name => ({ name: unqualified(name), notes: values.filter(({ v }) => v === name).map(({ note }) => note!) }));
 }
 
 /**
  * One `Trainerentry` line: sprite, class, name, prize, count, then number, species, gender, level and item for each Pokémon. Trailing cells may be left out.
  * Gives the reason as a string where the line does not have that form.
  */
-function entry({ positional }: Template): TrainerRow | string {
+function entry({ positional }: Template): TrainerRow[] | string {
   const [, cls, nameCell, prize, count, ...rest] = positional;
   if (!/^\d$/.test(count ?? '')) return 'row without a Pokémon count';
   const size = Number(count);
@@ -190,15 +206,15 @@ function entry({ positional }: Template): TrainerRow | string {
     if (!DEX.test(dex)) return 'row with an unreadable Pokémon number';
     mons.push(mon(dex, gender, level, item));
   }
-  return { class: unqualified(key(cls!)), ...named(nameCell!), prize: cell(prize!), mons };
+  return namedByGame(nameCell!).map(person => ({ class: unqualified(key(cls!)), ...person, prize: cell(prize!), mons }));
 }
 
 /** One `Trainerentry/master` line: a single Pokémon with its moves. */
-function masterEntry({ positional }: Template): TrainerRow | string {
+function masterEntry({ positional }: Template): TrainerRow[] | string {
   const [, cls, nameCell, dex = '', , gender = '', level = '', ...moves] = positional;
   if (!DEX.test(dex)) return 'master row with an unreadable Pokémon number';
   const known = moves.filter((_, i) => i % 2 === 1).map(key).filter(Boolean);
-  return { class: unqualified(key(cls!)), ...named(nameCell!), prize: [], mons: [{ ...mon(dex, gender, level, ''), moves: known }] };
+  return [{ class: unqualified(key(cls!)), ...named(nameCell!), prize: [], mons: [{ ...mon(dex, gender, level, ''), moves: known }] }];
 }
 
 function partyMon({ named: args }: Template): TrainerMonRow | string {
@@ -239,7 +255,7 @@ export const TRAINER_PAGE_IDS: readonly string[] = Array.from({ length: Math.cei
 export const TRAINER_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(TRAINER_PAGE_IDS.map((id, i) => [id, {
   title: `Trainer pages ${i + 1}`,
   titles: trainerPages.titles.slice(i * PAGES_PER_ENTRY, (i + 1) * PAGES_PER_ENTRY),
-  version: 1,
+  version: 2,
   extract: () => [],
   extractMembers: (pages: readonly { title: string; wikitext: string }[]): TitledTrainerPage[] => pages.flatMap(page => {
     const read = extractTrainers(page.wikitext);
@@ -273,13 +289,22 @@ export function extractTrainers(wikitext: string): TrainerPage {
     else blocks.push(block);
   };
 
+  // The table a `Rematch` divider stands in: its rows are rematches up to the next divider with words, or the end of the table.
+  let rematch = false;
   for (const template of templates(wikitext)) {
     const { name, start } = template;
-    if (name.startsWith('trainerentry')) {
-      const row = name === 'trainerentry/master' ? masterEntry(template) : entry(template);
+    if (name === 'trainerdiv') {
+      const label = plainText(template.positional[1] ?? '');
+      if (label) rematch = label === 'Rematch';
+    } else if (name === 'trainerheader' || name === 'trainerfooter') rematch = false;
+    else if (name.startsWith('trainerentry')) {
+      const rows = name === 'trainerentry/master' ? masterEntry(template) : entry(template);
       const game = key(template.named.get('game') ?? '');
-      if (typeof row === 'string') skip(row);
-      else blocks.push({ kind: 'row', headings: under(start), ...(game && { game }), trainers: [row] });
+      if (typeof rows === 'string') skip(rows);
+      else {
+        const headings = under(start);
+        for (const row of rows) blocks.push({ kind: 'row', headings, ...(game && { game }), ...(rematch && { rematch: true as const }), trainers: [row] });
+      }
     } else if (name === 'party' || name === 'party/2' || name === 'party/single') {
       close();
       const args = template.named;

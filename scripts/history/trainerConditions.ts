@@ -10,6 +10,8 @@ export interface NoteTable {
   notes: Readonly<Record<string, TrainerTeamCondition>>;
   ignored: readonly string[];
   unstated: readonly string[];
+  /** The headings that name a later fight or a changed team of one battle, in words the rules for notes do not read. */
+  headings: Readonly<Record<string, TrainerTeamCondition>>;
 }
 
 type Difficulty = NonNullable<TrainerTeamCondition['difficulty']>;
@@ -35,6 +37,8 @@ const IGNORED = [
   // Japanese names, and the marks on a stat.
   /[\u3040-\u30ff]/,
   /^Stat#/,
+  // Two people pay their prizes together.
+  /^Prize money (for both|of [\d,]+ is awarded)/,
   // The value shown is the usual prize.
   /when Gold Writ/,
 ];
@@ -73,7 +77,9 @@ export function readNote(note: string, table: NoteTable): NoteReading | undefine
   if (table.unstated.includes(note)) return { kind: 'unstated' };
   if (table.ignored.includes(note)) return { kind: 'ignored' };
   if (note === 'Unused') return { kind: 'unused' };
-  const games = note in CODES ? undefined : titles(note);
+  // `markedGames` reads the mark of a version.
+  if (note in CODES) return { kind: 'ignored' };
+  const games = titles(note);
   if (games?.length) return { kind: 'games', games };
   const again = repeated(note);
   if (again) return again;
@@ -89,6 +95,28 @@ export function readNote(note: string, table: NoteTable): NoteReading | undefine
   if (battle) return { kind: 'battleType', battleType: battle.toLowerCase() as TrainerBattleType };
   return IGNORED.some(rule => rule.test(note)) ? { kind: 'ignored' } : undefined;
 }
+
+/**
+ * The condition the headings over a team block or a table state, such as `Rematch (after Stark Mountain)`. A heading no rule reads states none. A numbered battle, such
+ * as `Second battle`, may be the next fight of a story, so it states none either.
+ */
+export function readHeadings(headings: readonly string[], table: NoteTable): TrainerTeamCondition {
+  const parts = headings.flatMap(heading => {
+    const [, outer, inner] = /^(.+?) \((.+?)\)?$/.exec(heading) ?? [];
+    return outer ? [outer, inner!] : [heading];
+  });
+  return Object.assign({}, ...parts.map(part => {
+    const listed = table.headings[part] ?? table.notes[part] ?? table.notes[part[0]!.toUpperCase() + part.slice(1)];
+    if (listed) return listed;
+    if (/^Rematch(es)?$/i.test(part)) return { rematch: 1, onwards: true };
+    const reading = / (battles?|match \d+)$/i.test(part) ? undefined : readNote(part, table);
+    return reading?.kind === 'when' && reading.when.length === 1 ? reading.when[0] : {};
+  })) as TrainerTeamCondition;
+}
+
+/** Whether the headings say that the people of a block fight beside the player. */
+export const statesPartner = (headings: readonly string[]): boolean =>
+  headings.some(heading => /\bpartners?( \(.*)?$|^Partner Trainer$|^Ally Trainers$/i.test(heading) && !/ and /.test(heading));
 
 const GENERATIONS: readonly (readonly string[])[] = [
   ['red', 'blue', 'yellow'],
@@ -117,6 +145,18 @@ const CODES: Readonly<Record<string, readonly string[]>> = {
   SV: ['scarlet', 'violet'], Sc: ['scarlet'], V: ['violet'], ZA: ['legends-za'],
   stad: [], stad2: [], Stadium: [], Stadium2: [], PBR: [], Champs: [],
 };
+
+/** The marks a cell writes shorter than a `game` code does. */
+const SHORT_MARKS: Readonly<Record<string, readonly string[]>> = {
+  RB: ['red', 'blue'], R: ['red', 'ruby'], B: ['blue'], G: ['gold'], S: ['silver', 'sapphire'], Y: ['yellow', 'y'], X: ['x'],
+};
+
+/** The games of `games` that a mark such as `{{sup/3|RS}}` names, or nothing for a note that is no such mark. */
+export function markedGames(note: string, games: readonly string[]): string[] | undefined {
+  const marked = SHORT_MARKS[note] ?? CODES[note];
+  const named = marked && games.filter(game => marked.includes(game));
+  return named?.length ? named : undefined;
+}
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 

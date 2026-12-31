@@ -7,10 +7,10 @@ import type { TrainerBattle, TrainerBattleIndexRow } from '../../src/records';
 export type UnnumberedBattle = Omit<TrainerBattle, 'id'>;
 
 /**
- * `tables/trainer-ids.json`: for each ID without its number, what told each battle apart when it got one, in number order. An entry is never removed, so a number is
- * never used again.
+ * `tables/trainer-ids.json`: for each ID without its number, the number of each battle and what tells it apart from the others. An entry is never removed, so a number
+ * is never used again.
  */
-export type TrainerIds = Readonly<Record<string, readonly string[]>>;
+export type TrainerIds = Readonly<Record<string, readonly (readonly [number: number, print: string])[]>>;
 
 /** The id of a class or name. A cell such as `???` has none. */
 export const idOf = (text: string): string => (/[a-z]/i.test(text) ? toId(text) : '');
@@ -18,23 +18,46 @@ export const idOf = (text: string): string => (/[a-z]/i.test(text) ? toId(text) 
 const baseId = ({ location, facility, trainers }: UnnumberedBattle) =>
   [location ?? facility ?? 'no-place', ...trainers.flatMap(t => [t.class, t.name].flatMap(part => (part ? idOf(part) || [] : [])))].join('-');
 
-/** Levels, moves and prizes are left out, so a corrected value keeps the battle's number. */
+/** Levels, moves and prizes are left out, so a corrected value keeps the battle's number. A corrected Pokémon needs its entry in the table corrected too. */
 const fingerprint = ({ games, area, trainers }: UnnumberedBattle) =>
   JSON.stringify([games, area ?? '', trainers.map(t => t.teams.map(team => team.members.map(m => m.forme)))]);
 
-export function numberBattles(battles: readonly UnnumberedBattle[], table: TrainerIds): { battles: TrainerBattle[]; table: TrainerIds } {
-  const next: Record<string, string[]> = Object.fromEntries(Object.entries(table).map(([id, seen]) => [id, [...seen]]));
-  const taken = new Set<string>();
-  const numbered = battles.map(battle => {
-    const base = baseId(battle);
+/**
+ * Gives each battle its number from `table`. Numbers count within the version groups a battle is written to, so an ID names one battle in each. `added` is the entries
+ * the table does not have.
+ */
+export function numberBattles(battles: readonly UnnumberedBattle[], table: TrainerIds, versionGroup: (game: string) => string): { battles: TrainerBattle[]; table: TrainerIds; added: string[] } {
+  const next: Record<string, (readonly [number, string])[]> = Object.fromEntries(Object.entries(table).map(([id, seen]) => [id, [...seen]]));
+  const taken = new Set<readonly [number, string]>();
+  const added: string[] = [];
+  // The last number used for each ID in each version group.
+  const last = new Map<string, number>();
+  const use = (base: string, games: readonly string[], number: number) => {
+    for (const game of games) {
+      const at = `${base} ${versionGroup(game)}`;
+      last.set(at, Math.max(last.get(at) ?? 0, number));
+    }
+  };
+  for (const [base, seen] of Object.entries(table)) for (const [number, print] of seen) use(base, (JSON.parse(print) as [string[]])[0], number);
+  // Every battle the table knows takes its number before a new one gets the next.
+  const entries = battles.map(battle => {
     const print = fingerprint(battle);
-    const seen = next[base] ??= [];
-    let at = seen.findIndex((other, i) => other === print && !taken.has(`${base} ${i}`));
-    if (at < 0) at = seen.push(print) - 1;
-    taken.add(`${base} ${at}`);
-    return { id: at === 0 ? base : `${base}-${at + 1}`, ...battle };
+    const entry = table[baseId(battle)]?.find(e => e[1] === print && !taken.has(e));
+    if (entry) taken.add(entry);
+    return entry;
   });
-  return { battles: numbered, table: next };
+  const numbered = battles.map((battle, i): TrainerBattle => {
+    const base = baseId(battle);
+    let entry = entries[i];
+    if (!entry) {
+      entry = [1 + Math.max(...battle.games.map(game => last.get(`${base} ${versionGroup(game)}`) ?? 0)), fingerprint(battle)];
+      use(base, battle.games, entry[0]);
+      (next[base] ??= []).push(entry);
+      added.push(`${base} ${JSON.stringify(entry)}`);
+    }
+    return { id: entry[0] === 1 ? base : `${base}-${entry[0]}`, ...battle };
+  });
+  return { battles: numbered, table: next, added };
 }
 
 export function trainerFiles(versionGroup: string, battles: readonly TrainerBattle[]): [path: string, value: unknown][] {

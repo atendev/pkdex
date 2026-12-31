@@ -4,7 +4,7 @@ import type { TrainerBlock } from '../../scripts/history/bulbapediaTrainers';
 
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 const context: TrainerContext = {
-  notes: { notes: {}, ignored: [], unstated: ['Autumn only'] },
+  notes: { notes: {}, ignored: [], unstated: ['Autumn only'], headings: {} },
   forme: dex => (dex === '624' ? 'pawniard' : undefined),
   item: slug, move: slug, ability: slug, type: slug,
   location: name => (name === 'Unova Route 9' ? 'unova-route-9' : undefined),
@@ -33,6 +33,7 @@ describe('a trainer block as a battle', () => {
           team(1376, 43),
         ] }],
       },
+      under: {},
       dropped: [],
     });
   });
@@ -199,11 +200,79 @@ describe('the trainer files', () => {
   test('are written per version group, and every block that is no battle is listed', () => {
     const { files, classes, ids, leftovers } = buildTrainers({
       pages: [{ title: 'Unova Route 9', blocks: [zeke, { ...zeke, game: undefined }], skipped: { 'team without Pokémon': 2 } }],
-      context, ids: {}, recorded: () => false, versionGroup: () => 'black-2-white-2',
+      context, ids: {}, recorded: () => false, isShadow: () => true, versionGroup: () => 'black-2-white-2',
     });
     expect(files.map(([path]) => path)).toEqual(['trainers/black-2-white-2/index.json', 'trainers/black-2-white-2/1.json', 'trainers/classes.json']);
     expect(classes).toEqual({ biker: 'Biker' });
     expect(Object.keys(ids)).toEqual(['unova-route-9-biker-zeke']);
     expect(leftovers).toEqual([{ page: 'Unova Route 9', reason: 'team without Pokémon', count: 2 }, { page: 'Unova Route 9', reason: 'no game stated', count: 1 }]);
   });
+});
+
+describe('rematches with a table of their own', () => {
+  const lass = (level: number, block: Partial<TrainerBlock> = {}, row: Partial<TrainerBlock['trainers'][number]> = {}) => {
+    const result = at({ kind: 'row', headings: ['Trainers'], game: 'B2W2', trainers: [{ class: 'Lass', name: 'Haley', prize: [], mons: [{ dex: '624', level: [{ v: `${level}` }] }], ...row }], ...block });
+    if (!('battle' in result)) throw new Error(result.reason);
+    return { kind: block.kind ?? 'row' as const, page: 'Unova Route 9', battle: result.battle, under: result.under };
+  };
+  const teams = (battles: ReturnType<typeof mergeBattles>) => battles.map(b => b.trainers[0]!.teams.map(t => [t.when, t.members[0]!.level]));
+
+  test('are teams of the battle they repeat', () => {
+    const merged = mergeBattles([lass(6), lass(26, {}, { notes: ['First rematch'] }), lass(29, {}, { notes: ['Second and third rematch'] }), lass(34, {}, { notes: ['Fourth rematch onwards'] })], () => false);
+    expect(teams(merged)).toEqual([[[undefined, 6], [{ rematch: 1 }, 26], [{ rematch: 2 }, 29], [{ rematch: 3 }, 29], [{ rematch: 4, onwards: true }, 34]]]);
+  });
+
+  test('take their condition from a divider or a heading that states it', () => {
+    expect(teams(mergeBattles([lass(6), lass(26, { rematch: true })], () => false))).toEqual([[[undefined, 6], [{ rematch: 1, onwards: true }, 26]]]);
+    const party = (level: number, heading: string) => lass(level, { kind: 'party', headings: ['Pokémon', heading] });
+    expect(teams(mergeBattles([party(12, 'Gym battle'), party(14, 'Challenge Mode')], () => false))).toEqual([[[undefined, 12], [{ difficulty: 'challenge' }, 14]]]);
+  });
+
+  test('stay apart where a heading only numbers the fights of a story, or the class is another', () => {
+    const party = (level: number, heading: string) => lass(level, { kind: 'party', headings: ['Pokémon', heading] });
+    expect(mergeBattles([party(12, 'First battle'), party(14, 'Second battle')], () => false)).toHaveLength(2);
+    expect(mergeBattles([lass(6), lass(26, { rematch: true }, { class: 'Lady' })], () => false)).toHaveLength(2);
+  });
+
+  test('name their games where the first fight is in more', () => {
+    const [battle, ...rest] = mergeBattles([lass(6), lass(26, { rematch: true }, { notes: ['B2'] })], () => false);
+    expect(rest).toEqual([]);
+    expect(battle!.trainers[0]!.teams.map(t => t.games as string[] | undefined)).toEqual([undefined, ['black-2']]);
+  });
+});
+
+describe('the values of a row', () => {
+  const only = (row: Partial<TrainerBlock['trainers'][number]>, headings = ['Trainers']) => {
+    const result = at({ ...zeke, headings, trainers: [{ ...zeke.trainers[0]!, prize: [], ...row }] });
+    if (!('battle' in result)) throw new Error(result.reason);
+    return result.battle;
+  };
+
+  test('a prize has the unit its cell states, without the items after it', () => {
+    const prize = (v: string) => only({ prize: [{ v }] }).trainers[0]!.teams[0]!.prize;
+    expect([prize('260 2 Great Balls'), prize('1Battle Point'), prize('80 Poké Coupons'), prize('none'), prize('100-1200'), prize('NA')]).toEqual([
+      { amount: 260, currency: 'pokedollar' }, { amount: 1, currency: 'battle-point' }, { amount: 80, currency: 'poke-coupon' }, { amount: 0 }, undefined, undefined,
+    ]);
+  });
+
+  test('two prizes that differ are kept whole', () => {
+    const found = (page: string, v: string) => ({ kind: 'party' as const, page, battle: only({ prize: [{ v }] }) });
+    const [merged] = mergeBattles([found('Zeke', 'None'), found('Unova Route 9', '500')], key => key === 'unova-route-9|Zeke|prize');
+    expect(merged!.trainers[0]!.teams[0]!.prize).toEqual({ amount: 0 });
+  });
+
+  test('a mark on the name narrows the games, and a partner heading gives the role', () => {
+    expect(only({ notes: ['W2'] }).games as string[]).toEqual(['white-2']);
+    expect(only({ prize: [{ v: '100' }] }, ['Pokémon', 'First Multi Battle partner']).trainers[0]).toMatchObject({ role: 'partner' });
+    expect(only({}, ['Third battle and Multi Battle partner']).trainers[0]!.role).toBeUndefined();
+  });
+});
+
+test('a battle the ID table lacks and a Shadow Pokémon without a record are reported', () => {
+  const page = { title: 'Unova Route 9', blocks: [{ ...zeke, trainers: [{ ...zeke.trainers[0]!, mons: [{ dex: '624', shadow: true as const }] }] }], skipped: {} };
+  const input = { pages: [page], context, recorded: () => false, isShadow: () => false, versionGroup: () => 'black-2-white-2' };
+  const first = buildTrainers({ ...input, ids: {} });
+  expect(first.unnumbered).toHaveLength(1);
+  expect(first.leftovers).toEqual([{ page: 'Unova Route 9', reason: 'Shadow Pokémon without a record: pawniard', count: 1 }]);
+  expect(buildTrainers({ ...input, ids: first.ids }).unnumbered).toEqual([]);
 });

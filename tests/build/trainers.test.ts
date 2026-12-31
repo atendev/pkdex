@@ -3,6 +3,8 @@ import { numberBattles, trainerFiles, type UnnumberedBattle } from '../../script
 import { MAX_FILE_BYTES } from '../../scripts/pipeline/layout';
 import type { TrainerBattleIndexRow } from '../../src/records';
 
+const group = (game: string) => (game === 'black' || game === 'white' ? 'black-white' : 'black-2-white-2');
+
 const grunt = (forme: string, extra: Partial<UnnumberedBattle> = {}): UnnumberedBattle => ({
   games: ['black'], location: 'unova-route-9', trainers: [{ class: 'team-plasma-grunt', teams: [{ members: [{ forme }] }] }], ...extra,
 });
@@ -10,15 +12,21 @@ const grunt = (forme: string, extra: Partial<UnnumberedBattle> = {}): Unnumbered
 describe('trainer battle IDs', () => {
   test('name the place, then each person, and number identical ones', () => {
     const two: UnnumberedBattle = { games: ['black'], trainers: [{ class: 'twins', name: 'Amy & Liv', teams: [] }, { name: 'N', teams: [] }] };
-    const { battles } = numberBattles([grunt('patrat'), grunt('lillipup'), two, { ...two, facility: 'battle-subway' }], {});
+    const { battles } = numberBattles([grunt('patrat'), grunt('lillipup'), two, { ...two, facility: 'battle-subway' }], {}, group);
     expect(battles.map(b => b.id)).toEqual(['unova-route-9-team-plasma-grunt', 'unova-route-9-team-plasma-grunt-2', 'no-place-twins-amy-liv-n', 'battle-subway-twins-amy-liv-n']);
   });
 
+  test('count within a version group, so one ID in two groups has no number', () => {
+    const { battles, added } = numberBattles([grunt('patrat'), grunt('patrat', { games: ['black-2', 'white-2'] }), grunt('patrat', { games: ['white'] })], {}, group);
+    expect(battles.map(b => b.id)).toEqual(['unova-route-9-team-plasma-grunt', 'unova-route-9-team-plasma-grunt', 'unova-route-9-team-plasma-grunt-2']);
+    expect(added).toHaveLength(3);
+  });
+
   test('a rebuild never renumbers, and a number is never used again', () => {
-    const first = numberBattles([grunt('patrat'), grunt('lillipup')], {});
-    const second = numberBattles([grunt('purrloin'), grunt('lillipup')], first.table);
+    const first = numberBattles([grunt('patrat'), grunt('lillipup')], {}, group);
+    const second = numberBattles([grunt('purrloin'), grunt('lillipup')], first.table, group);
     expect(second.battles.map(b => b.id)).toEqual(['unova-route-9-team-plasma-grunt-3', 'unova-route-9-team-plasma-grunt-2']);
-    const third = numberBattles([grunt('patrat'), grunt('lillipup'), grunt('lillipup')], second.table);
+    const third = numberBattles([grunt('patrat'), grunt('lillipup'), grunt('lillipup')], second.table, group);
     expect(third.battles.map(b => b.id)).toEqual(['unova-route-9-team-plasma-grunt', 'unova-route-9-team-plasma-grunt-2', 'unova-route-9-team-plasma-grunt-4']);
   });
 });
@@ -26,7 +34,7 @@ describe('trainer battle IDs', () => {
 describe('the trainer files of a version group', () => {
   test('are an index and parts in ID order, none over the file limit', () => {
     const many = Array.from({ length: 6000 }, (_, i) => grunt('patrat', { area: `floor-${i}`.padEnd(200, 'x') }));
-    const [index, ...parts] = trainerFiles('black-white', numberBattles(many, {}).battles);
+    const [index, ...parts] = trainerFiles('black-white', numberBattles(many, {}, group).battles);
     const rows = index![1] as TrainerBattleIndexRow[];
     expect(index![0]).toBe('trainers/black-white/index.json');
     expect(parts.length).toBeGreaterThan(1);

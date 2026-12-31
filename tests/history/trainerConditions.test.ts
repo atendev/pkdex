@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readCaption, readGames, readNote } from '../../scripts/history/trainerConditions';
 
 const table = { 'Before Darkest Day': { before: 'darkest-day' } };
-const read = (note: string) => readNote(note, { notes: table, ignored: ['Jacinthe'], unstated: ['Autumn only'] });
+const read = (note: string) => readNote(note, { notes: table, ignored: ['Jacinthe'], unstated: ['Autumn only'], headings: {} });
 
 describe('trainer condition notes', () => {
   test('reads rematch numbers, ranges and "onwards"', () => {

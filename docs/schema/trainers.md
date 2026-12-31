@@ -12,7 +12,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `id` | `string` | yes | `derived` | - | `{place}-{class}-{name}`, with a number for identical ones. A checked-in table fixes the numbers, so a rebuild never renumbers. |
+| `id` | `string` | yes | `derived` | - | `{place}-{class}-{name}`, with a number for identical ones of a version group. A checked-in table fixes the numbers, so a rebuild never renumbers. |
 | `games` | `GameId[]` | yes | `bulbapedia` | - | The games that have the battle. |
 | `location` | `LocationId` | no | `bulbapedia` | - | Where it is fought. |
 | `area` | `string` | no | `bulbapedia` | - | The floor or part of the location, as a slug, where the page states one. |

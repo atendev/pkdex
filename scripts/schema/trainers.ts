@@ -50,7 +50,7 @@ const team = z.object({
   prize: z.object({
     amount: z.number().int().nonnegative(),
     currency: z.enum(['pokedollar', 'coin', 'battle-point', 'watt', 'league-point', 'blueberry-point', 'colorful-screw', 'victory-point', 'poke-coupon']).optional(),
-  }).strict().optional(),
+  }).strict().refine(prize => (prize.amount === 0) === (prize.currency === undefined), 'a prize has a currency, and an amount of 0 has none').optional(),
   members: z.array(pokemon).min(1),
 }).strict();
 

@@ -1,5 +1,5 @@
 {
- "comment": "Notes of Bulbapedia's trainer tables: the condition a story point states, the notes that state nothing the record holds, and the conditions no key expresses, whose value is dropped and listed.",
+ "comment": "Notes of Bulbapedia's trainer tables: the condition a story point states, the notes that state nothing the record holds, and the conditions no key expresses, whose value is dropped and listed. `headings` are the headings that name a later fight or a changed team of one battle.",
  "notes": {
   "Litten If the player chose Litten": {
    "starter": "litten"
@@ -335,5 +335,96 @@
   "Title Defense battle",
   "Triple BattleBl/Rotation BattleW",
   "Winter only"
- ]
+ ],
+ "headings": {
+  "Post-game rematch": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Post-game rematches": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Pokémon League rematch": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Battle Chateau rematch": {
+   "rematch": 1,
+   "onwards": true
+  },
+  "Second clear": {
+   "rematch": 1
+  },
+  "Third clear": {
+   "rematch": 2
+  },
+  "Fourth clear": {
+   "rematch": 3
+  },
+  "Subsequent clears": {
+   "rematch": 4,
+   "onwards": true
+  },
+  "pre-National Pokédex": {
+   "before": "national-pokedex"
+  },
+  "Before National Pokédex": {
+   "before": "national-pokedex"
+  },
+  "post-National Pokédex": {
+   "after": "national-pokedex"
+  },
+  "After National Pokédex": {
+   "after": "national-pokedex"
+  },
+  "Post-game": {
+   "after": "main-story"
+  },
+  "post game": {
+   "after": "main-story"
+  },
+  "Post–Hall of Fame": {
+   "after": "hall-of-fame"
+  },
+  "After entering the Hall of Fame 10 times": {
+   "after": "hall-of-fame-10-times"
+  },
+  "After entering the Hall of Fame 20 times": {
+   "after": "hall-of-fame-20-times"
+  },
+  "Before completing The Way Home": {
+   "before": "the-way-home"
+  },
+  "After completing The Way Home": {
+   "after": "the-way-home"
+  },
+  "Before snagging": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After snagging": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "Before Snagging": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After Snagging": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "Before snagging Tyranitar": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After snagging Tyranitar": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "Before snagging Metagross": {
+   "before": "snagging-the-shadow-pokemon"
+  },
+  "After snagging Metagross": {
+   "after": "snagging-the-shadow-pokemon"
+  },
+  "without Shadow Pokémon": {
+   "after": "snagging-the-shadow-pokemon"
+  }
+ }
 }

@@ -6323,7 +6323,7 @@ export interface Trainer {
 /** A record of `trainers/{versionGroupId}/`: one fight against a trainer, with every team they can bring. */
 export interface TrainerBattle {
   /**
-   * `{place}-{class}-{name}`, with a number for identical ones. A checked-in table fixes the numbers, so a rebuild never renumbers.
+   * `{place}-{class}-{name}`, with a number for identical ones of a version group. A checked-in table fixes the numbers, so a rebuild never renumbers.
    * @source derived
    */
   id: string;

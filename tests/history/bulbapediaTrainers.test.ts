@@ -54,3 +54,21 @@ test("leaves a link's qualifier out of a name and class", () => {
   const [block] = extractTrainers('{{Trainerentry|x.png|Team Rocket (Trainer class)|[[Silver (game)]]|{{PDollar}}100|1|023|Ekans|M|5|None}}').blocks;
   expect(block!.trainers[0]).toMatchObject({ class: 'Team Rocket', name: 'Silver' });
 });
+
+test('leaves a footnote out of a name, a prize and a level', () => {
+  const [block] = extractTrainers('{{Trainerentry|x.png|Tuber|Gwen<ref name="a">Named [[Gwen]] in {{g|Ruby}}.</ref>|108<ref name="a"/>|1|183|Marill|F|27<ref>Seen</ref>|None}}').blocks;
+  expect(block!.trainers[0]).toEqual({ class: 'Tuber', name: 'Gwen', prize: [{ v: '108' }], mons: [{ dex: '183', gender: [{ v: 'F' }], level: [{ v: '27' }] }] });
+});
+
+test('marks the rows under a Rematch divider, up to the next divider with words or the end of the table', () => {
+  const row = (name: string) => `{{trainerentry|x.png|Lass|${name}|96|1|270|Lotad|F|6|None}}`;
+  const { blocks } = extractTrainers(['{{trainerheader|land}}', row('A'), '{{trainerdiv|land|Rematch}}', row('B'), '{{trainerdiv|land}}', row('C'), '{{trainerdiv|land|North side}}', row('D'),
+    '{{trainerdiv|land|Rematch}}', row('E'), '{{trainerfooter|land}}', row('F')].join('\n'));
+  expect(blocks.map(b => [b.trainers[0]!.name, b.rematch])).toEqual([['A', undefined], ['B', true], ['C', true], ['D', undefined], ['E', true], ['F', undefined]]);
+});
+
+test('keeps every note of a value, and reads a name for each game as a person for each', () => {
+  expect(cell('240{{tt|*|First rematch}}{{tt|*|Unused}}')).toEqual([{ v: '240', note: 'First rematch' }, { v: '240', note: 'Unused' }]);
+  const { blocks } = extractTrainers('{{Trainerentry|x.png|Battle Girl|Jill{{sup/3|RuSa}}/Paula{{sup/3|E}}|648|1|286|Breloom|F|27|None}}');
+  expect(blocks.map(b => [b.trainers[0]!.name, b.trainers[0]!.notes])).toEqual([['Jill', ['RuSa']], ['Paula', ['E']]]);
+});
