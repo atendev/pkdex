@@ -6727,7 +6727,15 @@ export interface TrainerCondition {
    * @source curated:tables/trainer-conditions.json
    */
   after?: string;
+  /**
+   * The number of e-Reader cards a Japanese game has to have scanned.
+   * @source curated:tables/trainer-conditions.json
+   */
+  eReaderCards?: number;
 }
+
+/** A mode of Trainer Hill (`normal`, `variety`, `unique`, `expert`) or Trainer Tower (`single`, `double`, `knockout`, `mixed`). */
+export type TrainerCourse = 'normal' | 'variety' | 'unique' | 'expert' | 'single' | 'double' | 'knockout' | 'mixed';
 
 /** When one team of a trainer battle is used. Every key that is set holds at the same time. */
 export interface TrainerTeamCondition {
@@ -6786,6 +6794,21 @@ export interface TrainerTeamCondition {
    * @source curated:tables/trainer-conditions.json
    */
   strong?: true;
+  /**
+   * A facility's mode: one, or several where the team is the same in each.
+   * @source curated:tables/trainer-conditions.json
+   */
+  course?: TrainerCourse | TrainerCourse[];
+  /**
+   * The World Tournament tournament, as a slug such as `driftveil`: one, or several where the team is the same in each.
+   * @source curated:tables/trainer-conditions.json
+   */
+  tournament?: string | string[];
+  /**
+   * The floors the trainer stands on, both ends included.
+   * @source bulbapedia
+   */
+  floors?: { min: number; max: number };
 }
 
 export interface TrainerPrize {
@@ -6893,6 +6916,16 @@ export interface TrainerPokemon {
    * @source bulbapedia
    */
   alpha?: true;
+  /**
+   * The nature.
+   * @source pret
+   */
+  nature?: NatureId;
+  /**
+   * The friendship, which sets the power of Return and Frustration.
+   * @source pret
+   */
+  friendship?: number;
 }
 
 /** One team a trainer can bring. A team without `when` applies only when no other team's `when` holds. */
@@ -6912,6 +6945,16 @@ export interface TrainerTeam {
    * @source bulbapedia
    */
   battleType?: TrainerBattleType;
+  /**
+   * How many of the members the trainer brings: a number, or a number by battle type on a team without `battleType`.
+   * @source bulbapedia
+   */
+  picks?: number | Partial<Record<'single' | 'double' | 'rotation' | 'triple', number>>;
+  /**
+   * The Pokémon the trainer always sends out first.
+   * @source bulbapedia
+   */
+  leads?: FormeId;
   /**
    * What the player wins. Absent where the source gives none, and for a partner.
    * @source bulbapedia
@@ -6995,6 +7038,11 @@ export interface TrainerBattle {
    * @source bulbapedia
    */
   games: GameId[];
+  /**
+   * The edition whose cartridge holds the battle. Left out means every edition. A Japanese game can load an `international` team of Trainer Hill or Trainer Tower from e-Reader cards.
+   * @source bulbapedia
+   */
+  edition?: 'japan' | 'international';
   /**
    * Where it is fought.
    * @source bulbapedia

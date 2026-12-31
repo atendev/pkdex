@@ -5,6 +5,7 @@ import type { TrainerBlock, TrainerMonRow, TrainerPage, TrainerRow, Value } from
 import { markedGames, readCaption, readGames, readHeadings, readNote, statesPartner, type NoteReading, type NoteTable } from '../history/trainerConditions';
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerPrize, TrainerTeam, TrainerTeamCondition } from '../../src/records';
 import { joinPret, type PretJoinInput } from './trainerValues';
+import { joinTowers, type TowerInput } from './towerValues';
 import { joinZa, type ZaTrainerInput } from './zaTrainers';
 import { idOf, numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
 
@@ -26,6 +27,30 @@ export interface TrainerContext {
   place(page: string): string | undefined;
 }
 
+/** The place the World Tournament's tables state. */
+const TOURNAMENT_HALL = 'Pokémon World Tournament';
+
+/** The tournaments a team is listed for: what its innermost heading names, else its page. */
+function tournamentsOf({ location, headings }: TrainerBlock, page: string, { notes }: TrainerContext): readonly string[] | undefined {
+  if (location !== TOURNAMENT_HALL) return undefined;
+  const named = headings.findLast(h => notes.tournaments?.[h]);
+  // A page of one tournament may stand under another name, as `Type Expert Tournament/Bug` does.
+  return notes.tournaments?.[named ?? page.split('/')[0]!];
+}
+
+/** What a page's own headings state, such as a facility's mode. */
+const modeOf = ({ headings }: TrainerBlock, page: string, { notes }: TrainerContext): TrainerTeamCondition =>
+  Object.assign({}, ...headings.map(h => notes.pages?.[page]?.[h] ?? {}));
+
+/** The edition whose cartridge holds a battle of a facility that differs between them, and the e-Reader cards a replacement trainer needs. */
+function editionOf({ headings, floor }: TrainerBlock): Pick<TrainerBattle, 'edition' | 'condition'> {
+  const edition = headings.some(h => h.startsWith('Japanese versions')) ? 'japan' : headings.some(h => h === 'International versions') ? 'international' : undefined;
+  if (!edition) return {};
+  // One card puts the preset trainer on the first floor, three on the second, and so on.
+  const cards = headings.includes('Replacement Trainers') && floor !== undefined ? floor * 2 - 1 : undefined;
+  return { edition, ...(cards && { condition: { eReaderCards: cards } }) };
+}
+
 /** `under` is what the headings and dividers over the block state, and `dropped` the conditions that cost a value of a battle that still ships. */
 export type BlockResult = { battle: UnnumberedBattle; under: TrainerTeamCondition; dropped: string[] } | { reason: string };
 
@@ -37,7 +62,7 @@ const need = <T>(value: T | undefined, what: string): T => {
   return value;
 };
 
-const holds = (when: TrainerTeamCondition) => JSON.stringify(Object.entries(when).sort(([a], [b]) => (a < b ? -1 : 1)));
+const holds = (when: object) => JSON.stringify(Object.entries(when).sort(([a], [b]) => (a < b ? -1 : 1)));
 
 /** `when` without its rematch numbers, which may be a range. */
 const besides = ({ rematch: _, onwards: _open, ...rest }: TrainerTeamCondition): TrainerTeamCondition => rest;
@@ -52,7 +77,7 @@ function meet(a: TrainerTeamCondition, b: TrainerTeamCondition): TrainerTeamCond
 
 /** Whether `part` holds wherever `when` does. */
 function within(part: TrainerTeamCondition, when: TrainerTeamCondition): boolean {
-  if (!Object.entries(besides(part)).every(([name, value]) => when[name as keyof TrainerTeamCondition] === value)) return false;
+  if (!Object.entries(besides(part)).every(([name, value]) => JSON.stringify(when[name as keyof TrainerTeamCondition]) === JSON.stringify(value))) return false;
   if (part.rematch === undefined) return true;
   const shared = when.rematch === undefined ? undefined : meet(part, when);
   return shared !== undefined && shared.rematch === when.rematch && shared.onwards === when.onwards;
@@ -211,6 +236,34 @@ function narrowedBy(under: TrainerTeamCondition, when: TrainerTeamCondition): Tr
   return when.rematch === undefined ? { ...under, ...when } : { ...rest, ...when };
 }
 
+/** A World Tournament list under one twin's heading is that twin's, though the table names both. */
+function ownName(row: TrainerRow, { location, headings }: TrainerBlock): TrainerRow {
+  const heading = headings.at(-1);
+  return location === TOURNAMENT_HALL && heading && row.name.split(' and ').includes(heading) ? { ...row, name: heading } : row;
+}
+
+/** A team with what its list states of the draw and of the tournaments. A list at two levels, each noted with its tournament, is one team per tournament. */
+function listed(team: TrainerTeam, { picks, leads }: TrainerBlock, row: TrainerRow, tournaments: readonly string[] | undefined, { context, dropped }: Scope): TrainerTeam[] {
+  const lead = leads === undefined ? undefined : team.members.find(m => m.forme === idOf(leads) || m.forme.startsWith(`${idOf(leads)}-`))?.forme;
+  if (leads !== undefined && !lead) dropped.push(`leading Pokémon that is not in the list: ${leads}`);
+  const drawn: TrainerTeam = {
+    ...team,
+    ...(picks && { picks: team.battleType ? picks[team.battleType as keyof typeof picks] : picks }),
+    ...(lead && { leads: lead }),
+  };
+  if (!tournaments) return [drawn];
+  const under = (slugs: readonly string[]) => ({ ...drawn.when, tournament: slugs.length > 1 ? [...slugs] : slugs[0]! });
+  // The level a cell notes for one tournament.
+  const noted = (tournament: string) => row.mons.map(m => m.level?.find(({ note }) => note && context.notes.tournaments?.[note]?.includes(tournament))?.v);
+  if (tournaments.length > 1 && tournaments.every(t => noted(t).every(v => v !== undefined))) {
+    return tournaments.map(tournament => {
+      const levels = noted(tournament);
+      return { ...drawn, when: under([tournament]), members: drawn.members.map((m, i) => ({ ...m, level: Number(levels[i]) })) };
+    });
+  }
+  return [{ ...drawn, when: under(tournaments) }];
+}
+
 export function blockToBattle(block: TrainerBlock, page: string, context: TrainerContext): BlockResult {
   const caption = block.caption === undefined ? {} : readCaption(block.caption);
   if (!caption) return { reason: `caption that cannot be expressed: ${block.caption}` };
@@ -221,9 +274,15 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
   if (!games) return { reason: 'no game stated' };
   if (games.length === 0) return { reason: 'game that pkdex does not hold' };
   const scope: Scope = { context, games, dropped: [] };
-  const facts: { condition?: TrainerCondition; unused?: true } = {};
+  const { edition, condition } = editionOf(block);
+  const facts: { condition?: TrainerCondition; unused?: true } = { ...(condition && { condition }) };
+  const floor = edition ? block.floor : undefined;
+  const fixed = { ...modeOf(block, page, context), ...(floor !== undefined && { floors: { min: floor, max: floor } }), ...caption.when };
+  const known = Object.keys(fixed).length > 0 ? fixed : undefined;
   try {
-    const trainers = block.trainers.map(row => trainer(row, scope, facts, caption.when, statesPartner(block.headings)));
+    let trainers = block.trainers.map(row => trainer(ownName(row, block), scope, facts, known, statesPartner(block.headings)));
+    const tournaments = tournamentsOf(block, page, context);
+    trainers = trainers.map((t, i) => ({ ...t, teams: t.teams.flatMap(team => listed(team, block, block.trainers[i]!, tournaments, scope)) }));
     const facility = context.facility(block.location ?? page) ?? context.facility(page);
     return {
       battle: {
@@ -233,9 +292,10 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
         // Two opponents may also face the player alone, so only a table that says Multi Battle makes one.
         ...(trainers.length > 1 && [...block.headings, ...block.trainers.flatMap(t => t.notes ?? [])].some(text => /Multi Battle/.test(text)) && { multi: true as const }),
         ...facts,
+        ...(edition && { edition }),
         trainers,
       },
-      under: narrowedBy(block.rematch ? REMATCH : {}, readHeadings(block.headings, context.notes)),
+      under: narrowedBy(block.rematch ? REMATCH : {}, readHeadings(block.headings.filter(h => !context.notes.pages?.[page]?.[h]), context.notes)),
       dropped: [...new Set(scope.dropped)],
     };
   } catch (error) {
@@ -288,7 +348,7 @@ function writtenTwice(a: Found, b: Found): boolean {
 }
 
 /** Who fights where and in which games, without the names, which two tables may write at different lengths. */
-const meeting = ({ games, location, facility, trainers }: UnnumberedBattle) => [games, location ?? facility, trainers.map(t => t.class)];
+const meeting = ({ games, location, facility, edition, trainers }: UnnumberedBattle) => [games, location ?? facility, edition, trainers.map(t => t.class)];
 
 /** The order of a team says nothing, so two tables may list one team in two orders. */
 const speciesOf = (team: TrainerTeam) => JSON.stringify([team.when && holds(team.when), team.members.map(m => m.forme).toSorted()]);
@@ -446,6 +506,63 @@ function joinRematches(merged: readonly Found[]): UnnumberedBattle[] {
   return merged.filter(one => !gone.has(one)).map(one => one.battle);
 }
 
+/** The conditions that only say where a list is used, so that one list used in two places is written once. */
+const whereUsed = ({ course: _, tournament: _t, rematch: _r, onwards: _o, ...rest }: TrainerTeamCondition = {}) => holds(rest);
+
+const several = (a: string | string[] | undefined, b: string | string[] | undefined): string | string[] | undefined => {
+  const all = [...new Set([a ?? [], b ?? []].flat())];
+  return all.length > 1 ? all : all[0];
+};
+
+/** Two tables may list one team, and one moveset, in two orders. */
+const listOf = ({ members, battleType, games, when }: TrainerTeam) =>
+  JSON.stringify([members.map(({ moves, ...rest }) => holds({ ...rest, ...(moves && { moves: moves.toSorted() }) })).sort(), battleType, games, whereUsed(when)]);
+
+/** One list of Pokémon with the places it is used in. */
+function foldTeams(teams: readonly TrainerTeam[]): TrainerTeam[] {
+  const folded = new Map<string, TrainerTeam>();
+  for (const team of teams) {
+    const list = listOf(team);
+    const kept = folded.get(list);
+    if (!kept) {
+      folded.set(list, team);
+      continue;
+    }
+    const [a, b] = [kept.when ?? {}, team.when ?? {}];
+    const course = several(a.course, b.course) as TrainerTeamCondition['course'];
+    const tournament = several(a.tournament, b.tournament);
+    const when = { ...a, ...b, ...(course && { course }), ...(tournament && { tournament }) };
+    folded.set(list, { ...team, ...kept, ...(Object.keys(when).length > 0 && { when }) });
+  }
+  return [...folded.values()];
+}
+
+/**
+ * The modes of a facility and the tournaments of the World Tournament each have a table of one trainer, which are teams of one battle. A list the page of the trainer
+ * gives outside every tournament folds into the one that repeats it.
+ */
+export function gatherModes(battles: readonly UnnumberedBattle[]): UnnumberedBattle[] {
+  const facts = ({ games, location, facility, edition, condition, trainers }: UnnumberedBattle) =>
+    JSON.stringify([games, location, facility, edition, condition, trainers.map(t => [t.class, t.name, t.role])]);
+  const moded = (b: UnnumberedBattle) => b.trainers.some(t => t.teams.some(team => team.when?.course || team.when?.tournament));
+  const groups = Map.groupBy(battles.filter(moded), facts);
+  const repeats = (battle: UnnumberedBattle) => {
+    const group = groups.get(facts(battle));
+    return group !== undefined && battle.trainers.every((t, i) => {
+      const listed = new Set(group.flatMap(one => one.trainers[i]!.teams).map(listOf));
+      return t.teams.every(team => listed.has(listOf(team)));
+    });
+  };
+  const extra = Map.groupBy(battles.filter(b => !moded(b) && repeats(b)), facts);
+  return battles.flatMap(battle => {
+    const group = groups.get(facts(battle));
+    if (!moded(battle)) return repeats(battle) ? [] : [battle];
+    if (group![0] !== battle) return [];
+    const all = [...group!, ...(extra.get(facts(battle)) ?? [])];
+    return [{ ...battle, trainers: battle.trainers.map((t, i) => ({ ...t, teams: foldTeams(all.flatMap(one => one.trainers[i]!.teams)) })) }];
+  });
+}
+
 /**
  * One record per battle. Where two tables state a different value the team block wins, and the conflict, `{place}|{names}|{field}`, has to be in `recorded`.
  */
@@ -526,6 +643,7 @@ export interface TrainersInput {
   versionGroup(game: string): string;
   pret: Omit<PretJoinInput, 'recorded'>;
   za: ZaTrainerInput;
+  towers: TowerInput;
 }
 
 /** A table or team block that is no battle, or a condition that cost a value, with how often its page has it. */
@@ -545,6 +663,8 @@ export interface Trainers {
   leftovers: TrainerLeftover[];
   /** The pret rows that are not shipped. */
   unjoined: ReturnType<typeof joinPret>['unjoined'];
+  /** The Trainer Hill and Trainer Tower rows that no pret team matches. */
+  unjoinedTowers: string[];
   /** The Z-A rows that ship without a name or place. */
   unnamed: string[];
   /** The Z-A ID endings that are not applied. */
@@ -553,7 +673,7 @@ export interface Trainers {
   games: string[];
 }
 
-export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup, facilityClasses = {}, pret, za }: TrainersInput): Trainers {
+export function buildTrainers({ pages, context, ids, recorded, isShadow, versionGroup, facilityClasses = {}, pret, za, towers }: TrainersInput): Trainers {
   const found: FoundBattle[] = [];
   const classes: Record<string, string> = {};
   const left = new Map<string, TrainerLeftover>();
@@ -579,7 +699,9 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
       found.push({ kind: block.kind, page: title, battle: result.battle, under: result.under, ...(block.caption !== undefined && { group: JSON.stringify([title, block.headings]) }) });
     }
   }
-  const merged = mergeBattles(found, recorded);
+  // pret's values go in before the modes are gathered, so two modes are one team only where pret's values are the same.
+  const towered = joinTowers(mergeBattles(found, recorded), towers);
+  const merged = gatherModes(towered.battles);
   const untold = merged.find(b => b.trainers.some(t => t.teams.some((team, i) => t.teams.slice(i + 1).some(other => overlap(team, other)))));
   if (untold) throw new Error(`Trainers: teams that no condition tells apart, ${untold.location ?? untold.facility} ${untold.trainers.map(t => t.name ?? t.class).join('+')}`);
   const { battles: numbered, table, added } = numberBattles(merged, ids, versionGroup);
@@ -597,6 +719,7 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
     unnumbered: added,
     leftovers: [...left.values()],
     unjoined,
+    unjoinedTowers: towered.unjoined,
     unnamed,
     unproven,
     games: [...new Set<string>(battles.flatMap(battle => battle.games))],

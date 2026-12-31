@@ -8,6 +8,7 @@ import { buildEvolutions } from '@build/evolutions';
 import { loadModPruning } from '@build/evolutionMods';
 import { buildEncounters, CoverageTableSchema, OWN_LOCATIONS, partialVersions } from '@build/encounters';
 import { buildItems } from '@build/items';
+import type { TowerInput } from '@build/towerValues';
 import { zaFormes, type ZaTrainerInput } from '@build/zaTrainers';
 import { AlphaRowsSchema, buildExtraLearnsets, movesByNumber } from '@build/extraLearnsets';
 import { buildLearnsets, checkDlcGroups, checkMachineJoin } from '@build/learnsets';
@@ -1263,10 +1264,11 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'trainers',
-    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'moves', 'abilities', 'items', 'bulbapedia', 'rawPretTrainers', 'rawZaTrainers', 'facilityClasses'],
+    inputs: ['itemSnapshots', 'moveSnapshots', 'abilitySnapshots', 'typeSnapshots', 'speciesSnapshots', 'formeSnapshots', 'locations', 'versionGroups', 'moves', 'abilities', 'items', 'bulbapedia', 'rawPretTrainers', 'rawZaTrainers', 'facilityClasses', 'rawPretFacilities'],
     outputs: ['trainers', 'trainerFindings'],
     async run(bag) {
       const conflicts = new Set((await loadJson('tables/trainer-conflicts.json')).conflicts as string[]);
+      const historyConflicts = await loadExceptions('history-conflicts');
       const groupOf = new Map(Object.entries(bag.versionGroups).flatMap(([id, g]) => g.versions.map(game => [game as string, id] as const)));
       const facilities = await loadJson('tables/trainer-facilities.json');
       const shadows = new Set(Object.entries(bag.formeSnapshots).flatMap(([id, forme]) => (forme.shadowPokemon ?? []).map(({ game }) => `${id} ${game}`)));
@@ -1290,6 +1292,25 @@ export const STEPS: readonly Step[] = [
           move: num => required(moveOf, num, 'move'),
           item: num => required(itemOf, num, 'item'),
           ...(await loadJson('tables/za-trainer-suffixes.json') as Pick<ZaTrainerInput, 'suffixes' | 'partner'>),
+        },
+        towers: {
+          trainers: bag.rawPretFacilities.towers,
+          classes: (await loadJson('tables/pret-trainers.json')).towerClasses as Record<string, string[]>,
+          names: await loadJson('tables/pret-trainers.json') as TowerInput['names'],
+          forme: id => {
+            const snapshot = bag.speciesSnapshots[bag.formeSnapshots[id]!.species]!;
+            const of = Dex.forGen(3).species.get(id).abilities;
+            const ratio = snapshot.genderRatio;
+            return {
+              num: snapshot.num,
+              abilities: [of[0], of[1]].flatMap(name => (name ? [toId(name)] : [])),
+              ...(typeof ratio === 'object' && { femaleUnder: ratio.female === 8 ? 256 : Math.max(0, ratio.female * 32 - 1) }),
+            };
+          },
+          species: bag.speciesSnapshots,
+          moves,
+          items,
+          recorded: key => historyConflicts.allows(key),
         },
         pret: {
           data: bag.rawPretTrainers,
@@ -1333,6 +1354,7 @@ export const STEPS: readonly Step[] = [
         trainerFindings: [
           ...built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),
           { severity: 'report' as const, check: 'za-unnamed-trainers', message: `${built.unnamed.length} Z-A rows have no Bulbapedia team, so they ship without a name or place` },
+          ...built.unjoinedTowers.map(row => ({ severity: 'report' as const, check: 'pret-tower-rows', message: row })),
           ...built.unproven.map(suffix => ({ severity: 'report' as const, check: 'za-unproven-suffixes', message: `no joined team bears out the trainer ID ending ${suffix}` })),
           ...[...Map.groupBy(built.unjoined, row => `${row.repo} ${row.class}: ${row.reason}`)].map(([what, rows]) => ({ severity: 'report' as const, check: 'pret-trainer-rows', message: `${what}: ${rows.map(r => r.id).join(', ')}` })),
         ],

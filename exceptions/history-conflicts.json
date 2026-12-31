@@ -5322,6 +5322,16 @@
       "key": "eatery:sushi-high-roller-lumiose:access:x-y",
       "reason": "Bulbapedia gives the Champion and 90 style, and Serebii's X and Y restaurants page names the Looker quest instead of style. Ticket 037 takes Bulbapedia's.",
       "added": "2026-12-30"
+    },
+    {
+      "key": "trainer:trainer-tower:Priscilla:heldItem",
+      "reason": "Bulbapedia gives Apicot Berry for its Goldeen and pret gives Sitrus Berry. Both pick a male Pokémon and the page's item is the female one's, so pret's ships (ticket 034).",
+      "added": "2026-12-31"
+    },
+    {
+      "key": "trainer:trainer-tower:Charlotte:heldItem",
+      "reason": "Bulbapedia gives Persim Berry for its Qwilfish and pret gives Quick Claw. Both pick a male Pokémon and the page's item is the female one's, so pret's ships (ticket 034).",
+      "added": "2026-12-31"
     }
   ]
 }

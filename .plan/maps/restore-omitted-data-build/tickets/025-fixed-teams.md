@@ -26,19 +26,18 @@ Implements: [How fixed facility teams ship](../../restore-omitted-data/tickets/0
 
 ## Handoff
 
-Branch `t3/fixed-facility-teams-pyramid-auto`, the `wip:` commit holding this note. No council round yet.
+Branch `t3/fixed-facility-teams-pyramid-auto-2`, the latest `wip:` commit. No council round yet.
 
-**Done (pool files, verified on live data, type check clean):** Leon's five pools (39 sets, three recorded EV conflicts), rental teams, `pyramidItems` checked against pret. Schema and record types for them.
+**Done (type check clean):** pool side; trainer records and schema; floors, `picks`, `leads`, shiny stars read; course, edition, e-Reader and tournament tables; modes and tournaments gathered into one battle; pret tower join (`scripts/history/pretTowers.ts`, `scripts/build/towerValues.ts`); trainer IDs before the pret join.
 
 **Left, in order:**
-1. Pool leftovers: fixtures (`bun run test` fails with "Battle Pyramid was not read"; also needs `battle_pyramid.c` items in the pret fixture), tests.
-2. Trainer side: `picks`, `leads`, `edition`, `nature`, `friendship`, `when.course|tournament|floors` (values as rows in `tables/trainer-conditions.json`), `condition.eReaderCards`.
-3. Trainer Hill and Tower rows are skipped as "no game stated" (40 and 62). Add games; read floors from `trainerdiv`; join pret per ticket 034.
-4. World Tournament: now 178 separate battles with no `when`; 25/50 levels dropped on Driftveil/Mix. Character pages state picks ("uses three ... Single Battles, four ...") and leads ("always leads with {{p|X}}"), which the extractor does not read yet.
-5. Docs: schema pages, CHANGELOG, NOTICE, LICENSE-DATA, limitations, CONTEXT if needed. ADR 0005 already covers pret.
+1. A live build with the golden check off fails validation with 2 errors. Read them in the report. Then update `tables/trainer-ids.json`, since shiny and pret changes came after it (add what the build names; drop only unused `pokemon-world-tournament-*` entries, never released).
+2. Verify Hill and Tower output, `pret-tower-rows` findings, `value dropped: leading` findings.
+3. `bun run test` has 17 failures, at least the pret fixture (needs Pyramid items, tower files) and "Battle Pyramid was not read". Fix fixtures; add tests for the extractor, `gatherModes`, `joinTowers`; new `when` keys in the condition table.
+4. Docs: schema pages, CHANGELOG, NOTICE, LICENSE-DATA, limitations (World Championships lists carry no `tournament`), `trainer-conflicts` untouched, ADR 0005 already covers pret.
 
-**Decisions:** none new beyond ticket 034. Leon's rank and picks prose is in `tables/battle-facilities.json`.
+**Decisions:** none new beyond ticket 034. Tower held-item conflicts are in `exceptions/history-conflicts.json`, as it says.
 
-**Local aids:** `.cache/sources` in this worktree is filled, so `bun run build --offline --out <dir> --manifests <copy of manifests>` takes about a minute. Golden records fail on live data; to write output, temporarily make `goldenDir` undefined in `scripts/pipeline/build.ts` (never commit that).
+**Local aids:** `.cache/sources` in `t3-0821d24d-bd5c444885ba4e0a` is filled. Golden records fail on live data: make `goldenDir` undefined in `scripts/pipeline/build.ts` for a run, never commit that. Build with `--out <dir> --manifests <copy of manifests>`.
 
-**Read first:** `.plan/maps/restore-omitted-data/tickets/034-fixed-teams-shape.md`, `scripts/build/trainerBattles.ts`, `scripts/history/bulbapediaTrainers.ts`.
+**Read first:** ticket 034, `scripts/build/trainerBattles.ts`, `scripts/build/towerValues.ts`.

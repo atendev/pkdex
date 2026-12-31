@@ -1964,5 +1964,153 @@
     "X_SPECIAL": "x-sp-atk",
     "X_DEFEND": "x-defense"
   },
-  "species": {}
+  "species": {},
+  "towerClasses": {
+    "aroma-lady": [
+      "aroma-lady"
+    ],
+    "beauty": [
+      "beauty"
+    ],
+    "biker": [
+      "biker"
+    ],
+    "bird-keeper": [
+      "bird-keeper"
+    ],
+    "black-belt": [
+      "black-belt"
+    ],
+    "bug-catcher": [
+      "bug-catcher"
+    ],
+    "burglar": [
+      "burglar"
+    ],
+    "camper": [
+      "camper"
+    ],
+    "collector": [
+      "collector"
+    ],
+    "cooltrainer-f": [
+      "cool-trainer",
+      "cooltrainer"
+    ],
+    "cooltrainer-m": [
+      "cool-trainer",
+      "cooltrainer"
+    ],
+    "crush-girl": [
+      "crush-girl"
+    ],
+    "cue-ball": [
+      "cue-ball"
+    ],
+    "cycling-triathlete-m": [
+      "triathlete"
+    ],
+    "engineer": [
+      "engineer"
+    ],
+    "expert-f": [
+      "expert"
+    ],
+    "expert-m": [
+      "expert"
+    ],
+    "fisherman": [
+      "fisherman"
+    ],
+    "gentleman": [
+      "gentleman"
+    ],
+    "hex-maniac": [
+      "hex-maniac"
+    ],
+    "hiker": [
+      "hiker"
+    ],
+    "juggler": [
+      "juggler"
+    ],
+    "kindler": [
+      "kindler"
+    ],
+    "lady": [
+      "lady"
+    ],
+    "lass": [
+      "lass"
+    ],
+    "ninja-boy": [
+      "ninja-boy"
+    ],
+    "parasol-lady": [
+      "parasol-lady"
+    ],
+    "picnicker": [
+      "picnicker"
+    ],
+    "pkmn-breeder": [
+      "pokemon-breeder"
+    ],
+    "pkmn-breeder-f": [
+      "pokemon-breeder"
+    ],
+    "pkmn-breeder-m": [
+      "pokemon-breeder"
+    ],
+    "pkmn-ranger-f": [
+      "pokemon-ranger"
+    ],
+    "pkmn-ranger-m": [
+      "pokemon-ranger"
+    ],
+    "psychic-f": [
+      "psychic"
+    ],
+    "psychic-m": [
+      "psychic"
+    ],
+    "rich-boy": [
+      "rich-boy"
+    ],
+    "rocker": [
+      "rocker"
+    ],
+    "ruin-maniac": [
+      "ruin-maniac"
+    ],
+    "sailor": [
+      "sailor"
+    ],
+    "scientist": [
+      "scientist"
+    ],
+    "super-nerd": [
+      "super-nerd"
+    ],
+    "swimmer-f": [
+      "swimmer"
+    ],
+    "swimmer-m": [
+      "swimmer"
+    ],
+    "swimming-triathlete-f": [
+      "triathlete"
+    ],
+    "tuber": [
+      "tuber"
+    ],
+    "tuber-f": [
+      "tuber"
+    ],
+    "tuber-m": [
+      "tuber"
+    ],
+    "youngster": [
+      "youngster"
+    ]
+  }
 }

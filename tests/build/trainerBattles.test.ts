@@ -16,6 +16,7 @@ const context: TrainerContext = {
 
 const noPret = { data: {} as never, table: { classes: {}, moves: {}, items: {}, species: {} }, numberOf: () => 0, species: {}, moves: new Set<string>(), items: new Set<string>() };
 const noZa = { data: { rows: [] } as never, forme: () => '', move: () => '', item: () => '', suffixes: {}, partner: 'multi' };
+const noTowers = { trainers: [], classes: {}, names: { moves: {}, items: {}, species: {} }, forme: () => ({ num: 0, abilities: [] }), species: {}, moves: new Set<string>(), items: new Set<string>(), recorded: () => false };
 const difficulty = (easy: number, challenge: number) => `${easy} in Easy Mode, ${challenge} in Challenge Mode`;
 const zeke: TrainerBlock = {
   kind: 'row', headings: ['Trainers'], game: 'B2W2',
@@ -218,7 +219,7 @@ describe('the trainer files', () => {
   test('are written per version group, and every block that is no battle is listed', () => {
     const { files, classes, ids, leftovers } = buildTrainers({
       pages: [{ title: 'Unova Route 9', blocks: [zeke, { ...zeke, game: undefined }], skipped: { 'team without Pokémon': 2 } }],
-      context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, versionGroup: () => 'black-2-white-2',
+      context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, towers: noTowers, versionGroup: () => 'black-2-white-2',
     });
     expect(files.map(([path]) => path)).toEqual(['trainers/black-2-white-2/index.json', 'trainers/black-2-white-2/1.json', 'trainers/classes.json']);
     expect(classes).toEqual({ biker: 'Biker' });
@@ -290,7 +291,7 @@ test('two teams that hold for one rematch fail the build', () => {
   const row = (note: string, level: string): TrainerBlock => ({ ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [], notes: [note], mons: [{ dex: '624', level: [{ v: level }] }] }] });
   const build = (...blocks: TrainerBlock[]) => () => buildTrainers({
     pages: [{ title: 'Unova Route 9', blocks: [{ ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [], mons: [{ dex: '624', level: [{ v: '20' }] }] }] }, ...blocks], skipped: {} }],
-    context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, versionGroup: () => 'black-2-white-2',
+    context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, towers: noTowers, versionGroup: () => 'black-2-white-2',
   });
   expect(build(row('Second rematch onwards', '30'), row('Third rematch', '40'))).toThrow('teams that no condition tells apart');
   expect(build(row('Second rematch', '30'), row('Third rematch onwards', '40'))).not.toThrow();
@@ -298,7 +299,7 @@ test('two teams that hold for one rematch fail the build', () => {
 
 test('a battle the ID table lacks and a Shadow Pokémon without a record are reported', () => {
   const page = { title: 'Unova Route 9', blocks: [{ ...zeke, trainers: [{ ...zeke.trainers[0]!, mons: [{ dex: '624', shadow: true as const }] }] }], skipped: {} };
-  const input = { pages: [page], context, recorded: () => false, isShadow: () => false, pret: noPret, za: noZa, versionGroup: () => 'black-2-white-2' };
+  const input = { pages: [page], context, recorded: () => false, isShadow: () => false, pret: noPret, za: noZa, towers: noTowers, versionGroup: () => 'black-2-white-2' };
   const first = buildTrainers({ ...input, ids: {} });
   expect(first.unnumbered).toHaveLength(1);
   expect(first.leftovers).toEqual([{ page: 'Unova Route 9', reason: 'Shadow Pokémon without a record: pawniard', count: 1 }]);

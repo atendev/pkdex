@@ -12,6 +12,10 @@ export interface NoteTable {
   unstated: readonly string[];
   /** The headings that name a later fight or a changed team of one battle, in words the rules for notes do not read. */
   headings: Readonly<Record<string, TrainerTeamCondition>>;
+  /** Per page, the condition its own headings state, such as a facility's mode. */
+  pages?: Readonly<Record<string, Readonly<Record<string, TrainerTeamCondition>>>>;
+  /** A heading or page to the World Tournament tournaments its lists are used in, in the order of the levels of a list given at two. */
+  tournaments?: Readonly<Record<string, readonly string[]>>;
 }
 
 type Difficulty = NonNullable<TrainerTeamCondition['difficulty']>;
