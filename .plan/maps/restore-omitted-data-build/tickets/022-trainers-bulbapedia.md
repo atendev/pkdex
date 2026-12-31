@@ -28,31 +28,30 @@ Implements: [Trainer records](../../restore-omitted-data/tickets/019-trainer-rec
 
 ## Handoff
 
-Branch `wayfinder/restore-omitted-data-build-022c` (the commit holding this note), pushed. Second attempt, 1 round of 5 used.
+Branch `wayfinder/restore-omitted-data-build-022d` (the commit holding this note), pushed. Second attempt, 1 round of 5 used. Round 2 is not dispatched.
 
-**State:** built; whole suite, `tsc` and `docs:check` pass. No build from live sources has run. No code changed in this attempt.
+**State:** all nine problems of round 1 are answered. Whole suite (2130 pass, 0 fail), `tsc` and `docs:check` pass. No build from live sources has run; the tables come from saved pages.
 
-**Open, none fixed or rebutted.** Last verdicts: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. GPT skipped (Copilot credits).
+**Problems, fixed but not re-checked.** Last verdicts: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. GPT skipped (Copilot credits).
 
-Blocking:
-1. claude: rematches written as their own rows ship as separate battles (790 records); ticket 019 makes them teams of one battle. Emerald Haley is `hoenn-route-104-lass-haley-5` to `-8`. Look at `gather` and `mergeBattles`.
-2. claude: the `trainers` step ignores `built.ids`, so a battle missing from the ID table gets a number nothing records. Fail the build on it.
-3. gemini: `<ref>` text leaks into names (`hoenn-route-109-tuber-gwen-...`). Strip it in `plainText` and `cell`.
-4. gemini: `fill` merges `prize` by field, giving `{amount: 0, currency}` (Snagem Hideout Biden). Compare it whole; enforce in the schema.
+1. claude, blocking: rematch rows and blocks are now teams of one battle (`joinRematches`, `readHeadings`, `Rematch` dividers). Haley is one battle per version group.
+2. claude, blocking: the `trainers` step fails on a battle `trainer-ids.json` lacks.
+3. gemini, blocking: `<ref>` text is stripped (`withoutNotes`).
+4. gemini, blocking: `prize` is compared whole, and the schema enforces the currency.
+5. claude, minor, rebut: a corrected Pokémon fails the build, and its entry is corrected in place (table comment).
+6. claude: numbers count per version group, so Zeke's ID has none.
+7. claude: `role: "partner"` comes from headings.
+8. gemini: the `placed` loop updates `kind` and `page`.
+9. gemini: a shadow without a record is listed.
 
-Minor:
-5. claude: `fingerprint` changes when a species or team is corrected.
-6. claude: Zeke's Black 2 ID is `-2`; ticket 019 shows none.
-7. claude: partners look like opponents, `role` is never set.
-8. gemini: the `placed` loop leaves `kind` and `page` stale.
-9. gemini: `shadow` is not checked against `ShadowPokemon`, which ticket 019 requires.
+**Also changed, found on the way:** version marks on names narrow the games; a team may state `games`; a cell keeps every note; prizes and levels followed by other text are read; Battle Points and Poké Coupons get their currency; a team whose level is noted ships without a prize.
 
-**Then:** regenerate both tables (ID table from empty, unreleased), re-test, round 2 to both seats.
+**Left, in order:** `deslop` on the diff; council round 2 to both seats with the whole work; then resolve the ticket, commit, push, open the pull request.
 
-**Offline check:** scratch `/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-d01479a8-1b92e145fe4dab49/15591b26-0b1a-4641-a9cf-5abc701de105/scratchpad/`: `OUT=<scratch>/code/out bun <scratch>/code/build.ts` (paths point at this worktree), then `python3 -I <scratch>/code/tables.py <scratch>` from the repo root; check the conflicts comment after.
+**Offline check:** `S=/home/aten/.cache/claude-tmp/claude-1000/-home-aten--t3-worktrees-pkdex-t3-6f8b43b3-f128edb558092443/501d73ef-d3b5-4319-90d9-dac7f64c6f80/scratchpad`, then `OUT=$S/code/out bun $S/code/build.ts` (paths point at this worktree) and `python3 -I $S/code/tables.py $S` from the repo root. `$S/code/dup2.ts` lists people who still have several battles.
 
-**Facts:** `docs:check` needs `build:fixtures` and `compile`; then delete `data/` and `dist/` and `git checkout src/generated`. Run `api-report` only on the checked-in `src/generated`.
+**Facts:** `docs:check` needs `build:fixtures` and `compile`; then delete `data/` and `dist/` and `git checkout src/generated` before the suite or `api-report`. After a change to the page reader, refresh the trainer pages of `tests/fixtures/pipeline/bulbapedia.json.gz` (`$S/code/fix.ts`).
 
 **Read first:** this ticket, `scripts/build/trainerBattles.ts`, `scripts/build/trainers.ts`, decision tickets 019 and 039, the report asset.
 
-Decisions: in `assets/022-trainers-bulbapedia-report.md`. Declined: Driftveil Charles -2/-4 and Caitlin -5/-6. User answers: none.
+Decisions: in `assets/022-trainers-bulbapedia-report.md`. Declined: Driftveil Charles -2/-4 and Caitlin -5/-6. User answers: approved two guarded shell commands, both done.

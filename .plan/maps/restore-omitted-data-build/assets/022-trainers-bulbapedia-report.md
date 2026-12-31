@@ -10,12 +10,20 @@ All choices made by the agent (auto mode).
 | A table stating fewer conditions or teams | keep; fold into the fuller battle | Fold |
 | `multi` for two opponents | always; only where a table says Multi Battle | Only where stated |
 | pret values | join here; leave to ticket 023 | Left to 023 |
+| A rematch with its own row or block | own battle; team of the battle it repeats | Team of the battle, where a note, a `Rematch` divider or a heading says so and place, class and name match. "Second battle" stays its own battle, as ticket 019 says for a rival's next fight |
+| A fight that only some games have | own battle; team with `games` | Team with `games` |
+| What an ID number counts | all games; one version group | One version group, so Zeke's ID is the one in ticket 019 |
+| A battle the ID table lacks | number it silently; fail the build | Fail, and name the entry to add |
+| A corrected Pokémon in the ID table | match it loosely; correct the entry by hand | By hand. The build fails and shows the new entry, and a loose match could reuse a number |
+| Prizes with a unit or an item after them | drop; read the number and the unit | Read. Battle Points and Poké Coupons get their currency; items are a listed gap |
+| Partners | leave out; read the heading | `role: "partner"` where a heading says so, without a prize |
+| Shadow Pokémon without a record | fail; list | List in the build report |
 
 ## Audit
 
 First attempt: five rounds, verdict STOPPED. Rounds 2 to 5 each found real bugs, all fixed. The two round 5 fixes are not re-checked. Seats: claude (opus) rounds 2 to 5, gemini rounds 4 and 5, GPT skipped for quota.
 
-Second attempt, round 1: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. Four blocking and five minor problems are open, listed in the ticket.
+Second attempt, round 1: claude (opus) DISAPPROVE 5, gemini DISAPPROVE 7. The four blocking and five minor problems are fixed or answered, and not re-checked yet.
 
 No build from live sources has run. The tables come from an offline run over saved pages.
 
