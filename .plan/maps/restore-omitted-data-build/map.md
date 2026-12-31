@@ -46,6 +46,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Fill encounter holes in older games](./tickets/019-encounter-holes.md): PokeAPI's holes are filled for Omega Ruby, Alpha Sapphire and Generation 7 (X and Y get no rows), Solaceon Ruins, the Backlot and the Brilliant Diamond and Shining Pearl looks ship, and `manifests/` still need a fresh-source build.
 - [Ship restaurant, café and stall food](./tickets/027-eateries.md): five files ship through `dex.eateries`; Bulbapedia wins over Serebii, with differences recorded; nine dish texts are left out, and `manifests/` still need a fresh-source build.
 - [Ship trainer battles from Bulbapedia](./tickets/022-trainers-bulbapedia.md): `dex.trainers` ships battles for 24 version groups with every team by difficulty, rematch or starter; the build fails on an unknown note, an unrecorded conflict, an unnumbered battle or two teams for one fight, and `manifests/` still need a fresh-source build.
+- [Ship shops, prices and items on the ground](./tickets/021-shops-prices-pickups.md): `dex.shops` and `dex.items.pickups` ship 650 shops and 16,533 pickup rows, pret's price wins over a shop table, the package packs to 11.3 MB, and `manifests/` still need a fresh-source build.
+- [Ship battle facility pools](./tickets/024-facility-pools.md): `dex.battleFacilities` ships 15 files from Bulbapedia, checked against pret; one-stat EVs are 254 in Ruby and Emerald, Battle Factory IVs ship, and `manifests/` still need a fresh-source build.
+- [Fill trainer teams from pret and za-textport](./tickets/023-trainers-datamine.md): `dex.trainers` holds pret's Generation 1 to 4 values and the Legends: Z-A teams; 1,176 pret rows match no single team and add nothing, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 
