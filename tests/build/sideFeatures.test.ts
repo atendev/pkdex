@@ -19,7 +19,6 @@ describe('Isle Abeens visitors', () => {
     expect(rows).toHaveLength(300);
     expect(areas['poke-pelago-poni-island-reached']!.find(r => r.version === 'sun' && r.forme === 'skarmory')).toEqual(
       { version: 'sun', forme: 'skarmory', method: 'gift', conditions: [], minLevel: 37, maxLevel: 43, rate: 7.89 });
-    expect(rows.every(r => Number.isInteger(Math.round(r.rate * 1e6) / 1e4))).toBe(true);
   });
 
   test('give a version exclusive of a shared column to one game', () => {

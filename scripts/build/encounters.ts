@@ -8,6 +8,7 @@ import type { Finding } from '../pipeline/report';
 import type { RawGameVersion, RawLocation } from '../pipeline/rawTypes';
 import type { Encounter, FormeEncounter, Game, Location, LocationArea } from '../schema/index.ts';
 import { WILD_LEVEL_FILES } from '../schema/world.ts';
+import { PELAGO_STAGES, type PelagoEncounter } from './sideFeatures.ts';
 
 const Note = z.object({ note: z.string().min(1), cite: z.string().min(1) }).strict();
 const Added = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -17,8 +18,6 @@ const WildLevelFile = z.enum(WILD_LEVEL_FILES);
 const WildPlaces = z.literal(true);
 /** Set on a game whose zone rows are not told by a wild level status, as the Pokéwalker's are. */
 const WildZones = z.literal(true);
-
-import { PELAGO_STAGES, type PelagoEncounter } from './sideFeatures.ts';
 
 /** The curated encounter coverage record (`tables/encounter-coverage.json`, spec 10.3). */
 export const CoverageTableSchema = z.object({
