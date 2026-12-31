@@ -1964,5 +1964,174 @@
     "X_SPECIAL": "x-sp-atk",
     "X_DEFEND": "x-defense"
   },
-  "species": {}
+  "species": {},
+  "towerClasses": {
+    "AROMA_LADY": [
+      "aroma-lady"
+    ],
+    "BEAUTY": [
+      "beauty"
+    ],
+    "BIKER": [
+      "biker"
+    ],
+    "BIRD_KEEPER": [
+      "bird-keeper"
+    ],
+    "BLACK_BELT": [
+      "black-belt"
+    ],
+    "BUG_CATCHER": [
+      "bug-catcher"
+    ],
+    "BURGLAR": [
+      "burglar"
+    ],
+    "CAMPER": [
+      "camper"
+    ],
+    "COLLECTOR": [
+      "collector"
+    ],
+    "COOL_COUPLE": [
+      "cool-couple"
+    ],
+    "COOLTRAINER_F": [
+      "cool-trainer",
+      "cooltrainer"
+    ],
+    "COOLTRAINER_M": [
+      "cool-trainer",
+      "cooltrainer"
+    ],
+    "CRUSH_GIRL": [
+      "crush-girl"
+    ],
+    "CRUSH_KIN": [
+      "crush-kin"
+    ],
+    "CUE_BALL": [
+      "cue-ball"
+    ],
+    "CYCLING_TRIATHLETE_M": [
+      "triathlete"
+    ],
+    "ENGINEER": [
+      "engineer"
+    ],
+    "EXPERT_F": [
+      "expert"
+    ],
+    "EXPERT_M": [
+      "expert"
+    ],
+    "FISHERMAN": [
+      "fisherman"
+    ],
+    "GENTLEMAN": [
+      "gentleman"
+    ],
+    "HEX_MANIAC": [
+      "hex-maniac"
+    ],
+    "HIKER": [
+      "hiker"
+    ],
+    "JUGGLER": [
+      "juggler"
+    ],
+    "KINDLER": [
+      "kindler"
+    ],
+    "LADY": [
+      "lady"
+    ],
+    "LASS": [
+      "lass"
+    ],
+    "NINJA_BOY": [
+      "ninja-boy"
+    ],
+    "PARASOL_LADY": [
+      "parasol-lady"
+    ],
+    "PICNICKER": [
+      "picnicker"
+    ],
+    "PKMN_BREEDER": [
+      "pokemon-breeder"
+    ],
+    "PKMN_BREEDER_F": [
+      "pokemon-breeder"
+    ],
+    "PKMN_BREEDER_M": [
+      "pokemon-breeder"
+    ],
+    "PKMN_RANGER_F": [
+      "pokemon-ranger"
+    ],
+    "PKMN_RANGER_M": [
+      "pokemon-ranger"
+    ],
+    "POKEFAN_F": [
+      "pokefan"
+    ],
+    "POKEFAN_M": [
+      "pokefan"
+    ],
+    "PSYCHIC_F": [
+      "psychic"
+    ],
+    "PSYCHIC_M": [
+      "psychic"
+    ],
+    "RICH_BOY": [
+      "rich-boy"
+    ],
+    "ROCKER": [
+      "rocker"
+    ],
+    "RUIN_MANIAC": [
+      "ruin-maniac"
+    ],
+    "SAILOR": [
+      "sailor"
+    ],
+    "SCIENTIST": [
+      "scientist"
+    ],
+    "SIS_AND_BRO": [
+      "sis-and-bro"
+    ],
+    "SUPER_NERD": [
+      "super-nerd"
+    ],
+    "SWIMMER_F": [
+      "swimmer"
+    ],
+    "SWIMMER_M": [
+      "swimmer"
+    ],
+    "SWIMMING_TRIATHLETE_F": [
+      "triathlete"
+    ],
+    "TUBER": [
+      "tuber"
+    ],
+    "TUBER_F": [
+      "tuber"
+    ],
+    "TUBER_M": [
+      "tuber"
+    ],
+    "TWINS": [
+      "twins"
+    ],
+    "YOUNGSTER": [
+      "youngster"
+    ],
+    "YOUNG_COUPLE": [
+      "young-couple"
+    ]
+  }
 }

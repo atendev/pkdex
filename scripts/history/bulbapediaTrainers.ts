@@ -44,6 +44,12 @@ export interface TrainerBlock {
   caption?: string;
   /** Set for a row under a `Rematch` divider of its table. */
   rematch?: true;
+  /** The floor the divider over a row states, as in `2F`. */
+  floor?: number;
+  /** For a team of a list that one is drawn from: how many Pokémon the trainer brings, by the battle type the page names. */
+  picks?: Partial<Record<'single' | 'double' | 'rotation' | 'triple', number>>;
+  /** For such a team: the name of the Pokémon always sent out first. */
+  leads?: string;
   /** Two for a team block of two people. */
   trainers: TrainerRow[];
 }
@@ -168,6 +174,8 @@ function mon(dex: string, gender: string, level: string, item: string): TrainerM
   if (genders.length > 0) out.gender = genders;
   if (levels.length > 0) out.level = levels;
   if (items.length > 0) out.item = items;
+  // A star beside the level marks a shiny Pokémon in a table row.
+  if (/\{\{shinystar/i.test(level)) out.shiny = true;
   return out;
 }
 
@@ -233,6 +241,27 @@ function partyMon({ named: args }: Template): TrainerMonRow | string {
   return out;
 }
 
+const COUNTS: Readonly<Record<string, number>> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+const BATTLE_TYPES = ['single', 'double', 'rotation', 'triple'] as const;
+
+/**
+ * The sentence over a trainer's World Tournament lists, such as `X uses three of these Pokémon in Single Battles, four in Double and Rotation Battles, and all six in
+ * Triple Battles. He will always lead with his signature Pokémon, {{p|Y}}.`: only its numbers and the Pokémon's name are read.
+ */
+function drawn(wikitext: string): Pick<TrainerBlock, 'picks' | 'leads'> | undefined {
+  const text = plainText(wikitext);
+  const uses = / uses? (one|two|three|four|five|six)\b[^.]*? in [^.]*?Battles?[^.]*\./.exec(text)?.[0];
+  if (!uses) return undefined;
+  const picks: NonNullable<TrainerBlock['picks']> = {};
+  // Each number holds for the battle types named after it.
+  const parts = uses.split(/\b(one|two|three|four|five|six)\b/);
+  for (let i = 1; i < parts.length; i += 2) {
+    for (const type of BATTLE_TYPES) if (new RegExp(type, 'i').test(parts[i + 1]!)) picks[type] = COUNTS[parts[i]!]!;
+  }
+  const leads = /always (?:leads?|sends? out)[^.]*?\{\{p\|([^{}|]+)/i.exec(wikitext)?.[1];
+  return { picks, ...(leads && { leads: key(leads) }) };
+}
+
 /** The trainer of a `Party` head. `suffix` is `2` for the second person of a `Party/2`. */
 function head(args: ReadonlyMap<string, string>, suffix: '' | '2'): TrainerRow {
   return {
@@ -254,7 +283,7 @@ export const TRAINER_PAGE_IDS: readonly string[] = Array.from({ length: Math.cei
 export const TRAINER_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(TRAINER_PAGE_IDS.map((id, i) => [id, {
   title: `Trainer pages ${i + 1}`,
   titles: trainerPages.titles.slice(i * PAGES_PER_ENTRY, (i + 1) * PAGES_PER_ENTRY),
-  version: 2,
+  version: 4,
   extract: () => [],
   extractMembers: (pages: readonly { title: string; wikitext: string }[]): TitledTrainerPage[] => pages.flatMap(page => {
     const read = extractTrainers(page.wikitext);
@@ -288,21 +317,39 @@ export function extractTrainers(wikitext: string): TrainerPage {
     else blocks.push(block);
   };
 
+  // The sentence about a list stands over it, under the same heading or a heading above.
+  const statements = [...wikitext.matchAll(/^.*\buses? (?:one|two|three|four|five|six)\b.*$/gm)].flatMap(line => {
+    const read = drawn(line[0]);
+    return read ? [{ at: line.index, depth: under(line.index).length, path: under(line.index).join('\n'), ...read }] : [];
+  });
+  open.length = 0;
+  next = 0;
+  const statementAt = (at: number, headings: readonly string[]) =>
+    statements.findLast(s => s.at < at && headings.slice(0, s.depth).join('\n') === s.path);
+
   // The table a `Rematch` divider stands in: its rows are rematches up to the next divider with words, or the end of the table.
   let rematch = false;
+  let floor: number | undefined;
   for (const template of templates(wikitext)) {
     const { name, start } = template;
     if (name === 'trainerdiv') {
       const label = plainText(template.positional[1] ?? '');
-      if (label) rematch = label === 'Rematch';
-    } else if (name === 'trainerheader' || name === 'trainerfooter') rematch = false;
+      if (label) {
+        rematch = label === 'Rematch';
+        const number = /^(\d+)F$/.exec(label)?.[1];
+        floor = number ? Number(number) : undefined;
+      }
+    } else if (name === 'trainerheader' || name === 'trainerfooter') {
+      rematch = false;
+      floor = undefined;
+    }
     else if (name.startsWith('trainerentry')) {
       const rows = name === 'trainerentry/master' ? masterEntry(template) : entry(template);
       const game = key(template.named.get('game') ?? '');
       if (typeof rows === 'string') skip(rows);
       else {
         const headings = under(start);
-        for (const row of rows) blocks.push({ kind: 'row', headings, ...(game && { game }), ...(rematch && { rematch: true as const }), trainers: [row] });
+        for (const row of rows) blocks.push({ kind: 'row', headings, ...(game && { game }), ...(rematch && { rematch: true as const }), ...(floor !== undefined && { floor }), trainers: [row] });
       }
     } else if (name === 'party' || name === 'party/2' || name === 'party/single') {
       close();
@@ -315,6 +362,10 @@ export function extractTrainers(wikitext: string): TrainerPage {
       if (game) block.game = game;
       if (location) block.location = location;
       if (caption) block.caption = caption;
+      if (location === 'Pokémon World Tournament') {
+        const statement = statementAt(start, block.headings);
+        if (statement) Object.assign(block, { picks: statement.picks, ...(statement.leads && { leads: statement.leads }) });
+      }
       party = { block, second: false };
     } else if (name === 'party/2/div') {
       if (party) party.second = true;

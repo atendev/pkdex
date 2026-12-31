@@ -35,7 +35,7 @@ const uncommented = (text: string): string => text.replace(/\/\*[\s\S]*?\*\/|\/\
 
 /** The body of the braced initializer of the array `name`. */
 function arrayBody(text: string, name: string, where: string): string {
-  const start = new RegExp(`\\b${name}\\s*\\[[^\\]]*\\]\\s*=\\s*\\{`).exec(text) ?? fail(where, `no array ${name}`);
+  const start = new RegExp(`\\b${name}\\s*(?:\\[[^\\]]*\\]\\s*)+=\\s*\\{`).exec(text) ?? fail(where, `no array ${name}`);
   let depth = 1;
   let i = start.index + start[0].length;
   const from = i;
@@ -135,6 +135,23 @@ export function emeraldPyramid(text: string): { round: number; open: boolean; se
       })),
     };
   });
+}
+
+/** The Battle Pyramid's item tables, with the chances of each floor and of Pickup worked out from the game's running totals. */
+export function emeraldPyramidItems(source: string): { level50: string[][]; open: string[][]; floors: number[][]; pickup: number[] } {
+  const text = uncommented(source);
+  const body = (name: string) => arrayBody(text, name, `pokeemerald ${name}`);
+  const rounds = (name: string) => [...body(name).matchAll(/\{(\s*ITEM_[^{}]*)\}/g)].map(row => [...row[1]!.matchAll(/ITEM_(\w+)/g)].map(m => m[1]!.toLowerCase()));
+  const share = (totals: readonly number[]) => totals.map((total, i) => total - (totals[i - 1] ?? 0));
+  const floors: number[][] = [];
+  for (const [, total, slot] of body('sPickupItemSlots').matchAll(/\{\s*(\d+),\s*(\d+)\s*\}/g)) {
+    if (slot === '0') floors.push([]);
+    floors.at(-1)![Number(slot)] = Number(total);
+  }
+  // The last floor entry of a slot the floor never gives is left out, so its total is the one before.
+  const whole = floors.map(floor => share(Array.from({ length: 10 }, (_, i) => floor.slice(0, i + 1).findLast(n => n !== undefined) ?? 0)));
+  const pickup = share([...body('sPickupPercentages').matchAll(/\d+/g)].map(Number));
+  return { level50: rounds('sPickupItemsLvl50'), open: rounds('sPickupItemsLvlOpen'), floors: whole, pickup };
 }
 
 /** The Battle Pike's wild Pokémon. `list` is the number of the array, from 1 to 4, one for each step of the streak. */

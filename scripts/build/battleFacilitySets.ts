@@ -66,7 +66,7 @@ const joinKey = (set: Pick<FacilitySet, 'forme' | 'moves'>) => `${set.forme} ${s
 const SPREAD: readonly (keyof FacilitySet)[] = ['nature', 'unusedNature', 'evs', 'ability'];
 
 /** Two pages of one facility may write 252, 254 or 255 for the same EVs, with the stats in any order. */
-const compared = (value: unknown) => JSON.stringify(value, (_, v: unknown) => {
+export const compared = (value: unknown) => JSON.stringify(value, (_, v: unknown) => {
   if (v === 255 || v === 254) return 252;
   return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v;
 });

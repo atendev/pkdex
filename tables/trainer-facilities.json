@@ -1,7 +1,17 @@
 {
   "comment": "Bulbapedia pages, and places a team block names, that are a fixed facility or tournament, to the facility slug. `games` and `places` give what such a page does not state itself.",
   "games": {
-    "Mauville Food Court": ["omega-ruby", "alpha-sapphire"]
+    "Mauville Food Court": [
+      "omega-ruby",
+      "alpha-sapphire"
+    ],
+    "Trainer Hill": [
+      "emerald"
+    ],
+    "Trainer Tower": [
+      "firered",
+      "leafgreen"
+    ]
   },
   "places": {
     "Battle Buffet": "hauoli-city-shopping-district",
@@ -24,6 +34,7 @@
     "Battle Tree": "battle-tree",
     "Mauville Food Court": "mauville-food-court",
     "Pokémon World Tournament": "pokemon-world-tournament",
-    "Trainer Tower": "trainer-tower"
+    "Trainer Tower": "trainer-tower",
+    "Trainer Hill": "trainer-hill"
   }
 }

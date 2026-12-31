@@ -11,7 +11,11 @@ export const TrainerConditionSchema = z.object({
   time: z.enum(['morning', 'day', 'evening', 'night']).optional(),
   before: Id.optional(),
   after: Id.optional(),
+  eReaderCards: count.optional(),
 }).strict();
+
+const course = z.enum(['normal', 'variety', 'unique', 'expert', 'single', 'double', 'knockout', 'mixed']);
+const oneOrSeveral = <T extends z.ZodType>(one: T) => z.union([one, z.array(one).min(2)]);
 
 export const TrainerTeamConditionSchema = z.object({
   starter: Id.optional(),
@@ -25,6 +29,9 @@ export const TrainerTeamConditionSchema = z.object({
   round: count.optional(),
   rank: Id.optional(),
   strong: flag.optional(),
+  course: oneOrSeveral(course).optional(),
+  tournament: oneOrSeveral(Id).optional(),
+  floors: z.object({ min: count, max: count }).strict().optional(),
 }).strict();
 
 const pokemon = z.object({
@@ -46,12 +53,16 @@ const pokemon = z.object({
   shadow: flag.optional(),
   shiny: flag.optional(),
   alpha: flag.optional(),
+  nature: Id.optional(),
+  friendship: z.number().int().nonnegative().max(255).optional(),
 }).strict();
 
 const team = z.object({
   when: TrainerTeamConditionSchema.optional(),
   games: z.array(Id).min(1).optional(),
   battleType: z.enum(['single', 'double', 'triple', 'rotation', 'sky', 'inverse']).optional(),
+  picks: z.union([count, z.object({ single: count.optional(), double: count.optional(), rotation: count.optional(), triple: count.optional() }).strict()]).optional(),
+  leads: Id.optional(),
   prize: z.object({
     amount: z.number().int().nonnegative(),
     currency: z.enum(['pokedollar', 'coin', 'battle-point', 'watt', 'league-point', 'blueberry-point', 'colorful-screw', 'victory-point', 'poke-coupon']).optional(),
@@ -75,6 +86,7 @@ export const TrainerBattleSchema = z.object({
   multi: flag.optional(),
   unused: flag.optional(),
   condition: TrainerConditionSchema.optional(),
+  edition: z.enum(['japan', 'international']).optional(),
   trainers: z.array(z.object({ class: Id.optional(), name: text.optional(), role: z.literal('partner').optional(), teams: z.array(team).min(1) }).strict()).min(1),
 }).strict();
 

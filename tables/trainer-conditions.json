@@ -426,5 +426,110 @@
   "without Shadow Pokémon": {
    "after": "snagging-the-shadow-pokemon"
   }
+ },
+ "pages": {
+  "Trainer Hill": {
+   "Normal Mode": {
+    "course": "normal"
+   },
+   "Variety Mode": {
+    "course": "variety"
+   },
+   "Unique Mode": {
+    "course": "unique"
+   },
+   "Expert Mode": {
+    "course": "expert"
+   }
+  },
+  "Trainer Tower": {
+   "Single Mode": {
+    "course": "single"
+   },
+   "Double Mode": {
+    "course": "double"
+   },
+   "Knockout Mode": {
+    "course": "knockout"
+   },
+   "Mixed Mode": {
+    "course": "mixed"
+   }
+  },
+  "Driftveil Tournament": {
+   "Subsequent visits": {
+    "rematch": 1,
+    "onwards": true
+   }
+  }
+ },
+ "tournaments": {
+  "Driftveil/Mix Tournament": [
+   "driftveil",
+   "mix"
+  ],
+  "Type Expert/World Leaders Tournament": [
+   "type-expert",
+   "world-leaders"
+  ],
+  "Type Expert/World Leaders/Mix Master Tou": [
+   "type-expert",
+   "world-leaders",
+   "mix-master"
+  ],
+  "Driftveil Tournament": [
+   "driftveil"
+  ],
+  "Mix Tournament": [
+   "mix"
+  ],
+  "Champions Tournament": [
+   "champions"
+  ],
+  "Type Expert Tournament": [
+   "type-expert"
+  ],
+  "World Leaders Tournament": [
+   "world-leaders"
+  ],
+  "Mix Master Tournament": [
+   "mix-master"
+  ],
+  "Unova Leaders Tournament": [
+   "unova-leaders"
+  ],
+  "Kanto Leaders Tournament": [
+   "kanto-leaders"
+  ],
+  "Johto Leaders Tournament": [
+   "johto-leaders"
+  ],
+  "Hoenn Leaders Tournament": [
+   "hoenn-leaders"
+  ],
+  "Sinnoh Leaders Tournament": [
+   "sinnoh-leaders"
+  ],
+  "Challenge the Champion Lance!": [
+   "challenge-the-champion-lance"
+  ],
+  "Gathered! Gym Leader!": [
+   "gathered-gym-leader"
+  ],
+  "Gathered!Gym Leader!": [
+   "gathered-gym-leader"
+  ],
+  "The Battle Between Legendary Pokémon": [
+   "battle-between-legendary-pokemon"
+  ],
+  "The Legendary Rotation Battle!": [
+   "legendary-rotation-battle"
+  ],
+  "You Challenge the Unova League Too!": [
+   "you-challenge-the-unova-league-too"
+  ],
+  "2012 Japan Representative Challenge": [
+   "japan-representative-challenge-2012"
+  ]
  }
 }

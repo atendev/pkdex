@@ -3,12 +3,12 @@
  * pret checks them where it has the same pool, and supplies the Verdanturf and Fallarbor Battle Tent sets.
  */
 
-import type { BattleFacility, BattleFacilityIndexRow, FacilityCondition, FacilityIvs, FacilityPool, FacilitySet, FacilityTeam, FacilityTrainer } from '../../src/records';
+import type { BattleFacility, BattleFacilityIndexRow, BattlePyramidItems, FacilityCondition, FacilityIvs, FacilityPool, FacilitySet, FacilityTeam, FacilityTrainer } from '../../src/records';
 import type { FacilityListRow, FacilityTable, FacilityTableRow } from '../history/bulbapediaFacilityLists';
 import type { FacilityPage } from '../history/bulbapediaFacilityPages';
 import type { PretSet, PretTrainer } from '../history/pretFacilities';
 import type { PretFacilityData } from '../history/pretFacilitiesSource';
-import { checkAgainstPret, EV_SHARE, joiner, keySets, PRET_STATS, setFromRow, trainerPools, type EvShare, type FacilityNames, type ListReading, type TrainerList } from './battleFacilitySets';
+import { checkAgainstPret, compared, EV_SHARE, joiner, keySets, PRET_STATS, setFromRow, trainerPools, type EvShare, type FacilityNames, type ListReading, type TrainerList } from './battleFacilitySets';
 import { cellClass, trainerLists, type ClassPage } from './battleFacilityTrainers';
 import { idOf } from './trainers';
 import type { TrainerContext } from './trainerBattles';
@@ -22,6 +22,9 @@ export interface FacilityFileTable {
   }>;
   corrections: { page: string; dex: string; from: string; to: string }[];
   tentClasses?: Record<string, string>;
+  /** What the Galar Battle Tower page says in prose about Leon, one rank for each tier's last battle, and about its rental teams. */
+  leon: { ranks: number[]; picks: Record<string, number>; always: string; dynamaxes: string };
+  rentalDynamaxLevel: number;
   conflicts: string[];
 }
 
@@ -40,7 +43,7 @@ export interface FacilityBuild {
 }
 
 type Keyed = [key: string, set: FacilitySet];
-type Body = Pick<BattleFacility, 'sets' | 'pools'> & Partial<Pick<BattleFacility, 'ivs' | 'apprentices' | 'apprenticeMoves'>>;
+type Body = Pick<BattleFacility, 'sets' | 'pools'> & Partial<Pick<BattleFacility, 'ivs' | 'apprentices' | 'apprenticeMoves' | 'pyramidItems'>>;
 
 /** pret's constants that name a species in a way no ID does. */
 const PRET_SPECIES: Readonly<Record<string, string>> = { nidoran_f: 'nidoran-f', nidoran_m: 'nidoran-m' };
@@ -212,8 +215,26 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     }));
     return {
       sets: { ...sets, ...wild.sets }, pools: [...pools, ...wild.pools], apprentices, ivs: factoryIvs(pret.emerald.factoryIvs),
+      pyramidItems: pyramidItems(),
       apprenticeMoves: pret.emerald.apprenticeMoves.map(move => need(names.move(move), 'apprentice', `may ask about ${move}`)),
     };
+  };
+
+  /** The Pyramid's item tables, which pret checks cell by cell. */
+  const pyramidItems = (): BattlePyramidItems => {
+    const title = 'Battle Pyramid';
+    const theirs = pret.emerald.pyramidItems;
+    const read = need(page(title).pyramidItems, title, 'has no item table');
+    const item = (name: string) => need(names.item(name), title, `lists the unknown item ${name}`);
+    const rounds = read.rounds.map(round => round.map(item));
+    const same = (a: unknown, b: unknown, what: string) => { if (JSON.stringify(a) !== JSON.stringify(b)) fail(title, `differs from pret in ${what}`); };
+    rounds.forEach((round, i) => same(round, rounds[i % theirs.level50.length], `the repeat of round ${i + 1}`));
+    const own = rounds.slice(0, theirs.level50.length);
+    for (const list of [theirs.level50, theirs.open]) same(own, list.map(round => round.map(item)), 'the items');
+    same(read.floors, theirs.floors, 'the floor chances');
+    same(read.pickup, theirs.pickup, 'the Pickup chances');
+    for (const chances of [...read.floors, read.pickup]) if (chances.reduce((a, b) => a + b, 0) !== 100) fail(title, 'has chances that do not total 100');
+    return { rounds: own as BattlePyramidItems['rounds'], floorChances: read.floors, pickupChances: read.pickup, roundsAfterLast: { floor: 'wrap', pickup: 'last' } };
   };
 
   const formeId = (dex: string, where: string) => {
@@ -397,6 +418,55 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
     return { sets: record(keyed), pools };
   };
 
+  /** Each tier's roster is a pool of its own: Leon is one known opponent, but his sets are those of the whole Tower. */
+  const leonPools = (keyed: readonly Keyed[]): FacilityPool[] => {
+    const title = 'Battle Tower (Galar)';
+    const join = joiner(keyed);
+    const sets = new Map(keyed);
+    const tiers = [...Map.groupBy(rowsOf(title), row => row.under.at(-1)!)];
+    const { ranks, picks, always, dynamaxes } = table.leon;
+    if (tiers.length !== ranks.length) fail(title, `has ${tiers.length} rosters for Leon`);
+    return tiers.map(([tier, rows], i) => {
+      const own = rows.map(row => {
+        const theirs = setFromRow(row, names, { where: title });
+        // The join leaves out nature and EVs, which may differ from tier to tier. The list writes a Pokémon that Gigantamaxes under that forme, and Leon's page under its species.
+        const wanted = { forme: theirs.forme, moves: theirs.moves, heldItem: theirs.heldItem };
+        const key = need(join(wanted) ?? (theirs.forme === always ? join({ ...wanted, forme: dynamaxes as FacilitySet['forme'] }) : undefined), `${title} ${tier} ${row.name}`, 'is no set of the Tower');
+        const ours = sets.get(key)!;
+        for (const field of ['evs', 'nature', 'heldItem'] as const) {
+          if (compared(ours[field]) === compared(theirs[field])) continue;
+          const conflict = `leon ${tier}: ${field} of ${key}`;
+          if (!recorded(conflict)) fail(conflict, 'is an unrecorded conflict');
+        }
+        return key;
+      });
+      const brought = need(own.find(key => [always, dynamaxes].includes(sets.get(key)!.forme)), `${title} ${tier}`, `has no ${always}`);
+      // The last tier's rank never advances, and Leon comes back every tenth win.
+      const last = i === ranks.length - 1;
+      return {
+        trainers: [{ class: classOf('Pokémon Trainer'), name: 'Leon', ranks: { min: ranks[i]!, max: ranks[i]! }, battles: [last ? { every: 10 } : { last: 'only' as const }], dynamaxes: [dynamaxes] }],
+        picks, always: [brought], sets: own,
+      };
+    });
+  };
+
+  const rentals = (): { sets: Record<string, FacilitySet>; pool: FacilityPool } => {
+    const title = 'Battle Tower (Galar)';
+    const sets: Record<string, FacilitySet> = {};
+    const teams = [...Map.groupBy(page(title).blocks.filter(row => row.under.includes('Rental teams')), row => row.under.at(-1)!)].map(([name, rows]) => ({
+      name,
+      sets: rows.map(row => {
+        const set = setFromRow(row, names, { where: title });
+        const gender = row.gender === 'male' ? 'M' as const : row.gender === 'female' ? 'F' as const : undefined;
+        const key = `${set.forme}-rental-${Object.values(sets).filter(s => s.forme === set.forme).length + 1}`;
+        sets[key] = { ...set, ...(gender && { gender }), dynamaxLevel: table.rentalDynamaxLevel };
+        return key;
+      }),
+    }));
+    if (teams.length === 0) fail(title, 'lists no rental team');
+    return { sets, pool: { rental: true, teams } };
+  };
+
   const swordShield = (): Body => {
     const keyed = keySets(setsOf([`${L}Tower Pokémon in Pokémon Sword and Shield`]));
     const base = `${L}Tower Trainers in Pokémon Sword and Shield`;
@@ -412,7 +482,8 @@ export function buildBattleFacilities({ pages, pret, names, table }: FacilityBui
       return { trainer: { ...trainer, ranks: { min: rank('Min Rank'), max: rank('Max Rank') }, ...(dynamaxes.length > 0 && { dynamaxes }) }, sets };
     })));
     findings.push(`sword-shield: no page lists the sets of ${missing.length} trainers: ${missing.join(', ')}`);
-    return { sets: record(keyed), pools };
+    const rented = rentals();
+    return { sets: { ...record(keyed), ...rented.sets }, pools: [...pools, ...leonPools(keyed), rented.pool] };
   };
 
   const restricted = (): Body => {

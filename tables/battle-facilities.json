@@ -84,7 +84,12 @@
     "eternal-battle-reverie": {"usedBy": [{"facility": "eternal-battle-reverie", "games": ["legends-arceus"]}], "coverage": "present"}
   },
   "corrections": [{"page": "List of Battle Frontier Pokémon in Generation III", "dex": "130", "from": "Frustration", "to": "Return"}],
+  "leon": { "ranks": [3, 6, 9, 10, 11], "picks": { "single": 3, "double": 4 }, "always": "charizard", "dynamaxes": "charizard-gmax" },
+  "rentalDynamaxLevel": 10,
   "conflicts": [
+    "leon Master Ball Tier: evs of seismitoad-1",
+    "leon Poké Ball Tier: evs of mr-rime-1",
+    "leon Poké Ball Tier: evs of seismitoad-1",
     "diamond-pearl trainer 19: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
     "diamond-pearl trainer 20: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",
     "diamond-pearl trainer 21: page only chatot-1 dunsparce-1 castform-1; pret only luxio-1 kadabra-1 machoke-1",

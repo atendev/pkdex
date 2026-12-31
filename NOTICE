@@ -170,6 +170,10 @@ LICENSE-DATA:
   Bulbapedia pages listed in tables/facility-pages.json, and sets, trainer lists
   and wild Pokémon from pret's tables (tables/battle-facilities.json records
   where the two differ).
+
+  The Trainer Hill and Trainer Tower teams under trainers/ take moves, held
+  items, IVs, EVs, natures, abilities and friendship from the tower tables of
+  pokeemerald and pokefirered. No name, nickname or speech is taken.
 - Trainer teams of Generations 1 to 4 (used items, AI flags, the double battle
   flag, IVs or DVs, held items, levels and moves), read from the trainer tables
   of the pret disassemblies pokered, pokeyellow, pokegold, pokecrystal,

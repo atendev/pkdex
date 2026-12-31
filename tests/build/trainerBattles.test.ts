@@ -4,6 +4,7 @@ import type { TrainerBlock } from '../../scripts/history/bulbapediaTrainers';
 
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 const context: TrainerContext = {
+  appearance: () => undefined,
   notes: { notes: {}, ignored: [], unstated: ['Autumn only'], headings: {} },
   forme: dex => (dex === '624' ? 'pawniard' : undefined),
   item: slug, move: slug, ability: slug, type: slug,
@@ -16,6 +17,7 @@ const context: TrainerContext = {
 
 const noPret = { data: {} as never, table: { classes: {}, moves: {}, items: {}, species: {} }, numberOf: () => 0, species: {}, moves: new Set<string>(), items: new Set<string>() };
 const noZa = { data: { rows: [] } as never, forme: () => '', move: () => '', item: () => '', suffixes: {}, partner: 'multi' };
+const noTowers = { trainers: [], classes: {}, names: { moves: {}, items: {}, species: {} }, forme: () => ({ num: 0, abilities: [] }), species: {}, moves: new Set<string>(), items: new Set<string>(), recorded: () => false };
 const difficulty = (easy: number, challenge: number) => `${easy} in Easy Mode, ${challenge} in Challenge Mode`;
 const zeke: TrainerBlock = {
   kind: 'row', headings: ['Trainers'], game: 'B2W2',
@@ -218,7 +220,7 @@ describe('the trainer files', () => {
   test('are written per version group, and every block that is no battle is listed', () => {
     const { files, classes, ids, leftovers } = buildTrainers({
       pages: [{ title: 'Unova Route 9', blocks: [zeke, { ...zeke, game: undefined }], skipped: { 'team without Pokémon': 2 } }],
-      context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, versionGroup: () => 'black-2-white-2',
+      context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, towers: noTowers, versionGroup: () => 'black-2-white-2',
     });
     expect(files.map(([path]) => path)).toEqual(['trainers/black-2-white-2/index.json', 'trainers/black-2-white-2/1.json', 'trainers/classes.json']);
     expect(classes).toEqual({ biker: 'Biker' });
@@ -290,7 +292,7 @@ test('two teams that hold for one rematch fail the build', () => {
   const row = (note: string, level: string): TrainerBlock => ({ ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [], notes: [note], mons: [{ dex: '624', level: [{ v: level }] }] }] });
   const build = (...blocks: TrainerBlock[]) => () => buildTrainers({
     pages: [{ title: 'Unova Route 9', blocks: [{ ...zeke, trainers: [{ ...zeke.trainers[0]!, prize: [], mons: [{ dex: '624', level: [{ v: '20' }] }] }] }, ...blocks], skipped: {} }],
-    context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, versionGroup: () => 'black-2-white-2',
+    context, ids: {}, recorded: () => false, isShadow: () => true, pret: noPret, za: noZa, towers: noTowers, versionGroup: () => 'black-2-white-2',
   });
   expect(build(row('Second rematch onwards', '30'), row('Third rematch', '40'))).toThrow('teams that no condition tells apart');
   expect(build(row('Second rematch', '30'), row('Third rematch onwards', '40'))).not.toThrow();
@@ -298,9 +300,43 @@ test('two teams that hold for one rematch fail the build', () => {
 
 test('a battle the ID table lacks and a Shadow Pokémon without a record are reported', () => {
   const page = { title: 'Unova Route 9', blocks: [{ ...zeke, trainers: [{ ...zeke.trainers[0]!, mons: [{ dex: '624', shadow: true as const }] }] }], skipped: {} };
-  const input = { pages: [page], context, recorded: () => false, isShadow: () => false, pret: noPret, za: noZa, versionGroup: () => 'black-2-white-2' };
+  const input = { pages: [page], context, recorded: () => false, isShadow: () => false, pret: noPret, za: noZa, towers: noTowers, versionGroup: () => 'black-2-white-2' };
   const first = buildTrainers({ ...input, ids: {} });
   expect(first.unnumbered).toHaveLength(1);
   expect(first.leftovers).toEqual([{ page: 'Unova Route 9', reason: 'Shadow Pokémon without a record: pawniard', count: 1 }]);
   expect(buildTrainers({ ...input, ids: first.ids }).unnumbered).toEqual([]);
+});
+
+describe('a fixed facility list', () => {
+  const hill: TrainerBlock = {
+    kind: 'row', headings: ['Japanese versions', 'Replacement Trainers'], game: 'E', floor: 3,
+    trainers: [{ class: 'School Kid', name: 'Meiko', prize: [], mons: [{ dex: '624' }] }],
+  };
+  const read = (block: TrainerBlock, over: Partial<TrainerContext> = {}) => {
+    const result = blockToBattle(block, 'Trainer Hill', { ...context, facility: () => 'trainer-hill', ...over });
+    if (!('battle' in result)) throw new Error(result.reason);
+    return result.battle;
+  };
+
+  test('is a trainer battle of its edition, with the e-Reader cards a replacement needs', () => {
+    const battle = read(hill);
+    expect(battle).toMatchObject({ facility: 'trainer-hill', edition: 'japan', condition: { eReaderCards: 5 } });
+    expect(battle.trainers[0]!.teams[0]!.when).toEqual({ floors: { min: 3, max: 3 } });
+  });
+
+  test("an e-Reader card's list is not the list the facility holds", () => {
+    const card = blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, facility: () => 'trainer-hill' });
+    expect(card).toHaveProperty('battle');
+    expect(card).not.toHaveProperty('battle.facility');
+    expect(blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, facility: () => 'trainer-tower' })).toHaveProperty('battle.facility', 'trainer-tower');
+  });
+
+  test('a list one of a tournament opponent draws from states how many are brought and who leads', () => {
+    const block: TrainerBlock = {
+      kind: 'party', headings: ['Driftveil Tournament'], location: 'Pokémon World Tournament', game: 'B2W2', picks: { single: 3, double: 4 }, leads: 'Pawniard',
+      trainers: [{ class: 'Leader', name: 'Cheren', prize: [], mons: [{ dex: '624' }] }],
+    };
+    const battle = read(block, { notes: { notes: {}, ignored: [], unstated: [], headings: {}, tournaments: { 'Driftveil Tournament': ['driftveil'] } } });
+    expect(battle.trainers[0]!.teams[0]).toMatchObject({ when: { tournament: 'driftveil' }, picks: { single: 3, double: 4 }, leads: 'pawniard' });
+  });
 });
