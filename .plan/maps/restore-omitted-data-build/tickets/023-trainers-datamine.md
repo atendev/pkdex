@@ -2,6 +2,8 @@
 type: task
 blocked_by: [022-trainers-bulbapedia]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-31T04:42:38Z
 ---
 
 # Fill trainer teams from pret and za-textport

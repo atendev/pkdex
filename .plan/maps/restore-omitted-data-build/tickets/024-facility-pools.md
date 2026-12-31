@@ -2,6 +2,8 @@
 type: task
 blocked_by: [002-loading-and-limits, 007-missing-items, 022-trainers-bulbapedia]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-31T04:42:38Z
 ---
 
 # Ship battle facility pools

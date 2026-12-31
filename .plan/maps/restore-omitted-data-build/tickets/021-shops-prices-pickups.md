@@ -2,6 +2,8 @@
 type: task
 blocked_by: [002-loading-and-limits, 007-missing-items, 017-one-time-pokemon, 018-wild-places, 019-encounter-holes, 020-raids-outbreaks]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-31T04:42:38Z
 ---
 
 # Ship shops, prices and items on the ground
