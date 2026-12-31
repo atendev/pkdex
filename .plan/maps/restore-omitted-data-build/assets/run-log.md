@@ -23,3 +23,6 @@
 | 018 Wild places and Pokéwalker | task | claude-sonnet-5-6, then claude-opus-5-6 | medium | default; opus after one stop | 2 | 1 stop (Bulbapedia 503), 3 handoffs | 33.4M | $16.43 |
 | 020 Raids and outbreaks | task | claude-sonnet-5-6 | medium | default | 3 | 1 handoff | 19.0M | $5.65 |
 | 026 Cooking data | task | claude-sonnet-5-6 | medium | default | 2 | 2 handoffs | 34.9M | $8.90 |
+| 019 Encounter holes | task | claude-sonnet-5-6 | medium | default | 3 | 1 handoff | 17.8M | $6.59 |
+| 022 Trainer battles | task | claude-sonnet-5-6, then claude-opus-5-6 | medium | default; opus after one stop | 5, then 3 | 1 stop, 5 handoffs, owner approved two extra threads | 57.2M | $24.31 |
+| 027 Eateries | task | claude-sonnet-5-6 | medium | default | 2 | 1 handoff | 19.1M | $5.81 |
