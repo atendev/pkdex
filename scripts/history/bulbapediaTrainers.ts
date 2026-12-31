@@ -30,7 +30,6 @@ export interface TrainerRow {
   name: string;
   /** Tooltip notes on the name, such as a rematch number. */
   notes?: string[];
-  role?: string;
   prize: Value[];
   mons: TrainerMonRow[];
 }

@@ -686,4 +686,3 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - A value noted for a condition that a team does not have is left off that team.
 - Where two tables of one battle disagree, the page named for the trainer ships, else a team block, else the first table (`tables/trainer-conflicts.json`).
 - Stadium, Stadium 2 and Battle Revolution teams, random facility pools and trainer dialogue do not ship.
-

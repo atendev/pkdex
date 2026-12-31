@@ -564,4 +564,3 @@ Numbers for Poffins, Pokéblocks, Poké Puffs, Aprijuice and Poké Beans come fr
 ## Update 2026-12-30: trainer battles
 
 [Ticket 019 of the decision map](../../.plan/maps/restore-omitted-data/tickets/019-trainer-records.md) decides what ships. The trainer tables and team blocks of the Bulbapedia pages listed in `tables/trainer-pages.json` give class and character names, numbers and join keys, through the MediaWiki API. No page text is kept.
-

@@ -313,11 +313,9 @@ function fill(into: object, from: object, field: string, differ: Set<string>): v
     if (kept === undefined) target[name] = value;
     else if (name === 'moves') {
       if (!sameMoves(kept, value)) differ.add(name);
-    }
-    else if (name === 'prize') {
+    } else if (name === 'prize') {
       if (JSON.stringify(kept) !== JSON.stringify(value)) differ.add(name);
-    }
-    else if (typeof value === 'object' && value !== null) fill(kept as object, value, /^\d+$/.test(name) ? field : name, differ);
+    } else if (typeof value === 'object' && value !== null) fill(kept as object, value, /^\d+$/.test(name) ? field : name, differ);
     else if (kept !== value) differ.add(/^\d+$/.test(name) ? field : name);
   }
 }
@@ -586,7 +584,6 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
   const byNumber = new Map(Object.values(species).map(s => [String(s.num), s] as const));
   const byPlace = new Map(Object.keys(locations).map(id => [bare(id), id] as const));
   const byName = new Map(Object.entries(locations).map(([id, l]) => [bare(l.name), id] as const));
-  // A table writes a name as its game did, so spaces, hyphens and case do not count. An older name is read through the alias list.
   const known = (ids: ReadonlySet<string>, older: Readonly<Record<string, string>> = {}) => {
     const by = new Map([...Object.entries(older).map(([from, to]) => [bare(from), to] as const), ...[...ids].map(id => [bare(id), id] as const)]);
     return (name: string) => by.get(bare(name));
