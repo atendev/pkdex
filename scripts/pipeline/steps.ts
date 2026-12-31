@@ -1405,7 +1405,7 @@ function attach<R, K extends string, V>(records: Record<string, R>, key: K, valu
 }
 
 /** The prices no other source gives, by version group and item id: the shops', then the Legends: Arceus item pages' and Hyper Berry pages'. */
-function priceFills(...fills: PriceSources['fills'][]): PriceSources['fills'] {
+export function priceFills(...fills: PriceSources['fills'][]): PriceSources['fills'] {
   const out: Record<string, Record<string, PriceSources['fills'][string][string]>> = {};
   for (const fill of fills) {
     for (const [group, prices] of Object.entries(fill)) {

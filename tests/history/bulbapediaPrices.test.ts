@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { extractMaterialPrice, MATERIAL_PAGE_TITLES, materialPrices, PRICE_PAGE_TITLES } from '../../scripts/history/bulbapediaPrices';
+import { priceFills } from '../../scripts/pipeline/steps';
 import { bulbapediaOf } from './bulbapediaOf';
 
 const row = (game: string, buy: string, sell: string) => `{{ItemPrice|{{${game}}}|${buy}|${sell}}}`;
@@ -34,6 +35,10 @@ describe('Legends: Arceus drop material prices (ticket 159)', () => {
     const data = (wood: object) => bulbapediaOf({ ...extracts, 'price-wood': wood });
     expect(materialPrices(data({ buy: 40, sell: 10 }))['legends-arceus']!.wood).toEqual({ buy: 40, sell: 10 });
     expect(() => materialPrices(data({ buy: 50, sell: 10 }))).toThrow('wood: buy 50 is not 4 times sell 10');
+  });
+
+  test('a page that gives only a sell price keeps the buy price of a shop', () => {
+    expect(priceFills({ 'legends-arceus': { remedy: { buy: 300 } } }, { 'legends-arceus': { remedy: { sell: 75 } } })).toEqual({ 'legends-arceus': { remedy: { buy: 300, sell: 75 } } });
   });
 
   test('there is a page for every drop material', () => {
