@@ -2,6 +2,8 @@
 type: task
 blocked_by: [016-stat-battle-rules, 018-wild-places, 026-cooking]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2026-12-31T08:31:00Z
 ---
 
 # Ship Poké Pelago and Pokémon Refresh data
