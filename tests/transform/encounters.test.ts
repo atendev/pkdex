@@ -34,10 +34,11 @@ const coverage: CoverageTable = {
 };
 const heldTable = HeldItemCoverageTableSchema.parse(JSON.parse(readFileSync('tables/held-item-coverage.json', 'utf8')));
 const heldItemCoverage = Object.fromEntries(heldTable.games.map(g => [g.game, { status: g.status, ...(g.notes ? { notes: g.notes } : {}) }]));
+const trainerCoverage = JSON.parse(readFileSync('tables/trainer-coverage.json', 'utf8'));
 const formeIds = new Set(rawLocations.flatMap(l => l.locationareas.flatMap(a => a.encounters.map(e => e.pokemon.name))));
 
 const build = (over: { coverage?: CoverageTable; rawLocations?: RawLocation[]; wildLevelCounts?: Record<string, number>; wildPlaceCounts?: Record<string, number> } = {}) =>
-  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage, heldItemCoverage, wildLevelCounts: over.wildLevelCounts ?? wildLevelCounts, wildPlaceCounts: over.wildPlaceCounts ?? wildPlaceCounts, wildZoneCounts });
+  buildEncounters({ rawLocations: over.rawLocations ?? rawLocations, rawGames, formeIds, crosswalk: cw, coverage: over.coverage ?? coverage, heldItemCoverage, trainerCoverage, wildLevelCounts: over.wildLevelCounts ?? wildLevelCounts, wildPlaceCounts: over.wildPlaceCounts ?? wildPlaceCounts, wildZoneCounts });
 const build_ = (extraEncounters: NonNullable<Parameters<typeof buildEncounters>[0]['extraEncounters']>) =>
   buildEncounters({ rawLocations, rawGames, formeIds, crosswalk: cw, coverage, heldItemCoverage, wildLevelCounts, wildPlaceCounts, wildZoneCounts, extraEncounters });
 const built = build();

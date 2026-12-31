@@ -615,7 +615,12 @@
       {
         "text": "An item to be held by a Pokémon. Attack and Sp. Atk sharply increase if the holder is hit with a move it’s weak to.",
         "versionGroups": [
-          "x-y",
+          "x-y"
+        ]
+      },
+      {
+        "text": "An item to be held by a Pokémon. Attack and Sp. Atk sharply increase if the holder is hit with a move it's weak to.",
+        "versionGroups": [
           "omega-ruby-alpha-sapphire",
           "sun-moon",
           "ultra-sun-ultra-moon",
@@ -626,13 +631,13 @@
         ]
       },
       {
-        "text": "An item to be held by a Pokémon. If the holder is hit with a move it’s weak to, this policy sharply boosts its Attack and Sp. Atk stats.",
+        "text": "An item to be held by a Pokémon. If the holder is hit with a move it's weak to, this policy sharply boosts its Attack and Sp. Atk stats.",
         "versionGroups": [
           "scarlet-violet"
         ]
       },
       {
-        "text": "An item to be held by a Pokémon. This policy boosts the holder’s Attack and Sp. Atk. stats for a while if the holder is hit with a move it’s weak to.",
+        "text": "An item to be held by a Pokémon. This policy boosts the holder's Attack and Sp. Atk stats for a while if the holder is hit with a move it's weak to.",
         "versionGroups": [
           "legends-za"
         ]
@@ -674,44 +679,7 @@
       {
         "text": "A hold item that promotes growth, but reduces SPEED.",
         "versionGroups": [
-          "ruby-sapphire",
-          "emerald"
-        ]
-      },
-      {
-        "text": "An item to be held by a POKéMON. It promotes strong growth but lowers SPEED while it is held.",
-        "versionGroups": [
-          "firered-leafgreen"
-        ]
-      },
-      {
-        "text": "An item to be held by a Pokémon. It is a stiff and heavy brace that promotes strong growth but lowers Speed.",
-        "versionGroups": [
-          "diamond-pearl",
-          "platinum",
-          "heartgold-soulsilver",
-          "black-white",
-          "black-2-white-2"
-        ]
-      },
-      {
-        "text": "An item to be held by a Pokémon. This stiff, heavy brace helps Pokémon grow strong but cuts Speed in battle.",
-        "versionGroups": [
-          "x-y",
-          "omega-ruby-alpha-sapphire",
-          "sun-moon",
-          "ultra-sun-ultra-moon",
-          "lets-go-pikachu-lets-go-eevee",
-          "sword-shield",
-          "brilliant-diamond-shining-pearl",
-          "legends-arceus"
-        ]
-      },
-      {
-        "text": "An item to be held by a Pokémon. Holding this stiff, heavy brace reduces a Pokémon’s Speed in battle but allows its stats to grow more quickly.",
-        "versionGroups": [
-          "scarlet-violet",
-          "legends-za"
+          "ruby-sapphire"
         ]
       }
     ]
@@ -752,19 +720,19 @@
       {
         "text": "Heals a poisoned POKéMON.",
         "versionGroups": [
-          "ruby-sapphire",
-          "emerald"
+          "ruby-sapphire"
         ]
       },
       {
         "text": "Heals a poisoned Pokémon.",
         "versionGroups": [
           "colosseum",
+          "emerald",
           "xd"
         ]
       },
       {
-        "text": "A spray-type medicine. It heals one POKéMON from a poisoning.",
+        "text": "A spray-type medicine. It heals one Pokémon from a poisoning.",
         "versionGroups": [
           "firered-leafgreen"
         ]
@@ -830,11 +798,7 @@
       {
         "text": "A flower-shaped sweet. When a Milcery holds this, it spins around happily.",
         "versionGroups": [
-          "sword-shield",
-          "brilliant-diamond-shining-pearl",
-          "legends-arceus",
-          "scarlet-violet",
-          "legends-za"
+          "sword-shield"
         ]
       }
     ]

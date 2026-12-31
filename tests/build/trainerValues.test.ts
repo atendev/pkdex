@@ -4,7 +4,7 @@ import { joinZa, type ZaTrainerInput } from '../../scripts/build/zaTrainers';
 import type { UnnumberedBattle } from '../../scripts/build/trainers';
 import { decodeGen3 } from '../../scripts/history/pretTrainersSource';
 import { extractZaTrainers, ZA_TRAINER_FILES } from '../../scripts/history/zaTrainersSource';
-import type { TrainerBattle } from '../../src/records';
+import type { TrainerBattle, TrainerTeam } from '../../src/records';
 
 const trainers = `
     [TRAINER_ROXANNE_1] =
@@ -53,7 +53,7 @@ const input: PretJoinInput = {
   items: new Set(['potion', 'full-restore', 'oran-berry']),
   recorded: () => false,
 };
-const roxanne = (level: number, extra: object = {}) => ({ members: [{ forme: 'nosepass' as never, level }], ...extra });
+const roxanne = (level: number, extra: object = {}): TrainerTeam => ({ members: [{ forme: 'nosepass' as never, level }], ...extra });
 const battle: UnnumberedBattle = {
   games: ['emerald'] as never,
   trainers: [{ class: 'leader', name: 'Roxanne', teams: [roxanne(15), roxanne(32, { when: { rematch: 1 } })] }],
@@ -106,7 +106,7 @@ describe('Z-A trainers', () => {
     [ZA_TRAINER_FILES[0]]: JSON.stringify({ Table: [zaRow('00_test_data', 1, 5), zaRow('dim_rank_01_01', 1, 50), zaRow('dim_rank_01_02', 1, 50), zaRow('Ev_d01', 1, 7)] }),
     [ZA_TRAINER_FILES[1]]: JSON.stringify({ Table: [{ Info: { SpeciesInternal: 1, Form: 0, SpeciesNational: 1 } }] }),
   }, 'commit');
-  const za: ZaTrainerInput = { data, forme: () => 'bulbasaur', move: () => 'tackle', item: () => 'potion' };
+  const za: ZaTrainerInput = { data, forme: () => 'bulbasaur', move: () => 'tackle', item: () => 'potion', suffixes: { '02': { starter: 'tepig' } } };
 
   test('does not read the test row', () => {
     expect(data.rows.map(row => row.id)).toEqual(['dim_rank_01_01', 'dim_rank_01_02', 'Ev_d01']);
@@ -119,5 +119,6 @@ describe('Z-A trainers', () => {
     expect(battles[0]!.trainers[0]!.teams[0]!.members[0]).toMatchObject({ moves: ['tackle'], plusMoves: ['tackle'], evs: { hp: 252 } });
     expect(battles[1]).toMatchObject({ id: 'no-place-hex-maniac-dim-rank-01-01', games: ['mega-dimension'], trainers: [{ teams: [{ sourceIds: ['dim_rank_01_01', 'dim_rank_01_02'], pools: ['dim-rank-01'] }] }] });
     expect(unnamed).toEqual(['dim_rank_01_01', 'dim_rank_01_02']);
+    expect(joinZa([named], za).unproven).toEqual(['02']);
   });
 });

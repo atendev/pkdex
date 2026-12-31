@@ -1,3 +1,4 @@
+import type { TrainerTeamCondition } from '../../src/records';
 import { fileURLToPath } from 'node:url';
 import { buildAbilities } from '@build/abilities';
 import { buildCap } from '../build/cap';
@@ -1254,6 +1255,7 @@ export const STEPS: readonly Step[] = [
           forme: (national, form) => required(formeOf, `${national}:${form}`, 'forme'),
           move: num => required(moveOf, num, 'move'),
           item: num => required(itemOf, num, 'item'),
+          suffixes: (await loadJson('tables/za-trainer-suffixes.json')).suffixes as Record<string, TrainerTeamCondition>,
         },
         pret: {
           data: bag.rawPretTrainers,
@@ -1297,6 +1299,7 @@ export const STEPS: readonly Step[] = [
         trainerFindings: [
           ...built.leftovers.map(l => ({ severity: 'report' as const, check: 'trainer-leftovers', message: `${l.page}: ${l.reason} (${l.count})` })),
           { severity: 'report' as const, check: 'za-unnamed-trainers', message: `${built.unnamed.length} Z-A rows have no Bulbapedia team, so they ship without a name or place` },
+          ...built.unproven.map(suffix => ({ severity: 'report' as const, check: 'za-unproven-suffixes', message: `no joined team bears out the trainer ID ending ${suffix}` })),
           ...[...Map.groupBy(built.unjoined, row => `${row.repo} ${row.class}: ${row.reason}`)].map(([what, rows]) => ({ severity: 'report' as const, check: 'pret-trainer-rows', message: `${what}: ${rows.map(r => r.id).join(', ')}` })),
         ],
       };

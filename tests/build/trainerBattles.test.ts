@@ -15,7 +15,7 @@ const context: TrainerContext = {
 };
 
 const noPret = { data: {} as never, table: { classes: {}, moves: {}, items: {}, species: {} }, numberOf: () => 0, species: {}, moves: new Set<string>(), items: new Set<string>() };
-const noZa = { data: { rows: [] } as never, forme: () => '', move: () => '', item: () => '' };
+const noZa = { data: { rows: [] } as never, forme: () => '', move: () => '', item: () => '', suffixes: {} };
 const difficulty = (easy: number, challenge: number) => `${easy} in Easy Mode, ${challenge} in Challenge Mode`;
 const zeke: TrainerBlock = {
   kind: 'row', headings: ['Trainers'], game: 'B2W2',

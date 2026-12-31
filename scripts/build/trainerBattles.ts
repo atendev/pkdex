@@ -545,6 +545,8 @@ export interface Trainers {
   unjoined: ReturnType<typeof joinPret>['unjoined'];
   /** The Z-A rows that ship without a name or place. */
   unnamed: string[];
+  /** The Z-A ID endings that are not applied. */
+  unproven: string[];
   /** The games that have a battle. */
   games: string[];
 }
@@ -581,7 +583,7 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
   const { battles: numbered, table, added } = numberBattles(merged, ids, versionGroup);
   // After the numbers, so that a value of pret's never renumbers a battle.
   const { battles: withPret, unjoined } = joinPret(numbered, { ...pret, recorded });
-  const { battles, unnamed } = joinZa(withPret, za);
+  const { battles, unnamed, unproven } = joinZa(withPret, za);
   const groups = Map.groupBy(battles.flatMap(battle => [...new Set(battle.games.map(versionGroup))].map(group => ({ group, battle }))), one => one.group);
   return {
     files: [
@@ -594,6 +596,7 @@ export function buildTrainers({ pages, context, ids, recorded, isShadow, version
     leftovers: [...left.values()],
     unjoined,
     unnamed,
+    unproven,
     games: [...new Set<string>(battles.flatMap(battle => battle.games))],
   };
 }

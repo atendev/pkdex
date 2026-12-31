@@ -1,0 +1,9 @@
+{
+  "comment": "The endings of za-textport's trainer IDs that stand for a team condition. The build applies an ending only where a Bulbapedia team with that condition joins a row with it.",
+  "suffixes": {
+    "hono": { "starter": "tepig" },
+    "kusa": { "starter": "chikorita" },
+    "mizu": { "starter": "totodile" },
+    "strong": { "after": "reward-match-20" }
+  }
+}

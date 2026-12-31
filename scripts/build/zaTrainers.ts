@@ -4,7 +4,7 @@
  */
 
 import type { ZaTrainerData, ZaTrainerMon, ZaTrainerRow } from '../history/zaTrainersSource';
-import type { TrainerBattle, TrainerPokemon, TrainerTeam } from '../../src/records';
+import type { TrainerBattle, TrainerPokemon, TrainerTeam, TrainerTeamCondition } from '../../src/records';
 import { idOf } from './trainers';
 
 export interface ZaTrainerInput {
@@ -13,6 +13,8 @@ export interface ZaTrainerInput {
   forme(national: number, form: number): string;
   move(num: number): string;
   item(num: number): string;
+  /** `tables/za-trainer-suffixes.json`. */
+  suffixes: Readonly<Record<string, TrainerTeamCondition>>;
 }
 
 /** The forme of each national number and form index. Formes that share a row are listed base first, and the appearance rows name the cosmetic forms. */
@@ -80,7 +82,11 @@ export interface ZaTrainers {
   battles: TrainerBattle[];
   /** The IDs of the rows that no Bulbapedia team names. */
   unnamed: string[];
+  /** The ID endings of the table that no joined team bears out, so they are not applied. */
+  unproven: string[];
 }
+
+const suffixOf = (id: string) => id.slice(id.lastIndexOf('_') + 1);
 
 const ZA_GAMES: readonly string[] = ['legends-za', 'mega-dimension'];
 
@@ -111,6 +117,10 @@ export function joinZa(battles: readonly TrainerBattle[], input: ZaTrainerInput)
     return found?.size === 1 ? [...found][0] : undefined;
   };
   const added = new Set([...joined.values()]);
+  const proven = new Map(Object.entries(input.suffixes).filter(([suffix, when]) => [...joined].some(([team, one]) =>
+    one.ids.some(id => suffixOf(id) === suffix) && Object.entries(when).every(([key, value]) => team.when?.[key as keyof TrainerTeamCondition] === value))));
+  /** The condition every ID of a team ends in. */
+  const conditionOf = (ids: readonly string[]) => (new Set(ids.map(suffixOf)).size === 1 ? proven.get(suffixOf(ids[0]!)) : undefined);
   const out = battles.map((battle): TrainerBattle => (!isZa(battle) ? battle : {
     ...battle,
     trainers: battle.trainers.map(trainer => ({
@@ -134,11 +144,12 @@ export function joinZa(battles: readonly TrainerBattle[], input: ZaTrainerInput)
     if (added.has(one)) continue;
     unnamed.push(...one.ids);
     const cls = classOf(one.type);
+    const when = conditionOf(one.ids);
     out.push({
       id: ['no-place', ...(cls ? [cls] : []), idOf(one.ids[0]!.replaceAll('_', ' '))].join('-'),
       games: [(one.pools.length > 0 ? 'mega-dimension' : 'legends-za') as TrainerBattle['games'][number]],
-      trainers: [{ ...(cls && { class: cls }), teams: [one.team] }],
+      trainers: [{ ...(cls && { class: cls }), teams: [{ ...(when && { when }), ...one.team }] }],
     });
   }
-  return { battles: out, unnamed };
+  return { battles: out, unnamed, unproven: Object.keys(input.suffixes).filter(suffix => !proven.has(suffix)) };
 }
