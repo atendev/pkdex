@@ -61,6 +61,17 @@ const samples: Record<EntityName, unknown> = {
     'lumiose-restaurants': { versionGroups: ['x-y'], restaurants: [], xyRules: { rewardLostPerFaint: 1, rewardLostPerTurnOff: 1, discountPercent: 10, tip: 10000, healsBetweenCourses: true }, legendsZaRules: { healsBetweenCourses: false } },
     'juice-shoppe': { versionGroups: ['x-y'], juices: [], berries: [], strengths: { twoColors: [], sameBerry: [], differentBerries: [] }, rules: { friendshipFromEffortJuice: 4, premadePerDay: 1, mixesPerDay: 1, choices: [], sodaEvolves: false, sodaTeachesMoves: false } },
     'alola-food': { versionGroups: ['sun-moon'], malasadas: [], maxFullnessLevel: 3, drinks: [], drinkPrice: 198, cafes: [], dailyBonus: { versionGroups: marker('no-source'), days: [] }, beanRewards: { versionGroups: ['sun-moon'], rewards: [] } },
+    'battle-cafe': { versionGroups: ['sword-shield'], locations: ['motostoke', 'hammerlocke', 'wyndon'], winsPerDay: 1, retryAfterLoss: true, rewards: [], odds: { missing: 'no-source', note: 'random, odds unknown' } },
+    'battle-buffet': {
+      versionGroups: ['sun-moon'], location: 'hauoli-city-shopping-district', fee: 1200, turns: 10, mealsPerDay: [{ versionGroups: ['ultra-sun-ultra-moon'], count: null }], itemsPerDay: 1, covers: [], dishes: [], servings: [],
+      line: {
+        startingDishes: 4, startingServings: { min: 1, max: 5, odds: { missing: 'no-source', note: 'random, odds unknown' } }, newDishServings: 5, takenPlaceRefills: 'after-next-dish-taken', emptyDishRefills: 'at-once',
+        depletionOrder: 'left-to-right', queueFixedAt: 'payment', hintWhenNextCoverIs: 'gold', dishOdds: { missing: 'no-source', note: 'random, odds unknown' },
+        trainerPerDish: { pick: 'random', when: 'dish-appears', odds: { missing: 'no-source', note: 'random, odds unknown' } },
+      },
+      rewards: [], queen: { condition: { champion: true, mealsEaten: 5 }, fee: 0, givesItem: false, winScore: 50, leavesWhenBeaten: true },
+    },
+    'mauville-food-court': { versionGroups: ['omega-ruby-alpha-sapphire'], location: 'mauville-city', timesPerDay: 1, healsAfterBattle: true, meals: [] },
   },
   statRules: { rules: [], items: [{ versionGroups: ['emerald'], item: 'pomeg-berry', stats: ['hp'], amount: -10, atCap: marker('no-source') }], modifiers: [], candyCosts: [] },
   battleRules: {

@@ -1210,7 +1210,7 @@ export const STEPS: readonly Step[] = [
     async run(bag) {
       const conflicts = await loadExceptions('history-conflicts');
       const built = buildEateries({
-        ...bag.bulbapedia.eateries(), checks: bag.rawEateryChecks, excused: key => conflicts.allows(key),
+        ...bag.bulbapedia.eateries(), ...bag.bulbapedia.eateryRewards(), checks: bag.rawEateryChecks, excused: key => conflicts.allows(key),
         items: new Set(Object.keys(bag.itemSnapshots)), types: new Set(Object.keys(bag.typeSnapshots)),
         locations: new Set([...OWN_LOCATIONS.map(([id]) => id), ...bag.rawLocations.map(l => toId(l.name))]),
         mealPowers: new Set(bag.cooking.sandwiches.powers.map(p => p.id)), pokeblockColors: bag.cooking.pokeblocks.remake.berries,

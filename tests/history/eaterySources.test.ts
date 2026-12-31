@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { extractPaldeaEateries } from '../../scripts/history/bulbapediaEateries';
-import { extractSerebiiCafes } from '../../scripts/history/eateryChecksSource';
+import { extractBuffet, extractCafeRewards, extractFoodCourtRewards } from '../../scripts/history/bulbapediaEateryRewards';
+import { extractSerebiiCafeRewards, extractSerebiiCafes, extractSerebiiFoodCourt } from '../../scripts/history/eateryChecksSource';
 
 const page = `=== Menu ===
 ==== [[Levincia]], [[Medali]] ====
@@ -32,5 +33,33 @@ describe('eatery pages', () => {
 
   test('a short Serebii café page is refused', () => {
     expect(() => extractSerebiiCafes('<html></html>')).toThrow('0 menus read');
+  });
+});
+
+describe('reward pages', () => {
+  test('read a café reward with its towns', () => {
+    const wikitext = `===Rewards===
+{{Itemlist|Exp. Candy S|From the Café Master (randomly chosen, Motostoke or Hammerlocke only)|Sw=yes}}
+{{Itemlist|Sachet|From the Café Master (randomly chosen)|Sw=yes}}
+==Trainers==`;
+    expect(extractCafeRewards(wikitext, 'x')).toEqual([{ item: 'exp-candy-s', towns: ['Motostoke', 'Hammerlocke'] }, { item: 'sachet' }]);
+  });
+
+  test('read a course prize with its count and game', () => {
+    const wikitext = `==Items==
+===Mauville Ramen Bowl===
+{{Itemlist|Big Nugget|Reward for finishing the course in exactly 8 turns|OR=yes|AS=yes|display=[[Big Nugget]] ×2}}
+{{Itemlist|Deep Sea Scale|Reward for finishing the course in exactly 8 turns and defeating all 8 Trainers|AS=yes}}
+==Layout==`;
+    expect(extractFoodCourtRewards(wikitext, 'x')).toEqual([
+      { meal: 'Mauville Ramen Bowl', item: 'Big Nugget', count: 2, turns: 8, allTrainersBeaten: false, random: false, games: ['OR', 'AS'] },
+      { meal: 'Mauville Ramen Bowl', item: 'Deep Sea Scale', count: 1, turns: 8, allTrainersBeaten: true, random: false, games: ['AS'] },
+    ]);
+  });
+
+  test('refuse a buffet page without its tables, and a short Serebii page', () => {
+    expect(() => extractBuffet('', 'x')).toThrow('no table with a Dish column');
+    expect(() => extractSerebiiFoodCourt('<html></html>')).toThrow('0 meals read');
+    expect(() => extractSerebiiCafeRewards('<html></html>', 'wyndon')).toThrow('0 café rewards read');
   });
 });

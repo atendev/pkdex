@@ -145,7 +145,8 @@ LICENSE-DATA:
   The restaurant, café and stall files under `eateries/` hold numbers, names and
   copies of game descriptions from Bulbapedia, and three Meal Power levels from
   Serebii (www.serebii.net). Serebii's descriptions and café prices are read only
-  to check them.
+  to check them. The Battle Café, Battle Buffet and Mauville Food Court files
+  there hold numbers and names from Bulbapedia, checked against Serebii.
   The cooking files under `cooking/` hold numbers, names and copies of game
   descriptions from Bulbapedia, and the donut power budgets and curry base
   experience from Serebii (www.serebii.net). Serebii's descriptions are read

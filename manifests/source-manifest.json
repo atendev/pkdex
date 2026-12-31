@@ -831,13 +831,21 @@
       "site": "https://www.serebii.net",
       "paths": [
         "/scarletviolet/restaurantmeals.shtml",
-        "/legendsz-a/cafes.shtml"
+        "/legendsz-a/cafes.shtml",
+        "/sunmoon/battlebuffet.shtml",
+        "/omegarubyalphasapphire/foodcourt.shtml",
+        "/pokearth/galar/motostoke.shtml",
+        "/pokearth/galar/hammerlocke.shtml",
+        "/pokearth/galar/wyndon.shtml"
       ]
     },
     "retrieved": "2026-12-31",
     "sha256": {
       "meals": "742655df5ca8e39fbb601dee8eff19b699ad20b2207ef9c5d298e29e86a17721",
-      "cafes": "3c6442dee59ba2d17a73c2a476f0dea661125499021e1172107c94bb3ae06494"
+      "cafes": "3c6442dee59ba2d17a73c2a476f0dea661125499021e1172107c94bb3ae06494",
+      "buffet": "28d685e71894ee45b638093fed1638e39c6f5632aadef99333239045a6a9898f",
+      "foodCourt": "d85ee9406102c10d2a0527856a9e1a3c6d987c5cb699dea536a4fe3f6e5c03d2",
+      "cafeRewards": "386eee0353e8f6002171439c31c4769c049f8618368abd000efb19b5592fbeb9"
     }
   },
   "bulbapedia": {
@@ -873,6 +881,16 @@
         "title": "Jubilife Village",
         "revision": 4673670,
         "sha256": "3917e579f70d0bc0a3ba1a06ff5cca13e3ef5f3c0d6410152153f2a047d2dd11"
+      },
+      "battle-buffet": {
+        "title": "Battle Buffet",
+        "revision": 4680296,
+        "sha256": "679a908c7693351bc96c9b4803d438ed566f2d77aa343c53256063c0847a063a"
+      },
+      "battle-cafe": {
+        "title": "Battle Café",
+        "revision": 4664546,
+        "sha256": "223d57ff0a36e205138e992dd9a5c28596a3e42fd6b6e1c33f37de4d4c5b781a"
       },
       "bdsp-acuity-lakefront": {
         "title": "Acuity Lakefront",
@@ -2568,6 +2586,11 @@
         "title": "List of moves in Pokémon Legends: Z-A",
         "revision": 4682830,
         "sha256": "582d7eb05a73c144650c7dac8c9fc877414ebe8b147e402674a98c123281b472"
+      },
+      "mauville-food-court": {
+        "title": "Mauville Food Court",
+        "revision": 4671769,
+        "sha256": "ee6218a98956d44699872da4cdb7297062dab91df5d825ac9c96a291b14119ff"
       },
       "paldea-eateries": {
         "title": "Sushi High Roller (Paldea)",

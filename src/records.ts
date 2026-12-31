@@ -5816,6 +5816,388 @@ export interface AlolaFood {
   beanRewards: { versionGroups: VersionGroupId[] | Missing; rewards: { beansFed: number; item: ItemId }[] };
 }
 
+/** One item a Battle Café may give for a win. */
+export interface BattleCafeReward {
+  /**
+   * The item.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  item: ItemId;
+  /**
+   * The towns whose café gives it. Without this, all three do.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  locations?: LocationId[];
+}
+
+/** `eateries/battle-cafe.json`. */
+export interface BattleCafe {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The towns with a café.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  locations: LocationId[];
+  /**
+   * Wins a day that give an item, at each café on its own.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  winsPerDay: number;
+  /**
+   * Whether a lost battle can be fought again the same day.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  retryAfterLoss: boolean;
+  /**
+   * A win gives one of these.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  rewards: BattleCafeReward[];
+  /**
+   * The odds of each item, which no source gives.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  odds: Missing;
+}
+
+/** A cover color of a Battle Buffet dish. */
+export interface BuffetCover {
+  /**
+   * The color.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  id: string;
+  /**
+   * What one serving adds to the score.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  multiplier: number;
+  /**
+   * An untaken dish loses `servings` servings every `everyTurns` battle turns.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  depletion: { servings: number; everyTurns: number };
+}
+
+/** A Battle Buffet dish. */
+export interface BuffetDish {
+  /**
+   * pkdex’s ID.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  id: string;
+  /**
+   * The game’s name, or a marker with Bulbapedia’s spelling where no second source has it.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  name: string | Missing;
+  /**
+   * The `id` of its cover.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  cover: string;
+}
+
+/** How much of a dish is left. */
+export interface BuffetServings {
+  /**
+   * Servings left.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  count: number;
+  /**
+   * The line the game shows, where a second source has it.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  text?: string;
+}
+
+/** How the buffet line works. */
+export interface BuffetLine {
+  /**
+   * Dishes set out at the start.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  startingDishes: number;
+  /**
+   * Servings of a starting dish.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  startingServings: { min: number; max: number; odds: Missing };
+  /**
+   * Servings of a later dish.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  newDishServings: number;
+  /**
+   * A taken dish’s place is filled after the player takes their next dish.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  takenPlaceRefills: 'after-next-dish-taken';
+  /**
+   * A dish that runs out is replaced at once.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  emptyDishRefills: 'at-once';
+  /**
+   * A dish is worked out in full, its replacements included, before the next one to its right.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  depletionOrder: 'left-to-right';
+  /**
+   * When the order of new dishes is set.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  queueFixedAt: 'payment';
+  /**
+   * A man says when the next dish has this cover.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  hintWhenNextCoverIs: string;
+  /**
+   * The odds of each dish appearing.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  dishOdds: Missing;
+  /**
+   * A Trainer of `dex.trainers` watches each dish.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  trainerPerDish: { pick: 'random'; when: 'dish-appears'; odds: Missing };
+}
+
+/** The item the waitress gives for a score. */
+export interface BuffetReward {
+  /**
+   * The score is the sum of servings times the cover’s `multiplier`. This tier starts here.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  minScore: number;
+  /**
+   * The item.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  item: ItemId;
+  /**
+   * The waitress’s line, where a second source has it.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  text?: string;
+  /**
+   * The line while the buffet queen is present, where a second source has it.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  queenText?: string;
+}
+
+/** The buffet queen’s challenge. */
+export interface BuffetQueen {
+  /**
+   * When she appears.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  condition: { champion: boolean; mealsEaten: number };
+  /**
+   * The meal’s price while she is there.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  fee: number;
+  /**
+   * Whether the meal gives an item.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  givesItem: boolean;
+  /**
+   * The score that beats her.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  winScore: number;
+  /**
+   * Whether she stops coming once beaten.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  leavesWhenBeaten: boolean;
+}
+
+/** `eateries/battle-buffet.json`. */
+export interface BattleBuffet {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * Where the buffet is.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  location: LocationId;
+  /**
+   * The price of a meal in Pokédollars.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  fee: number;
+  /**
+   * Battle turns a meal allows in total.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  turns: number;
+  /**
+   * Meals a day by version group. `null` means no limit.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  mealsPerDay: { versionGroups: VersionGroupId[]; count: number | null }[];
+  /**
+   * Items a day.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  itemsPerDay: number;
+  /**
+   * The covers.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  covers: BuffetCover[];
+  /**
+   * The dishes.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  dishes: BuffetDish[];
+  /**
+   * The servings lines.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  servings: BuffetServings[];
+  /**
+   * The buffet line.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  line: BuffetLine;
+  /**
+   * The score tiers, highest first.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  rewards: BuffetReward[];
+  /**
+   * The buffet queen.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  queen: BuffetQueen;
+}
+
+/** A prize of a food court meal that is always the same item. */
+export interface FoodCourtItemPrize {
+  /**
+   * The item.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  item: ItemId;
+  /**
+   * How many.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  count: number;
+  /**
+   * The games that give it, where not both.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  games?: GameId[];
+}
+
+/** A prize of a food court meal picked at random. */
+export interface FoodCourtRandomPrize {
+  /**
+   * The items it is picked from.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  oneOf: ItemId[];
+  /**
+   * How many.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  count: number;
+  /**
+   * The odds of each of `oneOf`.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  odds: Missing;
+}
+
+/** A meal of the Mauville Food Court. */
+export interface FoodCourtMeal {
+  /**
+   * pkdex’s ID.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  id: string;
+  /**
+   * The game’s name.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  name: string | Missing;
+  /**
+   * The price in Pokédollars.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  price: number;
+  /**
+   * The turns to aim for.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  turns: number;
+  /**
+   * The Trainers to beat.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  trainers: number;
+  /**
+   * The battle type.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  battleType: 'single' | 'double' | 'triple';
+  /**
+   * What unlocks the meal: a badge, or a completed story episode.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  condition?: { badge?: string; story?: string };
+  /**
+   * `exactTurns` for finishing in exactly `turns` turns. `allTrainersBeaten` as well when every Trainer is also beaten, one turn each.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  rewards: { exactTurns: (FoodCourtItemPrize | FoodCourtRandomPrize)[]; allTrainersBeaten: (FoodCourtItemPrize | FoodCourtRandomPrize)[] };
+}
+
+/** `eateries/mauville-food-court.json`. */
+export interface MauvilleFoodCourt {
+  /**
+   * The version groups the file holds for.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  versionGroups: VersionGroupId[];
+  /**
+   * The city, as the court has no location ID.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  location: LocationId;
+  /**
+   * Times a day each meal can be ordered.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  timesPerDay: number;
+  /**
+   * Whether the party is healed after each battle.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  healsAfterBattle: boolean;
+  /**
+   * The meals.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  meals: FoodCourtMeal[];
+}
+
 /** The files of `eateries/`. */
 export interface Eateries {
   /**
@@ -5843,6 +6225,21 @@ export interface Eateries {
    * @source curated:scripts/build/eateries.ts
    */
   'alola-food'?: AlolaFood;
+  /**
+   * `eateries/battle-cafe.json`.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  'battle-cafe'?: BattleCafe;
+  /**
+   * `eateries/battle-buffet.json`.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  'battle-buffet'?: BattleBuffet;
+  /**
+   * `eateries/mauville-food-court.json`.
+   * @source curated:scripts/build/eateryRewards.ts
+   */
+  'mauville-food-court'?: MauvilleFoodCourt;
 }
 
 // Cooking and food data, `cooking/{food}.json`.

@@ -1,6 +1,7 @@
 import { PLACE_PAGE_IDS, type TitledPlacePage } from './bulbapediaPlaces';
 import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_PAGE_ID, ROSTER_RANCH_PAGE_ID, type ChampionsGift, type InGameTrade, type RosterRanchExtract } from './bulbapediaGiftsSource';
 import { entityPageId, type EntityExtract } from './bulbapediaNames';
+import type { BuffetExtract, CafeRewardRow, FoodCourtRewardRow } from './bulbapediaEateryRewards';
 import type { AlolaCafeExtract, CafeItemRow, CafeRow, JuiceBerryRow, PaldeaEateryRow } from './bulbapediaEateries';
 import type { CurryExtract, DonutPowerRow, SandwichIngredientRow, SandwichRecipeRow, PokeblockNpcRow } from './bulbapediaCooking';
 import type { FarmHarvestRow } from './bulbapediaBerries';
@@ -148,6 +149,10 @@ export class Bulbapedia {
 
   eateries(): { paldea: PaldeaEateryRow[]; cafes: CafeRow[]; juiceBerries: JuiceBerryRow[]; alola: AlolaCafeExtract; cafeItems: CafeItemRow[] } {
     return { paldea: this.page('paldea-eateries'), cafes: this.page('za-cafes'), juiceBerries: this.page('juice-berries'), alola: this.page('alola-cafes'), cafeItems: this.page('alola-cafe-items') };
+  }
+
+  eateryRewards(): { cafeRewards: CafeRewardRow[]; buffet: BuffetExtract; foodCourt: FoodCourtRewardRow[] } {
+    return { cafeRewards: this.page('battle-cafe'), buffet: this.page('battle-buffet'), foodCourt: this.page('mauville-food-court') };
   }
 
   pokeblockNpcResults(): PokeblockNpcRow[] {

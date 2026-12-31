@@ -531,6 +531,10 @@ What stays a `no-source` marker, and why:
 - Berry colors at the Juice Shoppe differ from the Pokéblock colors of the same Berries. Both ship as their pages have them.
 - How many pieces a sandwich ingredient puts on the bread, and how many fit, do not ship.
 - Where in a town a branch stands does not ship.
+- No source gives the odds of a Battle Café reward, the Food Court's Berry, the Battle Buffet's dishes, its starting servings or the Trainer at each dish.
+- The Battle Buffet's score tiers rest on Bulbapedia alone.
+- No second source has the buffet's nine dish names, its five serving lines or its eight satisfaction lines. Each name is a marker that quotes Bulbapedia's spelling, and the lines are left out.
+- Serebii's Galar town pages list fewer Battle Café rewards than Bulbapedia; Bulbapedia's lists ship.
 
 ## Side-game inferred fields
 

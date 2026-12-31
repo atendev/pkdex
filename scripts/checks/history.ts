@@ -98,13 +98,23 @@ export function markersIn(value: unknown, path: string[] = []): { path: string[]
   return [];
 }
 
-/**
- * The marker findings of one resolved view (spec 12.1, 12.3 check 2): a marker sits only where the field's type lists `Missing`,
- * its note is the fixed sentence of its code, and `none-in-this-game` sits on a whole field of an overlay and nowhere else.
- */
+const ODDS_NOTE = /^random, odds unknown$/;
+const NAME_NOTE = /^Bulbapedia writes "[^"]+", and no second source confirms the name\.$/;
+
+/** Places whose note says what is missing there, as decision ticket 039 words it, with list positions as `*`. */
+const OWN_NOTE_PLACES: ReadonlyMap<string, RegExp> = new Map([
+  ['Eateries.battle-cafe.odds', ODDS_NOTE], ['Eateries.battle-buffet.dishes.*.name', NAME_NOTE], ['Eateries.battle-buffet.line.startingServings.odds', ODDS_NOTE],
+  ['Eateries.battle-buffet.line.dishOdds', ODDS_NOTE], ['Eateries.battle-buffet.line.trainerPerDish.odds', ODDS_NOTE],
+  ['Eateries.mauville-food-court.meals.*.name', NAME_NOTE], ['Eateries.mauville-food-court.meals.*.rewards.allTrainersBeaten.*.odds', ODDS_NOTE],
+]);
+
 const shadowRecord = (record: string, view: Obj): string | undefined =>
   record === 'Move' && view.type === 'shadow' ? 'ShadowMove' : record === 'PokemonType' && view.id === 'shadow' ? 'ShadowType' : undefined;
 
+/**
+ * The marker findings of one resolved view (spec 12.1, 12.3 check 2): a marker sits only where the field's type lists `Missing`,
+ * its note is the fixed sentence of its code unless the place is one of `OWN_NOTE_PLACES`, and `none-in-this-game` sits on a whole field of an overlay and nowhere else.
+ */
 function markerFindings(records:ReadonlyMap<string, InterfaceDoc>, record: string, label: string, view: Obj, snapshot: boolean): Finding[] {
   // A file name such as `'paldea-meals'` is a quoted member name.
   const fields = new Map(fieldsOf(records, record).map(f => [f.name.replace(/^'|'$/g, ''), f]));
@@ -116,7 +126,7 @@ function markerFindings(records:ReadonlyMap<string, InterfaceDoc>, record: strin
       const at = [name, ...path].join('.');
       const overlayOnly = !snapshot && (path.length === 0 ? OVERLAY_MARKER_FIELDS.has(`${record}.${name}`) : OVERLAY_MARKER_PLACES.has(`${record}.${at}`));
       if (!overlayOnly && !placed(places, path)) out.push(error('history:markers', `${label}: a missing marker sits at ${at}, and the type does not list Missing there`));
-      if (held.note !== NOTES[held.missing]) out.push(error('history:markers', `${label}: the missing marker at ${at} does not carry the fixed note of ${held.missing}`));
+      if (held.note !== NOTES[held.missing] && !OWN_NOTE_PLACES.get(`${record}.${at.replace(/\.\d+(?=\.|$)/g, '.*')}`)?.test(held.note)) out.push(error('history:markers', `${label}: the missing marker at ${at} does not carry the fixed note of ${held.missing}`));
       if (held.missing === 'none-in-this-game' && (snapshot || path.length > 0)) {
         out.push(error('history:markers', `${label}: none-in-this-game sits at ${at}, and it belongs only on a whole optional field of an overlay`));
       }

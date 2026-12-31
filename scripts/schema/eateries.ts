@@ -89,8 +89,57 @@ const alolaFood = z.object({
   beanRewards: z.object({ versionGroups: orMissing(versionGroups), rewards: z.array(z.object({ beansFed: count, item: Id }).strict()) }).strict(),
 }).strict();
 
+/** A missing marker whose note says what this place lacks, as decision ticket 039 words it. */
+const noted = z.object({ missing: z.literal('no-source'), note: name }).strict();
+
+const battleCafe = z.object({
+  versionGroups, locations: z.array(Id).length(3), winsPerDay: count, retryAfterLoss: z.boolean(),
+  rewards: z.array(z.object({ item: Id, locations: z.array(Id).min(1).optional() }).strict()),
+  odds: noted,
+}).strict();
+
+const battleBuffet = z.object({
+  versionGroups, location: Id, fee: count, turns: count,
+  mealsPerDay: z.array(z.object({ versionGroups, count: count.nullable() }).strict()),
+  itemsPerDay: count,
+  covers: z.array(z.object({ id: Id, multiplier: count, depletion: z.object({ servings: count, everyTurns: count }).strict() }).strict()),
+  dishes: z.array(z.object({ id: Id, name: z.union([name, noted]), cover: Id }).strict()),
+  servings: z.array(z.object({ count, text: name.optional() }).strict()),
+  line: z.object({
+    startingDishes: count,
+    startingServings: z.object({ min: count, max: count, odds: noted }).strict(),
+    newDishServings: count,
+    takenPlaceRefills: z.literal('after-next-dish-taken'),
+    emptyDishRefills: z.literal('at-once'),
+    depletionOrder: z.literal('left-to-right'),
+    queueFixedAt: z.literal('payment'),
+    hintWhenNextCoverIs: Id,
+    dishOdds: noted,
+    trainerPerDish: z.object({ pick: z.literal('random'), when: z.literal('dish-appears'), odds: noted }).strict(),
+  }).strict(),
+  rewards: z.array(z.object({ minScore: whole, item: Id, text: name.optional(), queenText: name.optional() }).strict()),
+  queen: z.object({
+    condition: z.object({ champion: z.boolean(), mealsEaten: count }).strict(), fee: whole, givesItem: z.boolean(), winScore: count, leavesWhenBeaten: z.boolean(),
+  }).strict(),
+}).strict();
+
+const mealReward = z.union([
+  z.object({ item: Id, count, games: z.array(Id).min(1).optional() }).strict(),
+  z.object({ oneOf: z.array(Id).min(2), count, odds: noted }).strict(),
+]);
+
+const mauvilleFoodCourt = z.object({
+  versionGroups, location: Id, timesPerDay: count, healsAfterBattle: z.boolean(),
+  meals: z.array(z.object({
+    id: Id, name: z.union([name, noted]), price: count, turns: count, trainers: count, battleType: z.enum(['single', 'double', 'triple']),
+    condition: z.object({ badge: Id.optional(), story: Id.optional() }).strict().optional(),
+    rewards: z.object({ exactTurns: z.array(mealReward).min(1), allTrainersBeaten: z.array(mealReward).min(1) }).strict(),
+  }).strict()),
+}).strict();
+
 const FILES = {
   'paldea-meals': paldeaMeals, 'lumiose-cafes': lumioseCafes, 'lumiose-restaurants': lumioseRestaurants, 'juice-shoppe': juiceShoppe, 'alola-food': alolaFood,
+  'battle-cafe': battleCafe, 'battle-buffet': battleBuffet, 'mauville-food-court': mauvilleFoodCourt,
 };
 export const EateriesSchema = z.object(FILES).strict();
 export type EateryFiles = z.infer<typeof EateriesSchema>;
