@@ -1173,6 +1173,12 @@ pokered, pokeyellow, pokegold, pokecrystal, pokeruby, pokeemerald, pokefirered,
 pokediamond, pokeplatinum and pokeheartgold. Legends: Z-A's trainer teams under
 trainers/ come from projectpokemon/za-textport, under the MIT licence above.
 
+The Trainer Hill and Trainer Tower teams also take moves, held items, IVs, EVs,
+natures, abilities and friendship from the tower tables of pokeemerald and
+pokefirered, and Emerald's Battle Pyramid items and their chances are from
+pokeemerald. No name, nickname or speech is taken, and no licence file covers
+this data.
+
 ================================================================
 Almar's Guides (almarsguides.com): Colosseum and XD lists
 No licence

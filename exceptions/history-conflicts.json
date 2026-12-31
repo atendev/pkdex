@@ -5324,12 +5324,12 @@
       "added": "2026-12-30"
     },
     {
-      "key": "trainer:trainer-tower:Priscilla:heldItem",
+      "key": "trainer:trainer-tower-priscilla:heldItem:firered-leafgreen",
       "reason": "Bulbapedia gives Apicot Berry for its Goldeen and pret gives Sitrus Berry. Both pick a male Pokémon and the page's item is the female one's, so pret's ships (ticket 034).",
       "added": "2026-12-31"
     },
     {
-      "key": "trainer:trainer-tower:Charlotte:heldItem",
+      "key": "trainer:trainer-tower-charlotte:heldItem:firered-leafgreen",
       "reason": "Bulbapedia gives Persim Berry for its Qwilfish and pret gives Quick Claw. Both pick a male Pokémon and the page's item is the female one's, so pret's ships (ticket 034).",
       "added": "2026-12-31"
     }

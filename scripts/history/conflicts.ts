@@ -5,7 +5,7 @@ import { PATCH_STATE_MODS, REFERENCE_GROUPS } from './groups';
 
 export const HISTORY_CONFLICTS = 'history-conflicts';
 
-export const CONFLICT_KINDS = ['ability', 'cooking', 'eatery', 'evolution', 'forme', 'item', 'move', 'species', 'type'] as const;
+export const CONFLICT_KINDS = ['ability', 'cooking', 'eatery', 'evolution', 'forme', 'item', 'move', 'species', 'trainer', 'type'] as const;
 export type ConflictKind = (typeof CONFLICT_KINDS)[number];
 
 export interface ConflictKey {

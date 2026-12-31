@@ -14,6 +14,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 |---|---|---|---|---|---|
 | `id` | `string` | yes | `derived` | - | `{place}-{class}-{name}`, with a number for identical ones of a version group. A checked-in table fixes the numbers, so a rebuild never renumbers. |
 | `games` | `GameId[]` | yes | `bulbapedia` | - | The games that have the battle. |
+| `edition` | `'japan' \| 'international'` | no | `bulbapedia` | - | The edition whose cartridge holds the battle. Left out means every edition. A Japanese game can load an `international` team of Trainer Hill or Trainer Tower from e-Reader cards. |
 | `location` | `LocationId` | no | `bulbapedia` | - | Where it is fought. |
 | `area` | `string` | no | `bulbapedia` | - | The floor or part of the location, as a slug, where the page states one. |
 | `facility` | `string` | no | `bulbapedia` | - | A fixed facility or tournament, as a slug, such as `battle-cafe`. |
@@ -30,6 +31,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `time` | `'morning' \| 'day' \| 'evening' \| 'night'` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The time of day. |
 | `before` | `string` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | A story point the battle exists before, as a slug. |
 | `after` | `string` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | A story point the battle exists after, as a slug. |
+| `eReaderCards` | `number` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The number of e-Reader cards a Japanese game has to have scanned. |
 
 ## Trainer
 
@@ -47,6 +49,8 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `when` | `TrainerTeamCondition` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | When the team is used. |
 | `games` | `GameId[]` | no | `bulbapedia` | - | The games that use this team, where not every game of the battle does. |
 | `battleType` | `TrainerBattleType` | no | `bulbapedia` | - | The format. Absent where no source states it, which does not mean `single`. |
+| `picks` | `number \| Partial<Record<'single' \| 'double' \| 'rotation' \| 'triple', number>>` | no | `bulbapedia` | - | How many of the members the trainer brings: a number, or a number by battle type on a team without `battleType`. |
+| `leads` | `FormeId` | no | `bulbapedia` | - | The Pokémon the trainer always sends out first. |
 | `prize` | `TrainerPrize` | no | `bulbapedia` | - | What the player wins. Absent where the source gives none, and for a partner. |
 | `items` | `ItemId[]` | no | `pret` | - | The items the trainer uses in battle, repeated where they have more than one. |
 | `aiFlags` | `string[]` | no | `pret` | - | How the game's AI chooses, as short names of the flags the game sets. |
@@ -72,6 +76,9 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `round` | `number` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The round of a repeating tournament or gauntlet. |
 | `rank` | `string` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The player's rank, as a slug. |
 | `strong` | `true` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The stronger team the game offers. Never `false`. |
+| `course` | `TrainerCourse \| TrainerCourse[]` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | A facility's mode: one, or several where the team is the same in each. |
+| `tournament` | `string \| string[]` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The World Tournament tournament, as a slug such as `driftveil`: one, or several where the team is the same in each. |
+| `floors` | `{ min: number; max: number }` | no | `bulbapedia` | - | The floors the trainer stands on, both ends included. |
 
 ## TrainerPrize
 
@@ -102,3 +109,5 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `shadow` | `true` | no | `bulbapedia` | - | Set on a Shadow Pokémon. Never `false`. |
 | `shiny` | `true` | no | `bulbapedia` | - | Set where it is shiny. Never `false`. |
 | `alpha` | `true` | no | `bulbapedia` | - | Set where it is an Alpha. Never `false`. |
+| `nature` | `NatureId` | no | `pret` | - | The nature. |
+| `friendship` | `number` | no | `pret` | - | The friendship, which sets the power of Return and Frustration. |

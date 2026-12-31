@@ -20,6 +20,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `ivs` | `FacilityIvs[]` | no | `bulbapedia` | - | The opponents' IVs. |
 | `apprentices` | `FacilityApprentice[]` | no | `bulbapedia` | - | Emerald's apprentices. |
 | `apprenticeMoves` | `MoveId[]` | no | `pret` | - | The moves an apprentice may ask about. |
+| `pyramidItems` | `BattlePyramidItems` | no | `bulbapedia` | - | Emerald's Battle Pyramid items. |
 
 ## FacilityUse
 
@@ -48,6 +49,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `stats` | `StatTable` | no | `bulbapedia` | - | The finished stats, where the source gives these in place of EVs. |
 | `effortLevels` | `Partial<StatTable>` | no | `bulbapedia` | - | The effort levels of Legends: Arceus. A stat left out is 0. |
 | `levelBelow` | `{ min: number; max: number; floor: number }` | no | `pret` | - | For an Open Level wild Pokémon: how far below the player's highest level it is, and the level it never goes under. |
+| `dynamaxLevel` | `number` | no | `bulbapedia` | - | The Dynamax Level of a rental Pokémon. |
 
 ## FacilityPool
 
@@ -58,6 +60,8 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `rental` | `true` | no | `bulbapedia` | - | The sets are offered to the player. |
 | `wild` | `true` | no | `bulbapedia` | - | The sets are wild Pokémon, which cannot be caught. |
 | `rates` | `number[]` | no | `bulbapedia` | - | The percent chance of each entry of `sets`, in the same order. |
+| `picks` | `number \| Partial<Record<'single' \| 'double' \| 'rotation' \| 'triple', number>>` | no | `bulbapedia` | - | How many Pokémon the opponent brings, for every battle type or for each. |
+| `always` | `string[]` | no | `bulbapedia` | - | Keys of the sets that are always brought. It does not say that they are sent out first. |
 | `sets` | `string[]` | no | `bulbapedia` | - | Keys of the file's sets. A repeated key is a repeated slot. Absent where the pool has `teams`. |
 | `teams` | `FacilityTeam[]` | no | `bulbapedia` | - | Whole teams, one of which is brought at random. |
 
@@ -80,6 +84,15 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `class` | `string` | yes | `bulbapedia` | - | The class. |
 | `name` | `string` | yes | `bulbapedia` | - | The name. |
 | `formes` | `FormeId[]` | yes | `bulbapedia` | - | The formes the apprentice may ask about. |
+
+## BattlePyramidItems
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `rounds` | `ItemId[][]` | yes | `bulbapedia` | - | Ten items for each of rounds 1 to 20. |
+| `floorChances` | `number[][]` | yes | `bulbapedia` | - | Ten percent chances for each of floors 1 to 7. |
+| `pickupChances` | `number[]` | yes | `bulbapedia` | - | Ten percent chances of what Pickup finds, on every floor. |
+| `roundsAfterLast` | `{ floor: 'wrap'; pickup: 'last' }` | yes | `pret` | - | What happens after round 20: floor items start again at round 1, and Pickup keeps round 20's. |
 
 ## FacilityCondition
 
@@ -105,14 +118,15 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `number` | `number` | no | `bulbapedia` | - | The source's number for the trainer. |
 | `class` | `string` | no | `bulbapedia` | - | The class, an ID of `trainers/classes.json`. |
 | `name` | `string` | no | `bulbapedia` | - | The name. |
-| `battles` | `(FacilityRange & { last?: 'only' \| 'never' })[]` | no | `bulbapedia` | - | The battle numbers of a win streak at which the trainer can appear. `last: 'only'` means only as the last battle of a round, `'never'` means never then. |
+| `battles` | `{ min?: number; max?: number; last?: 'only' \| 'never'; every?: number }[]` | no | `bulbapedia` | - | The battle numbers of a win streak at which the trainer can appear. `last: 'only'` means only as the last battle of a round, `'never'` means never then. With `every`, the trainer appears each time that many battles are won, and `min` may be absent. |
 | `ranks` | `FacilityRange` | no | `bulbapedia` | - | The ranks at which the trainer can appear. 11 is the rank the source writes as `MAX`. |
-| `dynamaxes` | `FormeId[]` | no | `bulbapedia` | - | The formes a trainer with a Dynamax Band Dynamaxes. |
+| `dynamaxes` | `FormeId[]` | no | `bulbapedia` | - | The formes a trainer with a Dynamax Band Dynamaxes. A Gigantamax forme means the Pokémon Gigantamaxes. |
 
 ## FacilityTeam
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
+| `name` | `string` | no | `bulbapedia` | - | The team's name. |
 | `sets` | `string[]` | yes | `bulbapedia` | - | The team's sets. |
 | `secondSets` | `string[]` | no | `bulbapedia` | - | The second trainer's sets. |
 

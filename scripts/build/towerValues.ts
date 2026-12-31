@@ -33,6 +33,8 @@ export interface TowerInput {
 const NATURES = ['hardy', 'lonely', 'brave', 'adamant', 'naughty', 'bold', 'docile', 'relaxed', 'impish', 'lax', 'timid', 'hasty', 'serious', 'jolly', 'naive',
   'modest', 'mild', 'quiet', 'bashful', 'rash', 'calm', 'gentle', 'sassy', 'careful', 'quirky'] as const;
 
+const GROUPS = { 'trainer-hill': 'emerald', 'trainer-tower': 'firered-leafgreen' } as const;
+
 const bare = (name: string) => idOf(name).replaceAll('-', '');
 
 export function joinTowers<T extends UnnumberedBattle>(battles: readonly T[], input: TowerInput): { battles: T[]; unjoined: string[] } {
@@ -80,7 +82,7 @@ export function joinTowers<T extends UnnumberedBattle>(battles: readonly T[], in
         teams: trainer.teams.map((team): TrainerTeam => {
           const { course, floors } = team.when ?? {};
           const mode = typeof course === 'string' ? course : battle.edition === 'japan' ? 'japan' : undefined;
-          const who = `${battle.facility}:${trainer.name ?? trainer.class}`;
+          const who = `${battle.facility} ${trainer.name ?? trainer.class}`;
           const wanted = numbers(team.members.map(m => forme(m.forme).num));
           let found = trainers.filter(row => row.facility === battle.facility && row.course === mode && row.floor === floors?.min
             && classes[row.class]?.includes(trainer.class ?? '') && numbers(row.party.map(numberOf)) === wanted);
@@ -100,7 +102,7 @@ export function joinTowers<T extends UnnumberedBattle>(battles: readonly T[], in
               const at = left.findIndex(m => alike(m) && (m.item && itemId(m.item)) === member.heldItem);
               const [mon] = left.splice(at >= 0 ? at : left.findIndex(alike), 1);
               return add(member, mon!, field => {
-                const conflict = `trainer:${who}:${field}`;
+                const conflict = `trainer:${idOf(who)}:${field}:${GROUPS[battle.facility as PretTowerTrainer['facility']]}`;
                 if (!recorded(conflict)) unrecorded.add(conflict);
               });
             }),

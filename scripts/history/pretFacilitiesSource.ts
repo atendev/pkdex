@@ -137,7 +137,7 @@ export async function clonePretFacilities(): Promise<PretFacilityData> {
 }
 
 /** The paths are part of the key, since the extract changes with them. The number changes with a change to the parsing alone. */
-const CACHE_KEY = `git sparse ${Object.entries(PRET_FACILITY_PINS).map(([repo, pin]) => `${repo}@${pin.commit}:${pin.paths.join(',')}`).join(' ')} v2`;
+const CACHE_KEY = `git sparse ${Object.entries(PRET_FACILITY_PINS).map(([repo, pin]) => `${repo}@${pin.commit}:${pin.paths.join(',')}`).join(' ')} v4`;
 
 export async function fetchPretFacilitySource(cache: SourceCache, fetch: () => Promise<PretFacilityData> = clonePretFacilities): Promise<{ value: PretFacilityData; fetchedAt: string }> {
   const entry = await cache.get('pret-facilities', 'extract', CACHE_KEY, null, async () => JSON.stringify(await fetch()));

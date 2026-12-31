@@ -709,6 +709,7 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - Sword and Shield's Battle Tower is `partial`: trainers whose sets no page lists are left out. The rank the page writes as `MAX` is 11.
 - Where pret's Diamond and Pearl or Emerald trainer lists differ from Bulbapedia's, pret's ship.
 - Battle Pyramid wild Pokémon have no slot rates.
+- Sword and Shield rental Pokémon have no natures or EVs: the page says only that natures are neutral.
 
 ## Trainer battles
 
@@ -730,6 +731,9 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - Red, Blue and Yellow have no used items and no AI flags. Diamond and Pearl have no AI flags. A Red, Blue or Yellow Pokémon with no listed moves is not marked `defaultMoves`.
 - Legends: Z-A has no IVs, natures or abilities from the game's table, and the flag that makes a trainer Mega Evolve their last Pokémon is not read. A Vivillon, Flabébé or Furfrou there ships as the base forme.
 - 3,394 Legends: Z-A table rows join no Bulbapedia team, so their battles have no name and no place.
+- The 4 replacement Japanese Trainer Hill trainers have no moves. The 6 default Japanese Trainer Tower trainers have no moves, names or items.
+- Trainer Hill pairs marked as a potential Double Battle ship as two battles, without saying they can join up.
+- World Championships lists carry no `tournament`.
 - `Game.trainerCoverage` is a checked-in table (`tables/trainer-coverage.json`). `present` means every row of the game's own trainer table ships, not that every field is filled.
 
 ## Shops and items on the ground

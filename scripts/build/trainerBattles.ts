@@ -13,6 +13,8 @@ import { idOf, numberBattles, trainerFiles, type TrainerIds, type UnnumberedBatt
 export interface TrainerContext {
   notes: NoteTable;
   forme(dex: string, form: string | undefined): string | undefined;
+  /** The appearance a number cell names, such as an Unown's letter. */
+  appearance(dex: string): string | undefined;
   item(name: string): string | undefined;
   move(name: string): string | undefined;
   ability(name: string): string | undefined;
@@ -157,8 +159,10 @@ function member(row: TrainerMonRow, when: TrainerTeamCondition | undefined, scop
   // A cell may say that there is no item, or that the ability is not known.
   const held = item && !/^(no|none)$/i.test(item) ? item : undefined;
   const ability = row.ability && row.ability !== 'Unknown' ? row.ability : undefined;
+  const appearance = context.appearance(row.dex);
   return {
     forme: need(context.forme(row.dex, row.form), `Pokémon ${row.dex}${row.form ? ` ${row.form}` : ''}`) as TrainerPokemon['forme'],
+    ...(appearance && { appearance }),
     ...(level !== undefined && level <= 100 && { level }),
     ...(gender && { gender }),
     ...(ability && { ability: need(context.ability(ability), `ability ${ability}`) as TrainerPokemon['ability'] }),
@@ -774,12 +778,15 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
       // The sexes of a species whose female is no forme of its own share the base one.
       if (suffix === 'Male' || suffix === 'M') return found?.formes[0];
       if (suffix === 'Female' || suffix === 'F') return found?.formes.find(f => f.endsWith('-f')) ?? found?.formes[0];
-      if (forms[cell]) return forms[cell].forme;
+      // A letter may be part of the number, as for Unown.
+      const listed = forms[cell] ?? forms[cellNumber];
+      if (listed) return listed.forme;
       if (!found || !suffix) return undefined;
       const word = REGION_LETTERS[suffix] ?? idOf(suffix);
       const named = found.formes.find(f => f === `${found.formes[0]}-${word}`);
       return named ?? (BASE_SUFFIXES.includes(suffix) ? found.formes[0] : undefined);
     },
+    appearance: dex => forms[dex]?.appearance,
     item: known(items, aliases.items),
     move: known(moves, aliases.moves),
     ability: known(abilities, aliases.abilities),

@@ -21,7 +21,7 @@ export interface PretTowerTrainer {
   /** The mode, or `japan` for Trainer Hill's default floors of the Japanese version. */
   course: string;
   floor: number;
-  /** The `FACILITY_CLASS_` constant without its prefix. */
+  /** The `FACILITY_CLASS_` constant without its prefix, as pret writes it. */
   class: string;
   party: PretTowerMon[];
 }
@@ -68,7 +68,7 @@ function slots(source: string, name: string): number[][] {
 
 /** A block of source per trainer: from its class to the next trainer's. */
 const trainerBlocks = (source: string) => source.split(/\.facilityClass\s*=\s*FACILITY_CLASS_/).slice(1)
-  .map(block => ({ class: /^\w+/.exec(block)![0].toLowerCase().replaceAll('_', '-'), block }));
+  .map(block => ({ class: /^\w+/.exec(block)![0], block }));
 
 export function emeraldTrainerHill(floors: string, code: string, constants: string): PretTowerTrainer[] {
   const picked = slots(code, 'sTrainerPartySlots');
@@ -99,12 +99,15 @@ export function fireRedTrainerTower(sets: string, code: string): PretTowerTraine
     [...list!.matchAll(/&(\w+)/g)].flatMap(([, name], at): PretTowerTrainer[] => {
       const { type = fail(name!, 'no challenge type'), trainers } = structs.get(name!) ?? fail(name!, 'is not a floor');
       const floor = picks[type]?.[at] ?? fail(name!, `no slot table for ${type}`);
-      // A Single Battle has one trainer with two Pokémon; the other modes take one from each trainer.
-      const fighting = type === 'single' ? trainers.slice(0, 1) : trainers;
-      return fighting.map(({ class: cls, block }, i) => {
+      const take = (block: string, picked: number[]) => {
         const mons = party(block, new Map([['MAX_FRIENDSHIP', 255], ['MAX_PER_STAT_IVS', 31]]));
-        const taken = type === 'single' ? floor : [floor[i] ?? fail(name!, `no Pokémon for trainer ${i}`)];
-        return { facility: 'trainer-tower', course: mode!.toLowerCase(), floor: at + 1, class: cls, party: taken.map(n => mons[n] ?? fail(name!, `a trainer without Pokémon ${n}`)) };
-      });
+        return picked.map(n => mons[n] ?? fail(name!, `a trainer without Pokémon ${n}`));
+      };
+      const row = (cls: string, mons: PretTowerMon[]): PretTowerTrainer => ({ facility: 'trainer-tower', course: mode!.toLowerCase(), floor: at + 1, class: cls, party: mons });
+      const one = (i: number) => [floor[i] ?? fail(name!, `no Pokémon for trainer ${i}`)];
+      // A Single Battle has one trainer with two Pokémon. The other modes take one from each trainer, and a Double Battle's two are one opponent.
+      if (type === 'single') return [row(trainers[0]!.class, take(trainers[0]!.block, floor))];
+      if (type === 'double') return [row(trainers[0]!.class, trainers.flatMap(({ block }, i) => take(block, one(i))))];
+      return trainers.map(({ class: cls, block }, i) => row(cls, take(block, one(i))));
     }));
 }

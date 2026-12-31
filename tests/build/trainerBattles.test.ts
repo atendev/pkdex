@@ -4,6 +4,7 @@ import type { TrainerBlock } from '../../scripts/history/bulbapediaTrainers';
 
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 const context: TrainerContext = {
+  appearance: () => undefined,
   notes: { notes: {}, ignored: [], unstated: ['Autumn only'], headings: {} },
   forme: dex => (dex === '624' ? 'pawniard' : undefined),
   item: slug, move: slug, ability: slug, type: slug,
