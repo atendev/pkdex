@@ -423,9 +423,9 @@ Decided in auto mode for [ticket 029](../../.plan/maps/restore-omitted-data/tick
 | --- | --- |
 | pokecrystal `cd787f9` | `data/battle_tower/{parties,classes}.asm` |
 | pokeruby `5784633` | `src/data/battle_tower/` |
-| pokeemerald `d2e25d2` | `src/data/battle_frontier/` (its Trainer Hill file holds fixed teams, which the trainer table update covers), and the wild Pokémon in `src/battle_pike.c` |
+| pokeemerald `d2e25d2` | `src/data/battle_frontier/` (its Trainer Hill file holds fixed teams, which the trainer table update covers), the wild Pokémon in `src/battle_pike.c`, and the high-tier mark in `include/constants/battle_frontier_mons.h` |
 | pokediamond `b623abe` | `files/battle/b_tower/{btdpm,btdtr}` (binary) |
-| pokeplatinum `458f659` | `res/trainers/frontier/`, `res/prebuilt/battle/b_pl_stage/pl_bsdpm.narc` (binary) |
+| pokeplatinum `458f659` | `res/trainers/frontier/`, `res/prebuilt/battle/b_pl_stage/pl_bsdpm.narc` (binary), and the lists that number species, moves, items and natures in `generated/`, which also name the numbers of the two repositories below and above |
 | pokeheartgold `8b64f1e` | `files/a/2/0/{2,3,4}` (binary) |
 
 - **Taken:** species, moves, items, natures, EV flags, IVs, DVs, stat experience, form numbers, levels, ability numbers, trainer and class numbers, which trainer draws from which sets, and Emerald's table of moves an apprentice may ask about. Code may be read to learn how the game turns a value into the real one, such as EV flags into EVs. No code is kept.

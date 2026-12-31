@@ -213,6 +213,31 @@ export function platinumTrainer(json: string): { class: string; sets: string[] }
   return { class: bare(raw.class, 'TRAINER_CLASS_'), sets: raw.availableSets };
 }
 
+/** The names of the numbers a Generation 4 set record holds, as bare constants. */
+export interface PretNumbers {
+  species(n: number): string;
+  moves(n: number): string;
+  items(n: number): string;
+  natures(n: number): string;
+}
+
+const EV_BITS = ['hp', 'attack', 'defense', 'speed', 'special_attack', 'special_defense'] as const;
+
+/** A set of the Generation 4 archives, 16 bytes: species, four moves, a byte of EV flags, a nature, an item and a form. */
+export function binarySet(bytes: Uint8Array, names: PretNumbers, where: string): PretSet {
+  if (bytes.byteLength < 16) fail(where, `${bytes.byteLength} bytes`);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const form = view.getUint16(14, true);
+  return {
+    species: names.species(view.getUint16(0, true)),
+    moves: [2, 4, 6, 8].map(at => view.getUint16(at, true)).filter(n => n !== 0).map(n => names.moves(n)),
+    item: names.items(view.getUint16(12, true)),
+    nature: names.natures(view.getUint8(11)),
+    trained: EV_BITS.filter((_, bit) => view.getUint8(10) & (1 << bit)),
+    ...(form !== 0 && { form }),
+  };
+}
+
 /** A trainer of the Generation 4 archives (Diamond's `btdtr`, HeartGold's `a/2/0/2`): class, count, then set numbers, two bytes each. */
 export function binaryTrainer(bytes: Uint8Array, where: string): PretTrainer {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

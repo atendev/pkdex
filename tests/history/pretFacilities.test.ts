@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { binaryTrainer, crystalSets, emeraldSets, emeraldTrainers } from '../../scripts/history/pretFacilities';
+import { binarySet, binaryTrainer, crystalSets, emeraldSets, emeraldTrainers } from '../../scripts/history/pretFacilities';
 
 const mons = `const struct FacilityMon gMons[] =
 {
@@ -39,4 +39,10 @@ const u16 gList_Lewis[] =
   test('refuses a Crystal table without its ten groups', () => {
     expect(() => crystalSets('')).toThrow('0 level groups');
   });
+});
+
+test('reads a Generation 4 set record, leaving out empty moves', () => {
+  const record = new Uint8Array([1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0b11, 2, 3, 0, 0, 0]);
+  const name = (n: number) => `n${n}`;
+  expect(binarySet(record, { species: name, moves: name, items: name, natures: name }, 'test')).toEqual({ species: 'n1', moves: ['n1'], item: 'n3', nature: 'n2', trained: ['hp', 'attack'] });
 });
