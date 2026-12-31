@@ -154,6 +154,11 @@ LICENSE-DATA:
   The trainer battles under `trainers/` hold class and character names, numbers
   and join keys from the trainer tables and team blocks of the Bulbapedia pages
   listed in tables/trainer-pages.json.
+
+  The shops under shops/, the item pickups under indexes/item-pickups/ and the
+  buy prices filled from shop tables hold item names, numbers and join keys from
+  the pages listed in tables/place-pages.json. No description or note is taken.
+  The Colorful Screw prices are from za-textport.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 

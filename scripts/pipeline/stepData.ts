@@ -47,6 +47,7 @@ import type { buildTypeHistory } from '../history/typeOverlays';
 import type { buildGranularity } from '../history/versionGroupGranularity';
 import type { buildWildPlaces } from '../history/wildPlaces';
 import type { buildRaids } from '../build/raids';
+import type { buildPlaces } from '../build/places';
 import type { buildSpecialEncounters } from '../build/specialEncounters';
 import type { buildUndergroundZones } from '../history/undergroundZones';
 import type { mergeWildZones } from '../history/wildZones';
@@ -95,6 +96,10 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   eateryFindings: ReturnType<typeof buildEateries>['findings'];
   trainers: ReturnType<typeof buildTrainers>['files'];
   trainerFindings: Finding[];
+  shops: ReturnType<typeof buildPlaces>['shops'];
+  itemPickups: ReturnType<typeof buildPlaces>['pickups'];
+  shopPrices: ReturnType<typeof buildPlaces>['prices'];
+  placeFindings: Finding[];
   berries: ReturnType<typeof buildBerries>;
   farmHarvests: ReturnType<typeof buildFarmHarvests>;
   statRules: ReturnType<typeof buildStatRules>;

@@ -1,5 +1,5 @@
 import type { RawItemPrice } from '../pipeline/rawTypes';
-import type { MaterialPrice } from './bulbapediaPrices';
+import { DLC_BASE } from '../presence/build';
 import type { Comparison } from './conflicts';
 import type { Settled, SettledFields, Source } from './resolve';
 
@@ -30,7 +30,7 @@ export interface PriceSources {
   rows: readonly RawItemPrice[];
   sources: readonly BuySource[];
   /** Prices by group, then item id, for where neither PokeAPI nor a table has one. */
-  fills: Readonly<Record<string, Readonly<Record<string, MaterialPrice>>>>;
+  fills: Readonly<Record<string, Readonly<Record<string, Price>>>>;
 }
 
 /** By item, then version group, under the field `price`. No entry means no source prices the item there. */
@@ -40,7 +40,8 @@ export type SettledPrices = Record<string, Record<string, SettledFields>>;
  * One price per item and version group. PokeAPI's row, then a raw table's buy price over it (never over one PokeAPI has, for a fill-only table),
  * then the fill. Where PokeAPI and a table both price an item, their buy prices are compared.
  */
-export function settlePrices({ items, rows, sources, fills }: PriceSources, groups: Iterable<string>): { values: SettledPrices; comparisons: Comparison[] } {
+export function settlePrices({ items, rows, sources, fills }: PriceSources, groupIds: Iterable<string>): { values: SettledPrices; comparisons: Comparison[] } {
+  const groups = [...groupIds];
   const byPlace = new Map(rows.filter(r => r.sell_price !== null).map(r => [`${r.item.name}:${r.versiongroup.name}`, r]));
   const values: SettledPrices = {};
   const comparisons: Comparison[] = [];
@@ -57,11 +58,17 @@ export function settlePrices({ items, rows, sources, fills }: PriceSources, grou
       if (price) (values[id] ??= {})[group] = { price };
     }
   }
+  // A DLC adds to its base game's shops, so the base game's price covers it (ticket 021).
+  for (const byGroup of Object.values(values)) {
+    for (const [dlc, base] of Object.entries(DLC_BASE)) {
+      if (groups.includes(dlc) && !byGroup[dlc] && byGroup[base]) byGroup[dlc] = byGroup[base];
+    }
+  }
   return { values, comparisons };
 }
 
 /** `table` is `undefined` where no table speaks for the buy price. */
-function priceOf(row: RawItemPrice | undefined, table: number | null | undefined, tableName: Source | undefined, fill: MaterialPrice | undefined): Settled | undefined {
+function priceOf(row: RawItemPrice | undefined, table: number | null | undefined, tableName: Source | undefined, fill: Price | undefined): Settled | undefined {
   const buy = table === undefined ? row?.purchase_price ?? undefined : table ?? undefined;
   if (row) {
     const value: Price = { ...(buy !== undefined ? { buy } : {}), sell: row.sell_price! };

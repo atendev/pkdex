@@ -1,3 +1,4 @@
+import { buildPickups } from './places.js';
 import type { Core } from './core.js';
 import type { AppearanceRef, CallOptions, Dex, SourceQuery } from './dex.js';
 import { buildHeldBy, NATIONAL, rewriteFilter, SPECS } from './entities.js';
@@ -270,7 +271,7 @@ export function buildViewEntities(core: Core, base: ViewBase, group: VersionGrou
       appearance,
     },
     moves: lookup('moves', byRoster('moves'), rowText),
-    items: { ...lookup('items', byRoster('items'), rowText), heldBy: buildHeldBy(core, games) },
+    items: { ...lookup('items', byRoster('items'), rowText), heldBy: buildHeldBy(core, games), pickups: buildPickups(core, games) },
     abilities: lookup('abilities', byRoster('abilities'), rowText),
     types: closed(base.types, typeStanding),
     natures: closed(base.natures, typeStanding),

@@ -550,11 +550,9 @@ A side game is a version group whose values the main data for its generation doe
 
 In Champions, `species.catchRate` and `species.baseFriendship` are the generation value, because no source checked gives a Champions value or says it differs. Serebii's Champions species pages (four of the 254 read) show no friendship, and a capture rate only as an empty cell in Mega blocks. Bulbapedia's page on the game describes recruiting Pokémon and bringing them from Pokémon HOME and never mentions catching or friendship, so do not read the two numbers as evidence that the game uses them. They carry no marker: no source says that the value differs or that the mechanic is missing ([ticket 165](../.plan/maps/all-generations/tickets/165-champions-catch-rate-friendship.md)).
 
-## DLC item prices (ticket 116, not filled)
+## DLC item prices
 
-The Isle of Armor, The Crown Tundra, The Teal Mask and The Indigo Disk each have 14 `price` values marked `no-source` (56 in all): the 12 Poké Balls PokeAPI prices in the base game, and TM01 and TM02. PokeAPI has no price row for any of the four DLC version groups, so the fill the survey proposed, that a DLC shop prices an item as its base game does, has no evidence to check it against. The comparison the task asked for, DLC against base wherever both are known in PokeAPI, has no pair (0 of 0). No inheritance rule was added, and no price is guessed ([ticket 116](../.plan/maps/all-generations/tickets/116-dlc-item-prices.md), [report](../.plan/maps/all-generations/assets/serebii-fills-report.md)).
-
-Two things make a rule unsafe without a source. The base game of a DLC is its own group, not the snapshot: Sword and Shield and Scarlet and Violet disagree on the sell price of all 12 Poké Balls both price (the Sword and Shield sell price is twice the Scarlet and Violet one, for example 400 against 200 for the Ultra Ball), so a DLC would have to take its own base game's row. The only DLC and base pair that exists in the data, Mega Dimension against Legends: Z-A, is a different game, and it agrees on all 12 buy prices (the Z-A dump against PokeAPI) without a sell price. That is a hint and not a proof for the other four. The decision is open: either name the base group of each DLC group and accept the rule, or find a source that prices the DLC shops.
+PokeAPI has no price row for The Isle of Armor, The Crown Tundra, The Teal Mask and The Indigo Disk. A DLC adds to its base game and its shops, so a DLC group takes the price of a DLC area's shop, else the base game's. An item the base game does not price stays `no-source`.
 
 ## Legends: Arceus drop material prices
 
@@ -665,7 +663,7 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - Strange Ball stays unknown in Legends: Arceus, because PKHeX also lists it as unreleased.
 - `cherished-ring-1` belongs to side mission 003, "Sableye in the Cemetery", and `cherished-ring-2` to side mission 140, "A Message from Across Dimensions" (Bulbapedia's Cherished Ring page).
 - `snowball-hisui` is the thrown Snowball of Legends: Arceus. The held item `snowball` still carries PokeAPI's text for that game.
-- Colorful Screw prices of the plushes are not on the item. They are shop rows, not yet shipped.
+- Colorful Screw prices of the plushes are not on the item. They are shop rows.
 
 ## Tiers, formats and ability ratings
 
@@ -712,3 +710,17 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - A value noted for a condition that a team does not have is left off that team.
 - Where two tables of one battle disagree, the page named for the trainer ships, else a team block, else the first table (`tables/trainer-conflicts.json`).
 - Stadium, Stadium 2 and Battle Revolution teams, random facility pools and trainer dialogue do not ship.
+
+## Shops and items on the ground
+
+Both come from Bulbapedia's shop tables and item lists, so they hold what the pages do. The build reports how much it leaves out of each kind.
+
+- A shop table whose page does not say which games it is in is left out.
+- Stock that is not a pkdex item, such as clothes and furniture, is left out.
+- Prices in Merit Points, Pokémiles, Pokéathlon points, Mega Shards, Berry Powder, volcanic ash and the Ramanas Park slates have no `currency` and are left out.
+- A shop note that is not a badge or trial count, an update, the National Pokédex or the end of the story is kept only as `condition.other`.
+- Item pickups leave out gifts, purchases, rewards and Berry trees, which the build tells apart by the words of the row, so a few rows may be on the wrong side. Rows that list several items of which one appears are left out.
+- A page that is no pkdex location gives no pickup rows. That includes Bulbapedia's item subpages for the large areas of Legends: Arceus.
+- Where shops of one version group show different Pokédollar prices for an item, the shops ship and the item gets no price from them.
+- Item price tables of item pages are not read, so an item no shop table lists keeps `no-source`.
+- There is no `limit` on any line: no source was read for it.

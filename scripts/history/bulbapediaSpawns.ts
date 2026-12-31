@@ -1,6 +1,7 @@
 import type { WildTime, WildWeather, WildTerrain } from '../schema/world';
 import type { BulbapediaPage } from './bulbapediaSource';
 import { squash } from './serebiiSource';
+import { splitArguments } from './wikiTemplates';
 
 export const PALDEA_SPAWNS_PAGE = 'spawns-paldea';
 export const HISUI_SPAWNS_PAGE = 'spawns-hisui';
@@ -65,19 +66,6 @@ export interface SpawnPage {
 }
 
 const fail = (where: string, why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
-
-/** Splits a template's body at the pipes outside nested templates and links. */
-function splitArguments(body: string): string[] {
-  const out = [''];
-  let depth = 0;
-  for (const token of body.split(/(\{\{|\}\}|\[\[|\]\]|\|)/)) {
-    if (token === '{{' || token === '[[') depth++;
-    else if (token === '}}' || token === ']]') depth--;
-    if (token === '|' && depth === 0) out.push('');
-    else out[out.length - 1] += token;
-  }
-  return out.map(a => a.trim());
-}
 
 const NAMED = /^([A-Za-z0-9_]+)\s*=([\s\S]*)$/;
 

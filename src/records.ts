@@ -246,6 +246,138 @@ export interface SpecialEncounter {
 
 export type RaidKind = 'tera' | 'tera-event' | 'tera-seven-star' | 'max-raid' | 'max-raid-event' | 'crystal-den' | 'dynamax-adventure';
 
+/** What a shop takes. `pokedollar` is Pokémon money, `coin` Game Corner coins, `poke-coupon` Colosseum's Poké Coupons. */
+export type ShopCurrency = 'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon';
+
+/** When a shop sells a line. `other` says the page adds a condition that is not one of these; its words are not shipped. */
+export interface ShopCondition {
+  /**
+   * Gym badges needed.
+   * @source bulbapedia
+   */
+  badges?: number;
+  /**
+   * Island trials passed, in Alola.
+   * @source bulbapedia
+   */
+  trials?: number;
+  /**
+   * The game update that added the line.
+   * @source bulbapedia
+   */
+  gameVersion?: string;
+  /**
+   * Needs the National Pokédex.
+   * @source bulbapedia
+   */
+  nationalDex?: true;
+  /**
+   * Sold after the story.
+   * @source bulbapedia
+   */
+  postgame?: true;
+  /**
+   * The page adds a condition not listed here.
+   * @source bulbapedia
+   */
+  other?: true;
+}
+
+/** One thing a shop sells. */
+export interface ShopStock {
+  /**
+   * The item.
+   * @source bulbapedia
+   */
+  item: ItemId;
+  /**
+   * The price in `currency`.
+   * @source bulbapedia
+   */
+  price: number;
+  /**
+   * What it takes.
+   * @source bulbapedia
+   */
+  currency: ShopCurrency;
+  /**
+   * How many one purchase gives, where it is more than one.
+   * @source bulbapedia
+   */
+  quantity?: number;
+  /**
+   * How many the shop sells in all, where a source says.
+   * @source bulbapedia
+   */
+  limit?: number;
+  /**
+   * When the line is sold.
+   * @source bulbapedia
+   */
+  condition?: ShopCondition;
+}
+
+/** `shops/{shopId}.json`: one shop table of one place. IDs can change between releases. */
+export interface Shop {
+  /**
+   * The page's name and the table's place on it.
+   * @source bulbapedia
+   */
+  id: string;
+  /**
+   * The games whose shop it is. A game covers its DLC.
+   * @source bulbapedia
+   */
+  games: GameId[];
+  /**
+   * The location the shop is in. Absent for a shop that is in no pkdex location.
+   * @source bulbapedia
+   */
+  location?: LocationId;
+  /**
+   * The counter or building, where the page names one.
+   * @source bulbapedia
+   */
+  name?: string;
+  /**
+   * What it sells. The Colorful Screw prices are from za-textport.
+   * @source bulbapedia
+   */
+  stock: ShopStock[];
+}
+
+/** A row of `shops/index.json`: a shop without its stock. */
+export type ShopIndexRow = Omit<Shop, 'stock'>;
+
+/** A row of `indexes/item-pickups/{itemId}.json`: an item lying at a location in one game. Gifts, purchases and berry trees are not rows. */
+export interface ItemPickup {
+  /**
+   * The game.
+   * @source bulbapedia
+   */
+  game: GameId;
+  /**
+   * Where it lies.
+   * @source bulbapedia
+   */
+  location: LocationId;
+  /**
+   * The item.
+   * @source bulbapedia
+   */
+  item: ItemId;
+  /**
+   * How many lie there, where more than one.
+   * @source bulbapedia
+   */
+  count?: number;
+  /**
+   * Set for an item that cannot be seen.
+   * @source bulbapedia
+   */
+  hidden?: true;
+}
+
 /**
  * A row of `indexes/forme-raids/{formeId}.json`: one Pokémon a group battle can offer in one game. A row says nothing about when an event ran. Rows of kind `max-raid` and
  * `dynamax-adventure` overlap the `max-raid` and `dynamax-adventure` rows of the encounters, so do not add them up.

@@ -1,3 +1,4 @@
+import { ItemPickupSchema, ShopSchema } from '../schema/shops';
 import type { ZodType } from 'zod';
 import { DropSchema, DropTierSchema, ENTITY_SCHEMAS, EventOutbreakSchema, FormeEncounterSchema, RaidSchema, SpecialEncounterSchema, UndergroundLevelSchema, WildLevelSchema, WildPlaceSchema, WildZoneSchema } from '../schema/index.ts';
 import { z } from 'zod';
@@ -62,6 +63,8 @@ export const OUTPUT_SCHEMAS: Readonly<Record<string, SchemaBinding>> = {
   formeSpecialEncounters: { schema: z.array(SpecialEncounterSchema), mode: 'record' },
   formeRaids: { schema: z.array(RaidSchema), mode: 'record' },
   formeEventOutbreaks: { schema: z.array(EventOutbreakSchema), mode: 'record' },
+  shops: { schema: ShopSchema, mode: 'record' },
+  itemPickups: { schema: z.array(ItemPickupSchema), mode: 'record' },
   dropTiers: { schema: z.array(DropTierSchema), mode: 'whole' },
   sprites: { schema: ENTITY_SCHEMAS.sprites, mode: 'record' },
   cap: { schema: CapSchema, mode: 'whole' },

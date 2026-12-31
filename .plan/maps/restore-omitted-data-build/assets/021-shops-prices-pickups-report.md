@@ -1,0 +1,24 @@
+# Shops, prices and items on the ground: decision report
+
+Auto mode. Every choice below was made by the agent. None reopens ticket 012.
+
+## Decisions
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| Which games a shop table is for | heading only; heading, counter title, sprite, then the page's infobox | the second, held to the games of the page's region. A table that still has none is left out and counted |
+| A note that is no known condition | drop the line; ship it as unconditional; mark it | `condition.other: true`, with no words from the page |
+| Currencies outside ticket 012's list | add them; leave out | left out and listed; `poke-coupon` is added, as trainers already use it |
+| Gift or ground item | first word only; words of the whole row | gift, purchase, reward, trade and Berry tree wording excludes a row |
+| Rows of several items, one of which appears | a row each; leave out | left out |
+| Buy price where shops differ | most common; lowest; none | none, because a price is never estimated |
+| DLC price | DLC shop only; DLC shop else the base game's record | the second, from ticket 012's "a game's price covers its DLC". The whole base record, sell included, is taken |
+| Shop IDs | stable ID table; page name and position | page name and position; documented as able to change |
+| Colorful Screw shop | wait for a Bulbapedia table; build from za-textport | za-textport, as Bulbapedia has no table. A price a page does list must match |
+| Item page price tables | read; leave | not read; only shop tables price items. Listed as a gap |
+
+## Not verified
+
+- The extractor was written against pages saved on 2026-12-27, not a fresh read.
+- `manifests/` were not rebuilt from fresh sources.
+- Which rows are gifts was not checked row by row.

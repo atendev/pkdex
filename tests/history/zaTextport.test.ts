@@ -30,7 +30,7 @@ const personalRow = (over: Record<string, unknown> = {}) => ({
 const paramRow = (over: Record<string, unknown> = {}) => ({
   Table: [{ WazaID: 1, ExtentionType: 0, Type: 0, Power: 40, CriticalRank: 0, HpRecoverRatio: 0, DamageDrainRatio: 0, DamageRecoverRatio: 0, ...over }],
 });
-const itemRow = (over: Record<string, unknown> = {}) => ({ Id: 2, Price: 600, PriceMegaShard: 0, MachineIndex: -1, InternalName: 'HAIPAABOORU', ...over });
+const itemRow = (over: Record<string, unknown> = {}) => ({ Id: 2, Price: 600, PriceMegaShard: 0, PriceColorfulScrew: 0, MachineIndex: -1, InternalName: 'HAIPAABOORU', ...over });
 const shotRow = (over: Record<string, unknown> = {}) => ({ WazaId: 1, ChargeFrame: 10, AttackLoopFrame: 20, WazaRecastTime: 6, EffectTime: 7.5, WazaRangeMin: 0.5, WazaRangeMax: 2, EffectiveRange: 99, ...over });
 const shotRows = (...rows: unknown[]) => ({ Table: rows });
 const files = (over: Record<string, unknown> = {}): Record<string, string> => ({
@@ -53,12 +53,12 @@ describe('extractZaTextport', () => {
     }]);
     expect(data.moves).toEqual([{ id: 1, type: 0, power: 40, critRank: 0, heal: 0, drain: 0, recoil: 0 }]);
     expect(Object.keys(data.files).sort()).toEqual([...ZA_TEXTPORT_FILES, 'LICENSE'].sort());
-    expect(data.items).toEqual([{ id: 2, price: 600, megaShard: 0, machine: -1 }]);
+    expect(data.items).toEqual([{ id: 2, price: 600, megaShard: 0, colorfulScrew: 0, machine: -1 }]);
   });
 
   test('reads items by number and drops their names, and fails on a repeated number or a price out of range', () => {
     const data = extractZaTextport(files({ 'Raw/item_data.json': { Table: [itemRow({ Id: 9, Price: 0, PriceMegaShard: 540 }), itemRow({ Id: 328, Price: 0, MachineIndex: 0 })] } }), 'abc');
-    expect(data.items).toEqual([{ id: 9, price: 0, megaShard: 540, machine: -1 }, { id: 328, price: 0, megaShard: 0, machine: 0 }]);
+    expect(data.items).toEqual([{ id: 9, price: 0, megaShard: 540, colorfulScrew: 0, machine: -1 }, { id: 328, price: 0, megaShard: 0, colorfulScrew: 0, machine: 0 }]);
     expect(() => extractZaTextport(files({ 'Raw/item_data.json': { Table: [itemRow(), itemRow()] } }), 'abc')).toThrow('twice');
     expect(() => extractZaTextport(files({ 'Raw/item_data.json': { Table: [itemRow({ Price: -5 })] } }), 'abc')).toThrow('Price');
   });
@@ -162,7 +162,7 @@ describe('fetchZaTextportSource', () => {
 
 describe('ZaTextport', () => {
   const data: ZaTextportData = {
-    repo: 'r', commit: 'c', files: {}, items: [{ id: 2, price: 600, megaShard: 0, machine: -1 }, { id: 328, price: 0, megaShard: 0, machine: 0 }, { id: 9, price: 0, megaShard: 540, machine: -1 }],
+    repo: 'r', commit: 'c', files: {}, items: [{ id: 2, price: 600, megaShard: 0, colorfulScrew: 0, machine: -1 }, { id: 328, price: 0, megaShard: 0, colorfulScrew: 0, machine: 0 }, { id: 9, price: 0, megaShard: 540, colorfulScrew: 0, machine: -1 }],
     personal: [
       { national: 308, form: 0, debut: 1, types: [1, 13], abilities: [74, 74, 140], eggGroups: [8, 8], evYield: [0, 0, 0, 0, 0, 2], baseStats: [60, 60, 75, 60, 75, 80], evoStage: 1, baseExpAddend: 0, catchRate: 180, baseFriendship: 50 },
       { national: 308, form: 1, debut: 52, types: [0, 0], abilities: [74, 74, 140], eggGroups: [8, 15], evYield: [0, 0, 0, 0, 0, 0], baseStats: [60, 100, 85, 80, 85, 100], evoStage: 1, baseExpAddend: 0, catchRate: 45, baseFriendship: 0 },
@@ -268,7 +268,7 @@ describe('Z-A item prices', () => {
   });
 
   test('the extract keeps numbers only: id, price, Mega Shard price and TM index', () => {
-    for (const row of fixture.items) expect(Object.keys(row).sort()).toEqual(['id', 'machine', 'megaShard', 'price']);
+    for (const row of fixture.items) expect(Object.keys(row).sort()).toEqual(['colorfulScrew', 'id', 'machine', 'megaShard', 'price']);
   });
 });
 

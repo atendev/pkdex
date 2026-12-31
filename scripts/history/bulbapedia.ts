@@ -1,3 +1,4 @@
+import { PLACE_PAGE_IDS, type TitledPlacePage } from './bulbapediaPlaces';
 import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_PAGE_ID, ROSTER_RANCH_PAGE_ID, type ChampionsGift, type InGameTrade, type RosterRanchExtract } from './bulbapediaGiftsSource';
 import { entityPageId, type EntityExtract } from './bulbapediaNames';
 import type { AlolaCafeExtract, CafeItemRow, CafeRow, JuiceBerryRow, PaldeaEateryRow } from './bulbapediaEateries';
@@ -158,6 +159,10 @@ export class Bulbapedia {
   /** The curry rarity of each Berry, by its name without "Berry". */
   curryRarities(): Record<string, number> {
     return this.page('berry-curry');
+  }
+
+  placePages(): TitledPlacePage[] {
+    return PLACE_PAGE_IDS.flatMap(id => this.page<TitledPlacePage[]>(id));
   }
 
   trainerPages(): TitledTrainerPage[] {

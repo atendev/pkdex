@@ -52,7 +52,7 @@ export declare function createCore(loader: Loader, cache: boolean, spriteBase: s
 import type { EvolutionStatus } from './evolutionStatus.js';
 import type { Filter } from './filters.js';
 import type { Missing, OVERLAY_ONLY_PLACES } from './missing.js';
-import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
+import type { Ability, AbilityId, AppearanceId, Appearance, Availability, DeepReadonly, Drop, DropTier, EncounterBlock, EvolutionChain, Evolution, EvolutionMethod, FormeId, FormeKind, FormeRef, Forme, Game, GameId, GenerationRecord, Generation, Item, ItemId, ItemSpriteUrl, LearnMethod, LearnMethodRecord, Learnset, Location, LocationArea, LocationAreaId, LocationId, Meta, Move, MoveCategory, MoveId, MoveLearners, NatureId, Nature, NonEmptyArray, Pokedex, PokedexId, PokemonType, RegionId, Species, SpeciesId, Habitat, SpeciesTag, SpriteRequest, SpriteSubject, SpriteUrl, StatRules, BattleRules, Cooking, Eateries, TrainerBattle, TrainerBattleIndexRow, Shop, ShopIndexRow, ItemPickup, StatusCondition, StatusConditionId, EffortLevelRules, EffortLevelSetId, Contests, FarmHarvest, ConquestAbility, ConquestEpisode, ConquestEpisodeId, ConquestKingdom, ConquestKingdomId, ConquestMove, ConquestMoveDisplacement, ConquestMoveEffect, ConquestMoveRange, ConquestSkill, ConquestSkillId, ConquestSpecies, ConquestSpeciesRow, ConquestWarrior, ConquestWarriorId, ConquestWarriorRow, TypeId, VersionGroup, VersionGroupId, SourceIds, Fraction, AbilityRatingsFile, CapTiersFile, CompetitiveRuleset, FormatsFile, TierFile, RandomBattleDraftFile, RandomBattleFactoryFile, RandomBattleFactoryKind, RandomBattleFile, RandomBattleKind, RandomBattlePoolFile, RandomBattlePoolKind, RandomBattleRuleset, CapSpecies, CapForme, CapMove, CapAbility, CapItem, CapEvolution, CapEvolutionChain, SpecialEntry, SpecialEncounter, Raid, EventOutbreak, UndergroundLevel } from './records.js';
 export interface CallOptions {
     /** An abort rejects this call with the signal's reason and never cancels a load other callers share. */
     signal?: AbortSignal;
@@ -195,6 +195,11 @@ export interface ItemHolder {
 export interface ItemsNamespace extends Lookup<Item, ItemRow, ItemId> {
     /** The wild holders of an item. On a view, only in the view's games. `[]` for none, `undefined` for an unknown item. */
     heldBy(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemHolder>[] | undefined>;
+    /**
+     * Where the item lies on the ground, by game and location. Gifts, purchases and berry trees are not rows, and a game without rows may still have the item lying somewhere.
+     * On a view, only in the view's games. `[]` for none, `undefined` for an unknown item.
+     */
+    pickups(itemId: ItemId, options?: CallOptions): Promise<readonly DeepReadonly<ItemPickup>[] | undefined>;
 }
 export interface LearnsetsNamespace {
     /** `undefined` for an unknown forme. */
@@ -437,7 +442,7 @@ export interface View {
     /** `heldItems` holds the rows of the view's games, or a missing marker where no game lists held items. */
     formes: ViewFormesNamespace;
     moves: ViewLookup<Move, MoveRow, MoveId> & Pick<MovesNamespace, 'learners'>;
-    items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy'>;
+    items: ViewLookup<Item, ItemRow, ItemId> & Pick<ItemsNamespace, 'heldBy' | 'pickups'>;
     abilities: ViewLookup<Ability, AbilityRow, AbilityId>;
     types: ViewClosedSet<PokemonType, TypeId>;
     natures: ViewClosedSet<Nature, NatureId>;
@@ -459,6 +464,7 @@ export interface View {
     statRules: Dex['statRules'];
     battleRules: Dex['battleRules'];
     trainers: Dex['trainers'];
+    shops: Dex['shops'];
     learnsets: LearnsetsNamespace;
     encounters: EncountersNamespace;
     drops: DropsNamespace;
@@ -536,6 +542,14 @@ export interface Dex {
     /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */
     battleRules: {
         get(options?: CallOptions): Promise<DeepReadonly<BattleRules> | undefined>;
+    };
+    /**
+     * `shops/`: what the shops of each game sell, read on the first call. `list` gives each shop without its stock and `get` one shop. A shop table lists what Bulbapedia's
+     * page does, so a game without a shop here may still have one. A view gives the shops of its games.
+     */
+    shops: {
+        get(shopId: string, options?: CallOptions): Promise<DeepReadonly<Shop> | undefined>;
+        list(options?: CallOptions): Promise<readonly DeepReadonly<ShopIndexRow>[]>;
     };
     /**
      * `trainers/{versionGroupId}/`: the trainer battles of a version group, read on the first call. `list` gives the index rows and `get` one battle with every team.
@@ -683,7 +697,7 @@ export declare function findForme(core: Core, formeId: string, signal?: AbortSig
 export declare const NATIONAL = "national";
 /** `scope` is the game IDs a view answers for. Without it, every game answers. */
 export declare function buildHeldBy(core: Core, scope?: readonly string[]): ItemsNamespace['heldBy'];
-export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers'> & {
+export declare function buildEntities(core: Core): Pick<Dex, 'species' | 'moves' | 'items' | 'abilities' | 'locations' | 'locationAreas' | 'types' | 'natures' | 'games' | 'versionGroups' | 'generations' | 'learnMethods' | 'statusConditions' | 'effortLevels' | 'farmHarvests' | 'contests' | 'cooking' | 'eateries' | 'statRules' | 'battleRules' | 'trainers' | 'shops'> & {
     formes: FormesNamespace;
     pokedexes: PokedexesNamespace;
 };
@@ -816,9 +830,9 @@ export {};
 
 // ===== generated/encounters.d.ts =====
 /** Encounter method slugs in the data tree, verbatim from PokeAPI. */
-export type EncounterMethod = "berry-trees" | "bridge-spots" | "bubbling-spots" | "cave-spots" | "ceiling-ambush" | "chase-water" | "colosseum-bonus-disc-jpn" | "colosseum-bonus-disc-us" | "dark-grass" | "devon-scope" | "dynamax-adventure" | "feebas-tile-fishing" | "gift" | "gift-egg" | "good-rod" | "grass-spots" | "ground-ambush" | "headbutt" | "headbutt-high" | "headbutt-low" | "headbutt-normal" | "hidden-grotto" | "honey-tree" | "horde" | "island-scan" | "max-raid" | "npc-trade" | "old-rod" | "overworld" | "overworld-dirt" | "overworld-flying" | "overworld-flying-special" | "overworld-special" | "overworld-water" | "overworld-water-special" | "pokeflute" | "pokemon-channel-pal" | "pokemon-ranger" | "pokespot" | "purple-flowers" | "red-flowers" | "roaming-grass" | "roaming-water" | "rock-smash" | "rough-terrain" | "rustling-bush-ambush" | "seaweed" | "sky-ambush" | "snag" | "snag-rematch" | "sos" | "sos-from-bubbling-spot" | "squirt-bottle" | "static" | "super-rod" | "super-rod-spots" | "surf" | "surf-spots" | "trash-can-ambush" | "wailmer-pail" | "walk" | "wanderer" | "wanderer-water" | "yellow-flowers";
+export type EncounterMethod = "berry-trees" | "bridge-spots" | "bubbling-spots" | "cave-spots" | "colosseum-bonus-disc-jpn" | "dark-grass" | "devon-scope" | "gift" | "gift-egg" | "good-rod" | "grass-spots" | "headbutt" | "headbutt-low" | "honey-tree" | "horde" | "island-scan" | "max-raid" | "npc-trade" | "old-rod" | "overworld" | "overworld-water" | "pokemon-ranger" | "purple-flowers" | "roaming-grass" | "roaming-water" | "rock-smash" | "rough-terrain" | "snag" | "snag-rematch" | "sos" | "static" | "super-rod" | "surf" | "wailmer-pail" | "walk" | "wanderer" | "yellow-flowers";
 /** Encounter condition slugs in the data tree, verbatim from PokeAPI except honey-tree-munchlax, which pkdex adds. */
-export type EncounterCondition = "alolan-diglett-found-10" | "alolan-diglett-found-100" | "alolan-diglett-found-150" | "alolan-diglett-found-20" | "alolan-diglett-found-30" | "alolan-diglett-found-40" | "alolan-diglett-found-5" | "alolan-diglett-found-50" | "alolan-diglett-found-75" | "backlot-mentioned" | "backlot-not-mentioned" | "berry-tree-type-blue" | "berry-tree-type-green" | "berry-tree-type-pink" | "berry-tree-type-purple" | "berry-tree-type-red" | "berry-tree-type-yellow" | "bug-catching-contest-no" | "bug-catching-contest-yes" | "coins-100" | "coins-1000" | "coins-120" | "coins-1200" | "coins-150" | "coins-1500" | "coins-180" | "coins-200" | "coins-2100" | "coins-2222" | "coins-230" | "coins-2500" | "coins-2680" | "coins-2800" | "coins-2880" | "coins-3333" | "coins-4600" | "coins-500" | "coins-5400" | "coins-5500" | "coins-5555" | "coins-620" | "coins-6500" | "coins-6666" | "coins-700" | "coins-750" | "coins-800" | "coins-8300" | "coins-8888" | "coins-9999" | "defeated-ghetsis" | "first-party-pokemon-high-friendship" | "friend-safari-slot-1" | "friend-safari-slot-2" | "friend-safari-slot-3" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-15-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-4-of-32" | "great-marsh-daily-slot-5-of-32" | "great-marsh-daily-slot-none" | "headbutt-tree-common" | "headbutt-tree-rare" | "headbutt-tree-secret" | "honey-tree-group-a" | "honey-tree-group-b" | "honey-tree-group-c" | "honey-tree-munchlax" | "item-adamant-orb" | "item-armor-fossil" | "item-claw-fossil" | "item-clear-bell" | "item-cover-fossil" | "item-dark-stone" | "item-dome-fossil" | "item-fossilized-bird" | "item-fossilized-dino" | "item-fossilized-drake" | "item-fossilized-fish" | "item-helix-fossil" | "item-ice-key" | "item-iron-key" | "item-light-stone" | "item-lunar-wing" | "item-lustrous-orb" | "item-odd-keystone" | "item-old-amber" | "item-plume-fossil" | "item-reins-of-unity" | "item-root-fossil" | "item-skull-fossil" | "item-tidal-bell" | "johto-safari-blocks-forest-min-10" | "johto-safari-blocks-forest-min-14" | "johto-safari-blocks-forest-min-15" | "johto-safari-blocks-forest-min-18" | "johto-safari-blocks-forest-min-20" | "johto-safari-blocks-forest-min-28" | "johto-safari-blocks-forest-min-3" | "johto-safari-blocks-forest-min-35" | "johto-safari-blocks-forest-min-4" | "johto-safari-blocks-forest-min-42" | "johto-safari-blocks-forest-min-49" | "johto-safari-blocks-forest-min-5" | "johto-safari-blocks-forest-min-56" | "johto-safari-blocks-forest-min-8" | "johto-safari-blocks-inactive" | "johto-safari-blocks-peak-min-10" | "johto-safari-blocks-peak-min-15" | "johto-safari-blocks-peak-min-21" | "johto-safari-blocks-peak-min-24" | "johto-safari-blocks-peak-min-28" | "johto-safari-blocks-peak-min-3" | "johto-safari-blocks-peak-min-35" | "johto-safari-blocks-peak-min-4" | "johto-safari-blocks-peak-min-42" | "johto-safari-blocks-peak-min-49" | "johto-safari-blocks-peak-min-5" | "johto-safari-blocks-peak-min-56" | "johto-safari-blocks-peak-min-6" | "johto-safari-blocks-peak-min-63" | "johto-safari-blocks-peak-min-8" | "johto-safari-blocks-plains-min-10" | "johto-safari-blocks-plains-min-12" | "johto-safari-blocks-plains-min-14" | "johto-safari-blocks-plains-min-15" | "johto-safari-blocks-plains-min-2" | "johto-safari-blocks-plains-min-24" | "johto-safari-blocks-plains-min-28" | "johto-safari-blocks-plains-min-3" | "johto-safari-blocks-plains-min-35" | "johto-safari-blocks-plains-min-4" | "johto-safari-blocks-plains-min-49" | "johto-safari-blocks-plains-min-5" | "johto-safari-blocks-plains-min-6" | "johto-safari-blocks-water-min-10" | "johto-safari-blocks-water-min-12" | "johto-safari-blocks-water-min-13" | "johto-safari-blocks-water-min-14" | "johto-safari-blocks-water-min-15" | "johto-safari-blocks-water-min-16" | "johto-safari-blocks-water-min-18" | "johto-safari-blocks-water-min-2" | "johto-safari-blocks-water-min-20" | "johto-safari-blocks-water-min-24" | "johto-safari-blocks-water-min-28" | "johto-safari-blocks-water-min-3" | "johto-safari-blocks-water-min-35" | "johto-safari-blocks-water-min-4" | "johto-safari-blocks-water-min-42" | "johto-safari-blocks-water-min-49" | "johto-safari-blocks-water-min-5" | "johto-safari-blocks-water-min-6" | "johto-safari-blocks-water-min-7" | "johto-safari-blocks-water-min-8" | "johto-safari-blocks-water-min-9" | "max-den-rarity-common" | "max-den-rarity-rare" | "max-den-rarity-special" | "max-den-rating-1-star" | "max-den-rating-2-star" | "max-den-rating-3-star" | "max-den-rating-4-star" | "max-den-rating-5-star" | "other-captured-all-ultra-beasts" | "other-captured-reshiram-or-zekrom" | "other-castform-in-party" | "other-caught-articuno" | "other-caught-moltres" | "other-caught-zapdos" | "other-choose-regidrago-pattern" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-correct-password" | "other-dialga-or-palkia-in-party" | "other-dialga-palkia-in-party" | "other-eat-curry-with-cobalion-terrakion-virizion" | "other-event-arceus-in-party" | "other-find-50-cavern-footprints" | "other-find-50-grassland-footprints" | "other-find-50-iron-will-footprints" | "other-found-11-times-roaming" | "other-giratina-not-caught-in-distortion-world" | "other-groudon-kyogre-in-party" | "other-grow-iceroot-carrot" | "other-grow-shaderoot-carrot" | "other-level-100-pokemon-in-party" | "other-nicknamed-cold-item-regice-regirock-registeel3" | "other-raikou-entei-in-party" | "other-received-kanto-starter" | "other-regirock-regice-registeel-in-party" | "other-regirock-regice-registeel-regieleki-regidrago-in-party" | "other-reshiram-zekrom-in-party" | "other-scan-qr-code" | "other-snorlax-11-beat-league" | "other-talk-to-cynthias-grandmother" | "other-talked-to-32-people" | "other-talked-to-32-people-underground" | "other-tornadus-thundurus-in-party" | "other-uxie-mesprit-azelf-in-party" | "other-virtual-console" | "other-witness-galarian-bird-fight" | "radar-off" | "radar-on" | "radio-hoenn" | "radio-off" | "radio-sinnoh" | "save-data-from-lets-go-eevee" | "save-data-from-lets-go-pikachu" | "season-autumn" | "season-spring" | "season-summer" | "season-winter" | "slot2-emerald" | "slot2-firered" | "slot2-leafgreen" | "slot2-none" | "slot2-ruby" | "slot2-sapphire" | "special-encounter-couldnt-capture-before" | "starter-bulbasaur" | "starter-charmander" | "starter-chespin" | "starter-fennekin" | "starter-froakie" | "starter-grookey" | "starter-scorbunny" | "starter-sobble" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-olivias-trial" | "story-progress-beat-red" | "story-progress-beat-team-galactic-iron-island" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-all-shadow-pokemon" | "story-progress-catch-five-ultra-beasts" | "story-progress-cure-eldritch-nightmares" | "story-progress-defeat-jupiter" | "story-progress-defeat-mars" | "story-progress-defeated-groudon-or-kyogre" | "story-progress-finished-looker-sidequest" | "story-progress-hall-of-fame" | "story-progress-juniper-cave-of-being" | "story-progress-master-dojo-complete-first-trial" | "story-progress-master-dojo-complete-third-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-quake-badge" | "story-progress-receive-tm-from-claire" | "story-progress-returned-machine-part" | "story-progress-save-village-from-glastrier-spectrier" | "story-progress-vermilion-copycat" | "story-progress-zephyr-badge" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-20-00-to-21-59" | "time-21-00-to-03-59" | "time-day" | "time-minute-00-to-19" | "time-minute-20-to-39" | "time-minute-40-to-59" | "time-morning" | "time-night" | "trade-abra" | "trade-any-pokemon" | "trade-bagon" | "trade-bellossom" | "trade-bellsprout" | "trade-boldore" | "trade-bonsly" | "trade-buizel" | "trade-bunnelby" | "trade-chansey" | "trade-cinccino" | "trade-clefairy" | "trade-corsola-galar" | "trade-cottonee" | "trade-cubone" | "trade-darumaka-galar" | "trade-ditto" | "trade-dragonair" | "trade-drowzee" | "trade-dugtrio" | "trade-emolga" | "trade-excadrill" | "trade-exeggutor" | "trade-farfetchd-galar" | "trade-finneon" | "trade-forretress" | "trade-frosmoth" | "trade-gloom" | "trade-golduck" | "trade-growlithe" | "trade-haunter" | "trade-hippowdon" | "trade-kangaskhan" | "trade-krabby" | "trade-lickitung" | "trade-machop" | "trade-mantine" | "trade-maractus" | "trade-marowak" | "trade-medicham" | "trade-meowth-galar" | "trade-minccino" | "trade-mr-mime-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-nidorina" | "trade-nidorino" | "trade-obstagoon" | "trade-petilil" | "trade-pikachu" | "trade-poliwhirl" | "trade-ponyta" | "trade-ponyta-galar" | "trade-raichu" | "trade-ralts" | "trade-skitty" | "trade-slakoth" | "trade-slowbro" | "trade-spearow" | "trade-stunfisk-galar" | "trade-surskit" | "trade-tangela" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-venonat" | "trade-volbeat" | "trade-weezing-galar" | "trade-wooper" | "trade-yamask-galar" | "trade-zigzagoon-galar" | "trash-can-type-daily" | "trash-can-type-thursday" | "trash-can-type-tuesday" | "tv-option-blue" | "tv-option-red" | "weather-fog" | "weather-intense-sun" | "weather-normal" | "weather-overcast" | "weather-raining" | "weather-sandstorm" | "weather-snowing" | "weather-snowstorm" | "weather-thunderstorm" | "weekday-friday" | "weekday-monday" | "weekday-saturday" | "weekday-sunday" | "weekday-thursday" | "weekday-tuesday" | "weekday-wednesday";
+export type EncounterCondition = "alolan-diglett-found-5" | "backlot-mentioned" | "berry-tree-type-red" | "bug-catching-contest-no" | "coins-150" | "friend-safari-slot-1" | "great-marsh-daily-slot-1-of-32" | "great-marsh-daily-slot-2-of-32" | "great-marsh-daily-slot-3-of-32" | "great-marsh-daily-slot-5-of-32" | "headbutt-tree-common" | "honey-tree-group-a" | "honey-tree-munchlax" | "item-adamant-orb" | "item-helix-fossil" | "item-reins-of-unity" | "item-root-fossil" | "johto-safari-blocks-inactive" | "max-den-rarity-special" | "max-den-rating-1-star" | "other-choose-regieleki-pattern" | "other-complete-mt-battle" | "other-event-arceus-in-party" | "other-found-11-times-roaming" | "other-level-100-pokemon-in-party" | "other-received-kanto-starter" | "other-reshiram-zekrom-in-party" | "other-talk-to-cynthias-grandmother" | "other-uxie-mesprit-azelf-in-party" | "other-witness-galarian-bird-fight" | "radar-on" | "save-data-from-lets-go-pikachu" | "season-spring" | "season-winter" | "starter-chespin" | "starter-squirtle" | "story-progress-awakened-beasts" | "story-progress-beat-elite-four-round-two" | "story-progress-beat-galactic-coronet" | "story-progress-beat-red" | "story-progress-before-hall-of-fame" | "story-progress-before-national-dex" | "story-progress-catch-five-ultra-beasts" | "story-progress-hall-of-fame" | "story-progress-master-dojo-complete-first-trial" | "story-progress-national-dex" | "story-progress-oak-eterna-city" | "story-progress-save-village-from-glastrier-spectrier" | "swarm-no" | "swarm-yes" | "time-04-00-to-19-59" | "time-day" | "time-minute-00-to-19" | "time-morning" | "time-night" | "trade-cubone" | "trade-dugtrio" | "trade-excadrill" | "trade-frosmoth" | "trade-gloom" | "trade-haunter" | "trade-maractus" | "trade-medicham" | "trade-meowth-galar" | "trade-nidoran-f" | "trade-nidoran-m" | "trade-obstagoon" | "trade-pikachu" | "trade-togepi-or-togetic" | "trade-toxel" | "trade-trapinch" | "trade-vanillish" | "trade-volbeat" | "trade-yamask-galar" | "tv-option-red" | "weather-normal";
 
 // ===== generated/sprite-vocabulary.d.ts =====
 /** `<set>/<variant>` → `<folder>/<extension>` below the sprite base. */
@@ -985,6 +999,13 @@ export declare function splitFolder<Row extends {
     }>;
     get(id: string, signal?: AbortSignal): Promise<Rec | undefined>;
 };
+
+// ===== places.d.ts =====
+import type { Core } from './core.js';
+import type { Dex, ItemsNamespace } from './dex.js';
+/** `scope` is the game IDs a view answers for. Without it, every game answers. */
+export declare function buildShopLookup(core: Core, scope?: readonly string[]): Dex['shops'];
+export declare function buildPickups(core: Core, scope?: readonly string[]): ItemsNamespace['pickups'];
 
 // ===== records.d.ts =====
 import type { EncounterCondition, EncounterMethod } from './generated/encounters.js';
@@ -1224,6 +1245,132 @@ export interface SpecialEncounter {
     titan?: true;
 }
 export type RaidKind = 'tera' | 'tera-event' | 'tera-seven-star' | 'max-raid' | 'max-raid-event' | 'crystal-den' | 'dynamax-adventure';
+/** What a shop takes. `pokedollar` is Pokémon money, `coin` Game Corner coins, `poke-coupon` Colosseum's Poké Coupons. */
+export type ShopCurrency = 'pokedollar' | 'coin' | 'battle-point' | 'watt' | 'league-point' | 'blueberry-point' | 'colorful-screw' | 'victory-point' | 'poke-coupon';
+/** When a shop sells a line. `other` says the page adds a condition that is not one of these; its words are not shipped. */
+export interface ShopCondition {
+    /**
+     * Gym badges needed.
+     * @source bulbapedia
+     */
+    badges?: number;
+    /**
+     * Island trials passed, in Alola.
+     * @source bulbapedia
+     */
+    trials?: number;
+    /**
+     * The game update that added the line.
+     * @source bulbapedia
+     */
+    gameVersion?: string;
+    /**
+     * Needs the National Pokédex.
+     * @source bulbapedia
+     */
+    nationalDex?: true;
+    /**
+     * Sold after the story.
+     * @source bulbapedia
+     */
+    postgame?: true;
+    /**
+     * The page adds a condition not listed here.
+     * @source bulbapedia
+     */
+    other?: true;
+}
+/** One thing a shop sells. */
+export interface ShopStock {
+    /**
+     * The item.
+     * @source bulbapedia
+     */
+    item: ItemId;
+    /**
+     * The price in `currency`.
+     * @source bulbapedia
+     */
+    price: number;
+    /**
+     * What it takes.
+     * @source bulbapedia
+     */
+    currency: ShopCurrency;
+    /**
+     * How many one purchase gives, where it is more than one.
+     * @source bulbapedia
+     */
+    quantity?: number;
+    /**
+     * How many the shop sells in all, where a source says.
+     * @source bulbapedia
+     */
+    limit?: number;
+    /**
+     * When the line is sold.
+     * @source bulbapedia
+     */
+    condition?: ShopCondition;
+}
+/** `shops/{shopId}.json`: one shop table of one place. IDs can change between releases. */
+export interface Shop {
+    /**
+     * The page's name and the table's place on it.
+     * @source bulbapedia
+     */
+    id: string;
+    /**
+     * The games whose shop it is. A game covers its DLC.
+     * @source bulbapedia
+     */
+    games: GameId[];
+    /**
+     * The location the shop is in. Absent for a shop that is in no pkdex location.
+     * @source bulbapedia
+     */
+    location?: LocationId;
+    /**
+     * The counter or building, where the page names one.
+     * @source bulbapedia
+     */
+    name?: string;
+    /**
+     * What it sells. The Colorful Screw prices are from za-textport.
+     * @source bulbapedia
+     */
+    stock: ShopStock[];
+}
+/** A row of `shops/index.json`: a shop without its stock. */
+export type ShopIndexRow = Omit<Shop, 'stock'>;
+/** A row of `indexes/item-pickups/{itemId}.json`: an item lying at a location in one game. Gifts, purchases and berry trees are not rows. */
+export interface ItemPickup {
+    /**
+     * The game.
+     * @source bulbapedia
+     */
+    game: GameId;
+    /**
+     * Where it lies.
+     * @source bulbapedia
+     */
+    location: LocationId;
+    /**
+     * The item.
+     * @source bulbapedia
+     */
+    item: ItemId;
+    /**
+     * How many lie there, where more than one.
+     * @source bulbapedia
+     */
+    count?: number;
+    /**
+     * Set for an item that cannot be seen.
+     * @source bulbapedia
+     */
+    hidden?: true;
+}
 /**
  * A row of `indexes/forme-raids/{formeId}.json`: one Pokémon a group battle can offer in one game. A row says nothing about when an event ran. Rows of kind `max-raid` and
  * `dynamax-adventure` overlap the `max-raid` and `dynamax-adventure` rows of the encounters, so do not add them up.
@@ -8359,6 +8506,7 @@ export declare function buildViewEntities(core: Core, base: ViewBase, group: Ver
     };
     items: {
         heldBy: (itemId: import("./records.js").ItemId, options?: CallOptions) => Promise<readonly import("./records.js").DeepReadonly<import("./dex.js").ItemHolder>[] | undefined>;
+        pickups: (itemId: import("./records.js").ItemId, options?: CallOptions) => Promise<readonly import("./records.js").DeepReadonly<import("./records.js").ItemPickup>[] | undefined>;
         get: (id: string, options?: CallOptions) => Promise<{
             presence: "present" | "unknown" | "absent" | "future";
             unobtainable?: true;
