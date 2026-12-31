@@ -242,7 +242,7 @@ The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada i
 | `trainers` | `number` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The Trainers to beat. |
 | `battleType` | `'single' \| 'double' \| 'triple'` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The battle type. |
 | `condition` | `{ badge?: string; story?: string }` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | What unlocks the meal: a badge, or a completed story episode. |
-| `rewards` | `{ exactTurns: FoodCourtPrize[]; allTrainersBeaten: FoodCourtPrize[] }` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | `exactTurns` for finishing in exactly `turns` turns. `allTrainersBeaten` as well when every Trainer is also beaten, one turn each. |
+| `rewards` | `{ exactTurns: (FoodCourtItemPrize \| FoodCourtRandomPrize)[]; allTrainersBeaten: (FoodCourtItemPrize \| FoodCourtRandomPrize)[] }` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | `exactTurns` for finishing in exactly `turns` turns. `allTrainersBeaten` as well when every Trainer is also beaten, one turn each. |
 
 ## EateryDish
 
@@ -284,15 +284,21 @@ The drinks of the Alola Pokémon Center Café have no effect. The Big Malasada i
 | `opponentsAtOnce` | `number` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | How many opponents battle at once. |
 | `countsForMablesResearch` | `boolean` | no | [`curated:scripts/build/eateries.ts`](../../scripts/build/eateries.ts) | - | Whether it counts for Mable's Research. |
 
-## FoodCourtPrize
+## FoodCourtItemPrize
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `item` | `ItemId` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The item. |
-| `oneOf` | `ItemId[]` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The items it is picked from. |
+| `item` | `ItemId` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The item. |
 | `count` | `number` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | How many. |
 | `games` | `GameId[]` | no | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The games that give it, where not both. |
-| `odds` | `Missing` | no | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The odds of each of `oneOf`. |
+
+## FoodCourtRandomPrize
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `oneOf` | `ItemId[]` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | The items it is picked from. |
+| `count` | `number` | yes | [`curated:scripts/history/bulbapediaEateryRewards.ts`](../../scripts/history/bulbapediaEateryRewards.ts) | - | How many. |
+| `odds` | `Missing` | yes | [`curated:scripts/build/eateryRewards.ts`](../../scripts/build/eateryRewards.ts) | - | The odds of each of `oneOf`. |
 
 ## EateryMealPower
 

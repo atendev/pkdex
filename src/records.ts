@@ -6087,18 +6087,13 @@ export interface BattleBuffet {
   queen: BuffetQueen;
 }
 
-/** One prize of a food court meal: an `item`, or a random one of `oneOf`. */
-export interface FoodCourtPrize {
+/** A prize of a food court meal that is always the same item. */
+export interface FoodCourtItemPrize {
   /**
    * The item.
    * @source curated:scripts/history/bulbapediaEateryRewards.ts
    */
-  item?: ItemId;
-  /**
-   * The items it is picked from.
-   * @source curated:scripts/history/bulbapediaEateryRewards.ts
-   */
-  oneOf?: ItemId[];
+  item: ItemId;
   /**
    * How many.
    * @source curated:scripts/history/bulbapediaEateryRewards.ts
@@ -6109,11 +6104,25 @@ export interface FoodCourtPrize {
    * @source curated:scripts/history/bulbapediaEateryRewards.ts
    */
   games?: GameId[];
+}
+
+/** A prize of a food court meal picked at random. */
+export interface FoodCourtRandomPrize {
+  /**
+   * The items it is picked from.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  oneOf: ItemId[];
+  /**
+   * How many.
+   * @source curated:scripts/history/bulbapediaEateryRewards.ts
+   */
+  count: number;
   /**
    * The odds of each of `oneOf`.
    * @source curated:scripts/build/eateryRewards.ts
    */
-  odds?: Missing;
+  odds: Missing;
 }
 
 /** A meal of the Mauville Food Court. */
@@ -6157,7 +6166,7 @@ export interface FoodCourtMeal {
    * `exactTurns` for finishing in exactly `turns` turns. `allTrainersBeaten` as well when every Trainer is also beaten, one turn each.
    * @source curated:scripts/history/bulbapediaEateryRewards.ts
    */
-  rewards: { exactTurns: FoodCourtPrize[]; allTrainersBeaten: FoodCourtPrize[] };
+  rewards: { exactTurns: (FoodCourtItemPrize | FoodCourtRandomPrize)[]; allTrainersBeaten: (FoodCourtItemPrize | FoodCourtRandomPrize)[] };
 }
 
 /** `eateries/mauville-food-court.json`. */
