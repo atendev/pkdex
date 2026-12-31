@@ -1,7 +1,9 @@
+import added from '../../tables/added-items.json';
 import { toId } from '../ids/toId';
 import type { Bulbapedia } from './bulbapedia';
 import type { BerryPageExtract } from './bulbapediaBerryPages';
 import type { BulbapediaPage } from './bulbapediaSource';
+import { templates } from './bulbapediaText';
 
 /** The version group the material pages are read for. */
 const GROUP = 'legends-arceus';
@@ -37,37 +39,59 @@ export const MATERIAL_PAGE_TITLES: Readonly<Record<string, string>> = {
   wood: 'Wood',
 };
 
+/** The Legends: Arceus items of `tables/added-items.json` whose page gives a price, by item id. Each page's title is the item's name. */
+const ADDED_ITEM_IDS = [
+  'jubilife-muffin', 'remedy', 'fine-remedy', 'superb-remedy', 'aux-power', 'aux-guard',
+  'aux-evasion', 'aux-powerguard', 'choice-dumpling', 'twice-spiced-radish', 'swap-snack', 'sticky-glob',
+  'scatter-bang', 'smoke-bomb', 'stealth-spray', 'pokeshi-doll', 'snowball-hisui', 'cake-lure-base',
+  'honey-cake', 'grain-cake', 'bean-cake', 'mushroom-cake', 'salt-cake', 'swordcap',
+  'iron-barktongue', 'doppel-bonnets', 'direshroom', 'sand-radish', 'candy-truffle', 'tempting-charm-b',
+  'tempting-charm-p', 'tempting-charm-r', 'tempting-charm-t', 'tempting-charm-y', 'survival-charm-b', 'survival-charm-p',
+  'survival-charm-r', 'survival-charm-t', 'survival-charm-y', 'warding-charm-b', 'warding-charm-p', 'warding-charm-r',
+  'warding-charm-t', 'warding-charm-y',
+];
+
+/** Every page read for a Legends: Arceus price, by item id. */
+export const PRICE_PAGE_TITLES: Readonly<Record<string, string>> = {
+  ...MATERIAL_PAGE_TITLES,
+  ...Object.fromEntries(ADDED_ITEM_IDS.map(id => [id, added.entries.find(e => e.id === id)!.name])),
+};
+
 /** A shop price in Pokédollars. `buy` is absent where the item is not sold. */
 export interface MaterialPrice {
   buy?: number;
   sell: number;
 }
 
-/** The one Legends: Arceus row of a page's price table. Another game's row, and prose about other offers for the item, are not read. */
+/**
+ * The one Legends: Arceus row of a page's price table. Another game's row, and prose about other offers for the item, are not read.
+ * A charm's buy price rises with the number held, which one value cannot say, so only its sell price is read.
+ */
 export function extractMaterialPrice(wikitext: string, where: string): MaterialPrice {
   const fail = (why: string): never => { throw new Error(`Bulbapedia ${where}: ${why}`); };
-  const rows = [...wikitext.matchAll(/^\{\{ItemPrice\|\{\{gameabbrev8\|LA\}\}\|(.*)\}\}$/gm)];
+  const rows = templates(wikitext, /^\{\{ItemPrice\|/gm).filter(([game]) => game === '{{gameabbrev8|LA}}');
   if (rows.length !== 1) fail(`${rows.length} Legends: Arceus price rows`);
-  const cells = rows[0]![1]!.split('|');
+  const cells = rows[0]!.slice(1);
   if (cells.length !== 2) fail(`the price row has ${cells.length} cells, not 2`);
   const price = (cell: string): number => {
     const m = /^\{\{PDollar\}\}(\d{1,3}(?:,\d{3})*)$/.exec(cell);
     return m ? Number(m[1]!.replaceAll(',', '')) : fail(`a price is ${JSON.stringify(cell)}`);
   };
   const [buy, sell] = cells as [string, string];
-  return { ...(buy === 'N/A' ? {} : { buy: price(buy) }), sell: price(sell) };
+  const tiered = buy.includes('{{tt|*|First purchase}}');
+  return { ...(buy === 'N/A' || tiered ? {} : { buy: price(buy) }), sell: price(sell) };
 }
 
 export const MATERIAL_PRICE_PAGES: Readonly<Record<string, BulbapediaPage>> = Object.fromEntries(
-  Object.entries(MATERIAL_PAGE_TITLES).map(([id, title]) => [`${PRICE_PAGE_PREFIX}${id}`, { title, version: 1, extract: extractMaterialPrice }]),
+  Object.entries(PRICE_PAGE_TITLES).map(([id, title]) => [`${PRICE_PAGE_PREFIX}${id}`, { title, version: 1, extract: extractMaterialPrice }]),
 );
 
 /**
- * The material prices by version group and item id. No higher tier holds them, so the one check is that a shop price is 4 times the sell price,
- * as it is in all 18 rows that have both. It never fills a missing price.
+ * The Legends: Arceus page prices by version group and item id. No higher tier holds them, so the one check is that a shop price is 4 times the sell price,
+ * as it is in every row that has both. It never fills a missing price.
  */
 export function materialPrices(bulbapedia: Bulbapedia): Record<string, Record<string, MaterialPrice>> {
-  const prices = Object.keys(MATERIAL_PAGE_TITLES).map(id => {
+  const prices = Object.keys(PRICE_PAGE_TITLES).map(id => {
     const price = bulbapedia.materialPrice(id);
     if (price.buy !== undefined && price.buy !== price.sell * 4) throw new Error(`Bulbapedia ${id}: buy ${price.buy} is not 4 times sell ${price.sell}`);
     return [id, price] as const;

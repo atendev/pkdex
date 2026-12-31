@@ -43,7 +43,7 @@ describe('the page list', () => {
     expect(kept(Object.keys(fixture.pages))).toEqual(['action-speed', 'affection-lines', 'alola-cafe-items', 'alola-cafes', 'arceus-farm', 'battle-buffet', 'battle-cafe', 'berry-curry', 'berry-pages', 'champions-event-distributions', 'champions-game-distributions', 'champions-roster-ranch', 'curry-dex', 'donut-powers', 'effortLevel', 'effortValues', 'grit', 'in-game-trades', 'juice-berries', 'legends-arceus-move-pages', 'legends-arceus-moves', 'legends-za-move-pages', 'legends-za-moves', 'mauville-food-court', 'paldea-eateries', 'pelago', 'petting', 'pokeblock-npc', 'pokewalker-courses', 'sandwich-ingredients', 'sandwich-recipes', 'shadow-moves', 'shadow-pokemon', 'shadow-rush', 'spawns-hisui', 'spawns-paldea', 'spawns-za', 'spectacular-combos', 'spectacular-moves', 'super-contest-show', 'za-cafes']);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('bdsp-'))).toHaveLength(88);
     expect(Object.keys(fixture.extracts).filter(id => id.startsWith('catch-'))).toHaveLength(CATCH_TITLES.length);
-    expect(Object.keys(fixture.extracts).filter(id => id.startsWith('price-'))).toHaveLength(26);
+    expect(Object.keys(fixture.extracts).filter(id => id.startsWith('price-'))).toHaveLength(70);
     expect(fixture.revisions['shadow-moves']).toBeGreaterThan(0);
     expect(fixture.pages['shadow-moves']).toMatch(/^[0-9a-f]{64}$/);
     // Description and name extracts and the Spectacular effect sentences are the games' own text (ADR 0008).

@@ -52,3 +52,8 @@ test('a description page read as the DLC names an item of the DLC', () => {
   expect(dlc.length).toBeGreaterThan(0);
   expect(dlc.map(id => byId.get(id)?.versionGroup)).toEqual(dlc.map(() => 'mega-dimension'));
 });
+
+test('each Legends: Arceus item has a description page, but the recipes and two key items', () => {
+  const without = entries.filter(e => e.introducedIn === 8 && !Object.hasOwn(pages.item, e.id)).map(e => e.id);
+  expect(without.filter(id => !id.startsWith('recipe-'))).toEqual(['poke-ball-key-item', 'pokedex']);
+});

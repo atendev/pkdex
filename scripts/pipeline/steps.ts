@@ -1404,10 +1404,16 @@ function attach<R, K extends string, V>(records: Record<string, R>, key: K, valu
   return Object.fromEntries(Object.entries(records).map(([id, record]) => [id, values[id] ? { ...record, [key]: values[id] } : record])) as Record<string, R & { [P in K]?: V }>;
 }
 
-/** The prices no other source gives, by version group and item id: the shops', then the material and Hyper Berry pages'. */
+/** The prices no other source gives, by version group and item id: the shops', then the Legends: Arceus item pages' and Hyper Berry pages'. */
 function priceFills(...fills: PriceSources['fills'][]): PriceSources['fills'] {
-  const out: Record<string, PriceSources['fills'][string]> = {};
-  for (const fill of fills) for (const [group, prices] of Object.entries(fill)) out[group] = { ...out[group], ...prices };
+  const out: Record<string, Record<string, PriceSources['fills'][string][string]>> = {};
+  for (const fill of fills) {
+    for (const [group, prices] of Object.entries(fill)) {
+      const held = (out[group] ??= {});
+      // A page can give only the sell price of an item whose buy price a shop gives.
+      for (const [id, price] of Object.entries(prices)) held[id] = { ...held[id], ...price };
+    }
+  }
   return out;
 }
 
