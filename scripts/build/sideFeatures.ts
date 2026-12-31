@@ -115,8 +115,8 @@ function pelagoPaths(extract: PelagoExtract, checks: PelagoChecks, excluded: str
     for (const row of p.items) {
       if (open.has(row.item)) continue;
       const rarity = row.item === 'hard-stone' ? 'very-common' as const : row.rarity;
-      // Comet Shard is on the first path, yet this path gives it from phase 3 only, and only in the Ultra games.
-      if (row.item === 'comet-shard') open.set(row.item, { item: row.item, rarity: 'rare', phase: 3, versionGroups: ['ultra-sun-ultra-moon'] });
+      // Comet Shard is on the first path in the Ultra games, yet this path gives it from phase 3 only, in every game.
+      if (row.item === 'comet-shard') open.set(row.item, { item: row.item, rarity: 'rare', phase: 3 });
       else open.set(row.item, { ...row, rarity, ...(p.phase === 3 ? { phase: 3 } : {}) });
     }
   }
@@ -134,6 +134,7 @@ type Message = SideFeatureFiles['affection-messages']['messages'][number];
 
 function affectionMessages(lines: readonly AffectionLine[]): Message[] {
   return lines.flatMap((line): Message[] => {
+    if (/<|\{(?!(pokemon|trainer)\})/.test(line.text)) fail(`unknown placeholder in the affection line ${line.text}`);
     const { games = [], ...row } = line;
     const groups = games.flatMap(g => (g === 'xy' || g === 'sm' ? GAMES[g] : []));
     const gen8 = games.flatMap((g): Message[] => (g === 'bdsp' || g === 'swsh'

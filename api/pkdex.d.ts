@@ -6874,7 +6874,7 @@ export interface PettingForme {
      */
     forme: FormeId;
     /**
-     * An `id` of `effects`.
+     * An `id` of `effects`. Sexes that share a forme can give two equal rows, as Pyroar's do.
      * @source curated:scripts/history/bulbapediaPelago.ts
      */
     effect: string;
@@ -7024,7 +7024,7 @@ export interface SideFeatures {
 /** A battle benefit of affection. The row with the highest `minPoints` of an effect applies. */
 export interface AffectionBenefit {
     /**
-     * `experience`, `endure`, `cure-status`, `evade` or `critical-hit`.
+     * `experience`, `endure` (rolled for each hit), `cure-status` (at the end of the turn), `evade` (not against moves that cannot miss) or `critical-hit`.
      * @source curated:scripts/build/battleRules.ts
      */
     effect: string;

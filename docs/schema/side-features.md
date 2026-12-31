@@ -116,7 +116,7 @@ A `petting` or message row without `versionGroups` means the games are not state
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
 | `forme` | `FormeId` | yes | [`curated:scripts/history/bulbapediaPelago.ts`](../../scripts/history/bulbapediaPelago.ts) | - | The forme. |
-| `effect` | `string` | yes | [`curated:scripts/history/bulbapediaPelago.ts`](../../scripts/history/bulbapediaPelago.ts) | - | An `id` of `effects`. |
+| `effect` | `string` | yes | [`curated:scripts/history/bulbapediaPelago.ts`](../../scripts/history/bulbapediaPelago.ts) | - | An `id` of `effects`. Sexes that share a forme can give two equal rows, as Pyroar's do. |
 | `wholeBody` | `true` | no | [`curated:scripts/history/bulbapediaPelago.ts`](../../scripts/history/bulbapediaPelago.ts) | - | On the whole body. Otherwise on a part, and which part is not recorded. |
 
 ## HighFive

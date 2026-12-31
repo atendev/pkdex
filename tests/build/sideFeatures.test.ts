@@ -33,6 +33,11 @@ describe('Isle Abeens visitors', () => {
   });
 });
 
+test('an affection line with an unknown placeholder fails', () => {
+  const affectionLines = [{ event: 'waiting', minLevel: 0, text: '<Item> waits.' }];
+  expect(() => buildSideFeatures({ ...pages, affectionLines, checks, items: anyId, formes: anyId })).toThrow('unknown placeholder');
+});
+
 describe('the second source', () => {
   test('a line it does not have is left out and listed', () => {
     const { sideFeatures, findings } = build({ ...checks, paths: [], statements: [] });
@@ -63,5 +68,8 @@ test('the Interesting-Item path holds 39 items', () => {
   const paths = build(checks).sideFeatures['poke-pelago'].islands.find(i => i.id === 'isle-aphun')!.paths!;
   const items = paths.find(p => p.id === 'interesting-item')!.items;
   expect(items).toHaveLength(39);
-  expect(items.filter(i => i.phase === 3)).toHaveLength(18);
+  const third = items.filter(i => i.phase === 3);
+  expect(third).toHaveLength(18);
+  expect(third.filter(i => i.versionGroups)).toHaveLength(10);
+  expect(third.find(i => i.item === 'comet-shard')).toEqual({ item: 'comet-shard', rarity: 'rare', phase: 3 });
 });

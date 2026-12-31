@@ -122,7 +122,7 @@ Generation 5 and 7 on: `floor(floor(baseExperience * L / scaled-divisor) * ((2 *
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
 |---|---|---|---|---|---|
-| `effect` | `string` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | `experience`, `endure`, `cure-status`, `evade` or `critical-hit`. |
+| `effect` | `string` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | `experience`, `endure` (rolled for each hit), `cure-status` (at the end of the turn), `evade` (not against moves that cannot miss) or `critical-hit`. |
 | `minPoints` | `number` | yes | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Affection needed. |
 | `multiplier` | `number \| [number, number]` | no | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Experience multiplier, or a fraction. |
 | `chance` | `number` | no | [`curated:scripts/build/battleRules.ts`](../../scripts/build/battleRules.ts) | - | Percent chance. |
