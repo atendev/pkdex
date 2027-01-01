@@ -1,6 +1,6 @@
 # pkdex
 
-A typed Pokémon dataset for TypeScript: species, formes, moves, abilities, items, learnsets, evolutions, encounters, Pokédexes and sprite URLs, merged from Pokémon Showdown (`@pkmn`) and PokeAPI into one versioned data tree and one small client.
+A typed Pokémon dataset for TypeScript: species, formes, moves, abilities, items, learnsets, evolutions, encounters, Pokédexes, trainers, shops, side features and sprite URLs, merged from Pokémon Showdown (`@pkmn`), PokeAPI, numbers from the games' own data and community sites into one versioned data tree and one small client.
 
 ## Docs
 
@@ -25,6 +25,8 @@ npm install pkdex
 ```
 
 Node 22.12 or newer is the supported runtime. The code is MIT, but the data carries its own terms. See [License and legal](#license-and-legal).
+
+The package is large, because it holds the whole data tree: about 12 MB to download and 116 MB of files (about 18,400 of them) once installed. Small files take more disk than their byte total, so expect about 167 MB on a disk with 4 KiB blocks. Installing the tarball from a local file took about 22 seconds (npm 11, Node 26, Linux), and a download comes on top. A browser bundle of the client holds none of the data, which it fetches file by file.
 
 ## Quick start
 
@@ -287,7 +289,7 @@ for (const edge of (await dex.evolution.evolvesInto('eevee')) ?? []) {
 
 ### Encounters
 
-Encounters come from PokeAPI, which does not cover every game completely. Each block carries a `coverage` status (`present`, `partial`, `species-and-levels`, `species-and-levels-shared` or `none`) and, for a `partial` game, notes that cite the PokeAPI issue. Read `coverage` before you read an empty list as "not found here". The [Coverage summary](#coverage-summary) lists every game.
+Encounter rows come from PokeAPI, with Bulbapedia's filling some of its holes, and neither covers every game completely. Each block carries a `coverage` status (`present`, `partial`, `species-and-levels`, `species-and-levels-shared` or `none`) and, for a `partial` game, notes that cite the PokeAPI issue. Read `coverage` before you read an empty list as "not found here". The [Coverage summary](#coverage-summary) lists every game.
 
 A game with `species-and-levels` or `species-and-levels-shared` has no encounter rows (no method, place or rate) and a `wildLevels` list instead: the lowest and highest level of each forme in the game's wild file, read from PKHeX. A forme with no row is not thereby absent from the game. Under `species-and-levels-shared` (Scarlet and Violet) the file is one list for four games, so a row does not say the forme is in this version. A game that also has encounter rows (`present` or `partial`) carries `wildLevels` too when its `encounterCoverage.wildLevels` is set. See [Limitations](./docs/limitations.md#encounter-coverage).
 
@@ -338,6 +340,39 @@ const national = await dex.pokedexes.get('national');
 console.log(national?.entries.length);
 console.log(await dex.pokedexes.forSpecies('pikachu'));
 ```
+
+### Games, battles and side features
+
+These lookups read their files only when you first call them, so `species.get` and the other calls above never load them. A view has the ones whose records name games, and gives `[]` or `undefined` for a game that lacks the kind.
+
+| Lookup | What it holds |
+|---|---|
+| `trainers` | Trainer battles with their teams, by version group |
+| `battleFacilities` | The sets, trainers and rental Pokémon of the Battle Tower, Battle Frontier and later facilities |
+| `shops`, `items.pickups` | What shops sell, and items found on the ground |
+| `encounters.special`, `.raids`, `.outbreaks` | Gifts, trades and other one-time Pokémon, raid dens and event outbreaks |
+| `locations.undergroundLevels` | Wild levels in the Grand Underground |
+| `cooking`, `eateries` | Sandwiches, curries, Poffins and other foods; restaurants, cafés and reward counters |
+| `pelago`, `refresh`, `amie` | Poké Pelago, Pokémon Refresh and Pokémon-Amie |
+| `contests`, `farmHarvests` | Contest types and effects; the Legends: Arceus farm |
+| `statusConditions`, `effortLevels`, `statRules`, `battleRules` | What statuses do, and the numbers of stat, damage, catching and friendship formulas |
+| `competitive`, `cap` | Pokémon Showdown's tiers, formats, ratings and random-battle sets, and Smogon's fan-made CAP Pokémon. Not on views |
+| `conquest`, `special` | Pokémon Conquest, and the Pokéstar props and MissingNo. Not on views, and no ordinary list holds them |
+
+```ts
+import { createDex } from 'pkdex';
+
+const dex = createDex();
+
+const battles = await dex.trainers.list('scarlet-violet');
+console.log(battles.length, await dex.trainers.get('scarlet-violet', battles[0]?.id ?? ''));
+console.log((await dex.items.pickups('potion'))?.length);
+console.log((await dex.encounters.raids('pikachu'))?.length);
+console.log((await dex.shops.list()).length);
+console.log((await dex.cooking.get('sandwiches')) !== undefined);
+```
+
+Large folders are split into numbered parts, and a part number can change between releases. If you read raw files, go through the folder's `index.json`.
 
 ### Errors, immutability and cancellation
 
@@ -394,10 +429,20 @@ Some games have incomplete encounter data upstream. This table is generated at e
 
 ## License and legal
 
-The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms: PokeAPI is BSD-3-Clause, and Pokémon Showdown via `@pkmn` and the numbers read from projectpokemon/za-textport for Legends: Z-A are MIT, the numbers read from the personal tables of kwsch/PKHeX are GPL-3.0-or-later facts (no PKHeX code or file is redistributed), and the numbers read from the XD move and species tables of PekanMmd/Pokemon-XD-Code are GPL-2.0 facts (no Pokemon-XD-Code code or file is redistributed), and the numbers read from the base data of the pret disassemblies pokered, pokegold, pokecrystal, pokeemerald and pokefirered are facts of the games from repositories with no licence file (no pret code or file is redistributed). [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
+The pkdex code is MIT, and so is pkdex's own work in the data (identifiers, crosswalks, tables, file layout and indexes). Third-party data keeps its own terms. [NOTICE](./NOTICE) is authoritative, and [LICENSE-DATA](./LICENSE-DATA) has the full texts.
+
+| Source | Terms |
+|---|---|
+| Pokémon Showdown (also via `@pkmn`), projectpokemon/za-textport | MIT |
+| PokeAPI | BSD-3-Clause |
+| PokeAPI/sprites (file names only) | CC0 1.0 |
+| kwsch/PKHeX, PekanMmd/Pokemon-XD-Code (numbers only, no code or files) | GPL-3.0-or-later and GPL-2.0 |
+| The pret disassemblies (numbers only, no code or files) | No licence file |
+| Bulbapedia (numbers, names and copies of game text, none of its writing) | Its writing is CC BY-NC-SA 2.5 |
+| Serebii, Almar's Guides (numbers and join keys only) | No licence |
 
 - Pokémon, Pokémon character names, game text and sprite images belong to Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and Pokémon character names are trademarks of Nintendo.
 - pkdex is an unofficial fan project and is not affiliated with or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Use of the included game data is at your own risk.
 - Sprite images are not included. Sprite URLs point at PokeAPI/sprites at a pinned commit, so heavy users should mirror the files.
-- `flavorText` on species, moves, abilities and items is the games' own text, copied word for word by way of PokeAPI and, where PokeAPI has none, Bulbapedia's copy of it. No license here grants any right to it. A takedown can remove whole published versions, code included.
+- `flavorText` on species, moves, abilities and items is the games' own text, copied word for word by way of PokeAPI and, where PokeAPI has none, Bulbapedia's copy of it. Some cooking, eatery, side-feature and contest files copy game text too. No license here grants any right to it. A takedown can remove whole published versions, code included.
 - A rights holder who wants content removed opens a GitHub issue or writes to the package author listed in `package.json`. pkdex acts promptly on a valid notice and removes the named content in a patch release.
