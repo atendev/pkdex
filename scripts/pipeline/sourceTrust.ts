@@ -34,7 +34,7 @@ export const SOURCE_TRUST = {
   pkhexSpecial: { tier: 'game-data', updates: 'per-game-update', basis: 'PKHeX\'s static, gift and trade lists, which its legality check holds against the games, read as numbers.' },
   pkhexRaids: { tier: 'game-data', updates: 'per-game-update', basis: 'The raid, den, Max Lair and outbreak files PKHeX ships, which are the games\' own tables, read as numbers.' },
   pkhexEvent: { tier: 'game-data', updates: 'per-game-update', basis: 'The gift cards and event tables PKHeX ships, which are the files the games received, read as numbers.' },
-  pokeapiCsv: { tier: 'curated-database', updates: 'frozen', basis: 'PokeAPI\'s Conquest tables, read from the repository\'s CSV files at a pinned commit.' },
+  pokeapiCsv: { tier: 'curated-database', updates: 'frozen', basis: 'PokeAPI\'s Conquest and Pokéathlon tables, read from the repository\'s CSV files at a pinned commit.' },
   xdCode: { tier: 'game-data', updates: 'frozen', basis: 'JSON exports of Pokémon XD\'s move and species tables, read from the game\'s files by the project\'s own tool.' },
   pret: { tier: 'game-data', updates: 'frozen', basis: 'Disassemblies of the games that rebuild the original ROMs byte for byte, so their tables are the games\' own.' },
   pretFacilities: { tier: 'game-data', updates: 'frozen', basis: 'pret\'s battle facility tables at the commits of ADR 0005\'s 2026-12-27 update, read to check Bulbapedia\'s sets and for two Battle Tents.' },

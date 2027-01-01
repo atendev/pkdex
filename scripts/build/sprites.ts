@@ -93,6 +93,11 @@ function resolveSubject(ctx: Ctx, label: string, sprites: object | undefined): R
   return out.sort((a, b) => (a.set === b.set ? SPRITE_VARIANTS.indexOf(a.variant) - SPRITE_VARIANTS.indexOf(b.variant) : a.set < b.set ? -1 : 1));
 }
 
+const overlay = (base: readonly Resolved[], over: readonly Resolved[]): Resolved[] => {
+  const byPair = new Map([...base, ...over].map(r => [pairKey(r.set, r.variant), r]));
+  return [...byPair.values()];
+};
+
 /** The compact encoding of spec 9.4: the most common stem once, the variants per set, and only the stems that differ. */
 export function encodeEntry(resolved: readonly Resolved[]): SpriteEntry {
   const counts = new Map<string, number>();
@@ -166,6 +171,8 @@ export interface SpriteInputs {
   formes: Readonly<Record<string, Forme>>;
   /** Formes with no `pokemon` row and the exactly matched non-default `pokemon-form` row they read sprites from (spec 9.2, ticket 046). */
   formeSpriteRows?: Readonly<Record<string, { row: string; parent: string }>>;
+  /** Formes whose default look has its own `pokemon-form` row. Its sprites replace the `pokemon` row's where they differ (Xerneas). */
+  defaultLookRows?: Readonly<Record<string, string>>;
   rawSprites: readonly RawSprite[];
   rawFormSprites: readonly RawFormSprite[];
   items: Readonly<Record<string, Item>>;
@@ -224,11 +231,17 @@ export function transformSprites(input: SpriteInputs): SpriteBuild {
     const file = (sprites[forme.species] ??= { species: forme.species, formes: {}, appearances: [] });
     const row = forme.sourceIds.pokeapi;
     const formRow = row === undefined ? input.formeSpriteRows?.[forme.id] : undefined;
-    const own = blockedBySplit(input.crosswalk, 'pokemon', row, forme.id)
+    const lookRow = input.defaultLookRows?.[forme.id];
+    const base = blockedBySplit(input.crosswalk, 'pokemon', row, forme.id)
       ? []
       : formRow
         ? resolveSubject(ctx, `forme ${forme.id}`, formRows.get(formRow.row))
         : resolveSubject(ctx, `forme ${forme.id}`, row !== undefined ? pokemonRows.get(row) : undefined);
+    const look = lookRow === undefined ? [] : resolveSubject(ctx, `forme ${forme.id} default look`, formRows.get(lookRow));
+    const own = overlay(base, look);
+    // The default look has no picture of these pairs, so the forme shows the `pokemon` row's. An appearance row naming the same file does not get it a second time.
+    const lookPairs = new Set(look.map(r => pairKey(r.set, r.variant)));
+    const inherited = new Map(lookRow === undefined ? [] : base.filter(r => !lookPairs.has(pairKey(r.set, r.variant))).map(r => [pairKey(r.set, r.variant), r.path]));
     subjects.add(`forme:${forme.id}`);
     if (own.length) file.formes[forme.id] = encodeEntry(own);
     else needGap(`forme:${forme.id}`, `forme ${forme.id}`);
@@ -241,9 +254,10 @@ export function transformSprites(input: SpriteInputs): SpriteBuild {
       const key = `appearance:${forme.id}/${appearance.id}`;
       subjects.add(key);
       const arow = appearance.sourceIds.pokeapi;
-      const resolved = blockedBySplit(input.crosswalk, 'pokemon-form', arow, appearance.id)
+      const resolved = (blockedBySplit(input.crosswalk, 'pokemon-form', arow, appearance.id)
         ? []
-        : resolveSubject(ctx, `appearance ${forme.id}/${appearance.id}`, arow !== undefined ? formRows.get(arow) : undefined);
+        : resolveSubject(ctx, `appearance ${forme.id}/${appearance.id}`, arow !== undefined ? formRows.get(arow) : undefined)
+      ).filter(r => inherited.get(pairKey(r.set, r.variant)) !== r.path);
       for (const r of resolved) {
         if (ownPaths.get(pairKey(r.set, r.variant)) === r.path) error(ctx, `appearance ${forme.id}/${appearance.id} has the same path as its forme for ${r.set}/${r.variant}: ${r.path}`);
       }

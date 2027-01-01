@@ -6,7 +6,7 @@ import { resolveFormRow, resolveRow, type Crosswalk, type KnownAppearances, type
 import type { Finding } from '../pipeline/report';
 import type { RawFlavorText, RawGameVersion, RawPokemonForm, RawPokemonSupplement, RawSpeciesTraits } from '../pipeline/rawTypes';
 import { checkDroppedPokemonRows, checkHeldItemRows, gameOrder, sortHeldItems, type HeldItemRow } from './heldItems.ts';
-import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type SimulatorEncounter, type Species, type Trigger } from '../schema/species.ts';
+import { FORME_KINDS, FormeSchema, SpeciesSchema, TRIGGER_CONDITIONS, type Appearance, type Forme, type FormeEvent, type PokeathlonStats, type SimulatorEncounter, type Species, type Trigger } from '../schema/species.ts';
 import { simulatorTagsOf } from './lib/simulatorTags.ts';
 import { sourceIds } from '../ids/sourceIds.ts';
 import { marker } from '../history/markers.ts';
@@ -51,8 +51,12 @@ export interface SpeciesBuildInput {
   redactions?: TextRedactions;
   /** PokeAPI `pokemon-species` rows: the habitat and the gender differences. */
   traitRows: readonly RawSpeciesTraits[];
-  /** PokeAPI `pokemon-form` rows. */
-  formRows: readonly RawPokemonForm[];
+  /** PokeAPI `pokemon-form` rows, each with its numeric id. */
+  formRows: readonly (RawPokemonForm)[];
+  /** Pokéathlon stats by PokeAPI `pokemon-form` id. */
+  pokeathlon?: ReadonlyMap<number, PokeathlonStats>;
+  /** Forme ID → the reason its looks can be switched (`tables/switchable-appearances.json`). */
+  switchable?: Readonly<Record<string, string>>;
   /** PokeAPI item names, to resolve held items. */
   itemNames: readonly string[];
   /** PokeAPI versions, to sort held items by game order and to check their games. */
@@ -94,6 +98,8 @@ export interface SpeciesBuildResult {
   formResolutions: Record<string, Resolution>;
   /** Formes with no `pokemon` row, mapped to the non-default `pokemon-form` row they match exactly and that row's `pokemon` row (spec 9.2, ticket 046). */
   formeSpriteRows: Record<string, FormeSpriteRow>;
+  /** Formes whose default look comes from the crosswalk → that look's `pokemon-form` row, whose sprites are the forme's own. */
+  defaultLookRows: Record<string, string>;
 }
 
 export interface FormeSpriteRow {
@@ -236,10 +242,14 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
 
   // Appearances from @pkmn. Default appearances need an entry, so exact names cover the others only (spec 5.5).
   const appearancesOf = new Map<string, { appearance: Appearance; defaultLook: boolean }[]>();
+  const formRowsByName = new Map(input.formRows.map(r => [r.name, r]));
+  const lookEntries = cw.entries.flatMap(e => (e.resource === 'pokemon-form' && e.kind === 'appearance' ? [e] : []));
+  // A forme with a `default` entry takes all its looks from the crosswalk, because @pkmn does not model them.
+  const listed = new Set(lookEntries.filter(e => e.default).map(e => e.forme));
   const knownAppearances = new Map<string, { forme: string; appearance: string }>();
   for (const [speciesId, d] of defaults) {
     const owned = (d.cosmeticFormes ?? []).filter(n => isIncluded(dex.species.get(n)));
-    if (!owned.length) continue;
+    if (!owned.length || listed.has(toId(d.name))) continue;
     if (!d.baseForme) throw new Error(`forme ${speciesId} has appearances and an empty baseForme (spec 5.3)`);
     const formeId = toId(d.name);
     const baseId = toId(d.baseForme);
@@ -260,6 +270,23 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     }
     appearancesOf.set(formeId, list);
   }
+  for (const formeId of listed) {
+    const s = byFormeId.get(formeId);
+    // A wrong forme ID fails below, where its form rows name an appearance that does not exist.
+    if (!s) continue;
+    const entries = lookEntries.filter(e => e.forme === formeId).sort((a, b) => Number(b.default ?? false) - Number(a.default ?? false));
+    if (entries.filter(e => e.default).length !== 1) throw new Error(`forme ${formeId}: more than one default appearance entry`);
+    const list = entries.map(e => {
+      const isBase = !!e.default && !!s.baseForme && toId(s.baseForme) === e.appearance;
+      const sp = dex.species.get(`${formeId}-${e.appearance}`);
+      const own = isBase ? s : sp.exists && toId(sp.name) === `${formeId}-${e.appearance}` ? sp : undefined;
+      const row = formRowsByName.get(String(e.row));
+      const name = isBase ? s.baseForme : own ? own.name.slice(own.baseSpecies.length + 1) : row?.pokemonformnames[0]?.name;
+      if (!name) errors.push(`forme ${formeId}: appearance ${e.appearance} has no English name`);
+      return { appearance: { id: e.appearance, name: name ?? e.appearance, sourceIds: sourceIds(own?.id) }, defaultLook: !!e.default };
+    });
+    appearancesOf.set(formeId, list);
+  }
   for (const [full, { forme, appearance }] of promoted) {
     const sp = dex.species.get(full);
     const list = appearancesOf.get(forme);
@@ -278,6 +305,8 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   /** Formes with no `pokemon` row of their own (the Arceus and Silvally types) take their numbers from the pokemon their form row belongs to. */
   const formRowParent = new Map<string, RawPokemonSupplement>();
   const formRowName = new Map<string, string>();
+  /** Forme ID, or `forme/appearance`, → its primary `pokemon-form` row. */
+  const primaryFormRow = new Map<string, RawPokemonForm>();
   for (const row of input.formRows) {
     if (!row.pokemon) { errors.push(`pokemon-form row ${row.name} has no pokemon row`); continue; }
     const parent = pokemonRes.get(row.pokemon.name) ?? { kind: 'unresolved' as const };
@@ -292,8 +321,12 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
     if (r.kind === 'unresolved') continue;
     if (r.kind === 'appearance') {
       if (!appearancesOf.get(r.forme)?.some(a => a.appearance.id === r.appearance)) errors.push(`crosswalk: pokemon-form row ${row.name} targets ${r.forme}/${r.appearance}, which is not an appearance`);
-      else if (r.primary) appearancePokeapi.set(`${r.forme}/${r.appearance}`, row.name);
+      else if (r.primary) {
+        appearancePokeapi.set(`${r.forme}/${r.appearance}`, row.name);
+        primaryFormRow.set(`${r.forme}/${r.appearance}`, row);
+      }
     } else if (r.kind === 'id') {
+      if (r.primary) primaryFormRow.set(r.id, row);
       if (!knownFormes.has(r.id)) errors.push(`crosswalk: pokemon-form row ${row.name} targets ${r.id}, which is not a forme`);
       else if (r.primary && r.via === 'exact' && !row.is_default) {
         const owner = pokemonByName.get(row.pokemon.name);
@@ -513,6 +546,9 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       H: s.abilities.H ? toId(s.abilities.H) : undefined,
       S: s.abilities.S ? toId(s.abilities.S) : undefined,
     });
+    // A forme with looks has its default look's form row, which need not resolve to the forme itself.
+    const statsRow = primaryFormRow.get(apps ? `${id}/${apps[0]!.appearance.id}` : id) ?? primaryFormRow.get(id);
+    const pokeathlon = statsRow && input.pokeathlon?.get(statsRow.id);
     const record = compact<Forme>({
       id,
       name: s.name,
@@ -541,10 +577,22 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
       cannotDynamax: s.cannotDynamax ? true : undefined,
       heldItems: heldItems.length ? heldItems : undefined,
       shadowPokemon: isDefault ? input.shadowPokemon?.get(s.num)?.records : undefined,
+      pokeathlon,
+      switchableAppearances: input.switchable?.[id] === undefined ? undefined : true,
       appearances: apps?.map(a => {
-        return { ...a.appearance, sourceIds: sourceIds(a.appearance.sourceIds.showdown, appearancePokeapi.get(`${id}/${a.appearance.id}`)), ...appearanceFacts.get(`${id}/${a.appearance.id}`) };
+        const key = `${id}/${a.appearance.id}`;
+        const look = primaryFormRow.get(key);
+        const lookHeight = look?.pokemon ? pokemonByName.get(look.pokemon.name)?.height : undefined;
+        const lookStats = look && input.pokeathlon?.get(look.id);
+        return compact<Appearance>({
+          ...a.appearance,
+          sourceIds: sourceIds(a.appearance.sourceIds.showdown, appearancePokeapi.get(key)),
+          height: lookHeight != null && lookHeight / 10 !== height ? lookHeight / 10 : undefined,
+          pokeathlon: lookStats && JSON.stringify(lookStats) !== JSON.stringify(pokeathlon) ? lookStats : undefined,
+          ...appearanceFacts.get(key),
+        });
       }),
-      defaultAppearance: apps ? toId(s.baseForme) : undefined,
+      defaultAppearance: apps?.[0]!.appearance.id,
     } as Forme);
     formes[id] = record;
   }
@@ -552,6 +600,10 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   for (const [num, shadow] of input.shadowPokemon ?? []) {
     const id = Object.keys(species).find(key => species[key]!.num === num);
     if (id === undefined || squash(id) !== shadow.species) errors.push(`Shadow Pokémon #${num} ${shadow.species} is no species of that number`);
+  }
+
+  for (const id of Object.keys(input.switchable ?? {})) {
+    if (!formes[id]) errors.push(`switchable appearance table: "${id}" matches no forme`);
   }
 
   for (const [id, f] of Object.entries(formes)) {
@@ -587,5 +639,7 @@ export async function buildSpecies(input: SpeciesBuildInput): Promise<SpeciesBui
   for (const [id, row] of [...formRowName].sort(([a], [b]) => alphabetical(a, b))) {
     if (!formeRow.has(id) && formes[id]) formeSpriteRows[id] = { row, parent: formRowParent.get(id)!.name };
   }
-  return { species, formes, absences, notes, heldItemFindings, formResolution, formResolutions, formeSpriteRows };
+  const defaultLookRows: Record<string, string> = {};
+  for (const e of lookEntries) if (e.default) defaultLookRows[e.forme] = String(e.row);
+  return { species, formes, absences, notes, heldItemFindings, formResolution, formResolutions, formeSpriteRows, defaultLookRows };
 }

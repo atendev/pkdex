@@ -53,8 +53,14 @@ const simulatorFacts = {
   simulatorEncounters: z.array(SimulatorEncounterSchema).min(1).optional(),
 };
 
+const PokeathlonRangeSchema = z.object({ min: z.number().int(), base: z.number().int(), max: z.number().int() }).strict()
+  .refine(r => r.min <= r.base && r.base <= r.max, 'min, base and max are in order');
+export const PokeathlonStatsSchema = z.object({
+  speed: PokeathlonRangeSchema, power: PokeathlonRangeSchema, skill: PokeathlonRangeSchema, stamina: PokeathlonRangeSchema, jump: PokeathlonRangeSchema,
+}).strict();
+
 /** An appearance has no record of its own, but it ships `sourceIds` (spec 5.4). */
-export const AppearanceSchema = z.object({ id: Id, name: Name, sourceIds: SourceIdsSchema, ...simulatorFacts }).strict();
+export const AppearanceSchema = z.object({ id: Id, name: Name, sourceIds: SourceIdsSchema, height: z.number().positive().optional(), pokeathlon: PokeathlonStatsSchema.optional(), ...simulatorFacts }).strict();
 
 export const HeldItemSchema = z.object({ item: Id, game: Id, rarity: z.number().int().min(1).max(100) }).strict();
 
@@ -97,6 +103,8 @@ export const FormeSchema = z.object({
   ...simulatorFacts,
   mother: Id.optional(),
   cannotDynamax: z.literal(true).optional(),
+  pokeathlon: PokeathlonStatsSchema.optional(),
+  switchableAppearances: z.literal(true).optional(),
   heldItems: z.array(HeldItemSchema).optional(),
   shadowPokemon: z.array(ShadowPokemonSchema).min(1).optional(),
   appearances: z.array(AppearanceSchema).min(2).optional(),
@@ -132,6 +140,7 @@ export const SpeciesFileSchema = z.object({ species: SpeciesSchema, formes: z.ar
 
 export type Species = z.infer<typeof SpeciesSchema>;
 export type Forme = z.infer<typeof FormeSchema>;
+export type PokeathlonStats = z.infer<typeof PokeathlonStatsSchema>;
 export type Appearance = z.infer<typeof AppearanceSchema>;
 export type Trigger = z.infer<typeof TriggerSchema>;
 export type FormeEvent = z.infer<typeof EventSchema>;

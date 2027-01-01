@@ -10,7 +10,7 @@ export const MAX_TARBALL_BYTES = 15_000_000;
 export const WARN_TARBALL_BYTES = 12_000_000;
 export const TOP_FILES = ['package.json', 'README.md', 'LICENSE', 'NOTICE', 'LICENSE-DATA', 'CHANGELOG.md'];
 export const TOP_DIRS = ['dist', 'data'];
-export const INDEXED_TYPES = ['abilities', 'evolution-chains', 'formes', 'items', 'location-areas', 'locations', 'moves', 'pokedexes', 'species'];
+export const INDEXED_TYPES = ['abilities', 'battle-facilities', 'evolution-chains', 'formes', 'items', 'location-areas', 'locations', 'moves', 'pokedexes', 'shops', 'special', 'species'];
 
 const isRelative = (target: string) => target !== '' && !target.startsWith('#') && !target.startsWith('//') && !/^[a-z][a-z0-9+.-]*:/i.test(target);
 

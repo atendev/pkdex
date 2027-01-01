@@ -9,9 +9,11 @@ All notable changes to pkdex are listed here, newest first. The format follows [
 - `WildZoneKind` gains `pokewalker-course` and `WildPlaceKind` gains `mass-outbreak` and `distortion`, so a TypeScript `switch` that covers every kind stops compiling.
 - `battle-rules.json` no longer has the `friendship` row `affection-level-thresholds`: the thresholds are `affection[].levels`.
 - A Grand Underground cave now has two rows for a forme that is both a visible and a rare spawn (`rare`).
+- Xerneas has two appearances, `active` (the default) and `neutral`, so a source lookup of PokeAPI's `xerneas-neutral` now gives the appearance and not the forme. The forme's sprites now show Active Mode.
 
 ### Added
 
+- Appearances and Pokéathlon stats (additive). Koraidon and Miraidon gain five appearances each, Minior (Meteor) seven and Xerneas two. `Appearance` gains `height` and `pokeathlon`, set where they differ from the forme's. `Forme` gains `pokeathlon` (HeartGold and SoulSilver, from PokeAPI) and `switchableAppearances` (7 formes, from `tables/switchable-appearances.json`).
 - Legends: Arceus items (data). The added items gain `flavorText` and their `legends-arceus` `price` from Bulbapedia, except those `docs/limitations.md` lists.
 - Pokémon-Amie (additive). `dex.amie.get(file)` reads `pokemon-amie` (Décor items, stat points, minigames, visitor gifts and cues) from `data/side-features/`, and the shared `petting` and `affection-messages` files with the rows of X, Y, Omega Ruby and Alpha Sapphire. `cooking/poke-puffs.json` gains `puffs`, the 26 puff IDs.
 - Poké Pelago and Pokémon Refresh (additive). `dex.pelago.get()` reads the islands, and `dex.refresh.get(file)` reads `pokemon-refresh`, `petting` and `affection-messages`, from `data/side-features/`. Isle Abeens' visitors are `Encounter` rows of `poke-pelago` in Sun, Moon, Ultra Sun and Ultra Moon, with the new area `poke-pelago-akala-island-reached`; their rates have two decimals and replace PokeAPI's rounded ones. `battle-rules.json` gains `affection`. A line ships only where Serebii has the same words.

@@ -227,6 +227,7 @@ export interface RawItemSprite {
 }
 
 export interface RawPokemonForm {
+  id: number;
   /** The version group that introduced the form. */
   versiongroup: { name: string } | null;
   name: string;
@@ -234,6 +235,8 @@ export interface RawPokemonForm {
   is_default: boolean;
   pokemon_id: number;
   pokemon: { name: string } | null;
+  /** The English form name, in at most one row. */
+  pokemonformnames: { name: string }[];
 }
 
 export interface RawPokedex {
