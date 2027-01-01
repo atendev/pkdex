@@ -235,3 +235,30 @@ describe('attachItemSprites', () => {
     expect(msgs.some(m => m.includes('item odd'))).toBe(true);
   });
 });
+
+describe('a default look with its own form row', () => {
+  const neutral = { front_default: url('pokemon/716.png'), front_shiny: url('pokemon/shiny/716.png') };
+  const active = { front_default: url('pokemon/716-active.png'), front_shiny: url('pokemon/shiny/716-active.png') };
+  const xerneas = forme('xerneas', 'xerneas', 'xerneas', {
+    defaultAppearance: 'active',
+    appearances: [
+      { id: 'active', name: 'Active', sourceIds: { pokeapi: 'xerneas-active' } },
+      { id: 'neutral', name: 'Neutral', sourceIds: { pokeapi: 'xerneas-neutral' } },
+    ],
+  });
+
+  test('the forme pictures of Xerneas show Active', () => {
+    const out = run({
+      formes: { xerneas },
+      defaultLookRows: { xerneas: 'xerneas-active' },
+      rawSprites: [{ name: 'xerneas', pokemonsprites: [{ sprites: neutral }] }],
+      rawFormSprites: [
+        { name: 'xerneas-active', pokemonformsprites: [{ sprites: active }] },
+        { name: 'xerneas-neutral', pokemonformsprites: [{ sprites: neutral }] },
+      ],
+      tree: tree(...['pokemon/716.png', 'pokemon/shiny/716.png', 'pokemon/716-active.png', 'pokemon/shiny/716-active.png']),
+    });
+    expect(errors(out)).toEqual([]);
+    expect(decodeEntry(out.sprites.xerneas!.formes.xerneas!)).toEqual({ main: { front: '716-active', 'front-shiny': '716-active' } });
+  });
+});

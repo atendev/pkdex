@@ -9,10 +9,10 @@ const named = (names: string[]) => names.map(name => ({ name }));
 const none = new Set<string>();
 
 describe('checked-in crosswalk', () => {
-  test('has the 13 appearance entries, 9 Alcremie cream merges and the Xerneas merge', () => {
-    expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(13);
+  test('has the 32 appearance entries and 9 Alcremie cream merges', () => {
+    expect(cw.entries.filter(e => e.kind === 'appearance')).toHaveLength(32);
     const merges = cw.entries.flatMap(e => (e.kind === 'merge' && e.resource === 'pokemon-form' ? [e] : []));
-    expect(merges).toHaveLength(10);
+    expect(merges).toHaveLength(9);
     const creams = merges.filter(m => m.rows.length === 7);
     expect(creams).toHaveLength(9);
     for (const m of creams) expect(m.primary).toMatch(/-strawberry-sweet$/);
@@ -120,8 +120,9 @@ describe('crosswalk rows against real pokemon-form rows', () => {
     for (const e of cw.entries.filter(e => e.resource === 'pokemon-form' && !('predicate' in e && e.predicate))) for (const name of 'rows' in e ? e.rows : [(e as { row: string | number }).row]) expect(real.has(String(name))).toBe(true);
   });
 
-  test('every appearance entry names the default form of its owner, except the Vivillon Poke Ball pattern', () => {
-    for (const e of cw.entries) if (e.kind === 'appearance' && e.row !== 'vivillon-poke-ball') expect(real.get(String(e.row))?.is_default).toBe(true);
+  test('every appearance entry names the default form of its owner, except the Vivillon Poke Ball pattern and listed looks', () => {
+    const listed = new Set(cw.entries.flatMap(e => (e.kind === 'appearance' && e.default ? [e.forme] : [])));
+    for (const e of cw.entries) if (e.kind === 'appearance' && e.row !== 'vivillon-poke-ball' && !listed.has(e.forme)) expect(real.get(String(e.row))?.is_default).toBe(true);
     expect(real.get('vivillon-poke-ball')?.is_default).toBe(false);
   });
 

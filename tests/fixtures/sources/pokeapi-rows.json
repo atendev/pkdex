@@ -17,7 +17,9 @@
     "spewpa-marine", "spewpa-meadow", "spewpa-modern", "spewpa-monsoon",
     "spewpa-ocean", "spewpa-poke-ball", "spewpa-polar", "spewpa-river",
     "spewpa-sandstorm", "spewpa-savanna", "spewpa-sun", "spewpa-tundra",
-    "vivillon-poke-ball", "xerneas-active", "xerneas-neutral"
+    "vivillon-poke-ball", "xerneas-active", "xerneas-neutral",
+    "koraidon-apex-build", "miraidon-ultimate-mode", "minior-red-meteor", "minior-orange-meteor", "minior-yellow-meteor",
+    "minior-green-meteor", "minior-blue-meteor", "minior-indigo-meteor", "minior-violet-meteor"
   ],
   "alcremie-creams": ["vanilla-cream", "ruby-cream", "matcha-cream", "mint-cream", "lemon-cream", "salted-cream", "ruby-swirl", "caramel-swirl", "rainbow-swirl"],
   "alcremie-sweets": ["strawberry-sweet", "berry-sweet", "love-sweet", "star-sweet", "clover-sweet", "flower-sweet", "ribbon-sweet"]

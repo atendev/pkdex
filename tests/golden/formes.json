@@ -112,7 +112,34 @@
         "generation": 1,
         "level": 5
       }
-    ]
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 2,
+        "base": 2,
+        "max": 3
+      },
+      "power": {
+        "min": 2,
+        "base": 2,
+        "max": 3
+      },
+      "skill": {
+        "min": 1,
+        "base": 3,
+        "max": 4
+      },
+      "stamina": {
+        "min": 1,
+        "base": 3,
+        "max": 4
+      },
+      "jump": {
+        "min": 3,
+        "base": 3,
+        "max": 3
+      }
+    }
   },
   "charizard-mega-x": {
     "id": "charizard-mega-x",
@@ -324,7 +351,34 @@
         "game": "shining-pearl",
         "rarity": 5
       }
-    ]
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 3,
+        "max": 5
+      },
+      "power": {
+        "min": 1,
+        "base": 3,
+        "max": 4
+      },
+      "skill": {
+        "min": 2,
+        "base": 4,
+        "max": 5
+      },
+      "stamina": {
+        "min": 1,
+        "base": 4,
+        "max": 4
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 2
+      }
+    }
   },
   "meowth-alola": {
     "id": "meowth-alola",
@@ -507,7 +561,34 @@
         "level": 2
       }
     ],
-    "mother": "nidoran-f"
+    "mother": "nidoran-f",
+    "pokeathlon": {
+      "speed": {
+        "min": 2,
+        "base": 4,
+        "max": 5
+      },
+      "power": {
+        "min": 1,
+        "base": 2,
+        "max": 4
+      },
+      "skill": {
+        "min": 1,
+        "base": 2,
+        "max": 3
+      },
+      "stamina": {
+        "min": 1,
+        "base": 1,
+        "max": 2
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 3
+      }
+    }
   },
   "zacian": {
     "id": "zacian",
@@ -645,6 +726,33 @@
         "level": 20
       }
     ],
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 1,
+        "max": 2
+      },
+      "power": {
+        "min": 3,
+        "base": 4,
+        "max": 5
+      },
+      "skill": {
+        "min": 1,
+        "base": 3,
+        "max": 3
+      },
+      "stamina": {
+        "min": 4,
+        "base": 5,
+        "max": 5
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 2
+      }
+    },
     "appearances": [
       {
         "id": "west",
@@ -827,7 +935,34 @@
           "stone-edge"
         ]
       }
-    ]
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 2,
+        "max": 2
+      },
+      "power": {
+        "min": 3,
+        "base": 5,
+        "max": 5
+      },
+      "skill": {
+        "min": 1,
+        "base": 3,
+        "max": 5
+      },
+      "stamina": {
+        "min": 1,
+        "base": 2,
+        "max": 4
+      },
+      "jump": {
+        "min": 2,
+        "base": 4,
+        "max": 4
+      }
+    }
   },
   "mew": {
     "id": "mew",
@@ -1255,7 +1390,34 @@
         "game": "ultra-moon",
         "rarity": 5
       }
-    ]
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 4,
+        "max": 5
+      },
+      "power": {
+        "min": 1,
+        "base": 2,
+        "max": 5
+      },
+      "skill": {
+        "min": 1,
+        "base": 5,
+        "max": 5
+      },
+      "stamina": {
+        "min": 1,
+        "base": 4,
+        "max": 5
+      },
+      "jump": {
+        "min": 2,
+        "base": 3,
+        "max": 5
+      }
+    }
   },
   "cacnea": {
     "id": "cacnea",
@@ -1426,7 +1588,34 @@
         "game": "shining-pearl",
         "rarity": 5
       }
-    ]
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 3,
+        "max": 3
+      },
+      "power": {
+        "min": 1,
+        "base": 3,
+        "max": 4
+      },
+      "skill": {
+        "min": 1,
+        "base": 3,
+        "max": 4
+      },
+      "stamina": {
+        "min": 1,
+        "base": 4,
+        "max": 5
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 3
+      }
+    }
   },
   "vivillon": {
     "id": "vivillon",
@@ -1934,6 +2123,1065 @@
         "game": "shining-pearl",
         "rarity": 50
       }
-    ]
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 3,
+        "base": 4,
+        "max": 5
+      },
+      "power": {
+        "min": 1,
+        "base": 2,
+        "max": 4
+      },
+      "skill": {
+        "min": 1,
+        "base": 2,
+        "max": 3
+      },
+      "stamina": {
+        "min": 1,
+        "base": 4,
+        "max": 4
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 3
+      }
+    }
+  },
+  "burmy": {
+    "id": "burmy",
+    "name": "Burmy",
+    "sourceIds": {
+      "showdown": "burmy",
+      "pokeapi": "burmy"
+    },
+    "introducedIn": 4,
+    "species": "burmy",
+    "formeName": "Plant",
+    "kind": "default",
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "atk": 29,
+      "def": 45,
+      "spa": 29,
+      "spd": 45,
+      "spe": 36
+    },
+    "abilities": {
+      "0": "shed-skin",
+      "H": "overcoat"
+    },
+    "weight": 3.4,
+    "height": 0.2,
+    "evYield": {
+      "spd": 1
+    },
+    "baseExperience": 45,
+    "availability": "past",
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 1,
+        "max": 5
+      },
+      "power": {
+        "min": 1,
+        "base": 1,
+        "max": 3
+      },
+      "skill": {
+        "min": 1,
+        "base": 1,
+        "max": 5
+      },
+      "stamina": {
+        "min": 1,
+        "base": 1,
+        "max": 4
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 3
+      }
+    },
+    "switchableAppearances": true,
+    "appearances": [
+      {
+        "id": "plant",
+        "name": "Plant",
+        "sourceIds": {
+          "showdown": "burmy",
+          "pokeapi": "burmy-plant"
+        }
+      },
+      {
+        "id": "sandy",
+        "name": "Sandy",
+        "sourceIds": {
+          "showdown": "burmysandy",
+          "pokeapi": "burmy-sandy"
+        },
+        "pokeathlon": {
+          "speed": {
+            "min": 1,
+            "base": 1,
+            "max": 4
+          },
+          "power": {
+            "min": 1,
+            "base": 1,
+            "max": 4
+          },
+          "skill": {
+            "min": 1,
+            "base": 1,
+            "max": 4
+          },
+          "stamina": {
+            "min": 1,
+            "base": 1,
+            "max": 5
+          },
+          "jump": {
+            "min": 2,
+            "base": 2,
+            "max": 3
+          }
+        }
+      },
+      {
+        "id": "trash",
+        "name": "Trash",
+        "sourceIds": {
+          "showdown": "burmytrash",
+          "pokeapi": "burmy-trash"
+        },
+        "pokeathlon": {
+          "speed": {
+            "min": 1,
+            "base": 1,
+            "max": 4
+          },
+          "power": {
+            "min": 1,
+            "base": 1,
+            "max": 5
+          },
+          "skill": {
+            "min": 1,
+            "base": 1,
+            "max": 3
+          },
+          "stamina": {
+            "min": 1,
+            "base": 1,
+            "max": 5
+          },
+          "jump": {
+            "min": 2,
+            "base": 2,
+            "max": 3
+          }
+        }
+      }
+    ],
+    "defaultAppearance": "plant"
+  },
+  "xerneas": {
+    "id": "xerneas",
+    "name": "Xerneas",
+    "sourceIds": {
+      "showdown": "xerneas",
+      "pokeapi": "xerneas"
+    },
+    "introducedIn": 6,
+    "species": "xerneas",
+    "formeName": "Active",
+    "kind": "default",
+    "types": [
+      "fairy"
+    ],
+    "baseStats": {
+      "hp": 126,
+      "atk": 131,
+      "def": 95,
+      "spa": 131,
+      "spd": 98,
+      "spe": 99
+    },
+    "abilities": {
+      "0": "fairy-aura"
+    },
+    "weight": 215,
+    "height": 3,
+    "evYield": {
+      "hp": 3
+    },
+    "baseExperience": 306,
+    "availability": "past",
+    "events": [
+      {
+        "generation": 6,
+        "level": 50,
+        "moves": [
+          "gravity",
+          "geomancy",
+          "moonblast",
+          "megahorn"
+        ]
+      },
+      {
+        "generation": 6,
+        "level": 100,
+        "shiny": "always",
+        "ball": "cherish-ball",
+        "moves": [
+          "geomancy",
+          "moonblast",
+          "aromatherapy",
+          "focus-blast"
+        ]
+      },
+      {
+        "generation": 7,
+        "level": 60,
+        "shiny": "possible",
+        "moves": [
+          "geomancy",
+          "horn-leech",
+          "night-slash",
+          "moonblast"
+        ]
+      },
+      {
+        "generation": 7,
+        "level": 60,
+        "ball": "cherish-ball",
+        "moves": [
+          "geomancy",
+          "horn-leech",
+          "night-slash",
+          "moonblast"
+        ]
+      },
+      {
+        "generation": 7,
+        "level": 100,
+        "ball": "cherish-ball",
+        "moves": [
+          "geomancy",
+          "focus-blast",
+          "grass-knot",
+          "moonblast"
+        ]
+      },
+      {
+        "generation": 8,
+        "level": 70,
+        "shiny": "possible",
+        "moves": [
+          "ingrain",
+          "dazzling-gleam",
+          "moonblast",
+          "horn-leech"
+        ]
+      },
+      {
+        "generation": 9,
+        "level": 75,
+        "moves": [
+          "megahorn",
+          "moonblast",
+          "horn-leech",
+          "geomancy"
+        ],
+        "versionGroup": "legends-za"
+      }
+    ],
+    "eventOnly": true,
+    "switchableAppearances": true,
+    "appearances": [
+      {
+        "id": "active",
+        "name": "Active",
+        "sourceIds": {
+          "showdown": "xerneas",
+          "pokeapi": "xerneas-active"
+        }
+      },
+      {
+        "id": "neutral",
+        "name": "Neutral",
+        "sourceIds": {
+          "showdown": "xerneasneutral",
+          "pokeapi": "xerneas-neutral"
+        }
+      }
+    ],
+    "defaultAppearance": "active"
+  },
+  "koraidon": {
+    "id": "koraidon",
+    "name": "Koraidon",
+    "sourceIds": {
+      "showdown": "koraidon",
+      "pokeapi": "koraidon"
+    },
+    "introducedIn": 9,
+    "species": "koraidon",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "fighting",
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 100,
+      "atk": 135,
+      "def": 115,
+      "spa": 85,
+      "spd": 100,
+      "spe": 135
+    },
+    "abilities": {
+      "0": "orichalcum-pulse"
+    },
+    "weight": 303,
+    "height": 2.5,
+    "evYield": {
+      "atk": 3
+    },
+    "baseExperience": 335,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 9,
+        "level": 68,
+        "nature": "quirky",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 28,
+          "spa": 31,
+          "spd": 28,
+          "spe": 31
+        },
+        "ball": "poke-ball",
+        "moves": [
+          "flamethrower",
+          "collision-course",
+          "endure",
+          "tera-blast"
+        ]
+      },
+      {
+        "generation": 9,
+        "level": 72,
+        "nature": "adamant",
+        "ivs": {
+          "hp": 25,
+          "atk": 31,
+          "def": 25,
+          "spa": 31,
+          "spd": 25,
+          "spe": 31
+        },
+        "moves": [
+          "giga-impact",
+          "bulk-up",
+          "collision-course",
+          "flamethrower"
+        ]
+      },
+      {
+        "generation": 9,
+        "level": 100,
+        "shiny": "always",
+        "nature": "adamant",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 20,
+          "spd": 31,
+          "spe": 31
+        },
+        "ball": "cherish-ball",
+        "moves": [
+          "collision-course",
+          "close-combat",
+          "flare-blitz",
+          "giga-impact"
+        ]
+      }
+    ],
+    "eventOnly": true,
+    "switchableAppearances": true,
+    "appearances": [
+      {
+        "id": "apex-build",
+        "name": "Apex Build",
+        "sourceIds": {
+          "pokeapi": "koraidon-apex-build"
+        }
+      },
+      {
+        "id": "limited-build",
+        "name": "Limited Build",
+        "sourceIds": {
+          "pokeapi": "koraidon-limited-build"
+        },
+        "height": 3.5
+      },
+      {
+        "id": "sprinting-build",
+        "name": "Sprinting Build",
+        "sourceIds": {
+          "pokeapi": "koraidon-sprinting-build"
+        },
+        "height": 3.5
+      },
+      {
+        "id": "swimming-build",
+        "name": "Swimming Build",
+        "sourceIds": {
+          "pokeapi": "koraidon-swimming-build"
+        },
+        "height": 3.5
+      },
+      {
+        "id": "gliding-build",
+        "name": "Gliding Build",
+        "sourceIds": {
+          "pokeapi": "koraidon-gliding-build"
+        },
+        "height": 3.5
+      }
+    ],
+    "defaultAppearance": "apex-build"
+  },
+  "miraidon": {
+    "id": "miraidon",
+    "name": "Miraidon",
+    "sourceIds": {
+      "showdown": "miraidon",
+      "pokeapi": "miraidon"
+    },
+    "introducedIn": 9,
+    "species": "miraidon",
+    "formeName": "",
+    "kind": "default",
+    "types": [
+      "electric",
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 100,
+      "atk": 85,
+      "def": 100,
+      "spa": 135,
+      "spd": 115,
+      "spe": 135
+    },
+    "abilities": {
+      "0": "hadron-engine"
+    },
+    "weight": 240,
+    "height": 3.5,
+    "evYield": {
+      "spa": 3
+    },
+    "baseExperience": 335,
+    "availability": "standard",
+    "events": [
+      {
+        "generation": 9,
+        "level": 68,
+        "nature": "quirky",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 28,
+          "spa": 31,
+          "spd": 28,
+          "spe": 31
+        },
+        "ball": "poke-ball",
+        "moves": [
+          "power-gem",
+          "electro-drift",
+          "endure",
+          "tera-blast"
+        ]
+      },
+      {
+        "generation": 9,
+        "level": 72,
+        "nature": "modest",
+        "ivs": {
+          "hp": 25,
+          "atk": 31,
+          "def": 25,
+          "spa": 31,
+          "spd": 25,
+          "spe": 31
+        },
+        "moves": [
+          "hyper-beam",
+          "charge",
+          "electro-drift",
+          "power-gem"
+        ]
+      },
+      {
+        "generation": 9,
+        "level": 100,
+        "shiny": "always",
+        "nature": "modest",
+        "ivs": {
+          "hp": 31,
+          "atk": 20,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "ball": "cherish-ball",
+        "moves": [
+          "electro-drift",
+          "thunder",
+          "overheat",
+          "hyper-beam"
+        ]
+      }
+    ],
+    "eventOnly": true,
+    "switchableAppearances": true,
+    "appearances": [
+      {
+        "id": "ultimate-mode",
+        "name": "Ultimate Mode",
+        "sourceIds": {
+          "pokeapi": "miraidon-ultimate-mode"
+        }
+      },
+      {
+        "id": "low-power-mode",
+        "name": "Low-Power Mode",
+        "sourceIds": {
+          "pokeapi": "miraidon-low-power-mode"
+        },
+        "height": 2.8
+      },
+      {
+        "id": "drive-mode",
+        "name": "Drive Mode",
+        "sourceIds": {
+          "pokeapi": "miraidon-drive-mode"
+        },
+        "height": 2.8
+      },
+      {
+        "id": "aquatic-mode",
+        "name": "Aquatic Mode",
+        "sourceIds": {
+          "pokeapi": "miraidon-aquatic-mode"
+        },
+        "height": 2.8
+      },
+      {
+        "id": "glide-mode",
+        "name": "Glide Mode",
+        "sourceIds": {
+          "pokeapi": "miraidon-glide-mode"
+        },
+        "height": 2.8
+      }
+    ],
+    "defaultAppearance": "ultimate-mode"
+  },
+  "minior-meteor": {
+    "id": "minior-meteor",
+    "name": "Minior-Meteor",
+    "sourceIds": {
+      "showdown": "miniormeteor",
+      "pokeapi": "minior-red-meteor"
+    },
+    "introducedIn": 7,
+    "species": "minior",
+    "formeName": "Meteor",
+    "kind": "transformation",
+    "types": [
+      "rock",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "atk": 60,
+      "def": 100,
+      "spa": 60,
+      "spd": 100,
+      "spe": 60
+    },
+    "abilities": {
+      "0": "shields-down"
+    },
+    "weight": 40,
+    "height": 0.3,
+    "evYield": {
+      "def": 1,
+      "spd": 1
+    },
+    "baseExperience": 154,
+    "availability": "standard",
+    "changesFrom": "minior",
+    "revertsTo": [
+      "minior"
+    ],
+    "trigger": {
+      "ability": "shields-down"
+    },
+    "heldItems": [
+      {
+        "item": "star-piece",
+        "game": "sun",
+        "rarity": 5
+      },
+      {
+        "item": "star-piece",
+        "game": "moon",
+        "rarity": 5
+      },
+      {
+        "item": "star-piece",
+        "game": "ultra-sun",
+        "rarity": 5
+      },
+      {
+        "item": "star-piece",
+        "game": "ultra-moon",
+        "rarity": 5
+      }
+    ],
+    "appearances": [
+      {
+        "id": "red-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-red-meteor"
+        }
+      },
+      {
+        "id": "orange-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-orange-meteor"
+        }
+      },
+      {
+        "id": "yellow-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-yellow-meteor"
+        }
+      },
+      {
+        "id": "green-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-green-meteor"
+        }
+      },
+      {
+        "id": "blue-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-blue-meteor"
+        }
+      },
+      {
+        "id": "indigo-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-indigo-meteor"
+        }
+      },
+      {
+        "id": "violet-meteor",
+        "name": "Meteor Form",
+        "sourceIds": {
+          "pokeapi": "minior-violet-meteor"
+        }
+      }
+    ],
+    "defaultAppearance": "red-meteor"
+  },
+  "unown": {
+    "id": "unown",
+    "name": "Unown",
+    "sourceIds": {
+      "showdown": "unown",
+      "pokeapi": "unown"
+    },
+    "introducedIn": 2,
+    "species": "unown",
+    "formeName": "A",
+    "kind": "default",
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 48,
+      "atk": 72,
+      "def": 48,
+      "spa": 72,
+      "spd": 48,
+      "spe": 48
+    },
+    "abilities": {
+      "0": "levitate"
+    },
+    "weight": 5,
+    "height": 0.5,
+    "evYield": {
+      "atk": 1,
+      "spa": 1
+    },
+    "baseExperience": 118,
+    "availability": "past",
+    "simulatorEncounters": [
+      {
+        "generation": 2,
+        "level": 5
+      },
+      {
+        "generation": 3,
+        "level": 25
+      },
+      {
+        "generation": 4,
+        "level": 5
+      },
+      {
+        "generation": 6,
+        "level": 32
+      }
+    ],
+    "pokeathlon": {
+      "speed": {
+        "min": 1,
+        "base": 2,
+        "max": 4
+      },
+      "power": {
+        "min": 1,
+        "base": 2,
+        "max": 3
+      },
+      "skill": {
+        "min": 1,
+        "base": 2,
+        "max": 4
+      },
+      "stamina": {
+        "min": 1,
+        "base": 2,
+        "max": 4
+      },
+      "jump": {
+        "min": 2,
+        "base": 2,
+        "max": 5
+      }
+    },
+    "appearances": [
+      {
+        "id": "a",
+        "name": "A",
+        "sourceIds": {
+          "showdown": "unown",
+          "pokeapi": "unown-a"
+        }
+      },
+      {
+        "id": "b",
+        "name": "B",
+        "sourceIds": {
+          "showdown": "unownb",
+          "pokeapi": "unown-b"
+        }
+      },
+      {
+        "id": "c",
+        "name": "C",
+        "sourceIds": {
+          "showdown": "unownc",
+          "pokeapi": "unown-c"
+        }
+      },
+      {
+        "id": "d",
+        "name": "D",
+        "sourceIds": {
+          "showdown": "unownd",
+          "pokeapi": "unown-d"
+        }
+      },
+      {
+        "id": "e",
+        "name": "E",
+        "sourceIds": {
+          "showdown": "unowne",
+          "pokeapi": "unown-e"
+        }
+      },
+      {
+        "id": "f",
+        "name": "F",
+        "sourceIds": {
+          "showdown": "unownf",
+          "pokeapi": "unown-f"
+        }
+      },
+      {
+        "id": "g",
+        "name": "G",
+        "sourceIds": {
+          "showdown": "unowng",
+          "pokeapi": "unown-g"
+        }
+      },
+      {
+        "id": "h",
+        "name": "H",
+        "sourceIds": {
+          "showdown": "unownh",
+          "pokeapi": "unown-h"
+        }
+      },
+      {
+        "id": "i",
+        "name": "I",
+        "sourceIds": {
+          "showdown": "unowni",
+          "pokeapi": "unown-i"
+        }
+      },
+      {
+        "id": "j",
+        "name": "J",
+        "sourceIds": {
+          "showdown": "unownj",
+          "pokeapi": "unown-j"
+        }
+      },
+      {
+        "id": "k",
+        "name": "K",
+        "sourceIds": {
+          "showdown": "unownk",
+          "pokeapi": "unown-k"
+        }
+      },
+      {
+        "id": "l",
+        "name": "L",
+        "sourceIds": {
+          "showdown": "unownl",
+          "pokeapi": "unown-l"
+        }
+      },
+      {
+        "id": "m",
+        "name": "M",
+        "sourceIds": {
+          "showdown": "unownm",
+          "pokeapi": "unown-m"
+        }
+      },
+      {
+        "id": "n",
+        "name": "N",
+        "sourceIds": {
+          "showdown": "unownn",
+          "pokeapi": "unown-n"
+        }
+      },
+      {
+        "id": "o",
+        "name": "O",
+        "sourceIds": {
+          "showdown": "unowno",
+          "pokeapi": "unown-o"
+        }
+      },
+      {
+        "id": "p",
+        "name": "P",
+        "sourceIds": {
+          "showdown": "unownp",
+          "pokeapi": "unown-p"
+        }
+      },
+      {
+        "id": "q",
+        "name": "Q",
+        "sourceIds": {
+          "showdown": "unownq",
+          "pokeapi": "unown-q"
+        }
+      },
+      {
+        "id": "r",
+        "name": "R",
+        "sourceIds": {
+          "showdown": "unownr",
+          "pokeapi": "unown-r"
+        }
+      },
+      {
+        "id": "s",
+        "name": "S",
+        "sourceIds": {
+          "showdown": "unowns",
+          "pokeapi": "unown-s"
+        }
+      },
+      {
+        "id": "t",
+        "name": "T",
+        "sourceIds": {
+          "showdown": "unownt",
+          "pokeapi": "unown-t"
+        }
+      },
+      {
+        "id": "u",
+        "name": "U",
+        "sourceIds": {
+          "showdown": "unownu",
+          "pokeapi": "unown-u"
+        }
+      },
+      {
+        "id": "v",
+        "name": "V",
+        "sourceIds": {
+          "showdown": "unownv",
+          "pokeapi": "unown-v"
+        }
+      },
+      {
+        "id": "w",
+        "name": "W",
+        "sourceIds": {
+          "showdown": "unownw",
+          "pokeapi": "unown-w"
+        }
+      },
+      {
+        "id": "x",
+        "name": "X",
+        "sourceIds": {
+          "showdown": "unownx",
+          "pokeapi": "unown-x"
+        }
+      },
+      {
+        "id": "y",
+        "name": "Y",
+        "sourceIds": {
+          "showdown": "unowny",
+          "pokeapi": "unown-y"
+        }
+      },
+      {
+        "id": "z",
+        "name": "Z",
+        "sourceIds": {
+          "showdown": "unownz",
+          "pokeapi": "unown-z"
+        }
+      },
+      {
+        "id": "exclamation",
+        "name": "Exclamation",
+        "sourceIds": {
+          "showdown": "unownexclamation",
+          "pokeapi": "unown-exclamation"
+        },
+        "pokeathlon": {
+          "speed": {
+            "min": 1,
+            "base": 2,
+            "max": 4
+          },
+          "power": {
+            "min": 1,
+            "base": 2,
+            "max": 3
+          },
+          "skill": {
+            "min": 1,
+            "base": 2,
+            "max": 5
+          },
+          "stamina": {
+            "min": 1,
+            "base": 2,
+            "max": 4
+          },
+          "jump": {
+            "min": 2,
+            "base": 2,
+            "max": 5
+          }
+        }
+      },
+      {
+        "id": "question",
+        "name": "Question",
+        "sourceIds": {
+          "showdown": "unownquestion",
+          "pokeapi": "unown-question"
+        },
+        "pokeathlon": {
+          "speed": {
+            "min": 1,
+            "base": 2,
+            "max": 4
+          },
+          "power": {
+            "min": 1,
+            "base": 2,
+            "max": 3
+          },
+          "skill": {
+            "min": 1,
+            "base": 2,
+            "max": 5
+          },
+          "stamina": {
+            "min": 1,
+            "base": 2,
+            "max": 4
+          },
+          "jump": {
+            "min": 2,
+            "base": 2,
+            "max": 5
+          }
+        }
+      }
+    ],
+    "defaultAppearance": "a"
   }
 }

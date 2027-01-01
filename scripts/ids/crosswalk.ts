@@ -20,7 +20,7 @@ const reason = z.string().min(1);
 
 export const CrosswalkEntrySchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('map'), resource, row: rowRef, id, file: z.string().min(1).optional() }).strict(),
-  z.object({ kind: z.literal('appearance'), resource, row: rowRef, forme: id, appearance: id }).strict(),
+  z.object({ kind: z.literal('appearance'), resource, row: rowRef, forme: id, appearance: id, default: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal('merge'), resource, rows: z.array(rowRef).min(2), primary: rowRef, target: z.union([id, pair]) }).strict(),
   z.object({ kind: z.literal('split'), resource, row: rowRef, ids: z.array(id).min(2), spriteOwner: id.optional() }).strict(),
   z.object({

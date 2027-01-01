@@ -790,14 +790,19 @@
       "target": "minior"
     },
     {
-      "kind": "merge",
+      "kind": "appearance",
       "resource": "pokemon-form",
-      "rows": [
-        "xerneas-neutral",
-        "xerneas-active"
-      ],
-      "primary": "xerneas-neutral",
-      "target": "xerneas"
+      "row": "xerneas-active",
+      "forme": "xerneas",
+      "appearance": "active",
+      "default": true
+    },
+    {
+      "kind": "appearance",
+      "resource": "pokemon-form",
+      "row": "xerneas-neutral",
+      "forme": "xerneas",
+      "appearance": "neutral"
     },
     {
       "kind": "appearance",
@@ -807,52 +812,60 @@
       "appearance": "pokeball"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "koraidon-limited-build",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "koraidon",
+      "appearance": "limited-build"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "koraidon-sprinting-build",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "koraidon",
+      "appearance": "sprinting-build"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "koraidon-swimming-build",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "koraidon",
+      "appearance": "swimming-build"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "koraidon-gliding-build",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "koraidon",
+      "appearance": "gliding-build"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "miraidon-low-power-mode",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "miraidon",
+      "appearance": "low-power-mode"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "miraidon-drive-mode",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "miraidon",
+      "appearance": "drive-mode"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "miraidon-aquatic-mode",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "miraidon",
+      "appearance": "aquatic-mode"
     },
     {
-      "kind": "drop",
+      "kind": "appearance",
       "resource": "pokemon-form",
       "row": "miraidon-glide-mode",
-      "reason": "Koraidon and Miraidon build, a battle-state variant that @pkmn does not model as a forme (spec 4.3)"
+      "forme": "miraidon",
+      "appearance": "glide-mode"
     },
     {
       "kind": "drop",
@@ -2043,6 +2056,15 @@
       "file": "champions/rrr-sets",
       "row": "taurospaldea",
       "id": "tauros-paldea-combat"
-    }
+    },
+    {"kind": "appearance", "resource": "pokemon-form", "row": "koraidon-apex-build", "forme": "koraidon", "appearance": "apex-build", "default": true},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "miraidon-ultimate-mode", "forme": "miraidon", "appearance": "ultimate-mode", "default": true},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-red-meteor", "forme": "minior-meteor", "appearance": "red-meteor", "default": true},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-orange-meteor", "forme": "minior-meteor", "appearance": "orange-meteor"},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-yellow-meteor", "forme": "minior-meteor", "appearance": "yellow-meteor"},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-green-meteor", "forme": "minior-meteor", "appearance": "green-meteor"},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-blue-meteor", "forme": "minior-meteor", "appearance": "blue-meteor"},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-indigo-meteor", "forme": "minior-meteor", "appearance": "indigo-meteor"},
+    {"kind": "appearance", "resource": "pokemon-form", "row": "minior-violet-meteor", "forme": "minior-meteor", "appearance": "violet-meteor"}
   ]
 }
