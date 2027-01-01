@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: [031-release-docs, 034-fresh-source-manifests, 037-sprite-list-cache, 038-real-build-golden-records, 039-view-type-gaps, 040-release-test-gaps, 045-trim-fixtures]
+blocked_by: [031-release-docs, 034-fresh-source-manifests, 037-sprite-list-cache, 038-real-build-golden-records, 039-view-type-gaps, 040-release-test-gaps, 045-trim-fixtures, 046-own-spawn-locations]
 assets: []
 ---
 
