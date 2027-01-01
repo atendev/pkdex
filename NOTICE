@@ -3,219 +3,171 @@ Copyright (c) 2026 aten.dev
 
 The pkdex source code (dist/) is MIT licensed; see LICENSE. pkdex's own work in
 data/ (identifiers, crosswalks, tables, file layout and indexes) is also MIT
-licensed. Third-party data in data/ keeps its own terms; full texts are in
-LICENSE-DATA:
+licensed. Third-party data in data/ keeps its own terms. Full texts are in
+LICENSE-DATA.
 
-- Pokémon Showdown data, via @pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim
-  (move, ability and item text, battle data, effect lengths, type immunities,
-  labels, events and encounters). Copyright (c) 2011-2026 Guangcong Luo and other
-  contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
+Sources with a licence
+----------------------
+
+- Pokémon Showdown data, via @pkmn/dex, @pkmn/data, @pkmn/mods and @pkmn/sim:
+  move, ability and item text, battle data, simulator values, effect lengths,
+  type immunities, labels, events and encounters, the Pokémon Champions data of
+  the @pkmn/mods champions mod, the Dream World moves, and the Pokéstar entries
+  and MissingNo. in data/special/. Copyright (c) 2011-2026 Guangcong Luo and
+  other contributors. Copyright (c) 2020-2026 pkmn contributors. MIT.
 - Tiers, formats, format rules, ability ratings and random-battle sets, in
-  data/competitive/, data/cap/tiers.json and data/cap/random-battles/, read from the files of smogon/pokemon-showdown at one
-  commit, which is recorded in the source manifest. The files are parsed, never
-  run. Copyright (c) 2011-2026 Guangcong Luo and other contributors. MIT.
-- The Create-A-Pokémon (CAP) Project of Smogon, whose fan-made species,
-  moves, abilities and items are in data/cap/, read through Pokémon Showdown.
-- PokéAPI data (game, location, encounter, learnset and species data, and the
-  English Pokédex entries, the move, ability and item descriptions, habitats,
-  nature traits, Fling powers, form names and Pokéathlon stats).
-  Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors. BSD-3-Clause.
-  PokéAPI does not endorse pkdex. The Pokémon Conquest data under conquest/ and
-  the Pokéathlon stats are read from the PokéAPI repository's CSV files under the
-  same licence.
-- Pokémon Legends: Z-A and Mega Dimension numbers (base stats, types, abilities,
-  egg groups, effort yields, move types, powers and recovery fractions), read
-  from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. Only numbers
-  and ids are taken from it, and no game text.
-- Per-game numbers (base stats, types, abilities, effort yields, egg groups,
-  gender ratios, growth rates, hatch cycles, friendship, base experience, height
-  and weight of the Generation 1 to 9 games; of the Legends: Z-A table, base
-  experience only), read from the personal tables of
-  kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
-  Only numeric facts extracted from the game tables are used. No PKHeX code or
-  file is redistributed, and no game text is taken.
-- One-time Pokémon and event gifts (species, form, level, location number, moves,
-  IVs, nature, ball and the like) from the encounter lists and gift data of
-  kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
-  The table that joins its location numbers to pkdex locations was written from
-  its location name files. Only numbers are taken. No PKHeX code or file is
-  redistributed, and no name, message or trainer name is taken.
-- Raids and event outbreaks (species, form, level, location number, moves, IVs,
-  weights and the like) from the raid, den and outbreak files of kwsch/PKHeX,
-  with the pool totals, den places and level caps in its code. Copyright (c)
-  kwsch and PKHeX contributors. GPL-3.0-or-later. Only numbers are taken. No
-  PKHeX code or file is redistributed.
-- Champions first lineup, tutorial teams and gift Pokémon, and what a character
-  asks for in an in-game trade, from Bulbapedia (numbers and join keys), with
-  Champions gifts Bulbapedia lacks from one page of Serebii (www.serebii.net).
-- Spawn levels, times, weather, terrain and weights of Paldea, Hisui and Legends:
-  Z-A, the unlock of each Pokéwalker course, and the Grand Underground's level
-  table and rare-spawn shares, from Bulbapedia (CC BY-NC-SA 2.5). Numbers and
-  join keys only.
-- Fixed spawns of Paldea and the level and gender of each Pokéwalker slot, from
-  kwsch/PKHeX (GPL-3.0-or-later). Numbers only.
-- Alpha moves of Legends: Z-A and the moves of the Pokéwalker (move numbers by
-  species and forme), read from the personal table and the Pokéwalker file of
-  kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
-  Only numbers are taken. No PKHeX code or file is redistributed.
-- Encounter rows that fill PokeAPI's holes (numbers and method names) from
-  Bulbapedia's location pages for Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun
-  and Ultra Moon, checked against the species and levels by location
-  in PKHeX's Generation 6 and 7 wild files.
-- Wild encounter numbers (the species, form and lowest and highest level of each
-  forme in the wild files of Legends: Arceus, Brilliant Diamond, Shining Pearl,
-  Scarlet and Violet, Legends: Z-A and Mega Dimension), read from the wild files
-  of kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
-  Only numbers are taken. No PKHeX code or file is redistributed, and no game
-  text is taken.
-- Pokémon XD numbers (move power, accuracy, PP, priority and flags, and species
-  base stats, types, ability numbers, catch rate, base experience, base
-  friendship, gender ratio and growth rate), read from the move and species
-  tables of PekanMmd/Pokemon-XD-Code. Copyright (c) PekanMmd (StarsMmd) and
-  Pokemon-XD-Code contributors. GPL-2.0. Only numeric facts extracted from the
-  game tables are used. No Pokemon-XD-Code code or file is redistributed, and no
-  game text is taken.
-- Numbers of Pokémon Red and Blue, Gold, Silver, Crystal, Emerald, FireRed and
-  LeafGreen (base stats, types, catch rate, base experience, growth rate,
-  gender ratio, hatch cycles, egg groups, friendship, effort yield, ability
-  slots, and wild held items with their chances), read from the pret
-  disassemblies pokered, pokegold, pokecrystal, pokeemerald and pokefirered. The Berry and contest values
-  of pokeemerald and pokeplatinum are also read, to check what ships.
-  Copyright (c) the pret contributors. None of the six repositories has a
-  licence file, so there is no grant. Only numeric facts of the games are used,
-  and the hash of each repository's README at the pinned commit is recorded as
-  the evidence. No pret code or file is redistributed, and no game text is
-  taken.
-- Pokémon Colosseum and XD numbers (item buy prices, TM prices, and for
-  Colosseum base experience, base friendship, catch rate and the held items of
-  Shadow Pokémon), read as numbers from the Colosseum and XD list pages of
-  Almar's Guides (almarsguides.com). The site has no licence, and its terms
-  forbid reproducing its design, layout, graphics and text but say nothing
-  about reading it by program (checked 2026-12-10). Only numeric facts and join
-  keys are taken, no text, and no page is kept.
-- Pokémon Legends: Arceus move numbers (power and accuracy), read as numbers
-  from the attacks and move mastery pages of Serebii (www.serebii.net). The
-  site has no licence and no terms page, only a copyright notice, and its
-  robots.txt allows these pages (checked 2026-12-10). Only numeric facts and
-  join keys are taken, no text and no page. The Legends: Arceus PP of each move
-  comes from the PP table of kwsch/PKHeX (GPL-3.0-or-later), as numbers only.
-- Pokémon Brilliant Diamond, Shining Pearl, Scarlet and Violet wild held items
-  (the item and its chance), and the species of the Legends: Z-A wild zones and
-  the Legends: Arceus mass outbreaks, read as numbers and join keys from four
-  more Serebii pages (checked 2026-12-10, on the same terms). No name, text or
-  page is taken.
-- The Pokémon of the area pages of Pokémon Scarlet and Violet, The Teal Mask and
-  The Indigo Disk (75 pages of Serebii's Pokéarth maps for Paldea, Kitakami and
-  the Terarium): each page's species list, fixed spawns and wild Tera battles,
-  read as national numbers, form numbers and levels, with the page's file name
-  as the join key of its PokeAPI location (retrieved 2026-12-10; robots.txt
-  checked again, same terms). No name, text, map or page is taken.
-- The base critical hit rate of 153 Pokémon Legends: Arceus moves, read as a
-  number in percent from the move's own page of Serebii (www.serebii.net), one
-  request per page on 2026-12-10 (robots.txt checked again, same terms). Only
-  the rate of the Legends: Arceus block and of the Sword and Shield block, the
-  block's type and category, and the page's link name as a join key are taken.
-  No name, text or page is taken.
-- The wild held items of Pokémon Sword and Shield, read as national numbers,
-  item keys and chances in percent from Serebii's Sword and Shield wild held
-  item list (www.serebii.net), one request on 2026-12-10 (robots.txt checked
-  again, same terms). The page's species key is only a join key. No name, text
-  or page is taken.
-- The PP, power and accuracy of the Pokémon Champions moves, read as numbers from
-  Serebii's Champions usable moves page and updated attacks page, and the
-  ability link keys of each form block of the 254 Champions species pages that
-  Serebii's Champions Pokémon index lists (www.serebii.net), 258 requests on
-  2026-12-12 after robots.txt was checked again (same terms), under the client
-  name pkdex-data-build and at least three seconds apart. The page's link names
-  are only join keys. No name, text or page is taken.
-- Where a fill reads it, numbers and rules of Pokémon games (and the short names
-  that join them to pkdex ids) from Bulbapedia (bulbapedia.bulbagarden.net),
-  read from the wikitext of named pages through its MediaWiki API, one request
-  every 5 seconds under the client name pkdex-data-build (robots.txt checked
-  2026-12-14). Bulbapedia's own writing is CC BY-NC-SA 2.5, and none of it, no
-  markup and no page is kept or shipped. pkdex takes numeric facts and rules,
-  and, where PokéAPI has no description of a move, ability or item, the page's
-  copy of the game's own text, which is not Bulbapedia's writing. The
-  status condition pages and pret's code fill `status-conditions.json`, `Move.cures`
-  and `Forme.revertsOn`, and the Effort level and
-  Grit pages fill `effort-levels.json`, and the pages of the 26 Legends: Arceus
-  drop materials fill their prices (the licence text is in LICENSE-DATA).
-  Numbers from Bulbapedia's pages on stats, training, damage, catching,
-  experience and friendship, from PKHeX and from pret's code fill
-  `stat-rules.json` and `battle-rules.json`.
-  The restaurant, café and stall files under `eateries/` hold numbers, names and
-  copies of game descriptions from Bulbapedia, and three Meal Power levels from
-  Serebii (www.serebii.net). Serebii's descriptions and café prices are read only
-  to check them. The Battle Café, Battle Buffet and Mauville Food Court files
-  there hold numbers and names from Bulbapedia, checked against Serebii.
-  The cooking files under `cooking/` hold numbers, names and copies of game
-  descriptions from Bulbapedia, and the donut power budgets and curry base
-  experience from Serebii (www.serebii.net). Serebii's descriptions are read
-  only to check them. Numbers from pret's code set two cooking constants and
-  the Aprijuice stand.
-  The files under `side-features/`, the Isle Abeens encounter rows and the
-  affection rules hold numbers, names and copies of game text from Bulbapedia's
-  Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages. The
-  Ultra games' visitor levels are from Serebii (www.serebii.net). Serebii's text
-  is read only to check Bulbapedia's copy.
-  side-features/pokemon-amie.json holds numbers, official names and rating titles
-  from Bulbapedia's Pokémon-Amie, List of Pokémon-Amie Décor items, Berry
-  Picker, Head It, Tile Puzzle and Poké Puff pages. Serebii's Décor names are
-  read only to check them.
-  The trainer battles under `trainers/` hold class and character names, numbers
-  and join keys from the trainer tables and team blocks of the Bulbapedia pages
-  listed in tables/trainer-pages.json.
-
-  The shops under shops/, the item pickups under indexes/item-pickups/ and the
-  buy prices filled from shop tables hold item names, numbers and join keys from
-  the pages listed in tables/place-pages.json. No description or note is taken.
-  The Colorful Screw prices are from za-textport.
-
-  The files under `battle-facilities/` hold names, numbers and join keys from the
-  Bulbapedia pages listed in tables/facility-pages.json, and sets, trainer lists
-  and wild Pokémon from pret's tables (tables/battle-facilities.json records
-  where the two differ).
-
-  The Trainer Hill and Trainer Tower teams under trainers/ take moves, held
-  items, IVs, EVs, natures, abilities and friendship from the tower tables of
-  pokeemerald and pokefirered. No name, nickname or speech is taken.
-- Trainer teams of Generations 1 to 4 (used items, AI flags, the double battle
-  flag, IVs or DVs, held items, levels and moves), read from the trainer tables
-  of the pret disassemblies pokered, pokeyellow, pokegold, pokecrystal,
-  pokeruby, pokeemerald, pokefirered, pokediamond, pokeplatinum and
-  pokeheartgold. Copyright (c) the pret contributors. None of them has a licence
-  file for this data, so there is no grant. Only numbers are used. No pret code
-  or file is redistributed, and no name or dialogue is taken.
-- Legends: Z-A trainer teams (numbers, flags and the game's own row IDs), read
-  from projectpokemon/za-textport. Copyright (c) 2025 Kurt. MIT. No trainer name
-  is taken.
+  data/competitive/, data/cap/tiers.json and data/cap/random-battles/, read from
+  the files of smogon/pokemon-showdown at one commit, which is recorded in the
+  source manifest. The files are parsed, never run. Copyright (c) 2011-2026
+  Guangcong Luo and other contributors. MIT.
+- The Create-A-Pokémon (CAP) Project of Smogon, whose fan-made species, moves,
+  abilities and items are in data/cap/, read through Pokémon Showdown.
+- PokéAPI data: game, location, encounter, learnset and species data, the
+  English Pokédex entries, the move, ability and item descriptions, older
+  ability effect texts, habitats, nature traits, Fling powers, form names,
+  contest and Berry values and Pokéathlon stats. The Pokémon Conquest data under
+  conquest/ and the Pokéathlon stats are read from the PokéAPI repository's CSV
+  files. Copyright (c) 2013-2023 Paul Hallett and PokéAPI contributors.
+  BSD-3-Clause. PokéAPI does not endorse pkdex.
+- projectpokemon/za-textport, for Legends: Z-A and Mega Dimension: base stats,
+  types, abilities, egg groups, effort yields, catch rate, friendship, the move
+  numbers (types, powers, recovery fractions, cooldowns, durations, frames and
+  ranges), the trainer teams (numbers, flags and the game's own row IDs), the
+  Colorful Screw prices, Z-A item prices and the healing number of Canari Bread.
+  Copyright (c) 2025 Kurt. MIT. Only numbers and ids are taken from it, and no
+  game text or trainer name.
 - Sprite file names refer to the PokeAPI/sprites repository (CC0 1.0 for its
   contributors' rights). No images are included in pkdex.
 
-The names of the added Legends: Arceus, Legends: Z-A and Mega Dimension items
-(tables/added-items.json), the Canari Plush effect numbers and the game text of
-the Z-A items come from Bulbapedia. The healing number of Canari Bread and the
-Z-A prices come from za-textport. The game text of the added Legends: Arceus
-items and their buy and sell prices also come from Bulbapedia.
+Game data read as numbers
+-------------------------
 
-The older names of moves, abilities and items and the bag pockets of earlier
-generations are read from Bulbapedia's pages of each, listed in
-tables/entity-pages.json.
+Only numeric facts and join keys are taken from these. No code and no file of
+them is redistributed, and no name, dialogue or other game text is taken.
 
-Single move pages of Bulbapedia give a few battle values of Legends: Z-A,
-Legends: Arceus and Japanese Generation 1 moves. Older ability effect texts come
-from PokéAPI.
+- kwsch/PKHeX. Copyright (c) kwsch and PKHeX contributors. GPL-3.0-or-later.
+  - The personal tables: base stats, types, abilities, effort yields, egg
+    groups, gender ratios, growth rates, hatch cycles, friendship, base
+    experience, height and weight of the Generation 1 to 9 games (of the
+    Legends: Z-A table, base experience and the alpha moves only).
+  - The Pokéwalker file: the species, level, gender and moves of each slot.
+  - The wild files: the lowest and highest level of each forme in Legends:
+    Arceus, Brilliant Diamond, Shining Pearl, Scarlet and Violet, Legends: Z-A
+    and Mega Dimension, the checks on the added Generation 6 and 7 encounters,
+    and the fixed spawns and wild Tera battles of Paldea.
+  - The encounter lists, gift data and event tables of one-time Pokémon and event
+    gifts (species, form, level, location number, moves, IVs, nature, ball and
+    the like). The table that joins its location numbers to pkdex locations was
+    written from its location name files.
+  - The raid, den and outbreak files, with the pool totals, den places and level
+    caps in its code.
+  - The Legends: Arceus PP table and bag lists, and the donut Berry table, which
+    checks Bulbapedia's donut values.
+- PekanMmd/Pokemon-XD-Code. Copyright (c) PekanMmd (StarsMmd) and
+  Pokemon-XD-Code contributors. GPL-2.0. The XD move table (power, accuracy, PP,
+  priority and flags) and species table (base stats, types, ability numbers,
+  catch rate, base experience, base friendship, gender ratio and growth rate).
+- The pret disassemblies. Copyright (c) the pret contributors. None of them has
+  a licence file for this data, so there is no grant. The hash of each file or
+  README read is recorded in the source manifest as the evidence.
+  - pokered, pokegold, pokecrystal, pokeemerald and pokefirered: base stats,
+    types, catch rate, base experience, growth rate, gender ratio, hatch cycles,
+    egg groups, friendship, effort yield, ability slots and wild held items with
+    their chances. The Berry and contest values of pokeemerald and pokeplatinum
+    are read to check what ships.
+  - Trainer teams of Generations 1 to 4 (used items, AI flags, the double battle
+    flag, IVs or DVs, held items, levels and moves), from the trainer tables of
+    pokered, pokeyellow, pokegold, pokecrystal, pokeruby, pokeemerald,
+    pokefirered, pokediamond, pokeplatinum and pokeheartgold.
+  - Battle facility sets, trainer lists, wild Pokémon and Battle Pyramid items
+    under battle-facilities/, and the moves, held items, IVs, EVs, natures,
+    abilities and friendship of the Trainer Hill and Trainer Tower teams.
+  - Status condition, stat, battle and cooking constants from their code, and
+    the Aprijuice stand.
+
+Community sites
+---------------
+
+Numbers, join keys and, where named below, copies of game text. None of a site's
+own writing, markup or pages is kept or shipped.
+
+- Bulbapedia (bulbapedia.bulbagarden.net), read from the wikitext of named pages
+  through its MediaWiki API, one request every 5 seconds under the client name
+  pkdex-data-build (robots.txt checked 2026-12-14). Its own writing is CC
+  BY-NC-SA 2.5 (the licence text is in LICENSE-DATA), and none of it is shipped.
+  - Move battle values of Legends: Z-A, Legends: Arceus and Japanese Generation
+    1 moves, and Legends: Arceus move effects and style values.
+  - Older names of moves, abilities and items, and the bag pockets of earlier
+    generations (tables/entity-pages.json).
+  - The added items of tables/added-items.json (names, prices, the Canari Plush
+    effect numbers and game descriptions), and the prices of the Legends: Arceus
+    drop materials.
+  - status-conditions.json, Move.cures, Forme.revertsOn, effort-levels.json,
+    stat-rules.json and battle-rules.json.
+  - Copies of the games' own move, ability and item descriptions, only where
+    PokéAPI has none.
+  - Encounter rows that fill PokeAPI's holes for Omega Ruby, Alpha Sapphire,
+    Sun, Moon, Ultra Sun and Ultra Moon, and those of Brilliant Diamond and
+    Shining Pearl.
+  - Spawn levels, times, weather, terrain and weights of Paldea, Hisui and
+    Legends: Z-A, the Pokéwalker course unlocks, and the Grand Underground's
+    species, level table and rare-spawn shares.
+  - Shadow Pokémon rosters, Champions first lineup, tutorial teams and gift
+    Pokémon, and what a character asks for in an in-game trade.
+  - eateries/: numbers, names and copies of game descriptions of restaurant,
+    café and stall food, and of Battle Café, Battle Buffet and Mauville Food
+    Court rewards.
+  - cooking/: numbers, names and copies of game descriptions.
+  - side-features/, the Isle Abeens encounter rows and the affection rules:
+    numbers, names, rating titles and copies of game text from the Poké Pelago,
+    Petting, Pokémon Refresh, Affection, Friendship and Pokémon-Amie pages.
+  - trainers/: class and character names, numbers and join keys from the pages
+    in tables/trainer-pages.json.
+  - shops/, indexes/item-pickups/ and the buy prices filled from shop tables:
+    item names, numbers and join keys from the pages in tables/place-pages.json.
+    No description or note is taken.
+  - battle-facilities/: names, numbers and join keys from the pages in
+    tables/facility-pages.json.
+- Serebii (www.serebii.net). The site has no licence and no terms page, only a
+  copyright notice, and its robots.txt allows the pages read (checked
+  2026-12-10, and again before each later addition). No text or page is taken.
+  - Legends: Arceus move power, accuracy, effects and critical hit rates, mass
+    outbreaks and drop items, and the Legends: Z-A wild zones.
+  - Wild held items of Brilliant Diamond, Shining Pearl, Sword, Shield, Scarlet
+    and Violet.
+  - The species lists, fixed spawns and wild Tera battles of the Scarlet,
+    Violet, The Teal Mask and The Indigo Disk area pages (retrieved 2026-12-10).
+  - Pokémon Champions PP, power, accuracy and abilities (2026-12-12, at least
+    three seconds apart, under the client name pkdex-data-build), and Champions
+    gifts that Bulbapedia lacks.
+  - Three Meal Power levels, donut power budgets, curry base experience, Canari
+    Plush effects and the Ultra games' Poké Pelago visitor levels. Its
+    descriptions, names and prices for food, side features and Pokémon-Amie are
+    read only to check Bulbapedia.
+- Almar's Guides (almarsguides.com). The site has no licence, and its terms
+  forbid reproducing its design, layout, graphics and text but say nothing about
+  reading it by program (checked 2026-12-10). Colosseum and XD item buy prices
+  and TM prices, Colosseum base experience, base friendship and catch rate, and
+  the held items of Shadow Pokémon. No page is kept.
+
+Game text
+---------
 
 The flavorText of species, move, ability and item records is the games' own
 text, copied word for word by way of PokéAPI and, for some moves, abilities and
-items, Bulbapedia. No license in this package grants any right to it. Some
-upstream effect summaries also copy or paraphrase game text, and they ship as
-the upstream project ships them.
+items, Bulbapedia. Some files under cooking/, eateries/ and side-features/, and
+the contest effect sentences of Omega Ruby and Alpha Sapphire, also copy the
+games' text. No license in this package grants any right to it. Some upstream
+effect summaries also copy or paraphrase game text, and they ship as the
+upstream project ships them.
 
 A takedown of this text on npm can remove whole published versions of pkdex,
 code included. A rights holder who wants content removed opens a GitHub issue
 or writes to the package author listed in package.json. pkdex acts promptly on
 a valid notice and removes the named content in a patch release.
+
+Trademarks
+----------
 
 Pokémon, Pokémon character names, game text and sprite images belong to
 Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Pokémon and

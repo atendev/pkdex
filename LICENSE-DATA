@@ -134,7 +134,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================
-kwsch/PKHeX (per-game personal and wild table numbers only, no code and no files)
+kwsch/PKHeX (numbers only, no code and no files)
 GNU General Public License, version 3 or later
 ================================================================
 
@@ -158,7 +158,9 @@ and the event tables it takes the numbers of each one-time Pokémon and event gi
 its location name files were read once to write the table that joins location numbers to
 pkdex locations. From the raid, den and outbreak files, and from the pool totals,
 den places, level caps, Crystal den list and ribbon list in its code, it takes the
-numbers of each raid and event outbreak. These are facts
+numbers of each raid and event outbreak. The donut Berry table
+(PKHeX.Core/Saves/Substructures/Gen9/ZA/DonutPocket9a.cs) checks Bulbapedia's
+donut values. These are facts
 the games hold. No PKHeX code and no PKHeX file is copied or redistributed with
 pkdex, and no game text is taken. The licence of PKHeX is reproduced below as the project ships it
 (SHA-256 ccb349b4132ed7737f25e5adebfe61f3d52dca33708df1e50352320438d1d4c2, at
@@ -1123,7 +1125,7 @@ library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.
 
 ================================================================
-pret disassemblies (pokered, pokegold, pokecrystal, pokeemerald, pokefirered, pokeplatinum): numbers only, no code and no files
+pret disassemblies (the repositories named below): numbers only, no code and no files
 No licence file
 ================================================================
 
@@ -1179,6 +1181,13 @@ pokefirered, and Emerald's Battle Pyramid items and their chances are from
 pokeemerald. No name, nickname or speech is taken, and no licence file covers
 this data.
 
+The battle facility files under battle-facilities/ also take sets, trainer lists
+and wild Pokémon from pret's tables; the Verdanturf and Fallarbor Battle Tent
+sets come from pret alone. Numbers from pret's code also fill
+status-conditions.json, stat-rules.json, battle-rules.json, two cooking constants
+and the Aprijuice stand. No name or text is taken, and no licence file covers
+this data.
+
 ================================================================
 Almar's Guides (almarsguides.com): Colosseum and XD lists
 No licence
@@ -1198,7 +1207,7 @@ holds numbers only, and the source manifest records the date and the SHA-256 of
 each page's extracted numbers. Where a higher-tier source has a value, it wins.
 
 ================================================================
-Serebii (www.serebii.net): Legends: Arceus move pages, wild held item lists, zone lists and area pages
+Serebii (www.serebii.net): numbers and join keys only
 No licence
 ================================================================
 
@@ -1269,9 +1278,14 @@ is kept, with the manifest's SHA-256 of the extracted rows.
 From /pokemonchampions/giftpokemon.shtml it takes the ability, nature, moves, stat
 points and dates of the Champions gift Pokémon Bulbapedia lacks.
 
+For the files under cooking/, eateries/ and side-features/ it takes three Meal
+Power levels, the donut power budgets, curry base experience, the Canari Plush
+effects and the Ultra games' Poké Pelago visitor levels. Its descriptions, names
+and prices there are read only to check Bulbapedia, and none of its text ships.
+
 ================================================================
-Bulbapedia (bulbapedia.bulbagarden.net): Legends: Arceus and Legends: Z-A move lists
-and wild encounter tables
+Bulbapedia (bulbapedia.bulbagarden.net): numbers, rules, join keys and copies of
+game text
 CC BY-NC-SA 2.5
 ================================================================
 
@@ -1279,6 +1293,30 @@ Bulbapedia's text is licensed under Creative Commons Attribution-NonCommercial-
 ShareAlike 2.5 (https://creativecommons.org/licenses/by-nc-sa/2.5/), as its
 pages state (checked 2026-12-14). Its robots.txt sets Crawl-delay: 5 and does not
 disallow the MediaWiki API.
+
+pkdex takes numbers and rules of Pokémon games from Bulbapedia
+(bulbapedia.bulbagarden.net): for the status conditions, their damage, chances,
+turn counts, multipliers, cures, the version groups and the types that cannot
+get the status; for the effort levels of Legends: Arceus, the starting level by IV,
+the Grit item bands and the stat multiplier of each level; and the buy and sell
+prices of the 26 Legends: Arceus drop materials and of the added Legends:
+Arceus items; for stat-rules.json and
+battle-rules.json, the constants of the stat, damage, catch and experience formulas,
+training items, friendship changes and Plus Move effects; and the names, plush effect
+numbers and game descriptions of the added items of tables/added-items.json; and the
+older names of moves, abilities and items and the bag pocket of each generation,
+from the pages listed in tables/entity-pages.json; and the Champions first lineup, tutorial
+teams and gift Pokémon, and the Pokémon asked for and place of in-game trades, from the
+Roster Ranch, Champions distribution and In-game trade pages. Also read for shops/, indexes/item-pickups/ and shop prices: the shop tables and item lists of the pages in tables/place-pages.json. Also read for the cooking files under cooking/: the Sandwich, Sandwich recipe, Ingredient, Curry, Donut, butter, Poffin, Pokéblock, Poké Puff, Apriblender, Poké Bean, Pokémon Refresh and Poké Pelago pages, with the donut power budgets and curry base experience from Serebii (www.serebii.net) and numbers from pret's code. Also read for side-features/, the Isle Abeens encounter rows and the affection rules: the Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages, with the Ultra games' visitor levels from Serebii. Also read for side-features/pokemon-amie.json: the Pokémon-Amie, List of Pokémon-Amie Décor items, Berry Picker, Head It, Tile Puzzle and Poké Puff pages. Also read for the restaurant, café and stall files under eateries/: the pages of the Paldea and Kitakami eateries and the Blueberry Academy Cafeteria, the Legends: Z-A café pages, the four Lumiose restaurant pages, and the Juice Shoppe, Malasada and Pokémon Center Café pages, with three Meal Power levels from Serebii. Also read for the reward files there: the Battle Café, Battle Buffet and Mauville Food Court pages, with Serebii's Battle Buffet, food court and Galar town pages read only to check them. Also read for the trainer battles under trainers/: the class and character names, teams and prizes of the trainer tables and team blocks of the pages listed in tables/trainer-pages.json. Also read for the battle facility files under battle-facilities/: the sets, trainer names and classes, streaks, ranks and IV values of the pages listed in tables/facility-pages.json. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
+fact about a game.
+
+Where PokeAPI has no description of a move, ability or item, pkdex also takes the
+page's copy of the game's own description and ships it as `flavorText`. That text
+is the games', not Bulbapedia's writing, and the licence below does not cover it
+(see NOTICE). The pages are listed in tables/description-pages.json of the
+repository. They are read through the MediaWiki API, one request every 5 seconds
+under the client name pkdex-data-build. pkdex copies none of Bulbapedia's own
+writing, markup or pages and ships none.
 
 Ticket 121 reads the current wikitext of one page, List of moves in Pokemon
 Legends: Arceus, through the API, one request every 5 seconds under the client
@@ -1313,44 +1351,7 @@ Single move pages, read by hand through the same API and written into the
 build as constants with their revision, give a few numbers and statuses of
 Legends: Z-A, Legends: Arceus and Japanese Generation 1 moves.
 
-================================================================
-PokeAPI/sprites (file names only; no images are included)
-CC0 1.0 Universal
-================================================================
-All image contents within PokeAPI/sprites are Copyright The Pokémon Company.
-That repository is distributed under CC0 1.0 Universal
-(https://creativecommons.org/publicdomain/zero/1.0/). CC0 waives only the
-rights its contributors own and disclaims responsibility for clearing the
-rights of other persons.
-
-================================================================
-Bulbapedia (numbers and rules, and copies of game descriptions)
-Creative Commons Attribution-NonCommercial-ShareAlike 2.5 Generic
-================================================================
-
-pkdex takes numbers and rules of Pokémon games from Bulbapedia
-(bulbapedia.bulbagarden.net): for the status conditions, their damage, chances,
-turn counts, multipliers, cures, the version groups and the types that cannot
-get the status; for the effort levels of Legends: Arceus, the starting level by IV,
-the Grit item bands and the stat multiplier of each level; and the buy and sell
-prices of the 26 Legends: Arceus drop materials and of the added Legends:
-Arceus items; for stat-rules.json and
-battle-rules.json, the constants of the stat, damage, catch and experience formulas,
-training items, friendship changes and Plus Move effects; and the names, plush effect
-numbers and game descriptions of the added items of tables/added-items.json; and the
-older names of moves, abilities and items and the bag pocket of each generation,
-from the pages listed in tables/entity-pages.json; and the Champions first lineup, tutorial
-teams and gift Pokémon, and the Pokémon asked for and place of in-game trades, from the
-Roster Ranch, Champions distribution and In-game trade pages. Also read for shops/, indexes/item-pickups/ and shop prices: the shop tables and item lists of the pages in tables/place-pages.json. Also read for the cooking files under cooking/: the Sandwich, Sandwich recipe, Ingredient, Curry, Donut, butter, Poffin, Pokéblock, Poké Puff, Apriblender, Poké Bean, Pokémon Refresh and Poké Pelago pages, with the donut power budgets and curry base experience from Serebii (www.serebii.net) and numbers from pret's code. Also read for side-features/, the Isle Abeens encounter rows and the affection rules: the Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages, with the Ultra games' visitor levels from Serebii. Also read for side-features/pokemon-amie.json: the Pokémon-Amie, List of Pokémon-Amie Décor items, Berry Picker, Head It, Tile Puzzle and Poké Puff pages. Also read for the restaurant, café and stall files under eateries/: the pages of the Paldea and Kitakami eateries and the Blueberry Academy Cafeteria, the Legends: Z-A café pages, the four Lumiose restaurant pages, and the Juice Shoppe, Malasada and Pokémon Center Café pages, with three Meal Power levels from Serebii. Also read for the reward files there: the Battle Café, Battle Buffet and Mauville Food Court pages, with Serebii's Battle Buffet, food court and Galar town pages read only to check them. Also read for the trainer battles under trainers/: the class and character names, teams and prizes of the trainer tables and team blocks of the pages listed in tables/trainer-pages.json. Also read for the battle facility files under battle-facilities/: the sets, trainer names and classes, streaks, ranks and IV values of the pages listed in tables/facility-pages.json. The text of Bulbapedia is CC BY-NC-SA 2.5. A number or a rule is a
-fact about a game.
-
-Where PokeAPI has no description of a move, ability or item, pkdex also takes the
-page's copy of the game's own description and ships it as `flavorText`. That text
-is the games', not Bulbapedia's writing, and the licence below does not cover it
-(see NOTICE). The pages are listed in tables/description-pages.json of the
-repository. They are read through the MediaWiki API, one request every 5 seconds
-under the client name pkdex-data-build. pkdex copies none of Bulbapedia's own
-writing, markup or pages and ships none. The licence is reproduced below as Creative Commons publishes it
+The licence is reproduced below as Creative Commons publishes it
 (https://creativecommons.org/licenses/by-nc-sa/2.5/legalcode, SHA-256 of the text
 below fe24ce7344c7cb5d7835998a5fe8cb79e91c945b63ec7fa5e9177d93fe7f4f53, read 2026-12-14).
 
@@ -1718,3 +1719,13 @@ About Creative Commons
 
  Creative Commons may be contacted at
  creativecommons.org.
+
+================================================================
+PokeAPI/sprites (file names only; no images are included)
+CC0 1.0 Universal
+================================================================
+All image contents within PokeAPI/sprites are Copyright The Pokémon Company.
+That repository is distributed under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). CC0 waives only the
+rights its contributors own and disclaims responsibility for clearing the
+rights of other persons.
