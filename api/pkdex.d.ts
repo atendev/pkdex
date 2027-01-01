@@ -464,6 +464,10 @@ export interface View {
     learnMethods: Dex['learnMethods'];
     statusConditions: Dex['statusConditions'];
     effortLevels: Dex['effortLevels'];
+    /** A view of a game other than Legends: Arceus has no harvests. */
+    farmHarvests: Dex['farmHarvests'];
+    /** A view of a game with no contests gives `undefined`. */
+    contests: Dex['contests'];
     cooking: Dex['cooking'];
     eateries: Dex['eateries'];
     pelago: Dex['pelago'];

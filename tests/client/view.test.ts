@@ -611,3 +611,25 @@ describe('view pokedexes', () => {
     expect(await dlc.pokedexes.forSpecies('marill' as never)).toEqual([{ pokedex: 'national', number: 183 }, { pokedex: 'blue-dlc', number: 1 }] as never);
   });
 });
+
+describe('contests and farm harvests in a view', () => {
+  test('a view of a group with neither answers with nothing', async () => {
+    const view = await at('gold-silver', files => {
+      files['contests.json'] = { systems: {} };
+    });
+    expect(await view.contests.get()).toBeUndefined();
+    expect(await view.farmHarvests.list()).toEqual([]);
+  });
+
+  test('a view of a group with contests or a farm answers with them', async () => {
+    const contests = { systems: { contest: { versionGroups: ['gold-silver'] } } };
+    const harvest = { id: 'small-harvest', name: 'Small Harvest' };
+    const more = (files: Files) => {
+      (files['version-groups.json'] as Rec)['legends-arceus'] = group('legends-arceus', 8, ['legends-arceus']);
+      files['contests.json'] = contests;
+      files['farm-harvests.json'] = { 'small-harvest': harvest };
+    };
+    expect(await (await at('gold-silver', more)).contests.get()).toEqual(contests as never);
+    expect(await (await at('legends-arceus', more)).farmHarvests.list()).toEqual([harvest] as never);
+  });
+});
