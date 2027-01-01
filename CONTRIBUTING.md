@@ -27,7 +27,7 @@ Useful flags: `--offline` fails on a missing cache entry, `--refresh [source]` f
 
 The test suites run on committed fixtures, so they need no network and no cache. `tests/fixtures/sources/` holds small source cuts for the transform tests. `tests/fixtures/pipeline/` holds a trimmed copy of every source, enough to run the whole step graph through the real gate. Run them with `bun test tests`. A full-cache build is not part of the tests.
 
-Regenerate the pipeline fixtures from a filled cache with `bun run fixtures:trim [cacheDir]`. Run it after a source query changes, or when a golden record or an exception needs rows the trim drops.
+Regenerate the pipeline fixtures from a filled cache with `bun run fixtures:trim [cacheDir]`. Run it after a source query changes, or when a golden record or an exception needs rows the trim drops. The trim keeps the committed `retrieved` dates, and cuts the Bulbapedia catch, place and trainer pages down to those `PAGE_CUTS` keeps.
 
 ## The five test suites
 

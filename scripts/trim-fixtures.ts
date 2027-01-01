@@ -2,9 +2,10 @@
  * Cuts the committed full-pipeline fixtures (`tests/fixtures/pipeline/`) from a filled source cache.
  * Usage: `bun run scripts/trim-fixtures.ts [cacheDir]`, default `.cache/sources`. Never fetches.
  */
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import type { BulbapediaData } from './history/bulbapediaSource';
 import { descriptionPageId, type DescriptionExtract } from './history/bulbapediaText';
 import { SourceCache } from './pipeline/cache';
@@ -60,6 +61,26 @@ async function trimDescriptionPages(extracts: Record<string, unknown>): Promise<
     out[descriptionPageId(kind)] = (extracts[descriptionPageId(kind)] as DescriptionExtract[]).map(e => (whole.has(e.id) ? e : { ...e, rows: e.rows.slice(0, 1) }));
   }
   return out;
+}
+
+/** The trainer pages the tests read, of the 150 in one extract. */
+const TRAINER_PAGES = new Set(['Kanto Route 3', 'Roxanne', 'Trainer Tower', 'Unova Route 9']);
+
+/**
+ * The page groups too big to commit whole, cut to what the golden records and the tests read.
+ * Add a page here when one of them needs it.
+ */
+const PAGE_CUTS: Readonly<Record<string, (id: string, extract: unknown) => unknown>> = {
+  'catch-': (id, extract) => (id === 'catch-team-aqua-hideout' ? extract : { rows: [] }),
+  'places-': (id, extract) => (id === 'places-1' || id === 'places-2' ? extract : []),
+  'trainers-': (_, extract) => (extract as { title: string }[]).filter(page => TRAINER_PAGES.has(page.title)),
+};
+
+function cutPages(extracts: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(extracts).map(([id, extract]) => {
+    const cut = Object.entries(PAGE_CUTS).find(([prefix]) => id.startsWith(prefix));
+    return [id, cut ? cut[1](id, extract) : extract];
+  }));
 }
 
 const goldenEncounters = JSON.parse(await readFile(resolve('tests/golden/encounters.json'), 'utf-8')) as Record<string, Row>;
@@ -125,15 +146,23 @@ const referenced = new Set(
 const tree = seeds.rawSpriteTree as SpriteTree;
 const spriteTree: SpriteTree = { commit: tree.commit, files: tree.files.filter(f => referenced.has(f)) };
 
+/** The tests pin the date each source was read, so a re-cut keeps the committed one. */
+async function keepRetrieved(path: string, value: unknown): Promise<unknown> {
+  if (typeof (value as Row).retrieved !== 'string' || !existsSync(path)) return value;
+  const committed = JSON.parse(gunzipSync(await readFile(path)).toString('utf-8')) as Row;
+  return { ...(value as Row), retrieved: committed.retrieved };
+}
+
 await mkdir(OUT, { recursive: true });
 const save = async (name: string, value: unknown) => {
-  const bytes = gzipSync(JSON.stringify(value), { level: 9 });
-  await writeFile(join(OUT, `${name}.json.gz`), bytes);
+  const path = join(OUT, `${name}.json.gz`);
+  const bytes = gzipSync(JSON.stringify(await keepRetrieved(path, value)), { level: 9 });
+  await writeFile(path, bytes);
   console.log(`${name}: ${(bytes.length / 1024).toFixed(0)}K`);
 };
 for (const id of Object.keys(paged).sort(compareCodeUnits)) await save(id, paged[id]);
 await save('meta', fetched.meta!.value);
 const bulbapedia = fetched.bulbapedia!.value as BulbapediaData;
-bulbapedia.extracts = await trimDescriptionPages(bulbapedia.extracts);
+bulbapedia.extracts = cutPages(await trimDescriptionPages(bulbapedia.extracts));
 // Competitive data stays at the Showdown commit `@pkmn/sim` was built from, which its test compares it with.
 for (const key of ADAPTER_KEYS.filter(k => k !== 'showdownCompetitive')) await save(ADAPTERS[key].fixture, key === 'sprites' ? spriteTree : fetched[key]!.value);
