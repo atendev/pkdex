@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [031-release-docs, 038-real-build-golden-records]
-assets: [assets/034-fresh-source-manifests-report.md]
+assets: [034-fresh-source-manifests-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2027-01-01T18:52:02Z
 ---
