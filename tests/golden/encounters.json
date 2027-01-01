@@ -77,6 +77,78 @@
         "minLevel": 40,
         "maxLevel": 40,
         "rate": 200
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "magikarp",
+        "method": "good-rod",
+        "conditions": [],
+        "minLevel": 25,
+        "maxLevel": 25,
+        "rate": 60
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "magikarp",
+        "method": "old-rod",
+        "conditions": [],
+        "minLevel": 10,
+        "maxLevel": 15,
+        "rate": 65
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "staryu",
+        "method": "super-rod",
+        "conditions": [],
+        "minLevel": 40,
+        "maxLevel": 40,
+        "rate": 5
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "tentacool",
+        "method": "good-rod",
+        "conditions": [],
+        "minLevel": 25,
+        "maxLevel": 25,
+        "rate": 35
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "tentacool",
+        "method": "old-rod",
+        "conditions": [],
+        "minLevel": 5,
+        "maxLevel": 5,
+        "rate": 35
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "tentacool",
+        "method": "surf",
+        "conditions": [],
+        "minLevel": 20,
+        "maxLevel": 30,
+        "rate": 100
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "wailmer",
+        "method": "good-rod",
+        "conditions": [],
+        "minLevel": 25,
+        "maxLevel": 25,
+        "rate": 5
+      },
+      {
+        "version": "alpha-sapphire",
+        "forme": "wailmer",
+        "method": "super-rod",
+        "conditions": [],
+        "minLevel": 30,
+        "maxLevel": 35,
+        "rate": 95
       }
     ]
   },
