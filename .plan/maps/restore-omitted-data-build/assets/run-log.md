@@ -32,3 +32,6 @@
 | 025 Fixed teams | task | claude-sonnet-5-6 | medium | default | 3 | 2 handoffs | 43.9M | $10.51 |
 | 028 Café and buffet rewards | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 8.3M | $2.69 |
 | 029 Pelago and Refresh | task | claude-sonnet-5-6 | medium | default | 2 | 1 handoff | 18.6M | $5.66 |
+| 030 Amie | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 12.4M | $4.00 |
+| 033 Description page gaps | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.7M | $1.49 |
+| 035 Arceus item descriptions | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 8.8M | $2.58 |

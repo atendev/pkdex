@@ -52,6 +52,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship Battle Café, Buffet and Food Court rewards](./tickets/028-facility-rewards.md): `battle-cafe`, `battle-buffet` and `mauville-food-court` ship through `dex.eateries`; nine buffet dish names are markers and thirteen lines are left out for want of a second source, and `manifests/` still need a fresh-source build.
 - [Ship Poké Pelago and Pokémon Refresh data](./tickets/029-pelago-refresh.md): the data ships; PokeAPI's 254 rounded Pelago rows take Bulbapedia's exact rates (owner's choice), no affection battle line ships because none has a second source, and `manifests/` still need a fresh-source build.
 - [Ship fixed facility teams and Pyramid items](./tickets/025-fixed-teams.md): Leon's rosters, rental teams and Pyramid items ship in the pool files, World Tournament and Japanese tower rows ship as trainer battles with `edition`, and 25 battles the build had dropped now ship.
+- [Read the description pages the parser cannot read](./tickets/033-description-page-gaps.md): Ampharosite, Raichunite X and Y, Scolipite, Scraftinite, Dragon Cheer and Leaf Letter are now read; Solid Rock already was; their text and `manifests/` still need a fresh-source build.
+- [Add descriptions and prices for the added Legends: Arceus items](./tickets/035-arceus-item-descriptions.md): 90 items gain `flavorText`, 44 take prices from their pages and 18 recipes from Craftworks' shop table; the rest are listed in `docs/limitations.md`, the charms ship a sell price only, and ticket 034's build rewrites the hand-updated `tables/flavor-text-gaps.json`.
+- [Ship Pokémon-Amie data](./tickets/030-amie.md): `dex.amie` ships `pokemon-amie` and reads the shared petting and message files, `poke-puffs.json` lists the 26 puff IDs, 15 Décor names and all 24 rating titles have no second source, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 
