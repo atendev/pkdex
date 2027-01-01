@@ -60,6 +60,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Add contests and farm harvests to the View type](./tickets/039-view-type-gaps.md): `View` now names `farmHarvests` and `contests`, which views already answered; only the type and API report changed.
 - [Fix the two release tests a real build would fail](./tickets/040-release-test-gaps.md): the pack check lists `battle-facilities`, `shops` and `special`, and an appearance no longer claims a picture its forme took from the `pokemon` row (Xerneas Neutral failed the real build).
 - [Place the spawn rows PokeAPI has no location for](./tickets/041-unplaced-spawn-locations.md): Colonnade Hollow, Crevasse Passage and Secret Hollow ship as pkdex's own locations with no areas, which makes ten; the 19 page rows become 33 shipped rows, and [ticket 046](./tickets/046-own-spawn-locations.md) builds it.
+- [Refetch the cached sprite list before release](./tickets/037-sprite-list-cache.md): the refetched list has the `home` sprites and a normal build and full test run pass; the committed manifest keeps the old sprite commit until ticket 034 rebuilds it.
+- [Check missing-value markers inside stat and battle rules](./tickets/043-rule-marker-check.md): the check now reads the lists in `stat-rules.json` and `battle-rules.json`; the markers written today all pass, so no data or type changed.
+- [Ship the three own locations for unplaced spawn rows](./tickets/046-own-spawn-locations.md): all three places ship as pkdex's own, ten in all; a build from the cache ships all 33 rows, an unplaced page now always fails the build, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 
