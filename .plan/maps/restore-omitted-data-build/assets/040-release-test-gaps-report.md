@@ -18,3 +18,7 @@ All made by the implementing agent.
 - Full suite with `PKDEX_REQUIRE_DATA=1`: 2281 pass, 2 skip, 1 fail (the pack test, before the `INDEXED_TYPES` change).
 - After the change: `tests/client/pack.test.ts` and `tests/release` give 101 pass, 1 skip, 0 fail.
 - `bun run typecheck` and `bun run docs:check` pass.
+
+## Audit
+
+Council, approved in round 1. `claude` (claude-opus-5-6) approved, 9, no problems. `gemini` was skipped (Gemini weekly quota used up). `gpt` was skipped: GitHub Copilot does not offer `gpt-6.1-sol`, only a `default` model.
