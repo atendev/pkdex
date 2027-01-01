@@ -37,3 +37,6 @@
 | 035 Arceus item descriptions | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 8.8M | $2.58 |
 | 036 Appearances and Pokéathlon | task | claude-sonnet-5-6 | medium | default | 2 | 0 | 14.2M | $3.72 |
 | 038 Golden records | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 6.5M | $1.89 |
+| 039 View type gaps | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 2.5M | $0.82 |
+| 040 Release test gaps | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.0M | $1.29 |
+| 041 Unplaced spawn locations | grilling | claude-opus-5-6 | medium | default | 1 | 0 | 3.5M | $2.81 |

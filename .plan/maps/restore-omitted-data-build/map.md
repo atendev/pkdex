@@ -57,6 +57,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship Pokémon-Amie data](./tickets/030-amie.md): `dex.amie` ships `pokemon-amie` and reads the shared petting and message files, `poke-puffs.json` lists the 26 puff IDs, 15 Décor names and all 24 rating titles have no second source, and `manifests/` still need a fresh-source build.
 - [Fix the golden records a real build fails on](./tickets/038-real-build-golden-records.md): all six were stale; the records and the trimmed test sources were refreshed, and a full build now passes them.
 - [Add the new appearances and Pokéathlon stats](./tickets/036-appearances-pokeathlon.md): appearances, Pokéathlon stats (formes of Generations 1 to 4) and `switchableAppearances` ship; Xerneas's own sprites show Active Mode; the seven Minior (Meteor) looks are all named `Meteor Form`.
+- [Add contests and farm harvests to the View type](./tickets/039-view-type-gaps.md): `View` now names `farmHarvests` and `contests`, which views already answered; only the type and API report changed.
+- [Fix the two release tests a real build would fail](./tickets/040-release-test-gaps.md): the pack check lists `battle-facilities`, `shops` and `special`, and an appearance no longer claims a picture its forme took from the `pokemon` row (Xerneas Neutral failed the real build).
+- [Place the spawn rows PokeAPI has no location for](./tickets/041-unplaced-spawn-locations.md): Colonnade Hollow, Crevasse Passage and Secret Hollow ship as pkdex's own locations with no areas, which makes ten; the 19 page rows become 33 shipped rows, and [ticket 046](./tickets/046-own-spawn-locations.md) builds it.
 
 ## Not yet specified
 
