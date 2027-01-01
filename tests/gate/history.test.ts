@@ -272,3 +272,22 @@ describe('overlay checks, round two', () => {
     expect(messages({ history: { 'red-blue': { types: ['fire', null] } } }, { types: typeRows }).filter(m => m.startsWith('history:null'))).toEqual(['history:null: moves "tackle" in red-blue: types.1 holds null, so write a marker or omit the field']);
   });
 });
+
+import { buildBattleRules } from '../../scripts/build/battleRules';
+import { buildStatRules } from '../../scripts/build/statRules';
+
+test('the marker check reads the lists inside the stat and battle rule files', () => {
+  const known = new Proxy({}, { get: () => ({}) }) as Readonly<Record<string, unknown>>;
+  const statRules = buildStatRules(known);
+  const battleRules = buildBattleRules(known);
+  const real = loadRecordTypes();
+  const run = (stat: unknown, battle: unknown) => checkSnapshotMarkers(new Map([['statRules', stat], ['battleRules', battle]]), real).map(f => f.message);
+  expect(run(statRules, battleRules)).toEqual([]);
+  expect(run(
+    { ...statRules, items: [{ ...statRules.items[0], amount: marker('no-source') }] },
+    { ...battleRules, balls: [{ ...battleRules.balls[0], ball: marker('no-source') }] },
+  )).toEqual([
+    'statRules: a missing marker sits at items.0.amount, and the type does not list Missing there',
+    'battleRules: a missing marker sits at balls.0.ball, and the type does not list Missing there',
+  ]);
+});
