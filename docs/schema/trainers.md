@@ -14,7 +14,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 |---|---|---|---|---|---|
 | `id` | `string` | yes | `derived` | - | `{place}-{class}-{name}`, with a number for identical ones of a version group. A checked-in table fixes the numbers, so a rebuild never renumbers. |
 | `games` | `GameId[]` | yes | `bulbapedia` | - | The games that have the battle. |
-| `edition` | `'japan' \| 'international'` | no | `bulbapedia` | - | The edition whose cartridge holds the battle. Left out means every edition. A Japanese game can load an `international` team of Trainer Hill or Trainer Tower from e-Reader cards. |
+| `edition` | `'japan' \| 'international'` | no | `bulbapedia` | - | The edition the battle was made for: the one whose cartridge holds it, or that its e-Reader card or download was released for. Left out means every edition, except for the gaps in docs/limitations.md. Where only some teams differ, it stands on those teams. A Japanese game can load an `international` team of Trainer Hill or Trainer Tower from e-Reader cards. |
 | `location` | `LocationId` | no | `bulbapedia` | - | Where it is fought. |
 | `area` | `string` | no | `bulbapedia` | - | The floor or part of the location, as a slug, where the page states one. |
 | `facility` | `string` | no | `bulbapedia` | - | A fixed facility or tournament, as a slug, such as `battle-cafe`. |
@@ -48,6 +48,7 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 |---|---|---|---|---|---|
 | `when` | `TrainerTeamCondition` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | When the team is used. |
 | `games` | `GameId[]` | no | `bulbapedia` | - | The games that use this team, where not every game of the battle does. |
+| `edition` | `'japan' \| 'international'` | no | [`curated:tables/trainer-editions.json`](../../tables/trainer-editions.json) | - | The edition the team was made for, where not every team of the battle has the same one. Then the battle has no `edition`. |
 | `battleType` | `TrainerBattleType` | no | `bulbapedia` | - | The format. Absent where no source states it, which does not mean `single`. |
 | `picks` | `number \| Partial<Record<'single' \| 'double' \| 'rotation' \| 'triple', number>>` | no | `bulbapedia` | - | How many of the members the trainer brings: a number, or a number by battle type on a team without `battleType`. |
 | `leads` | `FormeId` | no | `bulbapedia` | - | The Pokémon the trainer always sends out first. |

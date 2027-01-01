@@ -6,12 +6,14 @@ import { markedGames, readCaption, readGames, readHeadings, readNote, statesPart
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerPrize, TrainerTeam, TrainerTeamCondition } from '../../src/records';
 import { joinPret, type PretJoinInput } from './trainerValues';
 import { joinTowers, type TowerInput } from './towerValues';
+import { pageEdition, tournamentEdition, withBattleEdition, type EditionTable } from './trainerEditions';
 import { joinZa, type ZaTrainerInput } from './zaTrainers';
 import { idOf, numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
 
 /** The joins from a page's words to pkdex ids. Each gives nothing for a name it does not know. */
 export interface TrainerContext {
   notes: NoteTable;
+  editions: EditionTable;
   forme(dex: string, form: string | undefined): string | undefined;
   /** The appearance a number cell names, such as an Unown's letter. */
   appearance(dex: string): string | undefined;
@@ -256,16 +258,19 @@ function listed(team: TrainerTeam, { picks, leads }: TrainerBlock, row: TrainerR
     ...(lead && { leads: lead }),
   };
   if (!tournaments) return [drawn];
-  const under = (slugs: readonly string[]) => ({ ...drawn.when, tournament: slugs.length > 1 ? [...slugs] : slugs[0]! });
+  const listedFor = (slugs: readonly string[], members = drawn.members): TrainerTeam => {
+    const edition = tournamentEdition(slugs, context.editions);
+    return { ...drawn, when: { ...drawn.when, tournament: slugs.length > 1 ? [...slugs] : slugs[0]! }, ...(edition && { edition }), members };
+  };
   // The level a cell notes for one tournament.
   const noted = (tournament: string) => row.mons.map(m => m.level?.find(({ note }) => note && context.notes.tournaments?.[note]?.includes(tournament))?.v);
   if (tournaments.length > 1 && tournaments.every(t => noted(t).every(v => v !== undefined))) {
     return tournaments.map(tournament => {
       const levels = noted(tournament);
-      return { ...drawn, when: under([tournament]), members: drawn.members.map((m, i) => ({ ...m, level: Number(levels[i]) })) };
+      return listedFor([tournament], drawn.members.map((m, i) => ({ ...m, level: Number(levels[i]) })));
     });
   }
-  return [{ ...drawn, when: under(tournaments) }];
+  return [listedFor(tournaments)];
 }
 
 export function blockToBattle(block: TrainerBlock, page: string, context: TrainerContext): BlockResult {
@@ -278,9 +283,10 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
   if (!games) return { reason: 'no game stated' };
   if (games.length === 0) return { reason: 'game that pkdex does not hold' };
   const scope: Scope = { context, games, dropped: [] };
-  const { edition, condition } = editionOf(block);
+  const { edition: held, condition } = editionOf(block);
+  const edition = held ?? pageEdition(page, block.headings, context.editions);
   const facts: { condition?: TrainerCondition; unused?: true } = { ...(condition && { condition }) };
-  const floor = edition ? block.floor : undefined;
+  const floor = held ? block.floor : undefined;
   const fixed = { ...modeOf(block, page, context), ...(floor !== undefined && { floors: { min: floor, max: floor } }), ...caption.when };
   const known = Object.keys(fixed).length > 0 ? fixed : undefined;
   try {
@@ -524,11 +530,11 @@ const several = (a: string | string[] | undefined, b: string | string[] | undefi
 const listOf = ({ members, battleType, games, when }: TrainerTeam) =>
   JSON.stringify([members.map(({ moves, ...rest }) => holds({ ...rest, ...(moves && { moves: moves.toSorted() }) })).sort(), battleType, games, whereUsed(when)]);
 
-/** One list of Pokémon with the places it is used in. */
+/** One list of Pokémon with the places it is used in. A list of two editions stays two teams. */
 function foldTeams(teams: readonly TrainerTeam[]): TrainerTeam[] {
   const folded = new Map<string, TrainerTeam>();
   for (const team of teams) {
-    const list = listOf(team);
+    const list = `${team.edition ?? ''}${listOf(team)}`;
     const kept = folded.get(list);
     if (!kept) {
       folded.set(list, team);
@@ -564,8 +570,15 @@ export function gatherModes(battles: readonly UnnumberedBattle[]): UnnumberedBat
     const group = groups.get(facts(battle));
     if (!moded(battle)) return repeats(battle) ? [] : [battle];
     if (group![0] !== battle) return [];
-    const all = [...group!, ...(extra.get(facts(battle)) ?? [])];
-    return [{ ...battle, trainers: battle.trainers.map((t, i) => ({ ...t, teams: foldTeams(all.flatMap(one => one.trainers[i]!.teams)) })) }];
+    return [withBattleEdition({ ...battle, trainers: battle.trainers.map((t, i) => {
+      const listed = group!.flatMap(one => one.trainers[i]!.teams);
+      const repeated = (extra.get(facts(battle)) ?? []).flatMap(one => one.trainers[i]!.teams).map(team => {
+        // A list given outside every tournament states no edition, so it takes that of the list it repeats.
+        const { edition } = listed.find(other => listOf(other) === listOf(team))!;
+        return { ...team, ...(edition && { edition }) };
+      });
+      return { ...t, teams: foldTeams([...listed, ...repeated]) };
+    }) })];
   });
 }
 
@@ -737,6 +750,7 @@ export type TrainerFacilities = Readonly<Record<string, string>>;
 
 export interface TrainerLookups {
   notes: NoteTable;
+  editions: EditionTable;
   facilities: TrainerFacilities;
   pageGames: Readonly<Record<string, readonly string[]>>;
   pagePlaces: Readonly<Record<string, string>>;
@@ -760,7 +774,7 @@ const BASE_SUFFIXES: readonly string[] = ['Full', 'Shield', 'Plant', 'West', 'Ea
 /** An id without its hyphens: a table writes a name as its game did, so spaces, hyphens and case do not count. */
 const bare = (name: string) => idOf(name).replaceAll('-', '');
 
-export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms, species, items, moves, abilities, types, locations, aliases }: TrainerLookups): TrainerContext {
+export function trainerContext({ notes, editions, pageGames, pagePlaces, facilities, forms, species, items, moves, abilities, types, locations, aliases }: TrainerLookups): TrainerContext {
   const byNumber = new Map(Object.values(species).map(s => [String(s.num), s] as const));
   const byPlace = new Map(Object.keys(locations).map(id => [bare(id), id] as const));
   const byName = new Map(Object.entries(locations).map(([id, l]) => [bare(l.name), id] as const));
@@ -770,6 +784,7 @@ export function trainerContext({ notes, pageGames, pagePlaces, facilities, forms
   };
   return {
     notes,
+    editions,
     forme(cellNumber, form) {
       // The suffix stands in the number cell or in its own parameter.
       const [, dex = cellNumber, attached] = /^(\d+)-?(.+)?$/.exec(cellNumber) ?? [];

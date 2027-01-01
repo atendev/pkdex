@@ -8467,6 +8467,11 @@ export interface TrainerTeam {
    */
   games?: GameId[];
   /**
+   * The edition the team was made for, where not every team of the battle has the same one. Then the battle has no `edition`.
+   * @source curated:tables/trainer-editions.json
+   */
+  edition?: 'japan' | 'international';
+  /**
    * The format. Absent where no source states it, which does not mean `single`.
    * @source bulbapedia
    */
@@ -8565,7 +8570,7 @@ export interface TrainerBattle {
    */
   games: GameId[];
   /**
-   * The edition whose cartridge holds the battle. Left out means every edition. A Japanese game can load an `international` team of Trainer Hill or Trainer Tower from e-Reader cards.
+   * The edition the battle was made for: the one whose cartridge holds it, or that its e-Reader card or download was released for. Left out means every edition, except for the gaps in docs/limitations.md. Where only some teams differ, it stands on those teams. A Japanese game can load an `international` team of Trainer Hill or Trainer Tower from e-Reader cards.
    * @source bulbapedia
    */
   edition?: 'japan' | 'international';

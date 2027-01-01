@@ -763,6 +763,9 @@ Each version group carries `pokedexCoverage`: `present`, `no-dex` or `not-in-sou
 - The 4 replacement Japanese Trainer Hill trainers have no moves. The 6 default Japanese Trainer Tower trainers have no moves, names or items.
 - Trainer Hill pairs marked as a potential Double Battle ship as two battles, without saying they can join up.
 - World Championships lists carry no `tournament`.
+- The World Tournament download `you-challenge-the-unova-league-too` was released in Japan and Korea and never in English. Neither `edition` value says that, so its four battles have none.
+- `edition` says which releases a card or download had, from Bulbapedia (`tables/trainer-editions.json`). `international` covers every game that is not Japanese, but no card was released in Europe or Korea.
+- Most battles from e-Reader cards do not say that they need a card. Only the 4 replacement Trainer Hill trainers have `condition.eReaderCards`.
 - `Game.trainerCoverage` is a checked-in table (`tables/trainer-coverage.json`). `present` means every row of the game's own trainer table ships, not that every field is filled.
 
 ## Shops and items on the ground

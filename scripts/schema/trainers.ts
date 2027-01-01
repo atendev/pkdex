@@ -15,6 +15,7 @@ export const TrainerConditionSchema = z.object({
 }).strict();
 
 const course = z.enum(['normal', 'variety', 'unique', 'expert', 'single', 'double', 'knockout', 'mixed']);
+const edition = z.enum(['japan', 'international']);
 const oneOrSeveral = <T extends z.ZodType>(one: T) => z.union([one, z.array(one).min(2)]);
 
 export const TrainerTeamConditionSchema = z.object({
@@ -60,6 +61,7 @@ const pokemon = z.object({
 const team = z.object({
   when: TrainerTeamConditionSchema.optional(),
   games: z.array(Id).min(1).optional(),
+  edition: edition.optional(),
   battleType: z.enum(['single', 'double', 'triple', 'rotation', 'sky', 'inverse']).optional(),
   picks: z.union([count, z.object({ single: count.optional(), double: count.optional(), rotation: count.optional(), triple: count.optional() }).strict()]).optional(),
   leads: Id.optional(),
@@ -86,7 +88,7 @@ export const TrainerBattleSchema = z.object({
   multi: flag.optional(),
   unused: flag.optional(),
   condition: TrainerConditionSchema.optional(),
-  edition: z.enum(['japan', 'international']).optional(),
+  edition: edition.optional(),
   trainers: z.array(z.object({ class: Id.optional(), name: text.optional(), role: z.literal('partner').optional(), teams: z.array(team).min(1) }).strict()).min(1),
 }).strict();
 

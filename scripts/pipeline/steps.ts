@@ -1245,7 +1245,7 @@ export const STEPS: readonly Step[] = [
       const forms = await loadJson('tables/facility-forms.json');
       const pretItems = (await loadJson('tables/pret-trainers.json')).items as Record<string, string>;
       const context = trainerContext({
-        notes: { notes: {}, ignored: [], unstated: [], headings: {} }, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
+        notes: { notes: {}, ignored: [], unstated: [], headings: {} }, editions: { pages: {}, tournaments: {} }, facilities: {}, pageGames: {}, pagePlaces: {}, forms: { ...await loadJson('tables/bulbapedia-forms.json'), ...forms },
         species: bag.speciesSnapshots,
         items: new Set(Object.keys(bag.itemSnapshots)),
         moves: new Set(Object.keys(bag.moveSnapshots)),
@@ -1341,6 +1341,7 @@ export const STEPS: readonly Step[] = [
         pages: bag.bulbapedia.trainerPages(),
         context: trainerContext({
           notes: await loadJson('tables/trainer-conditions.json'),
+          editions: await loadJson('tables/trainer-editions.json'),
           facilities: facilities.pages as TrainerFacilities,
           pageGames: facilities.games as Record<string, string[]>,
           pagePlaces: facilities.places as Record<string, string>,
