@@ -59,9 +59,10 @@ describe('transformItems', () => {
 
   test('matches the golden records', () => {
     // `flavorText`, `history` and `berry` are added by the items-history step.
-    // The trimmed rows hold no `gameplay` item to give the plush its pocket.
-    const gameplay = { ...rows.find(r => r.name === 'potion')!, id: 99998, name: 'gameplay-row', itemcategory: { name: 'gameplay', itempocket: { name: 'key' } } };
-    const added = transformItems(inputs({ rows: [...rows, gameplay], materials: DropMaterialsSchema.parse(addedItems).entries })).items;
+    // The trimmed rows hold no `gameplay` item to give the plush its pocket, and no `baking-only` item for the Hyper Berry.
+    const category = (id: number, name: string, pocket: string) => ({ ...rows.find(r => r.name === 'potion')!, id, name: `${name}-row`, itemcategory: { name, itempocket: { name: pocket } } });
+    const extra = [category(99998, 'gameplay', 'key'), category(99999, 'baking-only', 'berries')];
+    const added = transformItems(inputs({ rows: [...rows, ...extra], materials: DropMaterialsSchema.parse(addedItems).entries })).items;
     // These need rows the trimmed set does not hold. The full fixture build checks them.
     const fullBuildOnly = new Set(['berserk-gene', 'weakness-policy', 'macho-brace', 'antidote', 'flower-sweet']);
     for (const [id, { flavorText, history, berry, ...record }] of Object.entries(golden as Record<string, Item>)) {

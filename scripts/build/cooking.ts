@@ -282,8 +282,8 @@ const DONUT_FLAVORS = ['sweet', 'spicy', 'sour', 'bitter', 'fresh'] as const;
 
 /**
  * Checks Bulbapedia's donut Berry values against PKHeX's donut Berry table (ticket 027), before the Berry records are built. A difference
- * fails the build until `exceptions/history-conflicts.json` records it, and then PKHeX's number ships. Hyper Berries are no items and no
- * source here names their item numbers, so their rows are only matched as a set against the Hyper pages.
+ * fails the build until `exceptions/history-conflicts.json` records it, and then PKHeX's number ships. No source here names the
+ * item numbers of the Hyper Berries, so their rows are only matched as a set against the Hyper pages.
  */
 export function checkPkhexDonutBerries<P extends { title: string; donut?: DonutValues }>(
   pages: readonly P[], rows: readonly PkhexDonutBerry[], items: ReadonlyMap<number, string>, excused: (key: string) => boolean,
