@@ -9762,8 +9762,13 @@ export interface TrainerCondition {
      */
     after?: string;
     /**
-     * The number of e-Reader cards a Japanese game has to have scanned.
-     * @source curated:tables/trainer-conditions.json
+     * Set where the battle exists only after its own e-Reader card is scanned. Never `false`. A trainer of the game itself that scanned cards bring in has `eReaderCards`.
+     * @source bulbapedia
+     */
+    eReader?: true;
+    /**
+     * The exact number of card trainers scanned into a Japanese Trainer Hill: 1, 3, 5 or 7. The battle does not exist at any other number.
+     * @source bulbapedia
      */
     eReaderCards?: number;
 }

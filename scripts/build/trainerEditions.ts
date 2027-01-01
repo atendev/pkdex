@@ -16,13 +16,16 @@ export interface EditionTable {
 
 const editionOf = (release: Release): Edition | undefined => (release === 'every' || release === 'gap' ? undefined : release);
 
+/** Whether every trainer of a page is fought only after the page's e-Reader card is scanned. */
+export const isCardPage = (page: string): boolean => page.endsWith('(Battle e)') || page === 'Card e Room';
+
 const unlisted = (what: string) => new Error(`Trainers: tables/trainer-editions.json does not list ${what}`);
 
 /** The edition the card or download of a page was released for. */
 export function pageEdition(page: string, headings: readonly string[], { pages }: EditionTable): Edition | undefined {
   const entry = pages[page];
   if (entry === undefined) {
-    if (page.endsWith('(Battle e)')) throw unlisted(page);
+    if (isCardPage(page)) throw unlisted(page);
     return undefined;
   }
   if (typeof entry === 'string') return editionOf(entry);

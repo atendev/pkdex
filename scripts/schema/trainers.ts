@@ -11,6 +11,7 @@ export const TrainerConditionSchema = z.object({
   time: z.enum(['morning', 'day', 'evening', 'night']).optional(),
   before: Id.optional(),
   after: Id.optional(),
+  eReader: z.literal(true).optional(),
   eReaderCards: count.optional(),
 }).strict();
 

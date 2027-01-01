@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { blockToBattle, gatherModes, type TrainerContext } from '../../scripts/build/trainerBattles';
-import { pageEdition, tournamentEdition, type EditionTable } from '../../scripts/build/trainerEditions';
+import { isCardPage, pageEdition, tournamentEdition, type EditionTable } from '../../scripts/build/trainerEditions';
 import type { UnnumberedBattle } from '../../scripts/build/trainers';
 import type { TrainerBlock } from '../../scripts/history/bulbapediaTrainers';
 import type { TrainerTeam } from '../../src/records';
@@ -36,7 +36,7 @@ describe('the edition of an e-Reader card', () => {
     expect(() => pageEdition(PROMOS, ['Card descriptions', 'Lass New'], table)).toThrow('Lass New');
   });
 
-  test('stands on its battle', () => {
+  test('stands on its battle, which needs the card', () => {
     const block: TrainerBlock = { kind: 'row', headings: ['Card descriptions'], game: 'RS', trainers: [{ class: 'Expert', name: 'Koto', prize: [], mons: [{ dex: '624' }] }] };
     const context: TrainerContext = {
       notes: { notes: {}, ignored: [], unstated: [], headings: {} }, editions: table,
@@ -45,6 +45,8 @@ describe('the edition of an e-Reader card', () => {
     };
     expect(blockToBattle(block, 'Sharp Claw (Battle e)', context)).toHaveProperty('battle.edition', 'japan');
     expect(blockToBattle(block, 'Freezing Ray (Battle e)', context)).not.toHaveProperty('battle.edition');
+    for (const page of ['Sharp Claw (Battle e)', 'Freezing Ray (Battle e)', 'Card e Room']) expect(blockToBattle(block, page, context)).toHaveProperty('battle.condition', { eReader: true });
+    expect(blockToBattle(block, 'Mossdeep City', context)).not.toHaveProperty('battle.condition');
   });
 });
 
@@ -82,6 +84,8 @@ test('the table lists every card page and tournament that is read, and no other'
   const { titles } = await Bun.file('tables/trainer-pages.json').json() as { titles: string[] };
   const { tournaments } = await Bun.file('tables/trainer-conditions.json').json() as { tournaments: Record<string, string[]> };
   expect(Object.keys(table.pages).filter(page => !titles.includes(page))).toEqual([]);
-  expect(titles.filter(title => title.endsWith('(Battle e)') && !table.pages[title])).toEqual([]);
+  expect(titles.filter(title => isCardPage(title) && !table.pages[title])).toEqual([]);
+  // The one card page without the suffix. Under a new title its battles would lose their mark.
+  expect(titles).toContain('Card e Room');
   expect(Object.keys(table.tournaments).sort()).toEqual([...new Set(Object.values(tournaments).flat())].sort());
 });

@@ -31,7 +31,8 @@ Upstream: [Bulbapedia](https://bulbapedia.bulbagarden.net) (numbers and rules re
 | `time` | `'morning' \| 'day' \| 'evening' \| 'night'` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The time of day. |
 | `before` | `string` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | A story point the battle exists before, as a slug. |
 | `after` | `string` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | A story point the battle exists after, as a slug. |
-| `eReaderCards` | `number` | no | [`curated:tables/trainer-conditions.json`](../../tables/trainer-conditions.json) | - | The number of e-Reader cards a Japanese game has to have scanned. |
+| `eReader` | `true` | no | `bulbapedia` | - | Set where the battle exists only after its own e-Reader card is scanned. Never `false`. A trainer of the game itself that scanned cards bring in has `eReaderCards`. |
+| `eReaderCards` | `number` | no | `bulbapedia` | - | The exact number of card trainers scanned into a Japanese Trainer Hill: 1, 3, 5 or 7. The battle does not exist at any other number. |
 
 ## Trainer
 
