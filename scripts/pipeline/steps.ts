@@ -45,6 +45,7 @@ import { buildSpecialEncounters } from '../build/specialEncounters';
 import { mergeChampionsGifts } from '../history/serebiiGiftsSource';
 import { squash } from '../history/almarsSource';
 import type { RawLocation } from './rawTypes';
+import { pokeathlonByForm } from '@build/pokeathlon';
 import { buildSpecies, type KindTable } from '@build/species';
 import { buildHeldItemCoverage, HeldItemCoverageTableSchema } from '@build/heldItems';
 import { loadCrosswalk } from '../ids/crosswalk';
@@ -391,8 +392,8 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'species-formes',
-    inputs: ['rawSpecies', 'rawSpeciesTraits', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots', 'rawLocations'],
-    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'shadowPokemonFindings'],
+    inputs: ['rawSpecies', 'rawSpeciesTraits', 'rawFlavorText', 'rawPokemonForms', 'rawItems', 'rawGames', 'pret', 'rawAlmars', 'almars', 'serebii', 'bulbapedia', 'rawPkhex', 'moveSnapshots', 'rawLocations', 'rawPokeapiCsv'],
+    outputs: ['speciesBase', 'formesBase', 'coreAbsences', 'coreNotes', 'heldItemFindings', 'formResolution', 'formResolutions', 'formeSpriteRows', 'defaultLookRows', 'shadowPokemonFindings'],
     async run(bag) {
       const moves = bag.moveSnapshots;
       const shadow = buildShadowPokemon({
@@ -405,6 +406,8 @@ export const STEPS: readonly Step[] = [
         traitRows: bag.rawSpeciesTraits,
         redactions: await loadRepoRedactions(),
         formRows: bag.rawPokemonForms,
+        pokeathlon: pokeathlonByForm(bag.rawPokeapiCsv),
+        switchable: await loadJson('tables/switchable-appearances.json'),
         itemNames: bag.rawItems.map(i => i.name),
         rawGames: bag.rawGames,
         pret: bag.pret,
@@ -416,7 +419,7 @@ export const STEPS: readonly Step[] = [
         triggers: await loadJson('tables/forme-triggers.json'),
         fixedGenderExceptions: await loadExceptions('forme-fixed-gender', repoFile('exceptions').pathname),
       });
-      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, heldItemFindings: built.heldItemFindings, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows, shadowPokemonFindings: shadow.findings };
+      return { speciesBase: built.species, formesBase: built.formes, coreAbsences: built.absences, coreNotes: built.notes, heldItemFindings: built.heldItemFindings, formResolution: built.formResolution, formResolutions: built.formResolutions, formeSpriteRows: built.formeSpriteRows, defaultLookRows: built.defaultLookRows, shadowPokemonFindings: shadow.findings };
     },
   }),
   step({
@@ -658,12 +661,13 @@ export const STEPS: readonly Step[] = [
   }),
   step({
     name: 'sprites',
-    inputs: ['formeSnapshots', 'formeSpriteRows', 'rawSprites', 'rawFormSprites', 'itemSnapshots', 'rawSpriteTree', 'rawGames'],
+    inputs: ['formeSnapshots', 'formeSpriteRows', 'defaultLookRows', 'rawSprites', 'rawFormSprites', 'itemSnapshots', 'rawSpriteTree', 'rawGames'],
     outputs: ['sprites', 'spriteFindings'],
     async run(bag) {
       const built = transformSprites({
         formes: bag.formeSnapshots,
         formeSpriteRows: bag.formeSpriteRows,
+        defaultLookRows: bag.defaultLookRows,
         rawSprites: bag.rawSprites,
         rawFormSprites: bag.rawFormSprites,
         items: bag.itemSnapshots,

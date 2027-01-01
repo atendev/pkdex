@@ -7,8 +7,8 @@ import type { Forme, Species } from '../schema/species.ts';
 
 /** The ticket 040 outcome for the `pokemon-form` check. Any other count means the crosswalk or a source moved. */
 export const EXPECTED_FORM_RESOLUTION: FormResolutionCounts = {
-  default: { exact: 1236, entry: 14, inherited: 93, drop: 0 },
-  nonDefault: { exact: 120, entry: 64, inherited: 0, drop: 52 },
+  default: { exact: 1236, entry: 23, inherited: 84, drop: 0 },
+  nonDefault: { exact: 120, entry: 72, inherited: 0, drop: 44 },
 };
 
 /** The damage multipliers @pkmn's chart can give (spec 6.4). */

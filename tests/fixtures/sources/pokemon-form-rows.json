@@ -1048,6 +1048,78 @@
    "pokemon": {
     "name": "xerneas"
    }
-  }
- ]
+  },
+    {
+      "name": "koraidon-apex-build",
+      "form_name": "apex-build",
+      "is_default": true,
+      "pokemon": {
+        "name": "koraidon"
+      }
+    },
+    {
+      "name": "miraidon-ultimate-mode",
+      "form_name": "ultimate-mode",
+      "is_default": true,
+      "pokemon": {
+        "name": "miraidon"
+      }
+    },
+    {
+      "name": "minior-red-meteor",
+      "form_name": "red-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-red-meteor"
+      }
+    },
+    {
+      "name": "minior-orange-meteor",
+      "form_name": "orange-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-orange-meteor"
+      }
+    },
+    {
+      "name": "minior-yellow-meteor",
+      "form_name": "yellow-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-yellow-meteor"
+      }
+    },
+    {
+      "name": "minior-green-meteor",
+      "form_name": "green-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-green-meteor"
+      }
+    },
+    {
+      "name": "minior-blue-meteor",
+      "form_name": "blue-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-blue-meteor"
+      }
+    },
+    {
+      "name": "minior-indigo-meteor",
+      "form_name": "indigo-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-indigo-meteor"
+      }
+    },
+    {
+      "name": "minior-violet-meteor",
+      "form_name": "violet-meteor",
+      "is_default": true,
+      "pokemon": {
+        "name": "minior-violet-meteor"
+      }
+    }
+  ]
 }

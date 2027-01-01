@@ -122,6 +122,7 @@ These forms and items have no sprite URL. Nothing borrows a sprite for them unle
 <!-- generated:begin sprite-gaps -->
 | Type | Count | Reason | Examples |
 |---|---|---|---|
+| appearance | 4 | PokeAPI has no sprite for this look. Nothing borrows. | `koraidon/limited-build`, `koraidon/swimming-build`, `miraidon/aquatic-mode`, `miraidon/low-power-mode` |
 | forme | 4 | PokeAPI has no pokemon row and no form row with sprites for this forme (the Tera Ogerpon looks). Nothing borrows. | `ogerpon-cornerstone-tera`, `ogerpon-hearthflame-tera`, `ogerpon-teal-tera`, `ogerpon-wellspring-tera` |
 | item | 26 | A Legends: Arceus drop material from tables/drop-materials.json: no PokeAPI row, so no PokeAPI sprite. | `apricorn`, `ball-of-mud`, `black-tumblestone`, `bugwort`, `caster-fern`, and 21 more |
 | item | 210 | An item of tables/added-items.json: no PokeAPI row, so no PokeAPI sprite. | `amazing-butter`, `arboliva-oil`, `autographed-plush`, `aux-evasion`, `aux-guard`, and 205 more |
@@ -441,6 +442,9 @@ Some move, type, species and item fields come from Pokémon Showdown's data, rea
 - `Forme.eventOnly`, `events` and `simulatorEncounters` are the simulator's labels and lists. An encounter names no game.
 - `Forme.cannotDynamax`, `Forme.mother`, `Item.boosts` and `Item.ignoresKlutz` come from the simulator's current games and have no history.
 - `habitat` is FireRed and LeafGreen's grouping, so later species have none.
+- `pokeathlon` is HeartGold and SoulSilver's, so only formes of Generations 1 to 4 have it. Castform's weather formes and Cherrim (Sunshine) have none.
+- The seven appearances of Minior (Meteor) are all named `Meteor Form`, as PokeAPI names them. Only their IDs tell the colours apart.
+- `switchableAppearances` is pkdex's own list. PokeAPI's flag leaves out Koraidon and Miraidon, and flags species that change formes, not looks.
 - The Fling powers filled from PokeAPI were not checked against a game.
 
 ## Pokémon Conquest

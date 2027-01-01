@@ -2944,7 +2944,7 @@
     "pokeapiCsv": {
       "tier": "curated-database",
       "updates": "frozen",
-      "basis": "PokeAPI's Conquest tables, read from the repository's CSV files at a pinned commit."
+      "basis": "PokeAPI's Conquest and Pokéathlon tables, read from the repository's CSV files at a pinned commit."
     },
     "xdCode": {
       "tier": "game-data",

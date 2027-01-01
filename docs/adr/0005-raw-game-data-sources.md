@@ -595,3 +595,7 @@ The item price tables of pokered, pokegold, pokecrystal, pokeemerald and pokefir
 ## Update 2026-12-31: Pokémon-Amie
 
 [Ticket 036 of the decision map](../../.plan/maps/restore-omitted-data/tickets/036-amie-shape.md) decides what ships. Numbers, names and rating titles come from Bulbapedia's Pokémon-Amie, List of Pokémon-Amie Décor items, Berry Picker, Head It, Tile Puzzle and Poké Puff pages. Serebii's `xy/pokemonamiedecorations.shtml` is read to check the Décor names, and none of its text ships. A name it spells another way keeps Bulbapedia's spelling and is listed in the build report. No second source has the rating titles, which are the games' own text, and none has the Poké Puff rewards of unlimited Tile Puzzle.
+
+## Update 2027-01-01: Pokéathlon stats from the CSV files
+
+The GraphQL API does not have the Pokéathlon stats of each form, so the build reads `pokeathlon_stats.csv` and `pokemon_form_pokeathlon_stats.csv` from the same pinned commit of `PokeAPI/pokeapi`.

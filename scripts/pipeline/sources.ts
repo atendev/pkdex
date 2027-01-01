@@ -268,6 +268,9 @@ const POKEMON_FORM_SELECTION = `
   pokemon {
     name
   }
+  pokemonformnames(where: { language: { name: { _eq: "en" } } }) {
+    name
+  }
 `;
 
 const POKEDEX_SELECTION = `

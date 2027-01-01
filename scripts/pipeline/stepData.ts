@@ -141,6 +141,7 @@ export interface StepData extends PagedSeeds, AdapterSeeds {
   formResolution: Species['formResolution'];
   formResolutions: Species['formResolutions'];
   formeSpriteRows: Species['formeSpriteRows'];
+  defaultLookRows: Species['defaultLookRows'];
   shadowPokemonFindings: Finding[];
   pokedexes: Pokedexes['pokedexes'];
   pokedexIndex: Pokedexes['index'];

@@ -94,6 +94,16 @@ export interface Appearance {
    */
   sourceIds: SourceIds;
   /**
+   * In metres, set only where it differs from the forme's.
+   * @source pokeapi
+   */
+  height?: number;
+  /**
+   * The look's Pokéathlon stats, set only where they differ from the forme's.
+   * @source pokeapi
+   */
+  pokeathlon?: PokeathlonStats;
+  /**
    * Event distributions of this look, where `@pkmn` gives the look its own. The same shapes as on a forme. They do not enter learnsets.
    * @source pkmn
    */
@@ -964,6 +974,16 @@ export interface Forme extends Keyed {
    * @source pkmn
    */
   cannotDynamax?: true;
+  /**
+   * The Pokéathlon stats of HeartGold and SoulSilver. A forme with appearances holds its default look's.
+   * @source pokeapi
+   */
+  pokeathlon?: PokeathlonStats;
+  /**
+   * Set where a Pokémon of the forme can be switched between its looks. Never `false`.
+   * @source curated:tables/switchable-appearances.json
+   */
+  switchableAppearances?: true;
   /**
    * Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes.
    * @source pret > pokeapi
@@ -2249,6 +2269,52 @@ export interface ShadowType extends Keyed {
 export type PokemonType = StandardType | ShadowType;
 
 export type PokeathlonStat = 'speed' | 'power' | 'skill' | 'stamina' | 'jump';
+
+export interface PokeathlonRange {
+  /**
+   * The lowest value the stat can take.
+   * @source pokeapi
+   */
+  min: number;
+  /**
+   * The value before a Pokémon's own changes.
+   * @source pokeapi
+   */
+  base: number;
+  /**
+   * The highest value the stat can take.
+   * @source pokeapi
+   */
+  max: number;
+}
+
+export interface PokeathlonStats {
+  /**
+   * The Speed stat.
+   * @source pokeapi
+   */
+  speed: PokeathlonRange;
+  /**
+   * The Power stat.
+   * @source pokeapi
+   */
+  power: PokeathlonRange;
+  /**
+   * The Skill stat.
+   * @source pokeapi
+   */
+  skill: PokeathlonRange;
+  /**
+   * The Stamina stat.
+   * @source pokeapi
+   */
+  stamina: PokeathlonRange;
+  /**
+   * The Jump stat.
+   * @source pokeapi
+   */
+  jump: PokeathlonRange;
+}
 
 export interface BattleStylePreference {
   /**

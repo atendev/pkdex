@@ -42,6 +42,8 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `simulatorEncounters` | `SimulatorEncounter[]` | no | `pkmn` | - | The simulator's encounters of the forme. The source names no game. |
 | `mother` | `FormeId` | no | `pkmn` | - | The female forme whose Egg can hatch into this one. |
 | `cannotDynamax` | `true` | no | `pkmn` | - | Set on a forme that cannot Dynamax in Sword and Shield. Never `false`. |
+| `pokeathlon` | `PokeathlonStats` | no | `pokeapi` | - | The Pokéathlon stats of HeartGold and SoulSilver. A forme with appearances holds its default look's. |
+| `switchableAppearances` | `true` | no | [`curated:tables/switchable-appearances.json`](../../tables/switchable-appearances.json) | - | Set where a Pokémon of the forme can be switched between its looks. Never `false`. |
 | `heldItems` | `HeldItem[]` | no | `pret` > `pokeapi` | - | Items Pokémon of the forme hold when the player gets them in a game, as PokeAPI lists them, one entry per item per game. Gold, Silver and Crystal have none in PokeAPI, so their rows are read from the pokegold and pokecrystal base data (`heldItemCoverage` notes the chances). In most games these are wild Pokémon. In Colosseum and XD see the game's held item coverage notes. |
 | `shadowPokemon` | `ShadowPokemon[]` | no | `bulbapedia` | - | The games where the forme is a Shadow Pokémon the player can snag, Colosseum first. |
 | `appearances` | `Appearance[]` | no | `pkmn` > `pokeapi` | - | Cosmetic looks of the forme, the default first. Present only when there are at least two. |
@@ -103,6 +105,16 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `abilities` | `AbilityId[]` | no | `pkmn` | - | Abilities the Pokémon may have. |
 | `hiddenAbility` | `true` | no | `pkmn` | - | Set where the Pokémon may have its hidden ability. Never `false`. |
 
+## PokeathlonStats
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `speed` | `PokeathlonRange` | yes | `pokeapi` | - | The Speed stat. |
+| `power` | `PokeathlonRange` | yes | `pokeapi` | - | The Power stat. |
+| `skill` | `PokeathlonRange` | yes | `pokeapi` | - | The Skill stat. |
+| `stamina` | `PokeathlonRange` | yes | `pokeapi` | - | The Stamina stat. |
+| `jump` | `PokeathlonRange` | yes | `pokeapi` | - | The Jump stat. |
+
 ## HeldItem
 
 | Field | JSON type | Required | Source | Cross-check | Summary |
@@ -131,9 +143,19 @@ Upstream: [@pkmn/dex](https://github.com/pkmn/ps) (Pokémon Showdown data) (`cur
 | `id` | `AppearanceId` | yes | `derived` | - | The appearance ID, unique within its forme. |
 | `name` | `string` | yes | `pkmn` > `pokeapi` | - | English display name of the cosmetic look. |
 | `sourceIds` | `SourceIds` | yes | `derived` | - | The IDs of the same look in each upstream source. |
+| `height` | `number` | no | `pokeapi` | - | In metres, set only where it differs from the forme's. |
+| `pokeathlon` | `PokeathlonStats` | no | `pokeapi` | - | The look's Pokéathlon stats, set only where they differ from the forme's. |
 | `events` | `FormeEvent[]` | no | `pkmn` | - | Event distributions of this look, where `@pkmn` gives the look its own. The same shapes as on a forme. They do not enter learnsets. |
 | `eventOnly` | `true` | no | `pkmn` | - | Set where the simulator labels this look as obtainable only from events. Never `false`. |
 | `simulatorEncounters` | `SimulatorEncounter[]` | no | `pkmn` | - | The simulator's encounters of this look. |
+
+## PokeathlonRange
+
+| Field | JSON type | Required | Source | Cross-check | Summary |
+|---|---|---|---|---|---|
+| `min` | `number` | yes | `pokeapi` | - | The lowest value the stat can take. |
+| `base` | `number` | yes | `pokeapi` | - | The value before a Pokémon's own changes. |
+| `max` | `number` | yes | `pokeapi` | - | The highest value the stat can take. |
 
 ## ShadowPlace
 

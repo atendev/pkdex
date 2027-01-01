@@ -55,7 +55,7 @@ const pokemonRows = [
 
 const input = (over: Partial<SpeciesBuildInput> = {}): SpeciesBuildInput => ({
   pokemonRows,
-  formRows: [{ versiongroup: null, name: 'vivillon-poke-ball', form_name: 'poke-ball', is_default: false, pokemon_id: 1, pokemon: { name: 'vivillon' } }],
+  formRows: [{ id: 1, versiongroup: null, name: 'vivillon-poke-ball', form_name: 'poke-ball', is_default: false, pokemon_id: 1, pokemon: { name: 'vivillon' }, pokemonformnames: [] }],
   traitRows: (over.pokemonRows ?? pokemonRows).flatMap(r => (r.pokemonspecy ? [{ name: r.pokemonspecy.name, has_gender_differences: false, pokemonhabitat: null }] : [])),
   itemNames: [],
   rawGames: [],
@@ -103,6 +103,33 @@ describe('forme kinds and battle-only links', () => {
 });
 
 describe('appearances', () => {
+  test('an empty appearance baseForme still fails the build', async () => {
+    const vivillon = { ...Dex.species.get('Vivillon'), baseForme: '' };
+    const broken = { ...dex, species: { all: () => subset.map(s => (s.name === 'Vivillon' ? vivillon : s)), get: (n: string) => Dex.species.get(n) } } as unknown as typeof Dex;
+    await expect(buildSpecies(input({ dex: broken }))).rejects.toThrow(/vivillon has appearances and an empty baseForme/);
+  });
+
+  test('Pok\u00e9athlon stats come from the forme\u2019s form row, and an appearance holds only a differing set', async () => {
+    const stats = (base: number) => {
+      const range = { min: 1, base, max: 5 };
+      return { speed: range, power: range, skill: range, stamina: range, jump: range };
+    };
+    const formRow = (id: number, name: string, is_default: boolean) => ({ id, versiongroup: null, name, form_name: name, is_default, pokemon_id: 1, pokemon: { name: 'vivillon' }, pokemonformnames: [] });
+    const result = await buildSpecies(input({
+      formRows: [formRow(1, 'vivillon-meadow', true), formRow(2, 'vivillon-fancy', false), formRow(3, 'vivillon-poke-ball', false)],
+      pokeathlon: new Map([[1, stats(2)], [2, stats(2)], [3, stats(3)]]),
+      switchable: { vivillon: 'test' },
+    }));
+    const vivillon = result.formes['vivillon']!;
+    expect(vivillon.pokeathlon).toEqual(stats(2));
+    expect(vivillon.switchableAppearances).toBe(true);
+    expect(vivillon.appearances!.filter(a => a.pokeathlon).map(a => a.id)).toEqual(['pokeball']);
+  });
+
+  test('a switchable entry that names no forme fails the build', async () => {
+    await expect(buildSpecies(input({ switchable: { missingno: 'test' } }))).rejects.toThrow(/"missingno" matches no forme/);
+  });
+
   test('Pikachu caps are formes of kind alternate that take their PokeAPI cap rows, not appearances', () => {
     expect(built.formes['pikachu']!.appearances).toBeUndefined();
     for (const id of ['pikachu-original', 'pikachu-alola']) {

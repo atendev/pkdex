@@ -55,6 +55,8 @@ export const POKEAPI_CSV_TABLES = {
   conquest_warriors: { rows: 201 },
   items: { rows: 2223, keep: ['id', 'identifier'] },
   moves: { rows: 938, keep: ['id', 'identifier'] },
+  pokeathlon_stats: { rows: 5, keep: ['id', 'identifier'] },
+  pokemon_form_pokeathlon_stats: { rows: undefined },
   pokemon_species: { rows: 1025, keep: ['id', 'identifier', 'conquest_order'] },
   types: { rows: 21, keep: ['id', 'identifier'] },
 } satisfies Record<string, { rows: number | undefined; keep?: readonly string[] }>;
