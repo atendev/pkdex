@@ -8,7 +8,7 @@ export type Edition = NonNullable<TrainerBattle['edition']>;
 /** `every` is both editions. `gap` is a release that neither edition names, so the record says nothing and docs/limitations.md does. */
 type Release = Edition | 'every' | 'gap';
 
-/** `tables/trainer-editions.json`. A page with cards of several releases names them by heading. */
+/** `tables/trainer-editions.json`. A page with lists of several releases names them by heading, and the innermost one counts. */
 export interface EditionTable {
   pages: Readonly<Record<string, Release | Readonly<Record<string, Release>>>>;
   tournaments: Readonly<Record<string, Release>>;

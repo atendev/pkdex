@@ -16,10 +16,14 @@ describe('the edition of an e-Reader card', () => {
     ['Card e Room', 'japan'],
     ['Sharp Claw (Battle e)', 'japan'],
     ['Freezing Ray (Battle e)', undefined],
-    ['World Championships Tournament', undefined],
     ['Mossdeep City', undefined],
   ] as const)('%s: %p', (page, edition) => {
     expect(pageEdition(page, [], table)).toBe(edition);
+  });
+
+  test('a World Championships list is for both, but a list corrected in one edition is for that one', () => {
+    const of = (division: string, name: string) => pageEdition('World Championships Tournament', [`2012: ${division} Division Challenge`, 'Participants', name], table);
+    expect([of('Masters', 'World Champion Ray'), of('Masters', 'World Finalist Abel'), of('Junior', 'World Finalist Brendan')]).toEqual([undefined, 'international', undefined]);
   });
 
   test('is that of each card on a page of several releases', () => {

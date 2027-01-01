@@ -98,7 +98,12 @@
   "Young Couple Miwa & Yuu (Battle e)": "japan",
   "Youngster Cole (Battle e)": "japan",
   "Card e Room": "japan",
-  "World Championships Tournament": "every"
+  "World Championships Tournament": {
+   "2012: Junior Division Challenge": "every",
+   "2012: Senior Division Challenge": "every",
+   "2012: Masters Division Challenge": "every",
+   "World Finalist Abel": "international"
+  }
  },
  "tournaments": {
   "battle-between-legendary-pokemon": "japan",
