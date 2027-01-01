@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: []
-assets: []
+assets: [046-own-spawn-locations-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2027-01-01T14:36:09Z
 ---
@@ -19,5 +19,11 @@ Build what [Place the spawn rows PokeAPI has no location for](./041-unplaced-spa
 
 ## Done when
 
-- [ ] A build from the source cache ships all 33 rows, or the docs list each removed one with the reason
-- [ ] Tests, type check and `bun run docs:check` pass
+- [x] A build from the source cache ships all 33 rows, or the docs list each removed one with the reason
+- [x] Tests, type check and `bun run docs:check` pass
+
+## Answer
+
+Colonnade Hollow, Crevasse Passage and Secret Hollow ship as pkdex's own locations, which makes ten. A build from the source cache ships all 33 rows, so the docs list no removed row. An unplaced page now always stops the build. Choices, checks and audit: [report](../assets/046-own-spawn-locations-report.md).
+
+Excluded: a live build from Bulbapedia, and the rewritten `manifests/`.

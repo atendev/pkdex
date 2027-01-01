@@ -131,9 +131,6 @@ const PALDEA_FOLDERS: ReadonlyMap<string, PlaceFolder> = new Map(PALDEA_TITLES.m
 /** The map a Scarlet and Violet location number of PKHeX is on. The game numbers the places of Paldea first, then Kitakami's from 132 and the Terarium's from 172. */
 const folderOfNumber = (number: number): PlaceFolder => (number < 132 ? 'paldea' : number < 172 ? 'kitakami' : 'terarium');
 
-/** Pages of places PokeAPI has no location for, listed in `docs/limitations.md`. Their rows ship once PokeAPI has one. */
-const UNPLACED_PAGES: ReadonlySet<string> = new Set(['colonnadehollow', 'crevassepassage', 'secrethollow']);
-
 /** The place rows of Scarlet, Violet, their DLC and Legends: Arceus: Serebii's, the spawn tables of Bulbapedia and PKHeX's fixed spawns. */
 export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace> {
   const { bulbapedia, wild, species, rosters, serebii, locations, paldeaNumbers } = input;
@@ -147,10 +144,7 @@ export function buildPlaceSpawns(input: PlaceSpawnInput): SpawnResult<WildPlace>
     for (const region of ['paldea', 'hisui']) if (id.startsWith(`${region}-`)) locationByKey.set(squash(id.slice(region.length + 1)), id);
   }
   const locate = (page: string) => locationByKey.get(page) ?? locationByKey.get(page.replace(/(paldea|hisui)$/, ''));
-  const unplaced = ({ page, rows }: SpawnPage) => {
-    if (UNPLACED_PAGES.has(page)) r.leave(`${page}: PokeAPI has no location for it`, rows.length);
-    else r.error(`the page ${page} joins to no location`);
-  };
+  const unplaced = ({ page }: SpawnPage) => r.error(`the page ${page} joins to no location`);
   const added: WildPlace[] = [...input.extraPlaces];
   const paldeaSupport = supportOf(wild, 'sv', pkhex, species);
   const gamesOf = (folder: PlaceFolder, dex: number, only?: string) => {

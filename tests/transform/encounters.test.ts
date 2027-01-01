@@ -349,13 +349,29 @@ describe('encounters', () => {
 });
 
 describe('places of pkdex\'s own', () => {
+  const withLocation = (name: string) => build({ rawLocations: [...rawLocations, { ...rawLocations[0]!, name, locationnames: [], locationareas: [] }] });
+  const takenBy = (id: string) => `PokeAPI now has the location ${id}: drop pkdex's own record`;
+
+  test('each of the ten ships with its region and no areas', () => {
+    const own = OWN_LOCATIONS.map(([id]) => built.locations[id]!);
+    expect(own.map(l => [l.id, l.region, l.areas])).toEqual([
+      ...['great-crater-of-paldea', 'zero-gate', 'research-station-1', 'research-station-2', 'research-station-3', 'research-station-4', 'blueberry-academy', 'colonnade-hollow'].map(id => [id, 'paldea', []]),
+      ...['crevasse-passage', 'secret-hollow'].map(id => [id, 'hisui', []]),
+    ]);
+  });
+
   test.each([
     ...OWN_LOCATIONS.map(([id]) => [id, id] as const),
     ['paldea-zero-gate', 'zero-gate'],
+    ['paldea-colonnade-hollow', 'colonnade-hollow'],
+    ['hisui-crevasse-passage', 'crevasse-passage'],
+    ['hisui-secret-hollow', 'secret-hollow'],
     ['research-station-no-1', 'research-station-1'],
-  ])('the build fails if PokeAPI adds one of the seven, as %s', (name, own) => {
-    const added = { ...rawLocations[0]!, name, locationnames: [], locationareas: [] };
-    const r = build({ rawLocations: [...rawLocations, added] });
-    expect(errors(r).map(f => f.message)).toContain(`PokeAPI now has the location ${own}: drop pkdex's own record`);
+  ])('the build fails if PokeAPI adds %s', (name, own) => {
+    expect(errors(withLocation(name)).map(f => f.message)).toContain(takenBy(own));
+  });
+
+  test('a PokeAPI location that only resembles one of them passes', () => {
+    expect(errors(withLocation('hisui-crevasse-passage-north'))).toEqual([]);
   });
 });
