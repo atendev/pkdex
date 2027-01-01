@@ -46,3 +46,5 @@
 | 042 Hyper Berry donuts | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 4.2M | $1.38 |
 | 044 List editions | grilling | claude-opus-5-6 | medium | default | 2 | 0 | 10.9M | $6.15 |
 | 045 Trim fixtures | task | claude-sonnet-5-6 | medium | default | 2 | 0 | 6.7M | $2.58 |
+| 047 Miror Trudly number | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.1M | $0.96 |
+| 048 e-Reader card battles | grilling | claude-opus-5-6 | medium | default | 1 | 0 | 4.2M | $3.18 |
