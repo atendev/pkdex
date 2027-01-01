@@ -14,6 +14,7 @@ const vocab: SpriteVocabulary = SpriteVocabularySchema.parse({
   sets: {
     main: { kind: 'style' },
     home: { kind: 'style' },
+    'dream-world': { kind: 'style' },
     'black-white': { kind: 'game', link: { versionGroup: 'black-white' } },
   },
   keys: [
@@ -21,6 +22,7 @@ const vocab: SpriteVocabulary = SpriteVocabularySchema.parse({
     { key: 'front_shiny', set: 'main', variant: 'front-shiny', folder: 'pokemon/shiny', extension: 'png' },
     { key: 'back_default', set: 'main', variant: 'back', folder: 'pokemon/back', extension: 'png' },
     { key: 'other/home/front_default', set: 'home', variant: 'front', folder: 'pokemon/other/home', extension: 'png' },
+    { key: 'other/dream_world/front_default', set: 'dream-world', variant: 'front', folder: 'pokemon/other/dream-world', extension: 'svg' },
   ],
   item: { folder: 'items', extension: 'png' },
 });
@@ -260,5 +262,22 @@ describe('a default look with its own form row', () => {
     });
     expect(errors(out)).toEqual([]);
     expect(decodeEntry(out.sprites.xerneas!.formes.xerneas!)).toEqual({ main: { front: '716-active', 'front-shiny': '716-active' } });
+  });
+
+  test('a picture only the pokemon row has stays on the forme, not on the appearance that shares it', () => {
+    const dreamWorld = { other: { dream_world: { front_default: url('pokemon/other/dream-world/716.svg') } } };
+    const out = run({
+      formes: { xerneas },
+      defaultLookRows: { xerneas: 'xerneas-active' },
+      rawSprites: [{ name: 'xerneas', pokemonsprites: [{ sprites: { ...neutral, ...dreamWorld } }] }],
+      rawFormSprites: [
+        { name: 'xerneas-active', pokemonformsprites: [{ sprites: active }] },
+        { name: 'xerneas-neutral', pokemonformsprites: [{ sprites: { ...neutral, ...dreamWorld } }] },
+      ],
+      tree: tree(...['pokemon/716.png', 'pokemon/shiny/716.png', 'pokemon/716-active.png', 'pokemon/shiny/716-active.png', 'pokemon/other/dream-world/716.svg']),
+    });
+    expect(errors(out)).toEqual([]);
+    expect(decodeEntry(out.sprites.xerneas!.formes.xerneas!)['dream-world']).toEqual({ front: '716' });
+    expect(Object.keys(decodeEntry(out.sprites.xerneas!.appearances.find(a => a.appearance === 'neutral')!))).toEqual(['main']);
   });
 });

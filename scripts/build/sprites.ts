@@ -237,7 +237,11 @@ export function transformSprites(input: SpriteInputs): SpriteBuild {
       : formRow
         ? resolveSubject(ctx, `forme ${forme.id}`, formRows.get(formRow.row))
         : resolveSubject(ctx, `forme ${forme.id}`, row !== undefined ? pokemonRows.get(row) : undefined);
-    const own = lookRow === undefined ? base : overlay(base, resolveSubject(ctx, `forme ${forme.id} default look`, formRows.get(lookRow)));
+    const look = lookRow === undefined ? [] : resolveSubject(ctx, `forme ${forme.id} default look`, formRows.get(lookRow));
+    const own = overlay(base, look);
+    // The default look has no picture of these pairs, so the forme shows the `pokemon` row's. An appearance row naming the same file does not get it a second time.
+    const lookPairs = new Set(look.map(r => pairKey(r.set, r.variant)));
+    const inherited = new Map(lookRow === undefined ? [] : base.filter(r => !lookPairs.has(pairKey(r.set, r.variant))).map(r => [pairKey(r.set, r.variant), r.path]));
     subjects.add(`forme:${forme.id}`);
     if (own.length) file.formes[forme.id] = encodeEntry(own);
     else needGap(`forme:${forme.id}`, `forme ${forme.id}`);
@@ -250,9 +254,10 @@ export function transformSprites(input: SpriteInputs): SpriteBuild {
       const key = `appearance:${forme.id}/${appearance.id}`;
       subjects.add(key);
       const arow = appearance.sourceIds.pokeapi;
-      const resolved = blockedBySplit(input.crosswalk, 'pokemon-form', arow, appearance.id)
+      const resolved = (blockedBySplit(input.crosswalk, 'pokemon-form', arow, appearance.id)
         ? []
-        : resolveSubject(ctx, `appearance ${forme.id}/${appearance.id}`, arow !== undefined ? formRows.get(arow) : undefined);
+        : resolveSubject(ctx, `appearance ${forme.id}/${appearance.id}`, arow !== undefined ? formRows.get(arow) : undefined)
+      ).filter(r => inherited.get(pairKey(r.set, r.variant)) !== r.path);
       for (const r of resolved) {
         if (ownPaths.get(pairKey(r.set, r.variant)) === r.path) error(ctx, `appearance ${forme.id}/${appearance.id} has the same path as its forme for ${r.set}/${r.variant}: ${r.path}`);
       }
