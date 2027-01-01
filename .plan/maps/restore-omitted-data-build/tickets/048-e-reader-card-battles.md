@@ -2,6 +2,8 @@
 type: grilling
 blocked_by: []
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2027-01-01T16:58:35Z
 ---
 
 # Say which trainer battles need an e-Reader card
