@@ -382,6 +382,7 @@ export interface View {
   eateries: Dex['eateries'];
   pelago: Dex['pelago'];
   refresh: Dex['refresh'];
+  amie: Dex['amie'];
   /** The rows that name the view's group. */
   statRules: Dex['statRules'];
   battleRules: Dex['battleRules'];
@@ -461,7 +462,12 @@ export interface Dex {
    * `side-features/{file}.json` of Pokémon Refresh: `pokemon-refresh`, `petting` or `affection-messages`, each read on the first call for it. The last two keep the
    * rows of Sun, Moon, Ultra Sun and Ultra Moon and the rows that name no game. An unknown name gives `undefined`, and so does a view of a game without Refresh.
    */
-  refresh: { get<F extends Exclude<keyof SideFeatures, 'poke-pelago'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined> };
+  refresh: { get<F extends Exclude<keyof SideFeatures, 'poke-pelago' | 'pokemon-amie'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined> };
+  /**
+   * `side-features/{file}.json` of Pokémon-Amie: `pokemon-amie`, `petting` or `affection-messages`, each read on the first call for it. The last two keep the
+   * rows of X, Y, Omega Ruby and Alpha Sapphire and the rows that name no game. An unknown name gives `undefined`, and so does a view of a game without Pokémon-Amie.
+   */
+  amie: { get<F extends Exclude<keyof SideFeatures, 'poke-pelago' | 'pokemon-refresh'>>(file: F, options?: CallOptions): Promise<DeepReadonly<NonNullable<SideFeatures[F]>> | undefined> };
   /** `stat-rules.json`: stat formulas and training rules. A view keeps the rows of its version group. */
   statRules: { get(options?: CallOptions): Promise<DeepReadonly<StatRules> | undefined> };
   /** `battle-rules.json`: the constants of battles, catching, experience and friendship. A view keeps the rows of its version group. */

@@ -1,3 +1,5 @@
+import type { AmieExtract } from '../build/amie';
+import type { DecorRow, MinigameRow, SupremeSourceRow } from './bulbapediaAmie';
 import type { AffectionLine, PelagoExtract, PettingExtract } from './bulbapediaPelago';
 import { PLACE_PAGE_IDS, type TitledPlacePage } from './bulbapediaPlaces';
 import { CHAMPIONS_EVENTS_PAGE_ID, CHAMPIONS_GAME_GIFTS_PAGE_ID, IN_GAME_TRADES_PAGE_ID, ROSTER_RANCH_PAGE_ID, type ChampionsGift, type InGameTrade, type RosterRanchExtract } from './bulbapediaGiftsSource';
@@ -158,6 +160,15 @@ export class Bulbapedia {
 
   sideFeatures(): { pelago: PelagoExtract; petting: PettingExtract; affectionLines: AffectionLine[] } {
     return { pelago: this.page('pelago'), petting: this.page('petting'), affectionLines: this.page('affection-lines') };
+  }
+
+  amie(): AmieExtract {
+    const minigame = (id: string): MinigameRow[] => this.page(id);
+    return {
+      decor: this.page<DecorRow[]>('amie-decor'),
+      minigames: { 'berry-picker': minigame('amie-berry-picker'), 'head-it': minigame('amie-head-it'), 'tile-puzzle': minigame('amie-tile-puzzle') },
+      supremeSources: this.page<SupremeSourceRow[]>('amie-supreme-puffs'),
+    };
   }
 
   pokeblockNpcResults(): PokeblockNpcRow[] {

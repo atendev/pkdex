@@ -14,6 +14,7 @@ import { serebiiGiftsAdapter } from '../history/serebiiGiftsSource';
 import { cookingChecksAdapter } from '../history/cookingChecksSource';
 import { eateryChecksAdapter } from '../history/eateryChecksSource';
 import { pelagoChecksAdapter } from '../history/pelagoChecksSource';
+import { amieChecksAdapter } from '../history/amieChecksSource';
 import { serebiiAdapter } from '../history/serebiiSource';
 import { showdownCompetitiveAdapter } from '../history/showdownCompetitiveSource';
 import { showdownAdapter } from '../history/showdownSource';
@@ -46,6 +47,7 @@ export const ADAPTERS = {
   cookingChecks: cookingChecksAdapter,
   eateryChecks: eateryChecksAdapter,
   pelagoChecks: pelagoChecksAdapter,
+  amieChecks: amieChecksAdapter,
   bulbapedia: bulbapediaAdapter,
 };
 

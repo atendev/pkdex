@@ -848,6 +848,18 @@
       "cafeRewards": "386eee0353e8f6002171439c31c4769c049f8618368abd000efb19b5592fbeb9"
     }
   },
+  "amieChecks": {
+    "serebii": {
+      "site": "https://www.serebii.net",
+      "paths": [
+        "/xy/pokemonamiedecorations.shtml"
+      ]
+    },
+    "retrieved": "2026-12-31",
+    "sha256": {
+      "decor": "acbafd291f0386f4a17f5098bb67dce9dbcc8791e04f5345f64de14d9541d8a7"
+    }
+  },
   "pelagoChecks": {
     "serebii": {
       "site": "https://www.serebii.net",
@@ -2978,6 +2990,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "Serebii's Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels."
+    },
+    "amieChecks": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "Serebii's X and Y Pokémon-Amie decorations page, read to check the Décor item names."
     },
     "pelagoChecks": {
       "tier": "community-compiled",

@@ -57,6 +57,8 @@ export function cookingIntro(): string[] {
 export function sideFeaturesIntro(): string[] {
   return [
     'Read Poké Pelago through `dex.pelago.get()` and the Pokémon Refresh files through `dex.refresh.get(file)`. The default import reads none of them.', '',
+    'Read Pokémon-Amie through `dex.amie.get(file)`: `pokemon-amie`, `petting` or `affection-messages`. The last two are shared with Refresh, and each lookup keeps its own games\' rows.', '',
+    'Whole Poké Puffs are not in `actions`: their affection and fullness are in [cooking](./cooking.md), with the puff IDs the rewards name. The level points are in [battle rules](./battle-rules.md), and fullness and enjoyment use the same ones. Petting lowers enjoyment in Pokémon-Amie and raises it in Refresh. Below 20 enjoyment (16 on a favored spot) petting gains no affection, and the source gives no enjoyment change, so there is no row.', '',
     'Isle Abeens\' visitors are ordinary [encounters](./location-area.md#encounter) of the location `poke-pelago`. The affection levels and battle benefits are [battle rules](./battle-rules.md). The Poké Beans are in [cooking](./cooking.md).', '',
     '`unusedVisitors` are in the games\' data for the stage before Akala Island. The Pelago cannot be visited then, so nobody can meet them.', '',
     'A `petting` or message row without `versionGroups` means the games are not stated: check that the forme is in the game. A row covers only the forme it names, not its Mega or other formes. A `text` ships only where Serebii has the same words.', '',

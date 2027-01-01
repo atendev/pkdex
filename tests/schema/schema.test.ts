@@ -56,6 +56,14 @@ const samples: Record<EntityName, unknown> = {
     ...petFoods(() => 'red-apricorn', () => 'metapod'),
   },
   sideFeatures: {
+    'pokemon-amie': {
+      versionGroups: ['x-y'], decor: Array.from({ length: 206 }, (_, i) => ({ id: `decor-${i}`, name: 'Cushion', kind: 'cushions-1', category: 'grass' })), decorSets: [], decorRules: { maxPlaced: 30, maxFromMinigamesPerVisit: 1 },
+      actions: [], trade: { affectionResetTo: 0, restoredForOriginalTrainer: true },
+      minigames: ['berry-picker', 'head-it', 'tile-puzzle'].map(id => ({ id, difficulties: ['easy', 'normal', 'hard', 'unlimited'].map(difficulty => ({ difficulty, title: 'Amateur', fiveStarTitle: 'Master', ratings: Array.from({ length: 7 }, (_, stars) => ({ stars, rewards: ['basic-sweet'] })) })) })),
+      minigameRules: { participants: 3, starsToUnlockNext: 3, partners: { pick: 'lowest-enjoyment', tie: 'party-order', tieExcept: ['tile-puzzle'] } }, makingFaces: { requestsToWin: 5, gesturesToStart: 3 },
+      visitors: { groupSize: 3, talkSeconds: 30, maxUnclaimedGifts: 6, placedPuffs: [], sameEvolutionLine: { gift: 'any', ignoresPlacedPuff: true }, sharedType: { gift: 'decor-of-type', tieBreak: 'first-type-of-first-listed' }, conversations: [], specialRuleConversation: 'd', specialGifts: [] },
+      cues: { needIconBelow: 50, happyNoteFrom: 200, danceAtAffection: [], sparklesAtEnjoyment: 255, stopsAtFullness: 0, refusesPuffAtFullness: 255, biteSpeed: [] },
+    },
     'poke-pelago': { versionGroups: ['sun-moon'], crateSpeed: 2, completionReward: { rainbowBeans: 10 }, islands: ['abeens', 'aplenny', 'aphun', 'evelup', 'avue'].map(name => ({ id: `isle-${name}`, name: `Isle ${name}`, phases: [{ phase: 1 }, { phase: 2 }, { phase: 3 }] })), unusedVisitors: [] },
     'pokemon-refresh': { versionGroups: ['sun-moon'], actions: [{ action: 'care', affection: 4, fullness: 0, enjoyment: -51 }], careTools: ['comb'] },
     petting: { versionGroups: ['x-y'], effects: [], formes: [], highFives: [], highFiveRules: { minAffection: 5, holdSeconds: 5 }, spotAtZeroAffection: 'normal' },

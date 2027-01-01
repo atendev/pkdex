@@ -591,3 +591,7 @@ The item price tables of pokered, pokegold, pokecrystal, pokeemerald and pokefir
 ## Update 2026-12-31: Poké Pelago and Pokémon Refresh
 
 [Ticket 032 of the decision map](../../.plan/maps/restore-omitted-data/tickets/032-pelago-refresh-shape.md) decides what ships. Numbers, names and game text come from Bulbapedia's Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages. Serebii's `sunmoon/pokepelago.shtml` is read to check the Isle Aphun path texts and Isle Avue lines, and its Ultra page gives the levels of the Ultra games' visitors.
+
+## Update 2026-12-31: Pokémon-Amie
+
+[Ticket 036 of the decision map](../../.plan/maps/restore-omitted-data/tickets/036-amie-shape.md) decides what ships. Numbers, names and rating titles come from Bulbapedia's Pokémon-Amie, List of Pokémon-Amie Décor items, Berry Picker, Head It, Tile Puzzle and Poké Puff pages. Serebii's `xy/pokemonamiedecorations.shtml` is read to check the Décor names, and none of its text ships. A name it spells another way keeps Bulbapedia's spelling and is listed in the build report. No second source has the rating titles, which are the games' own text, and none has the Poké Puff rewards of unlimited Tile Puzzle.

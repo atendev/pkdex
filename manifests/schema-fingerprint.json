@@ -347,6 +347,294 @@
         "optional": false
       }
     },
+    "AmieAction": {
+      "action": {
+        "type": "string",
+        "optional": false
+      },
+      "affection": {
+        "type": "number",
+        "optional": false
+      },
+      "appliesTo": {
+        "type": "'participants' | 'party'",
+        "optional": true
+      },
+      "enjoyment": {
+        "type": "number",
+        "optional": false
+      },
+      "fullness": {
+        "type": "number",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": true
+      },
+      "when": {
+        "type": "{ spot?: 'normal' | 'favored' | 'disfavored'; enjoymentBelow?: number; enjoymentFrom?: number; steps?: number; games?: ('berry-picker' | 'head-it' | 'tile-puzzle')[]; difficulties?: ('easy' | 'normal' | 'hard' | 'unlimited')[]; oncePerLoad?: true; originalTrainer?: true }",
+        "optional": true
+      }
+    },
+    "AmieCues": {
+      "biteSpeed": {
+        "type": "{ fullnessFrom?: number; fullnessBelow?: number; speed: 'quick' | 'slows-partway' | 'slow' }[]",
+        "optional": false
+      },
+      "danceAtAffection": {
+        "type": "number[]",
+        "optional": false
+      },
+      "happyNoteFrom": {
+        "type": "number",
+        "optional": false
+      },
+      "needIconBelow": {
+        "type": "number",
+        "optional": false
+      },
+      "refusesPuffAtFullness": {
+        "type": "number",
+        "optional": false
+      },
+      "sparklesAtEnjoyment": {
+        "type": "number",
+        "optional": false
+      },
+      "stopsAtFullness": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "AmieDecorItem": {
+      "category": {
+        "type": "string",
+        "optional": false
+      },
+      "id": {
+        "type": "string",
+        "optional": false
+      },
+      "kind": {
+        "type": "'wallpaper' | 'cushions-1' | 'cushions-2' | 'objects-1' | 'objects-2'",
+        "optional": false
+      },
+      "name": {
+        "type": "string",
+        "optional": false
+      },
+      "starter": {
+        "type": "true",
+        "optional": true
+      }
+    },
+    "AmieDecorSet": {
+      "affection": {
+        "type": "number[]",
+        "optional": true
+      },
+      "categories": {
+        "type": "string[]",
+        "optional": false
+      },
+      "fiveStars": {
+        "type": "{ difficulty: 'easy' | 'normal' | 'hard' | 'unlimited'; games: ('berry-picker' | 'head-it' | 'tile-puzzle')[] }",
+        "optional": true
+      },
+      "set": {
+        "type": "'a' | 'b' | 'c' | 'd' | 'e' | 'f'",
+        "optional": false
+      },
+      "unlock": {
+        "type": "'easy' | 'normal' | 'hard' | 'unlimited'",
+        "optional": true
+      }
+    },
+    "AmieDifficulty": {
+      "berries": {
+        "type": "ItemId<string>[]",
+        "optional": true
+      },
+      "berryCount": {
+        "type": "number",
+        "optional": true
+      },
+      "bigBall": {
+        "type": "{ perfect: number; late: number }",
+        "optional": true
+      },
+      "columns": {
+        "type": "number",
+        "optional": true
+      },
+      "difficulty": {
+        "type": "'easy' | 'normal' | 'hard' | 'unlimited'",
+        "optional": false
+      },
+      "feverHits": {
+        "type": "number",
+        "optional": true
+      },
+      "fiveStarTitle": {
+        "type": "string",
+        "optional": false
+      },
+      "maxScore": {
+        "type": "number",
+        "optional": true
+      },
+      "misses": {
+        "type": "number",
+        "optional": true
+      },
+      "phases": {
+        "type": "{ color: string; pokemon: number; seconds?: number }[]",
+        "optional": true
+      },
+      "pointsPerTile": {
+        "type": "number",
+        "optional": true
+      },
+      "puzzleBonusPoints": {
+        "type": "{ easy: number; normal: number; hard: number }",
+        "optional": true
+      },
+      "puzzleBonusSeconds": {
+        "type": "{ start: number; stepDown: number; min: number }",
+        "optional": true
+      },
+      "puzzleOrder": {
+        "type": "('easy' | 'normal' | 'hard' | 'unlimited')[]",
+        "optional": true
+      },
+      "ratings": {
+        "type": "AmieRating[]",
+        "optional": false
+      },
+      "rotation": {
+        "type": "{ pokemon: number; berries?: number; waitSeconds: number; minWaitSeconds?: number }[]",
+        "optional": true
+      },
+      "rows": {
+        "type": "number",
+        "optional": true
+      },
+      "seconds": {
+        "type": "number",
+        "optional": true
+      },
+      "secondsPerTwoTiles": {
+        "type": "number",
+        "optional": true
+      },
+      "startSeconds": {
+        "type": "number",
+        "optional": true
+      },
+      "title": {
+        "type": "string",
+        "optional": false
+      }
+    },
+    "AmieMinigame": {
+      "comboBonuses": {
+        "type": "{ everyHits: number; points: number }[]",
+        "optional": true
+      },
+      "difficulties": {
+        "type": "AmieDifficulty[]",
+        "optional": false
+      },
+      "feverMultiplier": {
+        "type": "number",
+        "optional": true
+      },
+      "hitPoints": {
+        "type": "{ sweetSpot: number; imperfect: number }",
+        "optional": true
+      },
+      "id": {
+        "type": "'berry-picker' | 'head-it' | 'tile-puzzle'",
+        "optional": false
+      },
+      "longestComboPointsPerHit": {
+        "type": "number",
+        "optional": true
+      },
+      "maxLongestComboBonus": {
+        "type": "number",
+        "optional": true
+      },
+      "maxMainScore": {
+        "type": "number",
+        "optional": true
+      }
+    },
+    "AmieRating": {
+      "maxSeconds": {
+        "type": "number",
+        "optional": true
+      },
+      "minBerries": {
+        "type": "number",
+        "optional": true
+      },
+      "minPoints": {
+        "type": "number",
+        "optional": true
+      },
+      "minPuzzles": {
+        "type": "number",
+        "optional": true
+      },
+      "rewards": {
+        "type": "string[]",
+        "optional": false
+      },
+      "stars": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "AmieVisitors": {
+      "conversations": {
+        "type": "{ icons: string[]; sets?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f')[]; puffLevels?: ('none' | 'basic' | 'frosted' | 'fancy' | 'deluxe' | 'supreme-seasonal' | 'supreme-special')[]; minHeartShare?: number }[]",
+        "optional": false
+      },
+      "groupSize": {
+        "type": "number",
+        "optional": false
+      },
+      "maxUnclaimedGifts": {
+        "type": "number",
+        "optional": false
+      },
+      "placedPuffs": {
+        "type": "{ puffLevel: 'none' | 'basic' | 'frosted' | 'fancy' | 'deluxe' | 'supreme-seasonal' | 'supreme-special'; groups?: number; minSet: 'a' | 'b' | 'c' | 'd' | 'e' | 'f'; minPuffLevel: 'none' | 'basic' | 'frosted' | 'fancy' | 'deluxe' | 'supreme-seasonal' | 'supreme-special' }[]",
+        "optional": false
+      },
+      "sameEvolutionLine": {
+        "type": "{ gift: 'any'; ignoresPlacedPuff: boolean }",
+        "optional": false
+      },
+      "sharedType": {
+        "type": "{ gift: 'decor-of-type'; tieBreak: 'first-type-of-first-listed' }",
+        "optional": false
+      },
+      "specialGifts": {
+        "type": "{ puff: string; when: 'player-birthday' | 'hall-of-fame' }[]",
+        "optional": false
+      },
+      "specialRuleConversation": {
+        "type": "'a' | 'b' | 'c' | 'd' | 'e' | 'f'",
+        "optional": false
+      },
+      "talkSeconds": {
+        "type": "number",
+        "optional": false
+      }
+    },
     "AphunPath": {
       "id": {
         "type": "string",
@@ -4326,6 +4614,10 @@
         "type": "number",
         "optional": false
       },
+      "puffs": {
+        "type": "string[]",
+        "optional": false
+      },
       "supreme": {
         "type": "{ id: string; name: string; affection: number }[]",
         "optional": false
@@ -4486,6 +4778,52 @@
       },
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokemonAmie": {
+      "actions": {
+        "type": "AmieAction[]",
+        "optional": false
+      },
+      "cues": {
+        "type": "AmieCues",
+        "optional": false
+      },
+      "decor": {
+        "type": "AmieDecorItem[]",
+        "optional": false
+      },
+      "decorRules": {
+        "type": "{ maxPlaced: number; maxFromMinigamesPerVisit: number }",
+        "optional": false
+      },
+      "decorSets": {
+        "type": "AmieDecorSet[]",
+        "optional": false
+      },
+      "makingFaces": {
+        "type": "{ requestsToWin: number; gesturesToStart: number }",
+        "optional": false
+      },
+      "minigameRules": {
+        "type": "{ participants: number; starsToUnlockNext: number; partners: { pick: 'lowest-enjoyment'; tie: 'party-order'; tieExcept: ('berry-picker' | 'head-it' | 'tile-puzzle')[] } }",
+        "optional": false
+      },
+      "minigames": {
+        "type": "AmieMinigame[]",
+        "optional": false
+      },
+      "trade": {
+        "type": "{ affectionResetTo: number; restoredForOriginalTrainer: boolean }",
+        "optional": false
+      },
+      "versionGroups": {
+        "type": "VersionGroupId<string>[]",
+        "optional": false
+      },
+      "visitors": {
+        "type": "AmieVisitors",
         "optional": false
       }
     },
@@ -5276,6 +5614,10 @@
       },
       "'poke-pelago'": {
         "type": "PokePelago",
+        "optional": true
+      },
+      "'pokemon-amie'": {
+        "type": "PokemonAmie",
         "optional": true
       },
       "'pokemon-refresh'": {

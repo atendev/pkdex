@@ -157,6 +157,10 @@ LICENSE-DATA:
   Poké Pelago, Petting, Pokémon Refresh, Affection and Friendship pages. The
   Ultra games' visitor levels are from Serebii (www.serebii.net). Serebii's text
   is read only to check Bulbapedia's copy.
+  side-features/pokemon-amie.json holds numbers, official names and rating titles
+  from Bulbapedia's Pokémon-Amie, List of Pokémon-Amie Décor items, Berry
+  Picker, Head It, Tile Puzzle and Poké Puff pages. Serebii's Décor names are
+  read only to check them.
   The trainer battles under `trainers/` hold class and character names, numbers
   and join keys from the trainer tables and team blocks of the Bulbapedia pages
   listed in tables/trainer-pages.json.

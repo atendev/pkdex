@@ -517,6 +517,13 @@ What stays a `no-source` marker, and why:
 - Isle Evelup drink names and descriptions, other than the Level Boost Drink's, are not shipped.
 - Mohn's lines are not shipped. They are character dialogue.
 
+## Pokémon-Amie
+
+- Not known: the faces Making Faces asks for, which species eat a puff in two, three or five bites, which species fill both screens, the affection a visitor group needs for each gift set, the chance of each gift, and visitor stay chances (only approximations from observation exist).
+- Not known: the enjoyment change when petting below 20 enjoyment (16 on a favored spot), what counts as winning a minigame, how Tile Puzzle picks partners on a tie, the Berries of unlimited Berry Picker, its rotation and waiting times after 110 Berries, and Head It's falling speeds.
+- Unlimited Tile Puzzle's 4-star reward lists Deluxe Mint twice, which may be a typo for Deluxe Mocha. No second source lists the reward, so the list ships as the page has it.
+- Fifteen Décor names are spelled another way by the second source, and the rating titles have no second source. The build report lists them. Reward lists and points per action have one source.
+
 ## Cooking data
 
 - A description ships only where Serebii has the same words. The rest are listed in the build report. Donut Flavor Power and kind descriptions have no second source and do not ship.

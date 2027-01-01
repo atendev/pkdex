@@ -134,3 +134,20 @@ test('dex.pelago and dex.refresh read their files on the first call, and keep th
   expect(await (await dex.at('scarlet-violet')).refresh.get('petting')).toBeUndefined();
   expect(await dex.refresh.get('nothing' as never)).toBeUndefined();
 });
+
+test('dex.amie reads its file and the shared petting file, and keeps the rows of X, Y, Omega Ruby and Alpha Sapphire', async () => {
+  const fixture = fixtureReader({ edit: files => {
+    const groups = files['version-groups.json'] as Record<string, object>;
+    groups['x-y'] = { ...groups['scarlet-violet'], id: 'x-y' };
+  } });
+  const dex = createDex({ dataSource: fixture });
+  expect((await dex.amie.get('pokemon-amie'))?.actions.map(r => r.action)).toEqual(['talk', 'contest']);
+  expect((await dex.amie.get('petting'))?.highFives.map(r => r.forme as string)).toEqual(['pikachu', 'ralts', 'latias']);
+  expect(fixture.reads.filter(path => path.startsWith('side-features/'))).toEqual(['side-features/pokemon-amie.json', 'side-features/petting.json']);
+  expect((await dex.amie.get('affection-messages'))?.messages).toEqual([{ id: 'any' }] as never);
+  const xy = await dex.at('x-y');
+  expect((await xy.amie.get('pokemon-amie'))?.actions.map(r => r.action)).toEqual(['talk']);
+  expect((await xy.amie.get('petting'))?.highFives.map(r => r.forme as string)).toEqual(['pikachu']);
+  expect(await (await dex.at('scarlet-violet')).amie.get('pokemon-amie')).toBeUndefined();
+  expect(await dex.amie.get('nothing' as never)).toBeUndefined();
+});

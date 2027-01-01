@@ -96,6 +96,7 @@ Where pret's code and Bulbapedia differ, pret's number ships: a gold Pokéblock 
 | `flavors` | `string[]` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | The flavors of a level. They change nothing. |
 | `levels` | `{ id: string; name: string; affection: number }[]` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | The four levels and the affection each gives. |
 | `supreme` | `{ id: string; name: string; affection: number }[]` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | The Supreme puffs. |
+| `puffs` | `string[]` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | Every puff's ID: each level in each flavor, such as `deluxe-mint`, then the Supreme puffs. |
 | `fullness` | `{ perPuff: number; perBite: { bites: number; fullness: number }[]; max: number }` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | Fullness from a whole puff, and from one bite by the number of bites the species takes. |
 | `limit` | `number` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | The most a player holds. |
 | `cannotEat` | `SpeciesId[]` | yes | [`curated:scripts/build/petFoods.ts`](../../scripts/build/petFoods.ts) | - | Species that cannot eat them. |

@@ -29,16 +29,21 @@ const STAND_DRINKS: [number, number, number[]][] = [
 ];
 const flavorValues = (values: number[]) => Object.fromEntries(APRIJUICE_FLAVORS.flatMap((f, i) => (values[i] ? [[f, values[i]!]] : [])));
 
+const PUFF_LEVELS = ['Basic', 'Frosted', 'Fancy', 'Deluxe'];
+const SUPREME_PUFFS = [
+  ...['Spring', 'Summer', 'Autumn', 'Winter'].map(n => ({ name: `Supreme ${n}`, affection: 6 })),
+  ...['Wish', 'Honor'].map(n => ({ name: `Supreme ${n}`, affection: 10 })),
+];
+const PUFFS = [...PUFF_LEVELS.flatMap(level => PUFF_FLAVORS.map(flavor => toId(`${level} ${flavor}`))), ...SUPREME_PUFFS.map(p => toId(p.name))];
+
 export function petFoods(item: (name: string) => string, species: (name: string) => string): Pick<CookingFiles, 'poke-puffs' | 'aprijuice' | 'poke-beans'> {
   return {
     'poke-puffs': {
       versionGroups: ['x-y', 'omega-ruby-alpha-sapphire'],
       flavors: PUFF_FLAVORS,
-      levels: ['Basic', 'Frosted', 'Fancy', 'Deluxe'].map((name, i) => ({ id: toId(name), name, affection: i + 2 })),
-      supreme: [
-        ...['Spring', 'Summer', 'Autumn', 'Winter'].map(n => ({ name: `Supreme ${n}`, affection: 6 })),
-        ...['Wish', 'Honor'].map(n => ({ name: `Supreme ${n}`, affection: 10 })),
-      ].map(p => ({ id: toId(p.name), ...p })),
+      levels: PUFF_LEVELS.map((name, i) => ({ id: toId(name), name, affection: i + 2 })),
+      supreme: SUPREME_PUFFS.map(p => ({ id: toId(p.name), ...p })),
+      puffs: PUFFS,
       fullness: { perPuff: 50, perBite: [{ bites: 5, fullness: 10 }, { bites: 3, fullness: 16 }, { bites: 2, fullness: 24 }], max: 255 },
       limit: 100,
       cannotEat: CANNOT_EAT_PUFFS.map(species),

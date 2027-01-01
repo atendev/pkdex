@@ -66,5 +66,70 @@ const messages = z.object({
   battleStartChance: count,
 }).strict();
 
-export const SideFeaturesSchema = z.object({ 'poke-pelago': pelago, 'pokemon-refresh': refresh, petting, 'affection-messages': messages }).strict();
+const difficulty = z.enum(['easy', 'normal', 'hard', 'unlimited']);
+const game = z.enum(['berry-picker', 'head-it', 'tile-puzzle']);
+const decorSet = z.enum(['a', 'b', 'c', 'd', 'e', 'f']);
+const puffLevel = z.enum(['none', 'basic', 'frosted', 'fancy', 'deluxe', 'supreme-seasonal', 'supreme-special']);
+
+const rating = z.object({
+  stars: z.number().nonnegative(), minBerries: whole.optional(), minPoints: whole.optional(), maxSeconds: count.optional(), minPuzzles: whole.optional(), rewards: z.array(Id).min(1),
+}).strict();
+
+const minigame = z.object({
+  id: game,
+  difficulties: z.array(z.object({
+    difficulty, title: text, fiveStarTitle: text, ratings: z.array(rating).length(7),
+    seconds: count.optional(), misses: count.optional(), berries: z.array(Id).optional(), berryCount: count.optional(),
+    rotation: z.array(z.object({ pokemon: count, berries: count.optional(), waitSeconds: count, minWaitSeconds: count.optional() }).strict()).optional(),
+    feverHits: count.optional(), bigBall: z.object({ perfect: count, late: count }).strict().optional(),
+    phases: z.array(z.object({ color: Id, pokemon: count, seconds: count.optional() }).strict()).optional(),
+    rows: count.optional(), columns: count.optional(), puzzleOrder: z.array(difficulty).optional(), startSeconds: count.optional(), secondsPerTwoTiles: count.optional(),
+    puzzleBonusSeconds: z.object({ start: count, stepDown: count, min: count }).strict().optional(), pointsPerTile: count.optional(),
+    puzzleBonusPoints: z.object({ easy: count, normal: count, hard: count }).strict().optional(), maxScore: count.optional(),
+  }).strict()).length(4),
+  hitPoints: z.object({ sweetSpot: count, imperfect: count }).strict().optional(), feverMultiplier: count.optional(),
+  comboBonuses: z.array(z.object({ everyHits: count, points: count }).strict()).optional(),
+  longestComboPointsPerHit: count.optional(), maxMainScore: count.optional(), maxLongestComboBonus: count.optional(),
+}).strict();
+
+const amie = z.object({
+  versionGroups,
+  decor: z.array(z.object({ id: Id, name: text, kind: z.enum(['wallpaper', 'cushions-1', 'cushions-2', 'objects-1', 'objects-2']), category: Id, starter: z.literal(true).optional() }).strict()).length(206),
+  decorSets: z.array(z.object({
+    set: decorSet, categories: z.array(Id).min(1), unlock: difficulty.optional(),
+    fiveStars: z.object({ difficulty, games: z.array(game).min(1) }).strict().optional(), affection: z.array(count).min(1).optional(),
+  }).strict()),
+  decorRules: z.object({ maxPlaced: count, maxFromMinigamesPerVisit: count }).strict(),
+  actions: z.array(z.object({
+    action: Id,
+    when: z.object({
+      spot: z.enum(['normal', 'favored', 'disfavored']).optional(), enjoymentBelow: count.optional(), enjoymentFrom: count.optional(), steps: count.optional(),
+      games: z.array(game).optional(), difficulties: z.array(difficulty).optional(), oncePerLoad: z.literal(true).optional(), originalTrainer: z.literal(true).optional(),
+    }).strict().optional(),
+    appliesTo: z.enum(['participants', 'party']).optional(),
+    affection: stat, fullness: stat, enjoyment: stat, versionGroups: versionGroups.optional(),
+  }).strict()),
+  trade: z.object({ affectionResetTo: whole, restoredForOriginalTrainer: z.boolean() }).strict(),
+  minigames: z.array(minigame).length(3),
+  minigameRules: z.object({
+    participants: count, starsToUnlockNext: count,
+    partners: z.object({ pick: z.literal('lowest-enjoyment'), tie: z.literal('party-order'), tieExcept: z.array(game) }).strict(),
+  }).strict(),
+  makingFaces: z.object({ requestsToWin: count, gesturesToStart: count }).strict(),
+  visitors: z.object({
+    groupSize: count, talkSeconds: count, maxUnclaimedGifts: count,
+    placedPuffs: z.array(z.object({ puffLevel, groups: count.optional(), minSet: decorSet, minPuffLevel: puffLevel }).strict()),
+    sameEvolutionLine: z.object({ gift: z.literal('any'), ignoresPlacedPuff: z.boolean() }).strict(),
+    sharedType: z.object({ gift: z.literal('decor-of-type'), tieBreak: z.literal('first-type-of-first-listed') }).strict(),
+    conversations: z.array(z.object({ icons: z.array(Id).min(1), sets: z.array(decorSet).optional(), puffLevels: z.array(puffLevel).optional(), minHeartShare: count.optional() }).strict()),
+    specialRuleConversation: decorSet,
+    specialGifts: z.array(z.object({ puff: Id, when: z.enum(['player-birthday', 'hall-of-fame']) }).strict()),
+  }).strict(),
+  cues: z.object({
+    needIconBelow: count, happyNoteFrom: count, danceAtAffection: z.array(count), sparklesAtEnjoyment: count, stopsAtFullness: whole, refusesPuffAtFullness: count,
+    biteSpeed: z.array(z.object({ fullnessFrom: count.optional(), fullnessBelow: count.optional(), speed: z.enum(['quick', 'slows-partway', 'slow']) }).strict()),
+  }).strict(),
+}).strict();
+
+export const SideFeaturesSchema = z.object({ 'pokemon-amie': amie, 'poke-pelago': pelago, 'pokemon-refresh': refresh, petting, 'affection-messages': messages }).strict();
 export type SideFeatureFiles = z.infer<typeof SideFeaturesSchema>;

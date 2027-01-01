@@ -1,15 +1,25 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { toId } from '../../scripts/ids/toId';
+import { petFoods } from '../../scripts/build/petFoods';
 import { buildSideFeatures, pelagoVisitors } from '../../scripts/build/sideFeatures';
+import type { AmieChecks } from '../../scripts/history/amieChecksSource';
 import { Bulbapedia } from '../../scripts/history/bulbapedia';
 import type { PelagoChecks } from '../../scripts/history/pelagoChecksSource';
 
 const fixture = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(`tests/fixtures/pipeline/${name}.json.gz`)).toString('utf-8')) as T;
-const pages = new Bulbapedia(fixture('bulbapedia')).sideFeatures();
+const bulbapedia = new Bulbapedia(fixture('bulbapedia'));
+const pages = {
+  ...bulbapedia.sideFeatures(), amie: bulbapedia.amie(), amieChecks: fixture<AmieChecks>('amieChecks'),
+  puffs: new Set(petFoods(name => name, name => name)['poke-puffs'].puffs),
+};
 const checks = fixture<PelagoChecks>('pelagoChecks');
 const anyId: ReadonlySet<string> = { has: () => true } as unknown as ReadonlySet<string>;
-const build = (second: PelagoChecks) => buildSideFeatures({ ...pages, checks: second, items: anyId, formes: anyId });
+/** Every ID but a Décor item's, which the build refuses as a bag item. */
+const decorIds = new Set(pages.amie.decor.map(d => toId(d.name)));
+const bagItems: ReadonlySet<string> = { has: (id: string) => !decorIds.has(id) } as unknown as ReadonlySet<string>;
+const build = (second: PelagoChecks) => buildSideFeatures({ ...pages, checks: second, items: bagItems, formes: anyId });
 
 describe('Isle Abeens visitors', () => {
   const areas = pelagoVisitors(pages.pelago.visitors);
@@ -35,12 +45,14 @@ describe('Isle Abeens visitors', () => {
 
 test('an affection line with an unknown placeholder fails', () => {
   const affectionLines = [{ event: 'waiting', minLevel: 0, text: '<Item> waits.' }];
-  expect(() => buildSideFeatures({ ...pages, affectionLines, checks, items: anyId, formes: anyId })).toThrow('unknown placeholder');
+  expect(() => buildSideFeatures({ ...pages, affectionLines, checks, items: bagItems, formes: anyId })).toThrow('unknown placeholder');
 });
 
 describe('the second source', () => {
   test('a line it does not have is left out and listed', () => {
-    const { sideFeatures, findings } = build({ ...checks, paths: [], statements: [] });
+    const built = build({ ...checks, paths: [], statements: [] });
+    const { sideFeatures } = built;
+    const findings = built.findings.filter(f => !f.message.startsWith('Pokémon-Amie: '));
     const avue = sideFeatures['poke-pelago'].islands.find(i => i.id === 'isle-avue')!;
     const aphun = sideFeatures['poke-pelago'].islands.find(i => i.id === 'isle-aphun')!;
     expect(avue.messages).toEqual([]);
