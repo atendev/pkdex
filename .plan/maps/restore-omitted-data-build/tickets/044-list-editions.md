@@ -2,6 +2,8 @@
 type: grilling
 blocked_by: [025-fixed-teams]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2027-01-01T15:37:33Z
 ---
 
 # Say which edition e-Reader card trainers and other lists outside a facility table belong to
