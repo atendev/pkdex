@@ -844,5 +844,29 @@
         ]
       }
     ]
+  },
+  "hyper-cheri-berry": {
+    "id": "hyper-cheri-berry",
+    "name": "Hyper Cheri Berry",
+    "sourceIds": {},
+    "introducedIn": 9,
+    "category": "baking-only",
+    "pocket": "berries",
+    "naturalGift": {
+      "missing": "did-not-exist",
+      "note": "The mechanic this value belongs to did not exist in this game."
+    },
+    "berry": {
+      "donut": {
+        "versionGroups": [
+          "mega-dimension"
+        ],
+        "flavors": {
+          "spicy": 40
+        },
+        "levelBoost": 5,
+        "calories": 80
+      }
+    }
   }
 }
