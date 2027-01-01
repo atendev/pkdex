@@ -40,3 +40,6 @@
 | 039 View type gaps | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 2.5M | $0.82 |
 | 040 Release test gaps | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.0M | $1.29 |
 | 041 Unplaced spawn locations | grilling | claude-opus-5-6 | medium | default | 1 | 0 | 3.5M | $2.81 |
+| 037 Sprite list cache | task | claude-sonnet-5-6 | medium | default | 2 | waited on 038 and 040 | 4.2M | $1.87 |
+| 043 Rule marker check | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.3M | $1.15 |
+| 046 Own spawn locations | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.3M | $1.30 |
