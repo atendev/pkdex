@@ -1,6 +1,6 @@
 # Refetch the cached sprite list: decisions
 
-All made by the implementing agent.
+All made by the implementing agent. The first two build rows describe the first attempt; the final run used a normal `bun run build` after tickets 038 and 040 were merged.
 
 | Question | Options | Choice |
 | --- | --- | --- |
@@ -8,3 +8,9 @@ All made by the implementing agent.
 | How to build while six golden records fail (ticket 038) | wait; rewrite the records locally | Rewrote them locally to get `data/`, then restored them. |
 | The pack test still fails (ticket 040) | fix here; leave to 040 | Left to 040, so this ticket now waits on 038 and 040. The council called the unmet done condition blocking. |
 | `manifests/` | update now; leave to ticket 034 | Left to 034. |
+
+## Audit
+
+Round 1: claude (opus) DISAPPROVE 6. Blocking: the whole test run did not pass. The GPT seat did not spawn and Gemini had no quota. Minor: no log for the pack test claim, fixed then.
+
+Fix: waited for tickets 038 and 040, merged them, then built and tested again. Logs in the worktree: `.cache/build-037b.log`, `.cache/test-037b.log`.
