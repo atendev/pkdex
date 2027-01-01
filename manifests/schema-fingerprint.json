@@ -6398,6 +6398,10 @@
         "type": "string",
         "optional": true
       },
+      "eReader": {
+        "type": "true",
+        "optional": true
+      },
       "eReaderCards": {
         "type": "number",
         "optional": true

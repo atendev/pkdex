@@ -6,7 +6,7 @@ import { markedGames, readCaption, readGames, readHeadings, readNote, statesPart
 import type { Trainer, TrainerBattle, TrainerCondition, TrainerPokemon, TrainerPrize, TrainerTeam, TrainerTeamCondition } from '../../src/records';
 import { joinPret, type PretJoinInput } from './trainerValues';
 import { joinTowers, type TowerInput } from './towerValues';
-import { pageEdition, tournamentEdition, withBattleEdition, type EditionTable } from './trainerEditions';
+import { isCardPage, pageEdition, tournamentEdition, withBattleEdition, type EditionTable } from './trainerEditions';
 import { joinZa, type ZaTrainerInput } from './zaTrainers';
 import { idOf, numberBattles, trainerFiles, type TrainerIds, type UnnumberedBattle } from './trainers';
 
@@ -46,7 +46,7 @@ function tournamentsOf({ location, headings }: TrainerBlock, page: string, { not
 const modeOf = ({ headings }: TrainerBlock, page: string, { notes }: TrainerContext): TrainerTeamCondition =>
   Object.assign({}, ...headings.map(h => notes.pages?.[page]?.[h] ?? {}));
 
-/** The edition whose cartridge holds a battle of a facility that differs between them, and the e-Reader cards a replacement trainer needs. */
+/** The edition whose cartridge holds a battle of a facility that differs between them, and the number of scanned card trainers that brings in a replacement trainer. */
 function editionOf({ headings, floor }: TrainerBlock): Pick<TrainerBattle, 'edition' | 'condition'> {
   const edition = headings.some(h => h.startsWith('Japanese versions')) ? 'japan' : headings.some(h => h === 'International versions') ? 'international' : undefined;
   if (!edition) return {};
@@ -285,7 +285,7 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
   const scope: Scope = { context, games, dropped: [] };
   const { edition: held, condition } = editionOf(block);
   const edition = held ?? pageEdition(page, block.headings, context.editions);
-  const facts: { condition?: TrainerCondition; unused?: true } = { ...(condition && { condition }) };
+  const facts: { condition?: TrainerCondition; unused?: true } = isCardPage(page) ? { condition: { eReader: true } } : { ...(condition && { condition }) };
   const floor = held ? block.floor : undefined;
   const fixed = { ...modeOf(block, page, context), ...(floor !== undefined && { floors: { min: floor, max: floor } }), ...caption.when };
   const known = Object.keys(fixed).length > 0 ? fixed : undefined;
@@ -295,7 +295,7 @@ export function blockToBattle(block: TrainerBlock, page: string, context: Traine
     trainers = trainers.map((t, i) => ({ ...t, teams: t.teams.flatMap(team => listed(team, block, block.trainers[i]!, tournaments, scope)) }));
     const named = context.facility(block.location ?? page) ?? context.facility(page);
     // An e-Reader card's page names Trainer Hill, but its list is not one the facility itself holds.
-    const facility = named === 'trainer-hill' && page.endsWith('(Battle e)') ? undefined : named;
+    const facility = named === 'trainer-hill' && isCardPage(page) ? undefined : named;
     return {
       battle: {
         games: games as TrainerBattle['games'],

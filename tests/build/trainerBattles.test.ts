@@ -330,6 +330,7 @@ describe('a fixed facility list', () => {
     const card = blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, editions, facility: () => 'trainer-hill' });
     expect(card).toHaveProperty('battle');
     expect(card).not.toHaveProperty('battle.facility');
+    expect(card).toHaveProperty('battle.condition', { eReader: true });
     expect(blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, editions, facility: () => 'trainer-tower' })).toHaveProperty('battle.facility', 'trainer-tower');
   });
 
