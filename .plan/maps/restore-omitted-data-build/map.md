@@ -66,6 +66,8 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Ship Hyper Berry donut values](./tickets/042-hyper-berry-donuts.md): the 33 Hyper Berries already ship `berry.donut`; a golden record now checks it.
 - [Make `fixtures:trim` keep the committed test sources small](./tickets/045-trim-fixtures.md): `fixtures:trim` cuts the catch, place and trainer pages the tests don't read and keeps the committed `retrieved` dates; a whole run adds about 2 KB, checked on a pieced-together cache.
 - [Say which edition e-Reader card trainers and other lists outside a facility table belong to](./tickets/044-list-editions.md): a card or download takes the edition it was released for, from `tables/trainer-editions.json`; 545 battles and 12 teams gain `japan` and 3 battles `international`, a team can have its own `edition`, and `manifests/` still need a fresh-source build.
+- [Number the reordered Miror B. Peon Trudly team](./tickets/047-miror-trudly-number.md): Trudly's rematch team was reordered on Bulbapedia, so its table entry follows and the battle keeps number 1 and its ID; `manifests/` still need a fresh-source build.
+- [Say which trainer battles need an e-Reader card](./tickets/048-e-reader-card-battles.md): `condition.eReader` marks the 594 battles that need their own card; the 4 replacement Trainer Hill trainers keep `eReaderCards`, now described as an exact number, `list()` rows are not marked, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 
