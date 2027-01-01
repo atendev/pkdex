@@ -55,6 +55,8 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Read the description pages the parser cannot read](./tickets/033-description-page-gaps.md): Ampharosite, Raichunite X and Y, Scolipite, Scraftinite, Dragon Cheer and Leaf Letter are now read; Solid Rock already was; their text and `manifests/` still need a fresh-source build.
 - [Add descriptions and prices for the added Legends: Arceus items](./tickets/035-arceus-item-descriptions.md): 90 items gain `flavorText`, 44 take prices from their pages and 18 recipes from Craftworks' shop table; the rest are listed in `docs/limitations.md`, the charms ship a sell price only, and ticket 034's build rewrites the hand-updated `tables/flavor-text-gaps.json`.
 - [Ship Pokémon-Amie data](./tickets/030-amie.md): `dex.amie` ships `pokemon-amie` and reads the shared petting and message files, `poke-puffs.json` lists the 26 puff IDs, 15 Décor names and all 24 rating titles have no second source, and `manifests/` still need a fresh-source build.
+- [Fix the golden records a real build fails on](./tickets/038-real-build-golden-records.md): all six were stale; the records and the trimmed test sources were refreshed, and a full build now passes them.
+- [Add the new appearances and Pokéathlon stats](./tickets/036-appearances-pokeathlon.md): appearances, Pokéathlon stats (formes of Generations 1 to 4) and `switchableAppearances` ship; Xerneas's own sprites show Active Mode; the seven Minior (Meteor) looks are all named `Meteor Form`.
 
 ## Not yet specified
 
