@@ -684,6 +684,10 @@
         "type": "FormeEvent[]",
         "optional": true
       },
+      "height": {
+        "type": "number",
+        "optional": true
+      },
       "id": {
         "type": "AppearanceId<string>",
         "optional": false
@@ -691,6 +695,10 @@
       "name": {
         "type": "string",
         "optional": false
+      },
+      "pokeathlon": {
+        "type": "PokeathlonStats",
+        "optional": true
       },
       "simulatorEncounters": {
         "type": "SimulatorEncounter[]",
@@ -3030,6 +3038,10 @@
         "type": "string",
         "optional": false
       },
+      "pokeathlon": {
+        "type": "PokeathlonStats",
+        "optional": true
+      },
       "region": {
         "type": "RegionId<string>",
         "optional": true
@@ -3064,6 +3076,10 @@
       },
       "sprites": {
         "type": "Record<string, Partial<Record<SpriteVariant, string>>>",
+        "optional": true
+      },
+      "switchableAppearances": {
+        "type": "true",
         "optional": true
       },
       "trigger": {
@@ -4624,6 +4640,42 @@
       },
       "versionGroups": {
         "type": "VersionGroupId<string>[]",
+        "optional": false
+      }
+    },
+    "PokeathlonRange": {
+      "base": {
+        "type": "number",
+        "optional": false
+      },
+      "max": {
+        "type": "number",
+        "optional": false
+      },
+      "min": {
+        "type": "number",
+        "optional": false
+      }
+    },
+    "PokeathlonStats": {
+      "jump": {
+        "type": "PokeathlonRange",
+        "optional": false
+      },
+      "power": {
+        "type": "PokeathlonRange",
+        "optional": false
+      },
+      "skill": {
+        "type": "PokeathlonRange",
+        "optional": false
+      },
+      "speed": {
+        "type": "PokeathlonRange",
+        "optional": false
+      },
+      "stamina": {
+        "type": "PokeathlonRange",
         "optional": false
       }
     },
