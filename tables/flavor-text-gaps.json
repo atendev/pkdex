@@ -71,8 +71,8 @@
         "present": 0
       },
       "items": {
-        "missing": 63,
-        "present": 208
+        "missing": 64,
+        "present": 209
       }
     },
     {
@@ -86,8 +86,8 @@
         "present": 0
       },
       "items": {
-        "missing": 61,
-        "present": 208
+        "missing": 62,
+        "present": 209
       }
     },
     {
@@ -468,7 +468,7 @@
     {
       "group": "champions",
       "moves": {
-        "missing": 41,
+        "missing": 40,
         "present": 525
       },
       "abilities": {
@@ -476,7 +476,7 @@
         "present": 228
       },
       "items": {
-        "missing": 1611,
+        "missing": 1606,
         "present": 1782
       }
     }
@@ -494,8 +494,42 @@
     "machines": 129,
     "items": [
       "battle-pocket",
+      "berserk-gene",
       "candy-jar",
       "catching-pocket",
+      "hyper-aspear-berry",
+      "hyper-babiri-berry",
+      "hyper-charti-berry",
+      "hyper-cheri-berry",
+      "hyper-chesto-berry",
+      "hyper-chilan-berry",
+      "hyper-chople-berry",
+      "hyper-coba-berry",
+      "hyper-colbur-berry",
+      "hyper-grepa-berry",
+      "hyper-haban-berry",
+      "hyper-hondew-berry",
+      "hyper-kasib-berry",
+      "hyper-kebia-berry",
+      "hyper-kelpsy-berry",
+      "hyper-lum-berry",
+      "hyper-occa-berry",
+      "hyper-oran-berry",
+      "hyper-passho-berry",
+      "hyper-payapa-berry",
+      "hyper-pecha-berry",
+      "hyper-persim-berry",
+      "hyper-pomeg-berry",
+      "hyper-qualot-berry",
+      "hyper-rawst-berry",
+      "hyper-rindo-berry",
+      "hyper-roseli-berry",
+      "hyper-shuca-berry",
+      "hyper-sitrus-berry",
+      "hyper-tamato-berry",
+      "hyper-tanga-berry",
+      "hyper-wacan-berry",
+      "hyper-yache-berry",
       "lastrange-ball",
       "mail",
       "medicine-pocket",
