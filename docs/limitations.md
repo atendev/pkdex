@@ -616,7 +616,7 @@ Records with no text for any game:
 
 - Moves (5): `blazing-torque`, `combat-torque`, `magical-torque`, `noxious-torque`, `wicked-torque`
 - Abilities (0): none
-- Items: 300 Dynamax Crystals, 129 machines and 53 others: `battle-pocket`, `candy-jar`, `catching-pocket`, `lastrange-ball`, `mail`, `medicine-pocket`, `poke-ball-key-item`, `pokedex`, `power-up-pocket`, `recipe-aux-evasion`, `recipe-aux-guard`, `recipe-aux-power`, `recipe-aux-powerguard`, `recipe-bean-cake`, `recipe-choice-dumpling`, `recipe-dire-hit`, `recipe-feather-ball`, `recipe-fine-remedy`, `recipe-full-heal`, `recipe-full-restore`, `recipe-gigaton-ball`, `recipe-grain-cake`, `recipe-great-ball`, `recipe-heavy-ball`, `recipe-honey-cake`, `recipe-hyper-potion`, `recipe-jet-ball`, `recipe-jubilife-muffin`, `recipe-leaden-ball`, `recipe-max-elixir`, `recipe-max-ether`, `recipe-max-potion`, `recipe-max-revive`, `recipe-mushroom-cake`, `recipe-old-gateau`, `recipe-poke-ball`, `recipe-pokeshi-doll`, `recipe-potion`, `recipe-remedy`, `recipe-revive`, `recipe-salt-cake`, `recipe-scatter-bang`, `recipe-smoke-bomb`, `recipe-star-piece`, `recipe-stealth-spray`, `recipe-sticky-glob`, `recipe-super-potion`, `recipe-superb-remedy`, `recipe-swap-snack`, `recipe-twice-spiced-radish`, `recipe-ultra-ball`, `recipe-wing-ball`, `strange-ball`
+- Items: 300 Dynamax Crystals, 129 machines and 87 others: `battle-pocket`, `berserk-gene`, `candy-jar`, `catching-pocket`, `hyper-aspear-berry`, `hyper-babiri-berry`, `hyper-charti-berry`, `hyper-cheri-berry`, `hyper-chesto-berry`, `hyper-chilan-berry`, `hyper-chople-berry`, `hyper-coba-berry`, `hyper-colbur-berry`, `hyper-grepa-berry`, `hyper-haban-berry`, `hyper-hondew-berry`, `hyper-kasib-berry`, `hyper-kebia-berry`, `hyper-kelpsy-berry`, `hyper-lum-berry`, `hyper-occa-berry`, `hyper-oran-berry`, `hyper-passho-berry`, `hyper-payapa-berry`, `hyper-pecha-berry`, `hyper-persim-berry`, `hyper-pomeg-berry`, `hyper-qualot-berry`, `hyper-rawst-berry`, `hyper-rindo-berry`, `hyper-roseli-berry`, `hyper-shuca-berry`, `hyper-sitrus-berry`, `hyper-tamato-berry`, `hyper-tanga-berry`, `hyper-wacan-berry`, `hyper-yache-berry`, `lastrange-ball`, `mail`, `medicine-pocket`, `poke-ball-key-item`, `pokedex`, `power-up-pocket`, `recipe-aux-evasion`, `recipe-aux-guard`, `recipe-aux-power`, `recipe-aux-powerguard`, `recipe-bean-cake`, `recipe-choice-dumpling`, `recipe-dire-hit`, `recipe-feather-ball`, `recipe-fine-remedy`, `recipe-full-heal`, `recipe-full-restore`, `recipe-gigaton-ball`, `recipe-grain-cake`, `recipe-great-ball`, `recipe-heavy-ball`, `recipe-honey-cake`, `recipe-hyper-potion`, `recipe-jet-ball`, `recipe-jubilife-muffin`, `recipe-leaden-ball`, `recipe-max-elixir`, `recipe-max-ether`, `recipe-max-potion`, `recipe-max-revive`, `recipe-mushroom-cake`, `recipe-old-gateau`, `recipe-poke-ball`, `recipe-pokeshi-doll`, `recipe-potion`, `recipe-remedy`, `recipe-revive`, `recipe-salt-cake`, `recipe-scatter-bang`, `recipe-smoke-bomb`, `recipe-star-piece`, `recipe-stealth-spray`, `recipe-sticky-glob`, `recipe-super-potion`, `recipe-superb-remedy`, `recipe-swap-snack`, `recipe-twice-spiced-radish`, `recipe-ultra-ball`, `recipe-wing-ball`, `strange-ball`
 
 Present records with no text, per version group:
 
@@ -626,8 +626,8 @@ Present records with no text, per version group:
 | `blue-japan` | 165 of 165 | - | 127 of 127 |
 | `yellow` | 165 of 165 | - | 127 of 127 |
 | `red-blue` | 165 of 165 | - | 127 of 127 |
-| `gold-silver` | 0 of 251 | - | 63 of 208 |
-| `crystal` | 0 of 251 | - | 61 of 208 |
+| `gold-silver` | 0 of 251 | - | 64 of 209 |
+| `crystal` | 0 of 251 | - | 62 of 209 |
 | `ruby-sapphire` | 0 of 354 | 0 of 76 | 37 of 316 |
 | `colosseum` | 0 of 1 | 0 of 76 | - |
 | `firered-leafgreen` | 0 of 354 | 0 of 76 | 11 of 316 |
@@ -653,7 +653,7 @@ Present records with no text, per version group:
 | `the-indigo-disk` | 5 of 697 | 0 of 310 | 545 of 1855 |
 | `legends-za` | 0 of 340 | - | - |
 | `mega-dimension` | 0 of 340 | - | - |
-| `champions` | 41 of 525 | 0 of 228 | 1611 of 1782 |
+| `champions` | 40 of 525 | 0 of 228 | 1606 of 1782 |
 <!-- generated:end flavor-text-gaps -->
 
 ## Older effect texts

@@ -10,7 +10,7 @@
     "@pkmn/types": "5.0.0"
   },
   "pokeapi": {
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "meta": {
       "hash": "8ad646541e6b13fd4a51734ea7444bfd4da224be",
       "deployDate": "1797135913"
@@ -142,7 +142,7 @@
       },
       "pokemonForms": {
         "rows": 1579,
-        "contentHash": "1061e1557e2b2e3d8ea3aa1475dec57faab6e2b2b09bcab9170ecc95659d9593"
+        "contentHash": "3e424b490f9b9d00f9556a95955092bf6eea4886380adccba9dc829b9dfb5b3e"
       },
       "pokemonTraits": {
         "rows": 1351,
@@ -187,14 +187,14 @@
     }
   },
   "sprites": {
-    "commit": "97d1af6e69e0ca7b988526c1722d4e7f63ab5790",
-    "files": 6616
+    "commit": "61cd80886e990254fe0e32f1c68e9a076d0c99a3",
+    "files": 107990
   },
   "showdown": {
     "repo": "https://github.com/smogon/pokemon-showdown.git",
     "commit": "3d2b7c4d040a68d4c7790ba594699fa02ccbf070",
     "dir": "data/mods/gen9legends",
-    "fetched": "2026-12-10",
+    "fetched": "2027-01-01",
     "files": {
       "formats-data.ts": "08683141799b98865b5e86c594461110ebf4ee73831b31c43b40c8ec8cf431fb",
       "learnsets.ts": "6e38b656dd26e718761a0c5bd3ca37a7bc59d5cced026d7aaddd90786e2922a2",
@@ -204,22 +204,22 @@
   },
   "showdownCompetitive": {
     "repo": "https://github.com/smogon/pokemon-showdown.git",
-    "commit": "3d04c821e98f0eb57591433cd517e0a25963319e",
-    "asOf": "2026-12-24",
-    "fetched": "2026-12-31",
+    "commit": "858c72bd444e79a7a6b39c0219f0d2ecbebcc0f8",
+    "asOf": "2027-01-01",
+    "fetched": "2027-01-01",
     "files": {
-      "config/formats.ts": "dd1b545984acfd34bd2a09e096c0165073fe0bd2a247d0723bdc8a5a9411c51b",
+      "config/formats.ts": "3da8cf2aac4a53240735ff092d68b508645e70b2944c4a66063999672191e9ef",
       "data/abilities.ts": "f254a559224412c9a46fccb6ee4d18afe31ead87245e8a474552b23a982bf0c3",
       "data/formats-data.ts": "52064150ad8a91cc228777733f1c136a4e572e492316e004695739c21ad7d0c0",
-      "data/mods/champions/formats-data.ts": "2bea6dacdd053681002c12d147b56be1394e3f4ea3e33f96f6c4de684fabb5bf",
-      "data/mods/champions/scripts.ts": "9271e6fdbbc66adeb6c0ae3e449b0b6e2542f50ddb97c3f6389059abc6d373ae",
+      "data/mods/champions/formats-data.ts": "a1435f4b64c064a695b8ac61c6e1bb3e73041d25a644ab3bc8f2734cbc9b7cbb",
+      "data/mods/champions/scripts.ts": "e2d264c9b3fec46c5c2506d2719dbcf80a2443b0b8c109fbbb2f887d7e6631cf",
       "data/mods/championsregmb/formats-data.ts": "c8157a2d0c8e12ba17977166da58fe717f49624159d8b7387c17f00ba2ddec59",
       "data/mods/championsregmb/scripts.ts": "efebc59baa78aa99cf6d98d7bf572b8141abbff804d1f9f6d17b77de479b0919",
       "data/mods/gen1/formats-data.ts": "e8ad36b59f853e7dccfd61b1bd15ad0baa72fb374f18255737198057fea8227b",
       "data/mods/gen1/pokedex.ts": "ac05fc45df4674aaf4e4fdf70dbc468f6448680c47de85934feba85640548853",
-      "data/mods/gen1/scripts.ts": "e3bf6154d05e21a19a3a31339176d969a387b36a76aeedfac0f6eb2f191734d8",
+      "data/mods/gen1/scripts.ts": "5890c44777212fe269ee9afaf8e00695dc790a01dc09c215cbc994dc3f057629",
       "data/mods/gen1stadium/formats-data.ts": "be19859d65a7900b9c8b9ff4b104f2a3fb93a3c1897b6345c5bc10cd1451d2ef",
-      "data/mods/gen1stadium/scripts.ts": "5d7f65fccc5088734e90cd0d382ebfa12dc44c168470c075a925c6ba6c750a0b",
+      "data/mods/gen1stadium/scripts.ts": "ca324799c15994ed7ae1e309e0ff49071e8072e79b1d2975d1294b76cca27b81",
       "data/mods/gen2/formats-data.ts": "8d5a96441c0c3d841a4dc1ba9cc8b85ec98bc5b2e7fd1db226c8ef18510aa0d0",
       "data/mods/gen2/pokedex.ts": "93b42665a92f2e2916cd99661cc0343b7d54388d141b41969e194c18f7e10717",
       "data/mods/gen2/scripts.ts": "b0c7683c840668d687d0ef8c4954db832932a82e18d6abf5564366498379ec4a",
@@ -238,7 +238,7 @@
       "data/mods/gen4pt/scripts.ts": "57dfa54ce3d04d3ca1b94f73ab2719036f8d6688c69073cd18dd6076a30af7b1",
       "data/mods/gen5/abilities.ts": "b0fa8dac88cbbde30d38eb7b8128af37baded1063f4dbec742061c0aee9059bb",
       "data/mods/gen5/formats-data.ts": "3d565f603d95735f464bfebdf83b18f772fb5e6070b6abdeaf295bbbb3d330bc",
-      "data/mods/gen5/pokedex.ts": "ab262749c0ee90268aee92343a186597765daadb12373796aaebe0ab98d48b6f",
+      "data/mods/gen5/pokedex.ts": "9c66d43b78fda31e5e2a5a7eb89ee7e23962bf7182ee3982aaecf6c7f648c5f6",
       "data/mods/gen5/scripts.ts": "09274fa360b0c7bff0696d246291b3d9104f7696581d8bdc89bea0365c153905",
       "data/mods/gen5bw1/formats-data.ts": "07f7dc3aa15bb6ecbeb0de93e0074953783d9090f146cfb5ef65a909b02a8ec0",
       "data/mods/gen5bw1/pokedex.ts": "a9412b0363cbddae117cce06caa60f1998ecfdee310ad97037d25a29b546b072",
@@ -276,35 +276,35 @@
       "data/mods/gen9predlc/formats-data.ts": "612265636ef661dd65beab2244e39db3783b7afd362624aec86c142b96fa3318",
       "data/mods/gen9predlc/pokedex.ts": "047c9967fdd6fdab3bcfa972a6e6b26edaeb3f8256a2647f8569627cfce670b3",
       "data/mods/gen9predlc/scripts.ts": "a541ddf9b5a028725f8620e8c870024494fb6aae3395e50b578cec6e2d298594",
-      "data/random-battles/champions/doubles-sets.json": "72bba6245ffa647d2f094139c83dd727270ed7a90ad617f58a8a19bae138f4fa",
+      "data/random-battles/champions/doubles-sets.json": "097f2496ebf7f89672c7412cae58bc8b1aa1c68717c04a0c80cb131343b00c2f",
       "data/random-battles/champions/rrr-sets.json": "65b55e59fcc2abe94f4b07539f5d15db4c3349f2c095417252edbbbd31539b9b",
-      "data/random-battles/champions/sets.json": "4b4fefd1569f5c0bcd246f35dd619e338642f0a2a6b2041e66bee3c94fc783aa",
+      "data/random-battles/champions/sets.json": "8dbfdd89c1cbab68aa336a079a03ced09ee20568cc8dfcc579f5f1df57ae0ad1",
       "data/random-battles/gen1/data.json": "d6143d159e9484cc93babaedf15c80b3e3ddc973aff61fc4f1dbb2c3b2826fe0",
       "data/random-battles/gen2/sets.json": "287c1859856644aef9cc527f0bc0fa1a22fc1aeadc50b81bec8a4b18701f4fbc",
-      "data/random-battles/gen3/sets.json": "cffa624ce30795754307b805a81ca65736c3de1416cd96dc6ff1c02c1cbfaa19",
-      "data/random-battles/gen4/sets.json": "ba083ee190302cd325d96b3db58935db106d73a7938cd5afc52588ffc6303f21",
-      "data/random-battles/gen5/sets.json": "215dde288e3f3a9db47059b70c2f59554d9897bdd233b0e0290876428aafea3a",
+      "data/random-battles/gen3/sets.json": "12533d865de504d9fa30554fab10fae5759d733bfd2237198bdcc4dbebe25f22",
+      "data/random-battles/gen4/sets.json": "22d270ccc750ed2101c0b8700d3fcb6dbdeb6f03b0d77b00b88920ceaf7a039a",
+      "data/random-battles/gen5/sets.json": "f897cdfbd35991ee4b00ba83bed878cb379c7a4216b1e04c67baf8c819a59999",
       "data/random-battles/gen6/factory-sets.json": "bcb69ded4c797e77fa07bdbd7a2d93c002dbd4d212a582dddc7715219ec3fd43",
-      "data/random-battles/gen6/sets.json": "cda78efcb4063acaaded37af1ef20f2004d07dffd30102b4f05a0162acfda446",
+      "data/random-battles/gen6/sets.json": "e23a7dac40764f26557b69462cbe455ff6315a150763c54be5e435c64b566ff4",
       "data/random-battles/gen7/bss-factory-sets.json": "7d4b010f47856cea4a6eb718e1d4770442e68582a126e6f4ea3332c1cc32b76c",
       "data/random-battles/gen7/factory-sets.json": "8b8c38c2a48c1aa592c6fe116fe74f5c0d38ac57c0e0cd21fc2d3bed4c7e82e2",
-      "data/random-battles/gen7/sets.json": "d905342c0e61136d82b79fd8a4f59cf18a17998a91a9cceac47a994117e7f8cf",
+      "data/random-battles/gen7/sets.json": "87cd86a3d378a210bb744ec0bb1ecfa354b4c6e73cb31763d302560fbf78f7d6",
       "data/random-battles/gen7letsgo/data.json": "27479de12954230ff2c7f466cd4d193aeb641c58f29ee330451ba646b03f4aa0",
       "data/random-battles/gen8/bss-factory-sets.json": "4d5b9c3d808b3f4912076db65c537268c1c4d0af2aed39545ecc86f9b273cb4e",
       "data/random-battles/gen8/cap-1v1-sets.json": "2ec40da162cf613220241e622074de658a7894864d8a448793c9b6f08bc10f85",
       "data/random-battles/gen8/factory-sets.json": "6527054c42f8b7cc2955ad2112df480e19ccd8d2e2cf13edf7b3e5b1bc7e8f9a",
-      "data/random-battles/gen8/sets.json": "8254444ea4063294b32e9aa666245d60e573fd470d4c9ed31815eac92b6dc047",
+      "data/random-battles/gen8/sets.json": "4c2a85afd8f6e1b0f3332fc731f08f0e2b5cad24e0452836e0731dbd564edce0",
       "data/random-battles/gen8bdsp/data.json": "e8448ef3edb43b83c482fe99a6153b1bd3b939475622fe0b969ce550def95fb5",
       "data/random-battles/gen9/1v1-factory-sets.json": "9d8e8b671591ab6bb3f139ba41d0348d5566509f0aaf34b00ec28c3b0882bbd3",
       "data/random-battles/gen9/bss-factory-sets.json": "2a64f212df1bc9ea1cbb75878bc92c812e0b76fc50441efa31a21167cca64d58",
-      "data/random-battles/gen9/doubles-sets.json": "7c4ccc98b0a4f155c54efc06d71c5109d11e6cf184c95e5421dee766e38785fe",
+      "data/random-battles/gen9/doubles-sets.json": "281489b0dbcf1ddaa483e12e071ed0c434b841b63b6ea8d5d5e7d109e5718c14",
       "data/random-battles/gen9/draft-factory-matchups.json": "ff921f92d12dc48421f91199b7d5d1907786d24186562658e013e5a8994313ab",
       "data/random-battles/gen9/factory-sets.json": "301fe3c3c532d402aeb37ba930029dde513af0a0487fb76e9d842664f283b7d7",
       "data/random-battles/gen9/sets.json": "365f8ff22fa6befd1afce7456309ceeb555601ff235933827d3d9691eba3fe49",
       "data/random-battles/gen9baby/sets.json": "d2403642518aeb562e02fa3b025e2f37cf03373eff953b70d3ce87b41b0755b4",
       "data/random-battles/gen9cap/sets.json": "d3537ac85ec65d1ef79b9c99f6f4608585369b8ab6f398d2d8b9a79e0a3fc644",
       "data/random-battles/gen9ffa/sets.json": "72cfc9e99b5b3a23fe73ef7f94bfc53e0887b1946b8d62ae1561991e527aa875",
-      "data/rulesets.ts": "a9a92a0fef49cc77b57ce490de8d343a11afcf3bde43860ccc31b3905ebda5bb"
+      "data/rulesets.ts": "c1267df91411f7e74f3d4082d11325a0c1cb40d8bfa4ea2d21b700a254893b9b"
     },
     "tierMods": [
       "champions",
@@ -338,7 +338,7 @@
   "zaTextport": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -355,7 +355,7 @@
   "pkhex": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -396,7 +396,7 @@
   "pkhexWild": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -425,7 +425,7 @@
   "pkhexSpecial": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -468,7 +468,7 @@
   "pkhexRaids": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -496,7 +496,7 @@
   "pkhexEvent": {
     "repo": "https://github.com/kwsch/PKHeX.git",
     "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "GPL-3.0-or-later",
       "file": "LICENSE",
@@ -527,7 +527,7 @@
   "xdCode": {
     "repo": "https://github.com/PekanMmd/Pokemon-XD-Code.git",
     "commit": "ecb439a6a625be5a977d9cf43fd595e9ea798a06",
-    "fetched": "2026-12-24",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "GPL-2.0",
       "file": "LICENSE",
@@ -543,7 +543,7 @@
   "pokeapiCsv": {
     "repo": "https://github.com/PokeAPI/pokeapi.git",
     "commit": "acf7a9d3a061c6865648e8dc6ce970ae664962fc",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "BSD-3-Clause",
       "file": "LICENSE.md",
@@ -583,12 +583,14 @@
       "data/v2/csv/conquest_warriors.csv": "29038c4df4391053b6ece2b09a672fae34e7586cdc3a793fc3535767c685aac8",
       "data/v2/csv/items.csv": "f08cd6dc30b447cb91cbe9232c79052e8521f32f6105bb1489b5bfabf4ca3241",
       "data/v2/csv/moves.csv": "bda125c910e66d1117e7c9547f981aa137d9fb70fe1cba417d8c85590618d7eb",
+      "data/v2/csv/pokeathlon_stats.csv": "3e602c231364f15f90a362a59bd294d8ab47063221a3841352eeeca1e8f00128",
+      "data/v2/csv/pokemon_form_pokeathlon_stats.csv": "349f129406eb93fa67c167b4d22da14f53092e88ebda73790805731ddb7c9a3a",
       "data/v2/csv/pokemon_species.csv": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45",
       "data/v2/csv/types.csv": "37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
     }
   },
   "pret": {
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "none",
       "note": "No licence file in any of the six repositories at the pins. Only numeric facts are read."
@@ -637,15 +639,16 @@
       "pokecrystal": "cd787f948bdf0d9b3ecf63912e98511fe5c96d66",
       "pokeruby": "5784633ce4ef7ade1a7f2d2d0c288e3d5e6cdd7f",
       "pokeemerald": "d2e25d26edb99e4341377c8c42af1c41e452a635",
+      "pokefirered": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
       "pokediamond": "b623abef1b4dfe204ca50aab42447ac00c134290",
       "pokeplatinum": "458f65910f3e7a7dc0b3aca3b28c2086ca1b5b96",
       "pokeheartgold": "8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa"
     },
-    "retrieved": "2026-12-31",
-    "sha256": "ce6744996e536ff016a95444e5b95705db0b4c06830be0902ad6ec334b90e981"
+    "retrieved": "2027-01-01",
+    "sha256": "19ef8bbdf74675a2085603cbce1a27ac3885dac90036fac63b4378e365ec6436"
   },
   "pretTrainers": {
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "none",
       "note": "No licence file in the root of any of the ten repositories at the pins. Only numeric facts and join keys are read."
@@ -706,7 +709,7 @@
   "zaTrainers": {
     "repo": "https://github.com/projectpokemon/za-textport.git",
     "commit": "0eb14d75de5282f33b783854e1a5aca8c168d83c",
-    "fetched": "2026-12-31",
+    "fetched": "2027-01-01",
     "license": {
       "spdx": "MIT",
       "file": "LICENSE",
@@ -719,7 +722,7 @@
   },
   "almars": {
     "site": "https://almarsguides.com",
-    "retrieved": "2026-12-10",
+    "retrieved": "2027-01-01",
     "terms": {
       "checked": "2026-12-10",
       "url": "https://almarsguides.com/register/terms/",
@@ -771,7 +774,7 @@
   },
   "serebii": {
     "site": "https://www.serebii.net",
-    "retrieved": "2026-12-25",
+    "retrieved": "2027-01-01",
     "terms": {
       "checked": "2026-12-12",
       "url": "https://www.serebii.net/robots.txt",
@@ -802,8 +805,8 @@
   "serebiiGifts": {
     "site": "https://www.serebii.net",
     "path": "/pokemonchampions/giftpokemon.shtml",
-    "retrieved": "2026-12-31",
-    "sha256": "4d8c7522c5ba4a2017b6979097497f9dc9bc9fcde04b2d46bcf1d20537f7d658"
+    "retrieved": "2027-01-01",
+    "sha256": "561eaab23d8034dd8bd62d0f579c9b8f891a5812d49741ca345c1d9ec34e7126"
   },
   "cookingChecks": {
     "serebii": {
@@ -818,7 +821,7 @@
       "commit": "cd20cbed02fb817663cd52ee711418a5d4563a4c",
       "file": "PKHeX.Core/Saves/Substructures/Gen9/ZA/DonutPocket9a.cs"
     },
-    "retrieved": "2026-12-31",
+    "retrieved": "2027-01-01",
     "sha256": {
       "sandwichTexts": "9ad83df16618cfc8b496ec98d78c246f4574e18a59d61ef3148b1f77a1757a68",
       "curryTexts": "ff220ffe49932ac3da6bc4c44b527059d09245738d67b89f35330f9e0dd6f39c",
@@ -839,25 +842,13 @@
         "/pokearth/galar/wyndon.shtml"
       ]
     },
-    "retrieved": "2026-12-31",
+    "retrieved": "2027-01-01",
     "sha256": {
       "meals": "742655df5ca8e39fbb601dee8eff19b699ad20b2207ef9c5d298e29e86a17721",
       "cafes": "3c6442dee59ba2d17a73c2a476f0dea661125499021e1172107c94bb3ae06494",
       "buffet": "28d685e71894ee45b638093fed1638e39c6f5632aadef99333239045a6a9898f",
       "foodCourt": "d85ee9406102c10d2a0527856a9e1a3c6d987c5cb699dea536a4fe3f6e5c03d2",
       "cafeRewards": "386eee0353e8f6002171439c31c4769c049f8618368abd000efb19b5592fbeb9"
-    }
-  },
-  "amieChecks": {
-    "serebii": {
-      "site": "https://www.serebii.net",
-      "paths": [
-        "/xy/pokemonamiedecorations.shtml"
-      ]
-    },
-    "retrieved": "2026-12-31",
-    "sha256": {
-      "decor": "acbafd291f0386f4a17f5098bb67dce9dbcc8791e04f5345f64de14d9541d8a7"
     }
   },
   "pelagoChecks": {
@@ -867,16 +858,28 @@
         "/sunmoon/pokepelago.shtml"
       ]
     },
-    "retrieved": "2026-12-31",
+    "retrieved": "2027-01-01",
     "sha256": {
       "paths": "393e500b242186c6d3bae70dd275850f0bb111a83f5d1aaa582a626ad4551352",
       "statements": "aaae45c82b96eee7549089e08f0f009db4d9ec4a4618f415ab8154271d91587f"
     }
   },
+  "amieChecks": {
+    "serebii": {
+      "site": "https://www.serebii.net",
+      "paths": [
+        "/xy/pokemonamiedecorations.shtml"
+      ]
+    },
+    "retrieved": "2027-01-01",
+    "sha256": {
+      "decor": "acbafd291f0386f4a17f5098bb67dce9dbcc8791e04f5345f64de14d9541d8a7"
+    }
+  },
   "bulbapedia": {
     "site": "https://bulbapedia.bulbagarden.net",
     "api": "https://bulbapedia.bulbagarden.net/w/api.php",
-    "retrieved": "2026-12-31",
+    "retrieved": "2027-01-01",
     "license": {
       "spdx": "CC-BY-NC-SA-2.5",
       "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/"
@@ -892,6 +895,11 @@
         "revision": 4614232,
         "sha256": "2e386accf7542e831b8bb6bdddc8528cdb62ff4738ccfc8aab70a99dd51ccd2f"
       },
+      "affection-lines": {
+        "title": "Affection",
+        "revision": 4556952,
+        "sha256": "b5fc7b677e47092e92d78016a5ec3fe61ea93bd649528cc1a95768cf5a00aaf4"
+      },
       "alola-cafe-items": {
         "title": "Sweet Heart",
         "revision": 4694873,
@@ -901,6 +909,31 @@
         "title": "Pokémon Center Café",
         "revision": 4608794,
         "sha256": "abaf806ed06df0c098efe4ec4331aa440010c2ef714ae1a8c0bbf1d0b521ad46"
+      },
+      "amie-berry-picker": {
+        "title": "Berry Picker",
+        "revision": 4589095,
+        "sha256": "73d1859e40fb45d6c86d2c30bf6427864d3ea82a5b8efb76e775d6389aaa91ea"
+      },
+      "amie-decor": {
+        "title": "List of Pokémon-Amie Décor items",
+        "revision": 4691946,
+        "sha256": "ab641e4098a912fb55a85c26d0941acaced2e48608b0b8bae509b96c78472bc9"
+      },
+      "amie-head-it": {
+        "title": "Head It",
+        "revision": 4589094,
+        "sha256": "c83fe49819372e890612a523aec1bdb96c2d2bccceda76d90651f5ca3f70e4fb"
+      },
+      "amie-supreme-puffs": {
+        "title": "Poké Puff",
+        "revision": 4522035,
+        "sha256": "761c7e9fcd54ea2ce35a9558bb1bb7f21280d7eaa374a35c99334c46062ca235"
+      },
+      "amie-tile-puzzle": {
+        "title": "Tile Puzzle",
+        "revision": 4589093,
+        "sha256": "b44971c7b8044db06845bc2a0dd622cebaf7cf7cebf0daed646f4b367693fd24"
       },
       "arceus-farm": {
         "title": "Jubilife Village",
@@ -1014,7 +1047,7 @@
       },
       "bdsp-lake-acuity": {
         "title": "Lake Acuity",
-        "revision": 4692306,
+        "revision": 4697426,
         "sha256": "5e2093a0c70ef49f1a5acea60a7329f93303fa9232d290daa45f6ea976fe2883"
       },
       "bdsp-lake-valor": {
@@ -1109,7 +1142,7 @@
       },
       "bdsp-sinnoh-route-201": {
         "title": "Sinnoh Route 201",
-        "revision": 4652358,
+        "revision": 4694020,
         "sha256": "a2546d4240534e56595b277f23011482aa79620eed8f445d74f6a8573cd204e3"
       },
       "bdsp-sinnoh-route-202": {
@@ -1129,7 +1162,7 @@
       },
       "bdsp-sinnoh-route-205": {
         "title": "Sinnoh Route 205",
-        "revision": 4677462,
+        "revision": 4694024,
         "sha256": "46ae71410ea21c5936fb907322ed79fc5b8bf2a5cad7b2edbcac10dd77188407"
       },
       "bdsp-sinnoh-route-206": {
@@ -1284,7 +1317,7 @@
       },
       "bdsp-stark-mountain": {
         "title": "Stark Mountain",
-        "revision": 4692687,
+        "revision": 4693901,
         "sha256": "7079846849e6f2121d507b3c421a2f27c530759c38c02ddf66c0016bfbcb8d75"
       },
       "bdsp-still-water-cavern": {
@@ -1359,7 +1392,7 @@
       },
       "berry-curry": {
         "title": "Berry",
-        "revision": 4685159,
+        "revision": 4697494,
         "sha256": "01b768ff1d3d854cbb34216614b201b875093f88d6fc99ac28bd5143aeaf7d46"
       },
       "berry-pages": {
@@ -1529,7 +1562,7 @@
       },
       "catch-contest-hall": {
         "title": "Contest Hall",
-        "revision": 4695047,
+        "revision": 4697566,
         "sha256": "1633902c6cbba5e7770dbed172df754a25078bb76efe1f23474edc87f1a47655"
       },
       "catch-coumarine-city": {
@@ -2514,8 +2547,8 @@
       },
       "champions-event-distributions": {
         "title": "List of event distributions in Pokémon Champions",
-        "revision": 4695092,
-        "sha256": "1206e453b5e9e3f36ddcc8fb1fdb842cf80019382e43d8195a0835e8ef5f1a2e"
+        "revision": 4697547,
+        "sha256": "aac3cb5c7a2931abe256bd3fef0ebacf45a8e83a9df099682f8888d260039f05"
       },
       "champions-game-distributions": {
         "title": "List of game-based distributions in Pokémon Champions",
@@ -2534,18 +2567,18 @@
       },
       "description-ability": {
         "title": "description-ability",
-        "revision": 4696723,
-        "sha256": "a749bfb1ec0654ad1b1411a3d49dce5537ee7657bb5d66b7aa1acce5ba2b162f"
+        "revision": 4697569,
+        "sha256": "ddaf09fba6175bd15875783234a9a52c3413c2afdc7a33c5d135dbf1f17cf8d8"
       },
       "description-item": {
         "title": "description-item",
-        "revision": 4696000,
-        "sha256": "157650c199d7003bd72cf07d7dc0dfa0861d9af18d8f5fbf2fc5908b35815ff2"
+        "revision": 4697563,
+        "sha256": "a30fc2d38282c2b738f7d404db849f19bb5d15bcd230a52a12e57337d1dd1c56"
       },
       "description-move": {
         "title": "description-move",
-        "revision": 4696702,
-        "sha256": "2b19eb5eda5bceba25660268e91620b540f1eda07de1f4ae77894ee041b51074"
+        "revision": 4697533,
+        "sha256": "cecc6ca5d2513792e872fa827010587e85f9b6acea9421cbfb289401e9efbec4"
       },
       "donut-powers": {
         "title": "Donut",
@@ -2569,13 +2602,38 @@
       },
       "entity-item": {
         "title": "entity-item",
-        "revision": 4696000,
-        "sha256": "d83ad37b6c04b2af546929cb1325632eb3d24bde0c6504ed93f7f34409d7a089"
+        "revision": 4697563,
+        "sha256": "8f671c17f2d1329f70af2667beb2fa0d58e7de2b0060eae2420d89966da95195"
       },
       "entity-move": {
         "title": "entity-move",
-        "revision": 4696646,
-        "sha256": "f15e93b0828e5c2a7d349b500b6da1c30bfa035637b6dd73d6325fd3e188df74"
+        "revision": 4697423,
+        "sha256": "ac8bdd5e99c733d5ad95e6b3251983034833485aa311fc2168301c3a77c6a699"
+      },
+      "facilities-1": {
+        "title": "Battle facility pages 1",
+        "revision": 4666181,
+        "sha256": "81356dbc1a4657e87d07502fbee9f908aae3280900f7649a3a07acbbf3e1b7b7"
+      },
+      "facilities-2": {
+        "title": "Battle facility pages 2",
+        "revision": 4630298,
+        "sha256": "eeb2bc0989bc670ccd88a3807efa2fcb38844f80104c0fbef043c3d4920621d2"
+      },
+      "facilities-3": {
+        "title": "Battle facility pages 3",
+        "revision": 4684400,
+        "sha256": "8489c3ff7cd4b74f73bd8d7ba0e7e103f3453385752bdb1467ab1a426690f098"
+      },
+      "facilities-4": {
+        "title": "Battle facility pages 4",
+        "revision": 4555674,
+        "sha256": "fabab86079722f6447136a461b1100a4e474993e8fd4c81e051849fd4092b55f"
+      },
+      "facilities-5": {
+        "title": "Battle facility pages 5",
+        "revision": 4684937,
+        "sha256": "8e8f6f72c0751e18e8e19bf86fe8e7443e44512b3dd694e1d2ad480a0e0e73cd"
       },
       "grit": {
         "title": "Grit",
@@ -2584,7 +2642,7 @@
       },
       "in-game-trades": {
         "title": "In-game trade",
-        "revision": 4675589,
+        "revision": 4697371,
         "sha256": "8352e4cfe9117c0f53e484bca575cb5ec575a81df3a61d9bbd5687590f21dbef"
       },
       "juice-berries": {
@@ -2595,7 +2653,7 @@
       "legends-arceus-move-pages": {
         "title": "List of moves in Pokémon Legends: Arceus",
         "revision": 4682828,
-        "sha256": "c3709a0640f9b78e44538cd9313329358a3fa931b84c4e8676aa26fbeb50dcd9"
+        "sha256": "cec56033b08454021954f20b476f486ae98b431455681697ae4e073f70a4a294"
       },
       "legends-arceus-moves": {
         "title": "List of moves in Pokémon Legends: Arceus",
@@ -2622,6 +2680,61 @@
         "revision": 4671802,
         "sha256": "13843e775c7b46dc9ff8062c23e556c68feff239f9583ac7017c287da6072f15"
       },
+      "pelago": {
+        "title": "Poké Pelago",
+        "revision": 4678821,
+        "sha256": "114341243928d037d8a053957d11ad5911988a0b05dbab383459c1b813c69c3f"
+      },
+      "petting": {
+        "title": "Petting",
+        "revision": 4672683,
+        "sha256": "3e2cf480718bd099bfe0b59893a93e296b9531878cafb6fb21d0388013540d84"
+      },
+      "places-1": {
+        "title": "Place pages 1",
+        "revision": 4697659,
+        "sha256": "6f453ec0bc9d2720771701e8fa0d68b78e368eb5fd0c50e7186a24794bcda96b"
+      },
+      "places-2": {
+        "title": "Place pages 2",
+        "revision": 4696992,
+        "sha256": "1d0819478b4f0b5d76de78a3fce1c314c64a7aa6ea4ababc89b561d4438c8539"
+      },
+      "places-3": {
+        "title": "Place pages 3",
+        "revision": 4696411,
+        "sha256": "12095bc4412ac40e244a893874fe525c67c7953f789802eeea4aa103f2b74edf"
+      },
+      "places-4": {
+        "title": "Place pages 4",
+        "revision": 4697086,
+        "sha256": "ab057dfd2920da84bc557bd9f49677fab33bd3fbd2e68b10a4036f81010027eb"
+      },
+      "places-5": {
+        "title": "Place pages 5",
+        "revision": 4697654,
+        "sha256": "7c74cb2148b0106688c577ae5903811eb396cbea4e871d14b07676d0620625bf"
+      },
+      "places-6": {
+        "title": "Place pages 6",
+        "revision": 4697524,
+        "sha256": "0ba6dc840f089a0771bab0360f14af2162c1bbfcb7bc3c448ea3b6f87639cd99"
+      },
+      "places-7": {
+        "title": "Place pages 7",
+        "revision": 4697646,
+        "sha256": "8e27330f5e4712f0ee7460b970905af6af30a7b76bcd467d3369e1edc29fef78"
+      },
+      "places-8": {
+        "title": "Place pages 8",
+        "revision": 4697442,
+        "sha256": "e77ff30c7403ea410ea4903b87e48a594f070535384793955325c8cbb44ba4e4"
+      },
+      "places-9": {
+        "title": "Place pages 9",
+        "revision": 4696125,
+        "sha256": "646daba69a3c35ae15d28cbecdf99dd485589561d51db3887bd5ccb1ec4f1c6b"
+      },
       "pokeblock-npc": {
         "title": "Pokéblock",
         "revision": 4695083,
@@ -2637,10 +2750,35 @@
         "revision": 4541395,
         "sha256": "9e24377131bdb41f78fe58659512916c74f7b193ed88c058014b0d6cea2c84c1"
       },
+      "price-aux-evasion": {
+        "title": "Aux Evasion",
+        "revision": 4651352,
+        "sha256": "12ca8495e7b42d1639599e013a0f71d6a1ea3b4ed3b09a5ee6bdd65f901c8d14"
+      },
+      "price-aux-guard": {
+        "title": "Aux Guard",
+        "revision": 4469139,
+        "sha256": "45a1ab93610ce2db8ecf0a8625140260afda4e27a1ca767b8d9eba6b573bb853"
+      },
+      "price-aux-power": {
+        "title": "Aux Power",
+        "revision": 4567739,
+        "sha256": "45a1ab93610ce2db8ecf0a8625140260afda4e27a1ca767b8d9eba6b573bb853"
+      },
+      "price-aux-powerguard": {
+        "title": "Aux Powerguard",
+        "revision": 4469138,
+        "sha256": "07252406560396806bf3ade04c0684fb62d97017485d7de206c83d718f778b73"
+      },
       "price-ball-of-mud": {
         "title": "Ball of Mud",
         "revision": 4557795,
         "sha256": "45dde7dc07cd259f31c4c9a3d2749a21dce206b5ae031f7ae88107dbce66bdd5"
+      },
+      "price-bean-cake": {
+        "title": "Bean Cake",
+        "revision": 4689253,
+        "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
       },
       "price-black-tumblestone": {
         "title": "Black Tumblestone",
@@ -2652,10 +2790,25 @@
         "revision": 4557414,
         "sha256": "28e2cdafe7825b8b5b2ea96b54d4d92cde17e5acdc52f9cede86533f82b146d1"
       },
+      "price-cake-lure-base": {
+        "title": "Cake-Lure Base",
+        "revision": 4559401,
+        "sha256": "0ec9aed12763b7eada76966149803bae9b6c2468801af9fb51a9df4ca1561b94"
+      },
+      "price-candy-truffle": {
+        "title": "Candy Truffle",
+        "revision": 4559400,
+        "sha256": "c33df9cc717c9eb6abe5f9a01771a8910090b73d6d8ba4d44f2968f2224bf0bd"
+      },
       "price-caster-fern": {
         "title": "Caster Fern",
         "revision": 4557786,
         "sha256": "bad5f345c2890443a280810ce873fe479ca7d90beb1ec93d1923e9c0ee1aac92"
+      },
+      "price-choice-dumpling": {
+        "title": "Choice Dumpling",
+        "revision": 4557404,
+        "sha256": "07252406560396806bf3ade04c0684fb62d97017485d7de206c83d718f778b73"
       },
       "price-crunchy-salt": {
         "title": "Crunchy Salt",
@@ -2666,6 +2819,26 @@
         "title": "Dazzling Honey",
         "revision": 4688254,
         "sha256": "b8794088283ec5bfcb5b26ddce612dd496191a5e3b2296cbc9c4f5c22fd77bbb"
+      },
+      "price-direshroom": {
+        "title": "Direshroom",
+        "revision": 4559398,
+        "sha256": "97a95657c91d7f5e583e8eeda2a8998e4a67850e9e5c436aacf4e81f3ec904f1"
+      },
+      "price-doppel-bonnets": {
+        "title": "Doppel Bonnets",
+        "revision": 4561807,
+        "sha256": "97a95657c91d7f5e583e8eeda2a8998e4a67850e9e5c436aacf4e81f3ec904f1"
+      },
+      "price-fine-remedy": {
+        "title": "Fine Remedy",
+        "revision": 4468531,
+        "sha256": "cc1c9aef613eb03c54d03e6c77ebc1423bd0b423e7de77d4ec6cdfad87065816"
+      },
+      "price-grain-cake": {
+        "title": "Grain Cake",
+        "revision": 4689258,
+        "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
       },
       "price-grit-dust": {
         "title": "Grit Dust",
@@ -2692,10 +2865,25 @@
         "revision": 4688256,
         "sha256": "b8794088283ec5bfcb5b26ddce612dd496191a5e3b2296cbc9c4f5c22fd77bbb"
       },
+      "price-honey-cake": {
+        "title": "Honey Cake",
+        "revision": 4689251,
+        "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
+      },
+      "price-iron-barktongue": {
+        "title": "Iron Barktongue",
+        "revision": 4559396,
+        "sha256": "6f3e3cff268ef2019cf5c7b5680473a40191be40ded6e3bcaa39df0fa6dd1080"
+      },
       "price-iron-chunk": {
         "title": "Iron Chunk",
         "revision": 4557778,
         "sha256": "b8794088283ec5bfcb5b26ddce612dd496191a5e3b2296cbc9c4f5c22fd77bbb"
+      },
+      "price-jubilife-muffin": {
+        "title": "Jubilife Muffin",
+        "revision": 4690904,
+        "sha256": "185f54a1842aa3f789434c254ac531386b35ab8e09430e05a0dcf154cb9e665a"
       },
       "price-kings-leaf": {
         "title": "King's Leaf",
@@ -2707,6 +2895,11 @@
         "revision": 4675523,
         "sha256": "c708a0791bf056a15cac626201d4e9bdcb8482036fa50efa9b43c4ba53d60863"
       },
+      "price-mushroom-cake": {
+        "title": "Mushroom Cake",
+        "revision": 4689256,
+        "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
+      },
       "price-pep-up-plant": {
         "title": "Pep-Up Plant",
         "revision": 4557798,
@@ -2717,10 +2910,35 @@
         "revision": 4688252,
         "sha256": "b8794088283ec5bfcb5b26ddce612dd496191a5e3b2296cbc9c4f5c22fd77bbb"
       },
+      "price-pokeshi-doll": {
+        "title": "Pokéshi Doll",
+        "revision": 4693731,
+        "sha256": "51c17429e551935cba63c7d24a95ead8f61a54aa6a1d170a5f8bcadec9c09575"
+      },
       "price-pop-pod": {
         "title": "Pop Pod",
         "revision": 4557796,
         "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
+      },
+      "price-remedy": {
+        "title": "Remedy",
+        "revision": 4468530,
+        "sha256": "cc1c9aef613eb03c54d03e6c77ebc1423bd0b423e7de77d4ec6cdfad87065816"
+      },
+      "price-salt-cake": {
+        "title": "Salt Cake",
+        "revision": 4689259,
+        "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
+      },
+      "price-sand-radish": {
+        "title": "Sand Radish",
+        "revision": 4559399,
+        "sha256": "8bba27d0152079ba29c00277095d7d41de801d71e494f84e3722558047d0f88a"
+      },
+      "price-scatter-bang": {
+        "title": "Scatter Bang",
+        "revision": 4557790,
+        "sha256": "f4504bee436cd19fe20f71093e968db41b12ddf6baa857443cf477e6fe428286"
       },
       "price-seed-of-mastery": {
         "title": "Seed of Mastery",
@@ -2731,6 +2949,16 @@
         "title": "Sky Tumblestone",
         "revision": 4557794,
         "sha256": "0ec9aed12763b7eada76966149803bae9b6c2468801af9fb51a9df4ca1561b94"
+      },
+      "price-smoke-bomb": {
+        "title": "Smoke Bomb",
+        "revision": 4613275,
+        "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
+      },
+      "price-snowball-hisui": {
+        "title": "Snowball",
+        "revision": 4590365,
+        "sha256": "45dde7dc07cd259f31c4c9a3d2749a21dce206b5ae031f7ae88107dbce66bdd5"
       },
       "price-sootfoot-root": {
         "title": "Sootfoot Root",
@@ -2747,15 +2975,120 @@
         "revision": 4689250,
         "sha256": "b8794088283ec5bfcb5b26ddce612dd496191a5e3b2296cbc9c4f5c22fd77bbb"
       },
+      "price-stealth-spray": {
+        "title": "Stealth Spray",
+        "revision": 4557792,
+        "sha256": "8bba27d0152079ba29c00277095d7d41de801d71e494f84e3722558047d0f88a"
+      },
+      "price-sticky-glob": {
+        "title": "Sticky Glob",
+        "revision": 4557418,
+        "sha256": "8bba27d0152079ba29c00277095d7d41de801d71e494f84e3722558047d0f88a"
+      },
+      "price-superb-remedy": {
+        "title": "Superb Remedy",
+        "revision": 4468532,
+        "sha256": "492bffcff170375fced0713fc979c2c024a8f177114202f1d11b1cd7c0d1533e"
+      },
+      "price-survival-charm-b": {
+        "title": "Survival Charm",
+        "revision": 4561020,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-survival-charm-p": {
+        "title": "Survival Charm",
+        "revision": 4561020,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-survival-charm-r": {
+        "title": "Survival Charm",
+        "revision": 4561020,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-survival-charm-t": {
+        "title": "Survival Charm",
+        "revision": 4561020,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-survival-charm-y": {
+        "title": "Survival Charm",
+        "revision": 4561020,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-swap-snack": {
+        "title": "Swap Snack",
+        "revision": 4557416,
+        "sha256": "07252406560396806bf3ade04c0684fb62d97017485d7de206c83d718f778b73"
+      },
+      "price-swordcap": {
+        "title": "Swordcap",
+        "revision": 4559395,
+        "sha256": "6f3e3cff268ef2019cf5c7b5680473a40191be40ded6e3bcaa39df0fa6dd1080"
+      },
+      "price-tempting-charm-b": {
+        "title": "Tempting Charm",
+        "revision": 4557799,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-tempting-charm-p": {
+        "title": "Tempting Charm",
+        "revision": 4557799,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-tempting-charm-r": {
+        "title": "Tempting Charm",
+        "revision": 4557799,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-tempting-charm-t": {
+        "title": "Tempting Charm",
+        "revision": 4557799,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-tempting-charm-y": {
+        "title": "Tempting Charm",
+        "revision": 4557799,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
       "price-tumblestone": {
         "title": "Tumblestone",
         "revision": 4557377,
         "sha256": "0df15d5cd65d5b8508d7054938b2a56809206a4ec610eecd2ad3bb5c8cbfa4ca"
       },
+      "price-twice-spiced-radish": {
+        "title": "Twice-Spiced Radish",
+        "revision": 4558104,
+        "sha256": "34adbbce45ad2092646a0ebd7e11c0a0f9689fd4a70a98d032cb3cf2f3459d02"
+      },
       "price-vivichoke": {
         "title": "Vivichoke",
         "revision": 4566359,
         "sha256": "c1423e4a54e0429843cda6d2f67c6e94d5e58ad2e872e1fa865188d2595c4d44"
+      },
+      "price-warding-charm-b": {
+        "title": "Warding Charm",
+        "revision": 4561022,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-warding-charm-p": {
+        "title": "Warding Charm",
+        "revision": 4561022,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-warding-charm-r": {
+        "title": "Warding Charm",
+        "revision": 4561022,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-warding-charm-t": {
+        "title": "Warding Charm",
+        "revision": 4561022,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
+      },
+      "price-warding-charm-y": {
+        "title": "Warding Charm",
+        "revision": 4561022,
+        "sha256": "7e3d5542d29381385565062be45177096cbcabd0ea5613a8c79c2e52a5da31b4"
       },
       "price-wood": {
         "title": "Wood",
@@ -2789,7 +3122,7 @@
       },
       "spawns-hisui": {
         "title": "Template:Catch/entryla",
-        "revision": 4692547,
+        "revision": 4697426,
         "sha256": "9be1e1a03440a999b46da9410e751653e4c4285cb2baefbb85b561235c5ab10d"
       },
       "spawns-paldea": {
@@ -2819,8 +3152,8 @@
       },
       "trainers-1": {
         "title": "Trainer pages 1",
-        "revision": 4696741,
-        "sha256": "9a1e65ae0b7ea54f0d6201ecdf628b956d1b09dabb0c88b00fdb3b510430ce22"
+        "revision": 4697659,
+        "sha256": "7e01197b16c192a2ca57798b57f285dd0865689294cf8386526e5780423e69ec"
       },
       "trainers-10": {
         "title": "Trainer pages 10",
@@ -2829,43 +3162,43 @@
       },
       "trainers-2": {
         "title": "Trainer pages 2",
-        "revision": 4696639,
-        "sha256": "ed3147413da7d8c350c16496f9187c9248f3ca53ab55e7e85b2b3f7071363ce9"
+        "revision": 4697409,
+        "sha256": "3c11a6f0c7b99e1fee08d70de04650a8d3e03bb5c8ae87d4cee412371ea1348e"
       },
       "trainers-3": {
         "title": "Trainer pages 3",
-        "revision": 4696411,
-        "sha256": "764aa01a68063fcf7a421c880e61575aa68e912617582eea0ed0c10fe351b95f"
+        "revision": 4697679,
+        "sha256": "dc7b0e035cbfc5804d4e9275566cd1d28c0f10a9ce085130294a89505fedd666"
       },
       "trainers-4": {
         "title": "Trainer pages 4",
-        "revision": 4694704,
-        "sha256": "cdd4c4306bcfb346956d730e7d73f300004d7b3f044ede5c04cc50146a031c26"
+        "revision": 4697510,
+        "sha256": "c4c0dea7bc9eb458be5ecb7b1df30d215c6c0f7d965da276518ae00f847efafa"
       },
       "trainers-5": {
         "title": "Trainer pages 5",
-        "revision": 4696048,
-        "sha256": "99f5b700b28134d99fd8a7575560d18a6aba4cd76f829ca4e36490d6eaa7446a"
+        "revision": 4697654,
+        "sha256": "614ee9da2c0324b7929bf3c8054bbc095cc78b4c2d8204536c458d29d360020a"
       },
       "trainers-6": {
         "title": "Trainer pages 6",
-        "revision": 4694600,
-        "sha256": "401966d65cb665ee17a8db246f14e6bf514615f6cbcd1560e53437e82f2657d1"
+        "revision": 4697648,
+        "sha256": "1f5eed85bfac8290ca42888718725710534845d9ff9ea69b6bf7de6cc654f00f"
       },
       "trainers-7": {
         "title": "Trainer pages 7",
-        "revision": 4696743,
-        "sha256": "01e96afaa9cfacbb9e47395f0d8c8a37cef80e25f33eb6a3c3792591fc041ad9"
+        "revision": 4697682,
+        "sha256": "847880d510c8ab755d20f2bbc93668f5a8a38a4d85941bcbd34925b552c90b2a"
       },
       "trainers-8": {
         "title": "Trainer pages 8",
-        "revision": 4695543,
-        "sha256": "4d55b9082da1e78f6c2a17abdaee1856fcc9dee03dc557da83c0d372186fab6a"
+        "revision": 4697646,
+        "sha256": "6919eac70bb22271deeae18ad254a62c0bbafcb2071c8b71b32231fe9725c171"
       },
       "trainers-9": {
         "title": "Trainer pages 9",
-        "revision": 4696744,
-        "sha256": "df1804b30f7f8c3d883b10b0151dfb6926ca372a77833947ff5ee70aba542955"
+        "revision": 4697521,
+        "sha256": "77932fb1e75bb850edb2a59747061724d2af35350efc53f37dc584ebeea3bfa3"
       },
       "za-cafes": {
         "title": "Café Bataille",
@@ -2986,11 +3319,6 @@
       "updates": "manual",
       "basis": "Serebii's recipe, curry and donut pages and PKHeX's donut Berry table, read to check the cooking data and for the donut power budgets."
     },
-    "eateryChecks": {
-      "tier": "community-compiled",
-      "updates": "manual",
-      "basis": "Serebii's Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels."
-    },
     "amieChecks": {
       "tier": "community-compiled",
       "updates": "manual",
@@ -3000,6 +3328,11 @@
       "tier": "community-compiled",
       "updates": "manual",
       "basis": "Serebii's Sun and Moon Poké Pelago page, read to check the path texts and relaxation lines."
+    },
+    "eateryChecks": {
+      "tier": "community-compiled",
+      "updates": "manual",
+      "basis": "Serebii's Paldea meals and Legends: Z-A cafés pages, read to check the eatery data and for three Meal Power levels."
     },
     "serebiiGifts": {
       "tier": "community-compiled",
