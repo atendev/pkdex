@@ -49,3 +49,4 @@
 | 047 Miror Trudly number | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.1M | $0.96 |
 | 048 e-Reader card battles | grilling | claude-opus-5-6 | medium | default | 1 | 0 | 4.2M | $3.18 |
 | 031 Release docs | task | claude-sonnet-5-6 | medium | default | 2 | 0 | 9.9M | $2.95 |
+| 034 Fresh source manifests | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff (usage limit) | 6.0M | $2.54 |
