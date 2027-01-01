@@ -14,3 +14,5 @@ All made by the implementing agent. The first two build rows describe the first 
 Round 1: claude (opus) DISAPPROVE 6. Blocking: the whole test run did not pass. The GPT seat did not spawn and Gemini had no quota. Minor: no log for the pack test claim, fixed then.
 
 Fix: waited for tickets 038 and 040, merged them, then built and tested again. Logs in the worktree: `.cache/build-037b.log`, `.cache/test-037b.log`.
+
+Round 2: claude (opus) APPROVE 9, no problems. gpt (Copilot default model) APPROVE 8. Its one minor point, that this report file is missing, is wrong: the file is tracked at `.plan/maps/restore-omitted-data-build/assets/037-sprite-list-cache-report.md`.
