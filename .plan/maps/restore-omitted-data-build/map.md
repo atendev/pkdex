@@ -69,6 +69,7 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Number the reordered Miror B. Peon Trudly team](./tickets/047-miror-trudly-number.md): Trudly's rematch team was reordered on Bulbapedia, so its table entry follows and the battle keeps number 1 and its ID; `manifests/` still need a fresh-source build.
 - [Say which trainer battles need an e-Reader card](./tickets/048-e-reader-card-battles.md): `condition.eReader` marks the 594 battles that need their own card; the 4 replacement Trainer Hill trainers keep `eReaderCards`, now described as an exact number, `list()` rows are not marked, and `manifests/` still need a fresh-source build.
 - [Finish NOTICE, LICENSE-DATA, limitations and README](./tickets/031-release-docs.md): `NOTICE` is grouped by source and checked by a test; the package is 12.2 MB to download (over the 12 MB warning, under the 15 MB failure line), 116 MB installed and about 22 s to install from a local tarball; nothing was cut.
+- [Rebuild from fresh sources and commit the manifests](./tickets/034-fresh-source-manifests.md): `manifests/` now come from a fresh-source build with no pin moved back; 33 Hyper Berries and `berserk-gene` are listed as having no description.
 
 ## Not yet specified
 
