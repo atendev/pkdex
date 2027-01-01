@@ -1,7 +1,7 @@
 ---
 type: task
 blocked_by: [031-release-docs, 038-real-build-golden-records]
-assets: []
+assets: [assets/034-fresh-source-manifests-report.md]
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2027-01-01T18:52:02Z
 ---
@@ -16,23 +16,15 @@ Then run `bun run release fingerprint`: the new folders' file patterns, such as 
 
 ## Done when
 
-- [ ] `manifests/` comes from a fresh-source build and no pin moved back.
-- [ ] Tests, type check and `bun run docs:check` pass
+- [x] `manifests/` comes from a fresh-source build and no pin moved back.
+- [x] Tests, type check and `bun run docs:check` pass
 
-## Handoff
+## Answer
 
-Limit reset: 2027-01-01T19:50:00Z
+`manifests/` now comes from a build that started with an empty source cache. The release fingerprint lists the new folders, and the description gap table and `docs/limitations.md` follow the build.
 
-Branch `t3/rebuild-fresh-source-manifests`, this `wip:` commit. Worktree: `/home/aten/.t3/worktrees/pkdex/t3-090d3d87-312ca8fdd77e72fe`.
+Reason: the old cache was partly stale, so the committed manifests lacked the new queries and pages.
 
-Done: `bun install --frozen-lockfile`; `wayfinder-no-publish` set; a fresh build started (`bun run build`, the worktree's `.cache/sources` was empty at the start). It was still running Bulbapedia at handoff (PID 451351, output in this session's scratchpad `build.out`). No code changed.
+No source pin moved back. The package is 12.2 MB to download, over the 12 MB warning and under the 15 MB failure line. Excluded: publishing anything, and changing code or data rules.
 
-Left, in order:
-1. Check the build: `pgrep -af "scripts/index.ts"`. Never run two at once. If it ended without success, run `NODE_OPTIONS=--max-old-space-size=12000 bun run build` again in this worktree; it reuses what is cached.
-2. Check no pin moved back: compare `manifests/source-manifest.json` with `git show HEAD:manifests/source-manifest.json` (PokeAPI deploy date, sprite and Showdown commits, Bulbapedia revisions).
-3. `bun run release fingerprint`, then tests, `bun run typecheck`, `bun run docs:check`.
-4. Audit (council), decision report, resolve, commit, push, report DONE.
-
-Decisions: fresh means the empty worktree cache, not `--refresh` over the old one. No council rounds yet.
-
-Read first: this ticket, `scripts/pipeline/cli.ts`, `CONTRIBUTING.md` lines 21-45.
+Details: [report](../assets/034-fresh-source-manifests-report.md).
