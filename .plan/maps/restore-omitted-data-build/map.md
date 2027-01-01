@@ -63,6 +63,9 @@ pkdex ships everything the [Restore omitted data](../restore-omitted-data/map.md
 - [Refetch the cached sprite list before release](./tickets/037-sprite-list-cache.md): the refetched list has the `home` sprites and a normal build and full test run pass; the committed manifest keeps the old sprite commit until ticket 034 rebuilds it.
 - [Check missing-value markers inside stat and battle rules](./tickets/043-rule-marker-check.md): the check now reads the lists in `stat-rules.json` and `battle-rules.json`; the markers written today all pass, so no data or type changed.
 - [Ship the three own locations for unplaced spawn rows](./tickets/046-own-spawn-locations.md): all three places ship as pkdex's own, ten in all; a build from the cache ships all 33 rows, an unplaced page now always fails the build, and `manifests/` still need a fresh-source build.
+- [Ship Hyper Berry donut values](./tickets/042-hyper-berry-donuts.md): the 33 Hyper Berries already ship `berry.donut`; a golden record now checks it.
+- [Make `fixtures:trim` keep the committed test sources small](./tickets/045-trim-fixtures.md): `fixtures:trim` cuts the catch, place and trainer pages the tests don't read and keeps the committed `retrieved` dates; a whole run adds about 2 KB, checked on a pieced-together cache.
+- [Say which edition e-Reader card trainers and other lists outside a facility table belong to](./tickets/044-list-editions.md): a card or download takes the edition it was released for, from `tables/trainer-editions.json`; 545 battles and 12 teams gain `japan` and 3 battles `international`, a team can have its own `edition`, and `manifests/` still need a fresh-source build.
 
 ## Not yet specified
 

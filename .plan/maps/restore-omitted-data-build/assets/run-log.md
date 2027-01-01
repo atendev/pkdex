@@ -43,3 +43,6 @@
 | 037 Sprite list cache | task | claude-sonnet-5-6 | medium | default | 2 | waited on 038 and 040 | 4.2M | $1.87 |
 | 043 Rule marker check | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.3M | $1.15 |
 | 046 Own spawn locations | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.3M | $1.30 |
+| 042 Hyper Berry donuts | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 4.2M | $1.38 |
+| 044 List editions | grilling | claude-opus-5-6 | medium | default | 2 | 0 | 10.9M | $6.15 |
+| 045 Trim fixtures | task | claude-sonnet-5-6 | medium | default | 2 | 0 | 6.7M | $2.58 |
