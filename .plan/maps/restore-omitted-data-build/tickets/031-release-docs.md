@@ -2,6 +2,8 @@
 type: task
 blocked_by: [001-za-base-experience, 003-descriptions, 005-contests-berries, 006-conquest, 008-learn-methods, 012-random-battles, 014-creature-presence-values, 015-status-rules, 016-stat-battle-rules, 019-encounter-holes, 020-raids-outbreaks, 021-shops-prices-pickups, 025-fixed-teams, 028-facility-rewards, 030-amie, 033-description-page-gaps, 035-arceus-item-descriptions, 036-appearances-pokeathlon, 041-unplaced-spawn-locations, 042-hyper-berry-donuts, 043-rule-marker-check, 044-list-editions, 046-own-spawn-locations, 047-miror-trudly-number, 048-e-reader-card-battles]
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2027-01-01T17:57:01Z
 ---
 
 # Finish NOTICE, LICENSE-DATA, limitations and README
