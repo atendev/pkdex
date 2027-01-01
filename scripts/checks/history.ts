@@ -152,7 +152,7 @@ export const markerHook: ViewHook = {
 export const SNAPSHOT_MARKER_RECORDS: Readonly<Record<string, string>> = { pokedexes: 'Pokedex', formesBase: 'Forme', formeSnapshots: 'Forme', itemSnapshots: 'Item', berries: 'Berry', moveSnapshots: 'Move', typeSnapshots: 'PokemonType', statusConditions: 'StatusCondition', statRules: 'StatRules', battleRules: 'BattleRules', eateries: 'Eateries' };
 
 /** Listed outputs that are one record, not rows of records. */
-const WHOLE_OUTPUTS: ReadonlySet<string> = new Set(['eateries']);
+const WHOLE_OUTPUTS: ReadonlySet<string> = new Set(['statRules', 'battleRules', 'eateries']);
 
 /** `history:markers` for outputs the view hooks skip: a marker anywhere the type does not list `Missing` fails (spec 12.1), one finding per output. */
 export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, InterfaceDoc>, listed: Readonly<Record<string, string>> = SNAPSHOT_MARKER_RECORDS): Finding[] {
@@ -162,7 +162,8 @@ export function checkSnapshotMarkers(data: ReadonlyMap<string, unknown>, records
     if (output === 'history' || Object.hasOwn(HISTORY_OUTPUTS, output)) continue;
     const record = listed[output];
     if (record) {
-      for (const row of WHOLE_OUTPUTS.has(output) ? [value] : rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, `${output} "${String(row.id)}"`, row, true));
+      const whole = WHOLE_OUTPUTS.has(output);
+      for (const row of whole ? [value] : rows(value)) if (isObject(row)) out.push(...markerFindings(records, shadowRecord(record, row) ?? record, whole ? output : `${output} "${String(row.id)}"`, row, true));
       continue;
     }
     const first = markersIn(value)[0];
