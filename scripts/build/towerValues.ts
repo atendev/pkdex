@@ -81,6 +81,8 @@ export function joinTowers<T extends UnnumberedBattle>(battles: readonly T[], in
         ...trainer,
         teams: trainer.teams.map((team): TrainerTeam => {
           const { course, floors } = team.when ?? {};
+          // An e-Reader card's team is in no cartridge, and its page states no mode and no floor.
+          if (!course && !floors) return team;
           const mode = typeof course === 'string' ? course : battle.edition === 'japan' ? 'japan' : undefined;
           const who = `${battle.facility} ${trainer.name ?? trainer.class}`;
           const wanted = numbers(team.members.map(m => forme(m.forme).num));

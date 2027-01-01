@@ -6512,6 +6512,10 @@
         "type": "'single' | 'double' | 'triple' | 'rotation' | 'sky' | 'inverse'",
         "optional": true
       },
+      "edition": {
+        "type": "'japan' | 'international'",
+        "optional": true
+      },
       "games": {
         "type": "GameId<string>[]",
         "optional": true

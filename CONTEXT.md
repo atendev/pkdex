@@ -391,7 +391,7 @@ A ready-made team a battle facility lends the player, such as the Battle Tower's
 _Avoid_: rental set (one Pokémon), facility pool
 
 **Edition**:
-The Japanese or the international print of one game, where the two hold different data, such as Emerald's Trainer Hill.
+The Japanese or the international print of one game, where the two hold different data, such as Emerald's Trainer Hill, or had different e-Reader cards or downloads released for them.
 _Avoid_: release (a published pkdex package), version, language
 
 **Coverage gap**:

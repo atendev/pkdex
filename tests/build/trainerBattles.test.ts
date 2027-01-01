@@ -6,6 +6,7 @@ const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 const context: TrainerContext = {
   appearance: () => undefined,
   notes: { notes: {}, ignored: [], unstated: ['Autumn only'], headings: {} },
+  editions: { pages: {}, tournaments: {} },
   forme: dex => (dex === '624' ? 'pawniard' : undefined),
   item: slug, move: slug, ability: slug, type: slug,
   location: name => (name === 'Unova Route 9' ? 'unova-route-9' : undefined),
@@ -325,10 +326,11 @@ describe('a fixed facility list', () => {
   });
 
   test("an e-Reader card's list is not the list the facility holds", () => {
-    const card = blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, facility: () => 'trainer-hill' });
+    const editions = { pages: { 'Cooltrainer Akiomi (Battle e)': 'japan' as const }, tournaments: {} };
+    const card = blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, editions, facility: () => 'trainer-hill' });
     expect(card).toHaveProperty('battle');
     expect(card).not.toHaveProperty('battle.facility');
-    expect(blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, facility: () => 'trainer-tower' })).toHaveProperty('battle.facility', 'trainer-tower');
+    expect(blockToBattle(hill, 'Cooltrainer Akiomi (Battle e)', { ...context, editions, facility: () => 'trainer-tower' })).toHaveProperty('battle.facility', 'trainer-tower');
   });
 
   test('a list one of a tournament opponent draws from states how many are brought and who leads', () => {
@@ -336,7 +338,7 @@ describe('a fixed facility list', () => {
       kind: 'party', headings: ['Driftveil Tournament'], location: 'Pokémon World Tournament', game: 'B2W2', picks: { single: 3, double: 4 }, leads: 'Pawniard',
       trainers: [{ class: 'Leader', name: 'Cheren', prize: [], mons: [{ dex: '624' }] }],
     };
-    const battle = read(block, { notes: { notes: {}, ignored: [], unstated: [], headings: {}, tournaments: { 'Driftveil Tournament': ['driftveil'] } } });
+    const battle = read(block, { editions: { pages: {}, tournaments: { driftveil: 'every' } }, notes: { notes: {}, ignored: [], unstated: [], headings: {}, tournaments: { 'Driftveil Tournament': ['driftveil'] } } });
     expect(battle.trainers[0]!.teams[0]).toMatchObject({ when: { tournament: 'driftveil' }, picks: { single: 3, double: 4 }, leads: 'pawniard' });
   });
 });
