@@ -35,3 +35,5 @@
 | 030 Amie | task | claude-sonnet-5-6 | medium | default | 1 | 1 handoff | 12.4M | $4.00 |
 | 033 Description page gaps | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 3.7M | $1.49 |
 | 035 Arceus item descriptions | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 8.8M | $2.58 |
+| 036 Appearances and Pokéathlon | task | claude-sonnet-5-6 | medium | default | 2 | 0 | 14.2M | $3.72 |
+| 038 Golden records | task | claude-sonnet-5-6 | medium | default | 1 | 0 | 6.5M | $1.89 |

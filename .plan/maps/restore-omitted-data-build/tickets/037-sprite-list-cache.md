@@ -1,6 +1,6 @@
 ---
 type: task
-blocked_by: []
+blocked_by: [038-real-build-golden-records, 040-release-test-gaps]
 assets: []
 claimed_by: wfm-restore-omitted-data-build-master-1798449430
 claimed_at: 2027-01-01T10:34:00Z
