@@ -2,6 +2,8 @@
 type: task
 blocked_by: []
 assets: []
+claimed_by: wfm-restore-omitted-data-build-master-1798449430
+claimed_at: 2027-01-01T13:45:46Z
 ---
 
 # Fix the two release tests a real build would fail
