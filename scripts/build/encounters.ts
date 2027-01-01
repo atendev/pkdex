@@ -32,10 +32,11 @@ export const CoverageTableSchema = z.object({
 }).strict();
 export type CoverageTable = z.infer<typeof CoverageTableSchema>;
 
-/** Places the games have and PokeAPI lacks (ticket 012): records of pkdex's own, with no areas. */
-export const OWN_LOCATIONS: readonly (readonly [id: string, name: string])[] = [
-  ['great-crater-of-paldea', 'Great Crater of Paldea'], ['zero-gate', 'Zero Gate'], ['research-station-1', 'Research Station No. 1'], ['research-station-2', 'Research Station No. 2'],
-  ['research-station-3', 'Research Station No. 3'], ['research-station-4', 'Research Station No. 4'], ['blueberry-academy', 'Blueberry Academy'],
+/** Places the games have and PokeAPI lacks (ticket 012, and ticket 041 of the build map): records of pkdex's own, with no areas. */
+export const OWN_LOCATIONS: readonly (readonly [id: string, name: string, region: 'paldea' | 'hisui'])[] = [
+  ['great-crater-of-paldea', 'Great Crater of Paldea', 'paldea'], ['zero-gate', 'Zero Gate', 'paldea'], ['research-station-1', 'Research Station No. 1', 'paldea'], ['research-station-2', 'Research Station No. 2', 'paldea'],
+  ['research-station-3', 'Research Station No. 3', 'paldea'], ['research-station-4', 'Research Station No. 4', 'paldea'], ['blueberry-academy', 'Blueberry Academy', 'paldea'], ['colonnade-hollow', 'Colonnade Hollow', 'paldea'],
+  ['crevasse-passage', 'Crevasse Passage', 'hisui'], ['secret-hollow', 'Secret Hollow', 'hisui'],
 ];
 
 export interface EncounterBuildInput {
@@ -281,10 +282,10 @@ export function buildEncounters(input: EncounterBuildInput): EncounterBuildResul
   }
 
   // PokeAPI may give the place an ID with the region in it or one made from its name, such as `research-station-no-1`.
-  const taken = new Set(Object.values(locations).flatMap(l => [squash(l.id), squash(l.name)]).flatMap(key => [key, key.replace(/^paldea|paldea$/, '')]));
-  for (const [id, name] of OWN_LOCATIONS) {
+  const taken = new Set(Object.values(locations).flatMap(l => [squash(l.id), squash(l.name)]).flatMap(key => [key, key.replace(/^(paldea|hisui)|(paldea|hisui)$/, '')]));
+  for (const [id, name, region] of OWN_LOCATIONS) {
     if ([id, name].map(squash).some(own => taken.has(own))) error('encounter-ids', `PokeAPI now has the location ${id}: drop pkdex's own record`);
-    locations[id] = { id, name, sourceIds: {}, region: 'paldea', areas: [] };
+    locations[id] = { id, name, sourceIds: {}, region, areas: [] };
   }
 
   for (const area of Object.keys(input.extraEncounters ?? {})) if (!extraUsed.has(area)) error('encounter-rows', `extra encounter rows name the area ${area}, which is no PokeAPI area`);

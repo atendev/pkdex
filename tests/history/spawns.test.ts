@@ -50,6 +50,42 @@ describe('buildPlaceSpawns', () => {
   });
 });
 
+describe('places PokeAPI has no location for', () => {
+  const formes = ['larvitar', 'bagon', 'bergmite'];
+  const row = (dex: string, extra: Partial<SpawnPage['rows'][number]> = {}) => ({ dex, kind: 'wild' as const, minLevel: 23, maxLevel: 29, ...extra });
+  const page = (name: string, ...rows: SpawnPage['rows']): SpawnPage => ({ page: name, skipped: {}, rows });
+  const built = (hisui: SpawnPage[]) => buildPlaceSpawns({
+    ...shared,
+    species: { larvitar: { num: 246, formes: ['larvitar'] }, bagon: { num: 371, formes: ['bagon'] }, bergmite: { num: 712, formes: ['bergmite'] } },
+    rosters: { 'scarlet-violet': { formes: { present: formes, unknown: [] } }, 'legends-arceus': { formes: { present: formes, unknown: [] } } } as never,
+    pkhexMap: { entries: [] },
+    wild: { ...wild, games: { sv: { rows: [[246, 0], [371, 0]] }, la: { rows: [[712, 0]] }, za: { rows: [] } } } as unknown as PkhexWildData,
+    bulbapedia: bulbapediaOf({ [PALDEA_SPAWNS_PAGE]: [page('colonnadehollow', row('246', { versions: 'scarlet' }), row('371', { versions: 'violet' }))], [HISUI_SPAWNS_PAGE]: hisui }),
+    serebii: { data: { placeVersions: { paldea: { scarlet: [], violet: [] } } } } as unknown as Serebii,
+    places: {},
+    extraPlaces: [],
+    locations: new Map(['colonnade-hollow', 'crevasse-passage', 'secret-hollow'].map(id => [id, []])),
+    paldeaNumbers: {},
+  });
+
+  test('rows ship at the three places, each version exclusive in its own game', () => {
+    const r = built([page('crevassepassage', row('712')), page('secrethollow', row('712'))]);
+    expect(r.findings.filter(f => f.severity === 'error')).toEqual([]);
+    expect(Object.values(r.rows).flat().map(p => [p.forme, p.version, p.location])).toEqual([
+      ['bagon', 'violet', 'colonnade-hollow'],
+      ['bergmite', 'legends-arceus', 'crevasse-passage'],
+      ['bergmite', 'legends-arceus', 'secret-hollow'],
+      ['larvitar', 'scarlet', 'colonnade-hollow'],
+    ]);
+    for (const p of Object.values(r.rows).flat()) WildPlaceSchema.parse(p);
+  });
+
+  test('a page that joins to no location is an error', () => {
+    const r = built([page('nowhere', row('712'))]);
+    expect(r.findings.filter(f => f.severity === 'error').map(f => f.message)).toEqual(['the page nowhere joins to no location']);
+  });
+});
+
 describe('fixed spawns of PKHeX', () => {
   const formes = ['mimikyu', 'mimikyu-busted', 'deerling'];
   const fixedRows = (fixed: PkhexWildData['fixed'], serebiiRows: WildPlace[] = []) => {

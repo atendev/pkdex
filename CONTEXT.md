@@ -305,7 +305,7 @@ _Avoid_: encounter, wild level
 ## Locations
 
 **Location**:
-A named place in the Pokémon world, such as Viridian Forest or Mt. Coronet. Every place PokeAPI knows is a location, whether or not any encounter data exists for it. pkdex adds seven places in Paldea that PokeAPI lacks, such as Zero Gate.
+A named place in the Pokémon world, such as Viridian Forest or Mt. Coronet. Every place PokeAPI knows is a location, whether or not any encounter data exists for it. pkdex adds ten places that PokeAPI lacks: the Great Crater of Paldea, Zero Gate, Research Stations 1 to 4, Blueberry Academy and Colonnade Hollow in Paldea, and Crevasse Passage and Secret Hollow in Hisui.
 _Avoid_: map, route (a route is one kind of location)
 
 **Location area**:
